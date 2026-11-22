@@ -39,6 +39,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
+  ShareSubmenu,
   Textarea,
   getErrorMessage,
   toastAction,
@@ -63,7 +64,9 @@ import { useAccountStore } from '@/stores/account-store'
 import { useFormatPrice } from '@/lib/format'
 import { useCursorList } from '@/lib/paging'
 import { rememberRelist } from '@/lib/relist'
+import { useShareLabels } from '@/lib/share-labels'
 import { StatusBadge } from '@/components/shared/status-badge'
+import { shareable, useListingShare } from './listing-share'
 
 export function MyListingsPage() {
   const { t } = useLingui()
@@ -101,6 +104,8 @@ export function MyListingsPage() {
   const [search, setSearch] = useState('')
   const debouncedSearch = useDebounce(search, 300)
   const { isSeller, isOnboarded } = useAccountStore()
+  const shareListing = useListingShare()
+  const shareLabels = useShareLabels()
 
   const params = useMemo(
     () => ({
@@ -313,7 +318,8 @@ export function MyListingsPage() {
                 // take it out of this list, which is what a rejected listing
                 // used to offer no way to do at all (#499).
                 const canClear = isRemoved
-                const showMenu = canRelist || canRemove || canClear
+                const canShare = shareable(listing)
+                const showMenu = canRelist || canRemove || canClear || canShare
                 return (
                   <Link
                     key={listing.id}
@@ -397,6 +403,12 @@ export function MyListingsPage() {
                                   <RotateCw className='size-4' />
                                   <Trans>Relist</Trans>
                                 </DropdownMenuItem>
+                              )}
+                              {canShare && (
+                                <ShareSubmenu
+                                  share={() => shareListing(listing)}
+                                  labels={shareLabels}
+                                />
                               )}
                               {canRemove && (
                                 <DropdownMenuItem

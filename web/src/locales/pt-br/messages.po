@@ -89,11 +89,6 @@ msgstr "{0, plural, one {# lance} other {# lances}}"
 msgid "{0, plural, one {# category} other {# categories}}"
 msgstr "{0, plural, one {# categoria} other {# categorias}}"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/selling/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# cópia} other {# cópias}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -505,10 +500,6 @@ msgstr "Permitir ordenar por"
 #: src/features/listing/listing-page.tsx
 msgid "Already reported"
 msgstr "Já denunciado"
-
-#: src/features/selling/publishing.tsx
-msgid "Also post to"
-msgstr "Publicar também em"
 
 #. placeholder {0}: order.currency.toUpperCase()
 #: src/features/selling/sale-detail-page.tsx
@@ -1396,14 +1387,10 @@ msgid "Copied"
 msgstr "Copiado"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Copiado para a área de transferência"
-
-#. placeholder {0}: kept.count
-#: src/features/selling/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Cópias publicadas lá: {0}. Elas permanecem, a menos que você as exclua."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1416,17 +1403,13 @@ msgstr "Cópias publicadas lá: {0}. Elas permanecem, a menos que você as exclu
 msgid "Copy"
 msgstr "Copiar"
 
-#: src/features/selling/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Não foi possível excluir as cópias"
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Copiar link"
 
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Não foi possível carregar este documento. Tente novamente mais tarde."
-
-#: src/features/selling/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Não foi possível salvar as contas"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -1619,10 +1602,6 @@ msgstr "Excluir coluna"
 msgid "Delete comment"
 msgstr "Excluir comentário"
 
-#: src/features/selling/publishing.tsx
-msgid "Delete copies"
-msgstr "Excluir cópias"
-
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Delete draft"
@@ -1661,11 +1640,6 @@ msgstr "Excluir opção {0}"
 msgid "Delete photo"
 msgstr "Excluir foto"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/selling/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "Excluir as cópias em {0}?"
-
 #: src/features/selling/my-listings-page.tsx
 msgid "Delete this draft?"
 msgstr "Excluir este rascunho?"
@@ -1681,11 +1655,6 @@ msgstr "Exclua sua conta no servidor antigo"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "Excluído"
-
-#. placeholder {0}: answer.deleted
-#: src/features/selling/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "{0} cópias excluídas"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -2066,13 +2035,14 @@ msgid "Failed to confirm"
 msgstr "Falha ao confirmar"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
 msgstr "Falha ao copiar"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Falha ao criar link"
 
@@ -2608,10 +2578,6 @@ msgstr "Entrou em {0}"
 msgid "Just now"
 msgstr "Agora mesmo"
 
-#: src/features/selling/publishing.tsx
-msgid "Keep"
-msgstr "Manter"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Atalhos de teclado"
@@ -2654,10 +2620,6 @@ msgstr "Apenas letras, números, espaços, hifens e barras"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Claro"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Link"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Link a Stripe account to accept payments from buyers"
@@ -3622,6 +3584,10 @@ msgstr "Tente novamente."
 msgid "Please wait a moment and try again."
 msgstr "Aguarde um momento e tente novamente."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Publicar em um feed"
+
 #: src/components/shared/address-fields.tsx
 #: src/components/shared/address-fields.tsx
 msgid "Postcode"
@@ -3737,16 +3703,6 @@ msgstr "Publicar"
 #: src/features/selling/edit-listing-page.tsx
 msgid "Publish listing"
 msgstr "Publicar anúncio"
-
-#: src/features/selling/publishing.tsx
-#: src/features/selling/seller-settings-page.tsx
-msgid "Publish to"
-msgstr "Publicar em"
-
-#. placeholder {0}: account.identifier
-#: src/features/selling/publishing.tsx
-msgid "Publish to {0}"
-msgstr "Publicar em {0}"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Publishing..."
@@ -4569,6 +4525,10 @@ msgstr "Enviar novamente"
 msgid "Send email"
 msgstr "Enviar e-mail"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Enviar em uma conversa"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: src/features/listing/message-sheet.tsx
@@ -4611,7 +4571,6 @@ msgstr "Definir origem e destino"
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
 #: ../../../lib/web/src/components/options-menu.tsx
 #: src/components/layout/data/sidebar-data.ts
-#: src/features/selling/seller-settings-page.tsx
 msgid "Settings"
 msgstr "Configurações"
 
@@ -4622,6 +4581,8 @@ msgstr "Configuração incompleta"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Share"
 msgstr "Compartilhar"
 

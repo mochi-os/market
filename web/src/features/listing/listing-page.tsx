@@ -34,6 +34,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
+  ShareMenu,
   Textarea,
   Tooltip,
   TooltipTrigger,
@@ -66,6 +67,7 @@ import {
   RefreshCw,
   RotateCw,
   Send,
+  Share2,
   Truck,
   MapPin,
   ShoppingCart,
@@ -90,6 +92,7 @@ import { galleryAddresses, getThumbnailUrl } from '@/lib/photos'
 import { addRecentlyViewed } from '@/lib/recently-viewed'
 import { rememberRelist } from '@/lib/relist'
 import { isReported, markReported } from '@/lib/reported'
+import { useShareLabels } from '@/lib/share-labels'
 import { byRegionName, useRegionName } from '@/lib/shipping'
 import { AuditTimeline } from '@/components/shared/audit-timeline'
 import { ConditionBadge } from '@/components/shared/condition-badge'
@@ -98,6 +101,7 @@ import { PriceDisplay } from '@/components/shared/price-display'
 import { RatingStars } from '@/components/shared/rating-stars'
 import { SavedButton } from '@/components/shared/saved-button'
 import { StatusBadge } from '@/components/shared/status-badge'
+import { shareable, useListingShare } from '@/features/selling/listing-share'
 import type { ListingLoaderData } from './load-listing'
 import { MessageSheet } from './message-sheet'
 
@@ -116,6 +120,8 @@ export function ListingPage() {
   const router = useRouter()
   const { account } = useAccountStore()
   const isLoggedIn = useAuthStore((s) => s.isAuthenticated)
+  const shareListing = useListingShare()
+  const shareLabels = useShareLabels()
   const params = useParams({ strict: false }) as { threadId?: string }
   const search = useSearch({ strict: false }) as {
     messages?: boolean
@@ -366,6 +372,15 @@ export function ListingPage() {
             >
               {t`Relist`}
             </Button>
+          ) : isLoggedIn && shareable(listing) ? (
+            // Anyone signed in may share a live listing; an anonymous visitor
+            // has no feed or chat to share it to.
+            <ShareMenu share={() => shareListing(listing)} labels={shareLabels}>
+              <Button variant='outline' size='sm'>
+                <Share2 className='size-4' />
+                <Trans>Share</Trans>
+              </Button>
+            </ShareMenu>
           ) : undefined
         }
       />

@@ -89,11 +89,6 @@ msgstr "{0, plural, one {# offerta} two {# offerti} few {# offerti} many {# offe
 msgid "{0, plural, one {# category} other {# categories}}"
 msgstr "{0, plural, one {# kategorija} two {# kategoriji} few {# kategoriji} many {# kategorija} other {# kategorija}}"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/selling/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# kopja} two {# kopji} few {# kopji} many {# kopja} other {# kopja}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -505,10 +500,6 @@ msgstr "Ippermetti ssortjar bi"
 #: src/features/listing/listing-page.tsx
 msgid "Already reported"
 msgstr "Diġà rrappurtat"
-
-#: src/features/selling/publishing.tsx
-msgid "Also post to"
-msgstr "Ippubblika wkoll fuq"
 
 #. placeholder {0}: order.currency.toUpperCase()
 #: src/features/selling/sale-detail-page.tsx
@@ -1396,14 +1387,10 @@ msgid "Copied"
 msgstr "Ikkupjat"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Ikkupjat fil-clipboard"
-
-#. placeholder {0}: kept.count
-#: src/features/selling/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Kopji ppubblikati hemmhekk: {0}. Jibqgħu sakemm ma tħassarhomx."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1416,17 +1403,13 @@ msgstr "Kopji ppubblikati hemmhekk: {0}. Jibqgħu sakemm ma tħassarhomx."
 msgid "Copy"
 msgstr "Ikkupja"
 
-#: src/features/selling/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Il-kopji ma setgħux jitħassru"
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Ikkupja l-link"
 
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Ma setax itella' dan id-dokument. Jekk jogħġbok ipprova mill-ġdid iktar tard."
-
-#: src/features/selling/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Il-kontijiet ma setgħux jiġu ssejvjati"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -1619,10 +1602,6 @@ msgstr "Ħassar kolonna"
 msgid "Delete comment"
 msgstr "Ħassar kumment"
 
-#: src/features/selling/publishing.tsx
-msgid "Delete copies"
-msgstr "Ħassar il-kopji"
-
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Delete draft"
@@ -1661,11 +1640,6 @@ msgstr "Ħassar għażla {0}"
 msgid "Delete photo"
 msgstr "Ħassar ir-ritratt"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/selling/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "Tħassar il-kopji fuq {0}?"
-
 #: src/features/selling/my-listings-page.tsx
 msgid "Delete this draft?"
 msgstr "Tħassar dan l-abbozz?"
@@ -1681,11 +1655,6 @@ msgstr "Ħassar il-kont tiegħek fuq is-server il-qadim"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "Tħassar"
-
-#. placeholder {0}: answer.deleted
-#: src/features/selling/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "Kopji mħassra: {0}"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -2066,13 +2035,14 @@ msgid "Failed to confirm"
 msgstr "Ma rnexxiex tiġi kkonfermata"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
 msgstr "Ma rnexxiex jiġi kkupjat"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Ma rnexxiex jinħoloq il-link"
 
@@ -2608,10 +2578,6 @@ msgstr "Ingħaqad {0}"
 msgid "Just now"
 msgstr "Issa"
 
-#: src/features/selling/publishing.tsx
-msgid "Keep"
-msgstr "Żomm"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Shortcuts tat-tastiera"
@@ -2654,10 +2620,6 @@ msgstr "Ittri, numri, spazji, sing u sing obliku biss"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Ċar"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Ħolqa"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Link a Stripe account to accept payments from buyers"
@@ -3622,6 +3584,10 @@ msgstr "Erġa' pprova."
 msgid "Please wait a moment and try again."
 msgstr "Jekk jogħġbok stenna ftit u erġa' pprova."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Ippubblika f'feed"
+
 #: src/components/shared/address-fields.tsx
 #: src/components/shared/address-fields.tsx
 msgid "Postcode"
@@ -3737,16 +3703,6 @@ msgstr "Ippubblika"
 #: src/features/selling/edit-listing-page.tsx
 msgid "Publish listing"
 msgstr "Ippubblika listing"
-
-#: src/features/selling/publishing.tsx
-#: src/features/selling/seller-settings-page.tsx
-msgid "Publish to"
-msgstr "Ippubblika fuq"
-
-#. placeholder {0}: account.identifier
-#: src/features/selling/publishing.tsx
-msgid "Publish to {0}"
-msgstr "Ippubblika fuq {0}"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Publishing..."
@@ -4569,6 +4525,10 @@ msgstr "Ibgħat mill-ġdid"
 msgid "Send email"
 msgstr "Ibgħat email"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Ibgħat f'chat"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: src/features/listing/message-sheet.tsx
@@ -4611,7 +4571,6 @@ msgstr "Issettja oriġini u destinazzjoni"
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
 #: ../../../lib/web/src/components/options-menu.tsx
 #: src/components/layout/data/sidebar-data.ts
-#: src/features/selling/seller-settings-page.tsx
 msgid "Settings"
 msgstr "Issettjar"
 
@@ -4622,6 +4581,8 @@ msgstr "Il-konfigurazzjoni mhux kompluta"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Share"
 msgstr "Aqsam"
 

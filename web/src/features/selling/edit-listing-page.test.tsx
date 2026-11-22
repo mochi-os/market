@@ -71,15 +71,8 @@ const api = vi.hoisted(() => ({
   publish: vi.fn(),
 }))
 
-// Whether the seller may publish, and what the editor hands the switches for
-// the listing's accounts on other networks.
-const seller = vi.hoisted(() => ({
-  onboarded: false,
-  switches: null as null | {
-    chosen: string[] | null
-    onChange: (accounts: string[]) => void
-  },
-}))
+// Whether the seller may publish.
+const seller = vi.hoisted(() => ({ onboarded: false }))
 
 // What the route loader hands the page; a test swaps it before rendering.
 const loaded = vi.hoisted(() => ({
@@ -147,12 +140,6 @@ vi.mock('@/api/assets', () => ({ assetsApi: { remove: api.removeAsset } }))
 vi.mock('@/stores/account-store', () => ({
   useAccountStore: () => ({ account: null, isOnboarded: seller.onboarded }),
 }))
-vi.mock('./publishing', () => ({
-  PublishSwitches: (props: NonNullable<typeof seller.switches>) => {
-    seller.switches = props
-    return null
-  },
-}))
 vi.mock('./use-stripe-connect', () => ({
   useStripeConnect: () => ({ connecting: false, connect: vi.fn() }),
 }))
@@ -190,7 +177,6 @@ const fetched = vi.fn<typeof fetch>()
 beforeEach(() => {
   sessionStorage.clear()
   seller.onboarded = false
-  seller.switches = null
   api.publish.mockReset().mockResolvedValue({ moderation: 'approved' })
   api.update.mockReset().mockResolvedValue({})
   api.remove.mockReset().mockResolvedValue({})
@@ -438,30 +424,21 @@ describe('Listing editor asset delete', () => {
   })
 })
 
+// A listing is shared from its menu once it is for sale; publishing names no
+// accounts on other networks for it to go to.
 describe('Listing publish accounts', () => {
-  async function publish(choose?: string[]) {
+  it('are not offered or sent', async () => {
     seller.onboarded = true
     show()
     fireEvent.click(screen.getAllByRole('button', { name: 'Publish' })[0])
     await settle()
     await settle()
-    expect(seller.switches?.chosen).toBeNull()
-    if (choose) act(() => seller.switches!.onChange(choose))
+    expect(screen.queryByText('Also post to')).toBeNull()
     const buttons = screen.getAllByRole('button', { name: 'Publish' })
     fireEvent.click(buttons[buttons.length - 1])
     await settle()
     expect(api.publish).toHaveBeenCalledTimes(1)
-    return api.publish.mock.calls[0][0] as Record<string, unknown>
-  }
-
-  it("leaves the listing's accounts to the seller's list until they are changed", async () => {
-    const params = await publish()
-    expect(params.accounts).toBeUndefined()
-  })
-
-  it('sends the accounts chosen for the listing', async () => {
-    const params = await publish(['m1'])
-    expect(params.accounts).toBe('["m1"]')
+    expect(api.publish.mock.calls[0][0]).not.toHaveProperty('accounts')
   })
 })
 

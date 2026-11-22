@@ -89,11 +89,6 @@ msgstr "{0, plural, one {# bod} other {# biedingen}}"
 msgid "{0, plural, one {# category} other {# categories}}"
 msgstr "{0, plural, one {# categorie} other {# categorieën}}"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/selling/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# kopie} other {# kopieën}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -505,10 +500,6 @@ msgstr "Sorteren toestaan op"
 #: src/features/listing/listing-page.tsx
 msgid "Already reported"
 msgstr "Al gemeld"
-
-#: src/features/selling/publishing.tsx
-msgid "Also post to"
-msgstr "Ook publiceren naar"
 
 #. placeholder {0}: order.currency.toUpperCase()
 #: src/features/selling/sale-detail-page.tsx
@@ -1396,14 +1387,10 @@ msgid "Copied"
 msgstr "Gekopieerd"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Gekopieerd naar klembord"
-
-#. placeholder {0}: kept.count
-#: src/features/selling/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Daar gepubliceerde kopieën: {0}. Ze blijven staan tenzij je ze verwijdert."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1416,17 +1403,13 @@ msgstr "Daar gepubliceerde kopieën: {0}. Ze blijven staan tenzij je ze verwijde
 msgid "Copy"
 msgstr "Kopiëren"
 
-#: src/features/selling/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Kan de kopieën niet verwijderen"
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Link kopiëren"
 
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Kan dit document niet laden. Probeer het later opnieuw."
-
-#: src/features/selling/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Kan de accounts niet opslaan"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -1619,10 +1602,6 @@ msgstr "Kolom verwijderen"
 msgid "Delete comment"
 msgstr "Reactie verwijderen"
 
-#: src/features/selling/publishing.tsx
-msgid "Delete copies"
-msgstr "Kopieën verwijderen"
-
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Delete draft"
@@ -1661,11 +1640,6 @@ msgstr "Optie {0} verwijderen"
 msgid "Delete photo"
 msgstr "Foto verwijderen"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/selling/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "Kopieën op {0} verwijderen?"
-
 #: src/features/selling/my-listings-page.tsx
 msgid "Delete this draft?"
 msgstr "Dit concept verwijderen?"
@@ -1681,11 +1655,6 @@ msgstr "Verwijder uw account op de oude server"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "Verwijderd"
-
-#. placeholder {0}: answer.deleted
-#: src/features/selling/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "{0} kopieën verwijderd"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -2066,13 +2035,14 @@ msgid "Failed to confirm"
 msgstr "Bevestigen mislukt"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
 msgstr "Kopiëren mislukt"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Link aanmaken mislukt"
 
@@ -2608,10 +2578,6 @@ msgstr "Lid geworden op {0}"
 msgid "Just now"
 msgstr "Zojuist"
 
-#: src/features/selling/publishing.tsx
-msgid "Keep"
-msgstr "Behouden"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Sneltoetsen"
@@ -2654,10 +2620,6 @@ msgstr "Alleen letters, cijfers, spaties, koppeltekens en schuine strepen"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Licht"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Link"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Link a Stripe account to accept payments from buyers"
@@ -3622,6 +3584,10 @@ msgstr "Probeer het opnieuw."
 msgid "Please wait a moment and try again."
 msgstr "Wacht even en probeer het opnieuw."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "In een feed plaatsen"
+
 #: src/components/shared/address-fields.tsx
 #: src/components/shared/address-fields.tsx
 msgid "Postcode"
@@ -3737,16 +3703,6 @@ msgstr "Publiceren"
 #: src/features/selling/edit-listing-page.tsx
 msgid "Publish listing"
 msgstr "Advertentie publiceren"
-
-#: src/features/selling/publishing.tsx
-#: src/features/selling/seller-settings-page.tsx
-msgid "Publish to"
-msgstr "Publiceren naar"
-
-#. placeholder {0}: account.identifier
-#: src/features/selling/publishing.tsx
-msgid "Publish to {0}"
-msgstr "Publiceren naar {0}"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Publishing..."
@@ -4569,6 +4525,10 @@ msgstr "Opnieuw verzenden"
 msgid "Send email"
 msgstr "E-mail verzenden"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "In een chat versturen"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: src/features/listing/message-sheet.tsx
@@ -4611,7 +4571,6 @@ msgstr "Vertrek en bestemming instellen"
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
 #: ../../../lib/web/src/components/options-menu.tsx
 #: src/components/layout/data/sidebar-data.ts
-#: src/features/selling/seller-settings-page.tsx
 msgid "Settings"
 msgstr "Instellingen"
 
@@ -4622,6 +4581,8 @@ msgstr "Instellingen onvolledig"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Share"
 msgstr "Delen"
 

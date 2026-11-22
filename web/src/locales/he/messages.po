@@ -89,11 +89,6 @@ msgstr "{0, plural, one {הצעה אחת} two {שתי הצעות} many {# הצע
 msgid "{0, plural, one {# category} other {# categories}}"
 msgstr "{0, plural, one {קטגוריה אחת} two {# קטגוריות} many {# קטגוריות} other {# קטגוריות}}"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/selling/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {עותק אחד} two {# עותקים} many {# עותקים} other {# עותקים}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -505,10 +500,6 @@ msgstr "אפשר מיון לפי"
 #: src/features/listing/listing-page.tsx
 msgid "Already reported"
 msgstr "כבר דווח"
-
-#: src/features/selling/publishing.tsx
-msgid "Also post to"
-msgstr "פרסום גם אל"
 
 #. placeholder {0}: order.currency.toUpperCase()
 #: src/features/selling/sale-detail-page.tsx
@@ -1396,14 +1387,10 @@ msgid "Copied"
 msgstr "הועתק"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "הועתק ללוח"
-
-#. placeholder {0}: kept.count
-#: src/features/selling/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "עותקים שפורסמו שם: {0}. הם יישארו אלא אם תמחק אותם."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1416,17 +1403,13 @@ msgstr "עותקים שפורסמו שם: {0}. הם יישארו אלא אם ת�
 msgid "Copy"
 msgstr "העתק"
 
-#: src/features/selling/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "לא ניתן למחוק את העותקים"
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "העתק קישור"
 
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "לא ניתן היה לטעון מסמך זה. אנא נסה שוב מאוחר יותר."
-
-#: src/features/selling/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "לא ניתן לשמור את החשבונות"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -1619,10 +1602,6 @@ msgstr "מחק עמודה"
 msgid "Delete comment"
 msgstr "מחק תגובה"
 
-#: src/features/selling/publishing.tsx
-msgid "Delete copies"
-msgstr "מחק עותקים"
-
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Delete draft"
@@ -1661,11 +1640,6 @@ msgstr "מחק אפשרות {0}"
 msgid "Delete photo"
 msgstr "מחק תמונה"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/selling/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "למחוק את העותקים ב-{0}?"
-
 #: src/features/selling/my-listings-page.tsx
 msgid "Delete this draft?"
 msgstr "למחוק טיוטה זו?"
@@ -1681,11 +1655,6 @@ msgstr "מחק את חשבונך בשרת הישן"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "נמחק"
-
-#. placeholder {0}: answer.deleted
-#: src/features/selling/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "נמחקו {0} עותקים"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -2066,13 +2035,14 @@ msgid "Failed to confirm"
 msgstr "האישור נכשל"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
 msgstr "ההעתקה נכשלה"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "יצירת הקישור נכשלה"
 
@@ -2608,10 +2578,6 @@ msgstr "הצטרף ב-{0}"
 msgid "Just now"
 msgstr "הרגע"
 
-#: src/features/selling/publishing.tsx
-msgid "Keep"
-msgstr "השאר"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "קיצורי מקלדת"
@@ -2654,10 +2620,6 @@ msgstr "אותיות, ספרות, רווחים, מקפים ולוכסנים בל
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "בהיר"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "קישור"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Link a Stripe account to accept payments from buyers"
@@ -3622,6 +3584,10 @@ msgstr "אנא נסה שוב."
 msgid "Please wait a moment and try again."
 msgstr "יש להמתין מעט ולנסות שוב."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "פרסום בפיד"
+
 #: src/components/shared/address-fields.tsx
 #: src/components/shared/address-fields.tsx
 msgid "Postcode"
@@ -3737,16 +3703,6 @@ msgstr "פרסם"
 #: src/features/selling/edit-listing-page.tsx
 msgid "Publish listing"
 msgstr "פרסם רישום"
-
-#: src/features/selling/publishing.tsx
-#: src/features/selling/seller-settings-page.tsx
-msgid "Publish to"
-msgstr "פרסום אל"
-
-#. placeholder {0}: account.identifier
-#: src/features/selling/publishing.tsx
-msgid "Publish to {0}"
-msgstr "פרסום אל {0}"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Publishing..."
@@ -4569,6 +4525,10 @@ msgstr "שלח שוב"
 msgid "Send email"
 msgstr "שלח אימייל"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "שליחה בצ'אט"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: src/features/listing/message-sheet.tsx
@@ -4611,7 +4571,6 @@ msgstr "קבע מקור ויעד"
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
 #: ../../../lib/web/src/components/options-menu.tsx
 #: src/components/layout/data/sidebar-data.ts
-#: src/features/selling/seller-settings-page.tsx
 msgid "Settings"
 msgstr "הגדרות"
 
@@ -4622,6 +4581,8 @@ msgstr "ההגדרה לא הושלמה"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Share"
 msgstr "שתף"
 
