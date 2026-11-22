@@ -117,7 +117,7 @@ export function useStripeChargebackReasons(): Record<string, string> {
   const { t } = useLingui()
   return {
     bank_cannot_process: t`Bank could not process`,
-    check_returned: t`Check returned`,
+    check_returned: t`Cheque returned`,
     credit_not_processed: t`Credit not processed`,
     customer_initiated: t`Customer initiated`,
     debit_not_authorized: t`Debit not authorised`,
