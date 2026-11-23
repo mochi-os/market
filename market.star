@@ -962,6 +962,10 @@ def event_message_notify(e):
         args = e.content("args") or {}
         if type(args) != "dict":
             args = {}
+        # An argument that is itself a label key (the Comptroller's
+        # labels.listing.untitled, for a listing with no title) is resolved in
+        # the reader's language, as the title and body are.
+        args = {k: (mochi.app.label(v) if type(v) == "string" and v.startswith("labels.") else v) for k, v in args.items()}
         title = mochi.app.label(title_key, **args)
         body = mochi.app.label(body_key, **args)
     else:

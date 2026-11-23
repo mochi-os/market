@@ -48,7 +48,7 @@ beforeEach(() => {
   window.history.replaceState(
     null,
     '',
-    '/market/listings/l1/edit?stripe_code=ac_1&stripe_state=st_1'
+    '/market/listings/l1/edit?stripe_state=st_1'
   )
 })
 
@@ -58,30 +58,31 @@ afterEach(() => {
   mocks.refresh = vi.fn()
 })
 
-// Stripe returns every seller to mochi-os.org, which hands the ceremony back
-// to the page it started on, on whichever Mochi server that is. That page
-// finishes it, signed in.
+// Stripe returns every seller to mochi-os.org, where they confirm the binding;
+// the Comptroller keeps Stripe's code there and hands the ceremony back to the
+// page it started on, on whichever Mochi server that is, with its state alone.
+// That page finishes it, signed in.
 describe('a handed-back Stripe connection', () => {
-  it('is completed once, though the effect runs again', async () => {
-    mocks.search = { stripe_code: 'ac_1', stripe_state: 'st_1' }
+  it('is completed once, from the state alone, though the effect runs again', async () => {
+    mocks.search = { stripe_state: 'st_1' }
     mocks.complete.mockResolvedValue({ connected: '1' })
     const { rerender } = renderHook(() => useStripeConnect(), { wrapper })
     await waitFor(() => expect(mocks.success).toHaveBeenCalled())
-    // A dependency changing identity re-runs the effect with the code still
-    // in the search: the code is single-use, so a second completion would be
-    // refused and reported as a failure over the success.
+    // A dependency changing identity re-runs the effect with the state still
+    // in the search: the stored code is single-use, so a second completion
+    // would be refused and reported as a failure over the success.
     const first = mocks.refresh
     mocks.refresh = vi.fn()
     rerender()
     await new Promise((resolve) => setTimeout(resolve, 0))
     expect(mocks.complete).toHaveBeenCalledTimes(1)
-    expect(mocks.complete).toHaveBeenCalledWith('ac_1', 'st_1')
+    expect(mocks.complete).toHaveBeenCalledWith('', 'st_1')
     expect(first).toHaveBeenCalledWith({ force: true })
     expect(mocks.error).not.toHaveBeenCalled()
   })
 
-  it('takes the code out of the address before completing', async () => {
-    mocks.search = { stripe_code: 'ac_1', stripe_state: 'st_1' }
+  it('takes the state out of the address before completing', async () => {
+    mocks.search = { stripe_state: 'st_1' }
     mocks.complete.mockResolvedValue({ connected: '1' })
     renderHook(() => useStripeConnect(), { wrapper })
     await waitFor(() => expect(mocks.complete).toHaveBeenCalled())
@@ -89,7 +90,7 @@ describe('a handed-back Stripe connection', () => {
   })
 
   it('reports a connection Stripe still needs information for', async () => {
-    mocks.search = { stripe_code: 'ac_1', stripe_state: 'st_1' }
+    mocks.search = { stripe_state: 'st_1' }
     mocks.complete.mockResolvedValue({ connected: 'pending' })
     renderHook(() => useStripeConnect(), { wrapper })
     await waitFor(() => expect(mocks.info).toHaveBeenCalled())
@@ -97,16 +98,14 @@ describe('a handed-back Stripe connection', () => {
   })
 
   it('reports a refused completion as a failure', async () => {
-    mocks.search = { stripe_code: 'ac_1', stripe_state: 'st_1' }
-    mocks.complete.mockResolvedValue({
-      error: 'Sign in as the account that started the connection, then try again',
-    })
+    mocks.search = { stripe_state: 'st_1' }
+    mocks.complete.mockResolvedValue({ error: 'bound' })
     renderHook(() => useStripeConnect(), { wrapper })
     await waitFor(() => expect(mocks.error).toHaveBeenCalled())
     expect(mocks.success).not.toHaveBeenCalled()
   })
 
-  it('does nothing without both the code and the state', () => {
+  it('does nothing without the state', () => {
     mocks.search = { stripe_code: 'ac_1' }
     renderHook(() => useStripeConnect(), { wrapper })
     expect(mocks.complete).not.toHaveBeenCalled()
