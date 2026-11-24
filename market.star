@@ -172,16 +172,17 @@ def action_user_asset(a):
 
 # ---- Accounts ----
 
-# Get the caller's own account details. NOT public: anonymous requests to a
-# public action are run by the core as the host owner, which would return the
-# owner's full private account (Stripe id, address, onboarding). Requiring an
-# app token means only a genuinely authenticated caller reaches this.
+# Get the caller's own account details (Stripe id, address, onboarding). Not
+# public: the Comptroller answers accounts/get with no id for the sender, and
+# an anonymous request reaches it with no sender, so only a signed-in caller
+# has a record to read.
 def action_accounts_get(a):
     return proxy(a, "accounts/get", forward(a, ["id"]))
 
-# Public profile read. Whitelist fields: an anonymous request runs as the host
-# owner, and a lookup of the owner's own id would return the full private
-# record.
+# Public profile read. Whitelist fields: the Comptroller answers the full
+# private record when the sender asks for their own id, and this route serves
+# anyone, a signed-in caller looking themselves up included. An anonymous
+# request reaches it with no sender and gets the public fields only.
 def action_accounts_profile(a):
     id = a.input("id")
     if not id:
@@ -440,8 +441,9 @@ def action_listings_search(a):
         "query", "category", "type", "condition", "pricing", "currency", "min", "max",
         "delivery", "location", "sort", "page", "limit", "after"]))
 
-# Authenticated variants: anonymous requests to public actions run as the host
-# owner, so only these return personalisation (my_order / my_reservation /
+# Authenticated variants: the Comptroller's public events ignore the sender (an
+# anonymous request reaches it with none), so only these viewer events, which
+# require one, return personalisation (my_order / my_reservation /
 # my_subscription, seller-only fields).
 def action_listings_viewer_search(a):
     return proxy(a, "listings/viewer/search", forward(a, [

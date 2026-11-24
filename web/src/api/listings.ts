@@ -86,8 +86,9 @@ export interface RemovalCheck {
   has_active_orders: boolean
 }
 
-// Public endpoints never carry personalisation (an anonymous request runs
-// server-side as the host owner); logged-in viewers use the viewer endpoints.
+// Public endpoints never carry personalisation (the Comptroller's public
+// events ignore the sender, and an anonymous request has none); logged-in
+// viewers use the viewer endpoints, whose events require one.
 const authenticated = () => useAuthStore.getState().isAuthenticated
 
 export const listingsApi = {
