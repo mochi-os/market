@@ -40,10 +40,6 @@ msgstr "({0} থেকে)"
 msgid "(kept by Stripe)"
 msgstr "(Stripe-এ রাখা)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(ন্যূনতম)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -78,16 +74,6 @@ msgstr "{0, plural, =1 {কর্মীদের থেকে সতর্কত
 #: src/features/listing/listing-page.tsx
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# উপলব্ধ} other {# উপলব্ধ}}"
-
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# দর} other {# দর}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# ক্যাটাগরি} other {# ক্যাটাগরি}}"
 
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
@@ -125,9 +111,17 @@ msgstr "{0, plural, one {# তারকা} other {# তারকা}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# নেস্টেড} other {+# নেস্টেড}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {এটি বর্তমান বিলিং সময়কালের শেষে #টি সক্রিয় সাবস্ক্রিপশন বাতিল করবে। সাবস্ক্রাইবারদের জানানো হবে। লিস্টিংটি ক্রেতাদের কাছ থেকে লুকানো থাকবে।} other {এটি বর্তমান বিলিং সময়কালের শেষে #টি সক্রিয় সাবস্ক্রিপশন বাতিল করবে। সাবস্ক্রাইবারদের জানানো হবে। লিস্টিংটি ক্রেতাদের কাছ থেকে লুকানো থাকবে।}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {এটি নিলাম বাতিল করবে এবং # জন সক্রিয় বিডারকে জানাবে। লিস্টিংটি ক্রেতাদের কাছ থেকে লুকানো থাকবে; আপনি পরে এটিকে নতুন খসড়া হিসেবে আবার তালিকাভুক্ত করতে পারবেন।} other {এটি নিলাম বাতিল করবে এবং # জন সক্রিয় বিডারকে জানাবে। লিস্টিংটি ক্রেতাদের কাছ থেকে লুকানো থাকবে; আপনি পরে এটিকে নতুন খসড়া হিসেবে আবার তালিকাভুক্ত করতে পারবেন।}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} দিন"
@@ -148,6 +142,10 @@ msgstr "{0} প্রতি বছরে"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "প্রতি বিক্রয়ে {0}%"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {#টি বিড} other {#টি বিড}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -197,6 +195,10 @@ msgstr "{m} মি {s} সে"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, one {# তারকা} other {# তারকা}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} অনেক বড়। একটি ফাইল সর্বোচ্চ {maximum} হতে পারে।"
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} ড্র প্রস্তাব করেছে"
@@ -208,6 +210,14 @@ msgstr "{price} প্রতি মাসে"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "{price} প্রতি বছরে"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} দিন)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -587,6 +597,11 @@ msgid "Apply"
 msgstr "প্রয়োগ করুন"
 
 #: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "অনুমোদিত"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
 msgstr "স্টাফ দ্বারা অনুমোদিত"
@@ -829,10 +844,6 @@ msgstr "বর্ডারের রঙ"
 msgid "Browse"
 msgstr "ব্রাউজ করুন"
 
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "ক্যাটেগরি ব্রাউজ করুন"
-
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
 msgstr "সাবস্ক্রিপশন ব্রাউজ করুন"
@@ -868,9 +879,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "এখনই কিনুন মূল্য ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "এখনই কিনুন মূল্য প্রারম্ভিক বিডের চেয়ে বেশি হতে হবে।"
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "এখনই কিনবেন?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "এখনই কিনুন"
@@ -953,7 +970,6 @@ msgstr "বাতিলকরণ নির্ধারিত"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Cancelled"
@@ -993,16 +1009,7 @@ msgstr "ক্যারিয়ার"
 msgid "Category"
 msgstr "ক্যাটেগরি"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "ক্যাটেগরি তৈরি হয়েছে"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "ক্যাটেগরি মুছে ফেলা হয়েছে"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "ক্যাটেগরি আপডেট হয়েছে"
 
@@ -1286,14 +1293,14 @@ msgstr "এই অর্ডারটি দিতে আপনার পেম�
 msgid "Completed"
 msgstr "সম্পন্ন"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "স্বয়ংক্রিয়ভাবে সম্পন্ন হয়েছে"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "অবস্থা"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "কনফিগ আপডেট হয়েছে"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1493,6 +1500,7 @@ msgid "Credit not processed"
 msgstr "ক্রেডিট প্রক্রিয়া করা হয়নি"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "মুদ্রা"
 
@@ -1541,8 +1549,8 @@ msgid "Days"
 msgstr "দিন"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "ডেবিট অনুমোদিত নয়"
+msgid "Debit not allowed"
+msgstr "ডেবিটের অনুমতি নেই"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1769,6 +1777,10 @@ msgstr "বাতিল করা হয়েছে"
 msgid "Displays the mobile sidebar."
 msgstr "মোবাইল সাইডবার প্রদর্শন করে।"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "বিরোধ প্রত্যাহার করা হয়েছে"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "বিরোধপূর্ণ"
@@ -1785,6 +1797,7 @@ msgstr "সম্পন্ন"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "ডাউনলোড"
 
@@ -1914,6 +1927,10 @@ msgstr "সমাপ্ত (বিক্রিত)"
 msgid "Ended (unsold)"
 msgstr "সমাপ্ত (অবিক্রীত)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "বিক্রি ছাড়াই শেষ হয়েছে"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "শুরুর আগেই শেষ হয়"
@@ -1975,7 +1992,6 @@ msgstr "সব প্রসারিত করুন"
 msgid "Expand sidebar"
 msgstr "সাইডবার প্রসারিত করুন"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2038,10 @@ msgstr "চেকআউট বাতিল করতে ব্যর্থ"
 msgid "Failed to check status"
 msgstr "স্ট্যাটাস যাচাই করতে ব্যর্থ"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "পেমেন্ট যাচাই করতে ব্যর্থ"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "তালিকা সরাতে ব্যর্থ"
@@ -2042,6 +2062,7 @@ msgid "Failed to copy"
 msgstr "কপি করতে ব্যর্থ"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "লিঙ্ক তৈরি করতে ব্যর্থ"
@@ -2086,6 +2107,7 @@ msgstr "ছবি মুছতে ব্যর্থ"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "ডাউনলোড করতে ব্যর্থ"
 
@@ -2205,6 +2227,11 @@ msgstr "পাঠানো হিসেবে চিহ্নিত করতে
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "সরানো ব্যর্থ"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "পেমেন্ট সেটিংস খুলতে ব্যর্থ"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2370,10 @@ msgstr "সংযুক্তি আপলোড করতে ব্যর্থ
 msgid "Failed to upload photo"
 msgstr "ছবি আপলোড করতে ব্যর্থ"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "বিরোধ প্রত্যাহার করতে ব্যর্থ"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "ফি"
@@ -2410,10 +2441,6 @@ msgstr "থিম থেকে"
 msgid "Full name"
 msgstr "পুরো নাম"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "ভবিষ্যতের বিক্রেতা নিয়ন্ত্রণ"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "সাধারণ"
@@ -2440,6 +2467,7 @@ msgstr "গ্রুপ অনুসারে"
 msgid "Group: {0}"
 msgstr "গোষ্ঠী: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "পর্যালোচনার জন্য আটক"
@@ -2521,6 +2549,10 @@ msgstr "আদ্যক্ষর অবতার"
 msgid "Initials avatar for {name}"
 msgstr "{name}-এর আদ্যক্ষর অবতার"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "তাৎক্ষণিক ক্রয়"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "অপর্যাপ্ত তহবিল"
@@ -2533,6 +2565,7 @@ msgstr "আগ্রহ {weight}"
 msgid "Interests"
 msgstr "আগ্রহসমূহ"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "ব্যবধান"
@@ -2662,10 +2695,6 @@ msgstr "তালিকা তৈরি করা হয়েছে"
 msgid "Listing deleted"
 msgstr "তালিকা মুছে ফেলা হয়েছে"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "তালিকা সম্পাদিত"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2706,7 @@ msgid "Listing published"
 msgstr "তালিকা প্রকাশিত"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "তালিকা সরানো হয়েছে"
@@ -2686,6 +2716,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "বিজ্ঞাপন জমা দেওয়া হয়েছে। এটি লাইভ হওয়ার আগে Mochi কর্মীরা পর্যালোচনা করবেন।"
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2881,6 +2912,7 @@ msgstr "সর্বনিম্ন"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "ন্যূনতম {minDisplay}"
 
@@ -2896,17 +2928,21 @@ msgstr "সর্বনিম্ন মূল্য"
 msgid "Misleading description"
 msgstr "বিভ্রান্তিকর বিবরণ"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "অনুপস্থিত: {0}"
+msgid "Missing: {missingFields}"
+msgstr "অনুপস্থিত: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Mochi ফি ({0}%): <0>{1}</0> → আনুমানিক পেআউট{minor}: <1>~{2}</1> Stripe প্রসেসিং ফি-র আগে।"
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi ফি ({platform}%): <0>{charged}</0> → আনুমানিক পেআউট (সর্বনিম্ন): <1>~{paid}</1> Stripe প্রসেসিং ফি কাটার আগে।"
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi ফি ({platform}%): <0>{charged}</0> → প্রতি সময়কালে আনুমানিক পেআউট: <1>~{paid}</1> Stripe প্রসেসিং ফি কাটার আগে।"
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi ফি ({platform}%): <0>{charged}</0> → আনুমানিক পেআউট: <1>~{paid}</1> Stripe প্রসেসিং ফি কাটার আগে।"
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +2964,13 @@ msgid "Mochi web"
 msgstr "Mochi ওয়েব"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "মডেল"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "মডারেশন"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "মডারেশন থ্রেশহোল্ড আপডেট করা হয়েছে"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2962,10 +2995,6 @@ msgstr "আরও ক্রিয়া"
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "আরও বিকল্প"
-
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "আরও বিক্রেতা অ্যাকাউন্ট নিয়ন্ত্রণ উপলব্ধ হওয়ার সাথে সাথে এখানে দেখা যাবে।"
 
 #: src/config/constants.ts
 msgid "Most recent"
@@ -3053,17 +3082,6 @@ msgstr "পরবর্তী বছর"
 msgid "No"
 msgstr "না"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "কোনো {0} লিস্টিং নেই"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "{1}-এ কোনো {0} লিস্টিং নেই"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "যোগ করার জন্য কোনো {parentClassNames} নেই"
@@ -3076,7 +3094,16 @@ msgstr "কোনো অ্যাক্সেস নিয়ম কনফিগ
 msgid "No activity yet"
 msgstr "এখনও কোনো কার্যকলাপ নেই"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "কোনো নিলাম লিস্টিং নেই"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "{category}-এ কোনো নিলাম লিস্টিং নেই"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "কোনো বিড নেই"
 
@@ -3091,6 +3118,22 @@ msgstr "প্রদর্শন করার মতো কোনো পরি�
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "এখনও কোনো মন্তব্য নেই"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "কোনো ডিজিটাল লিস্টিং নেই"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "{category}-এ কোনো ডিজিটাল লিস্টিং নেই"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "কোনো নির্দিষ্ট মূল্যের লিস্টিং নেই"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "{category}-এ কোনো নির্দিষ্ট মূল্যের লিস্টিং নেই"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3161,9 @@ msgstr "কোনো লিস্টিং নেই"
 msgid "No listings found"
 msgstr "কোনো লিস্টিং পাওয়া যায়নি"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "{0}-এ কোনো লিস্টিং নেই"
+msgid "No listings in {category}"
+msgstr "{category}-এ কোনো লিস্টিং নেই"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3185,26 @@ msgstr "এখনও কোনো বার্তা নেই"
 msgid "No options found."
 msgstr "কোনো অপশন পাওয়া যায়নি।"
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "কোনো ইচ্ছামতো মূল্যের লিস্টিং নেই"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "{category}-এ কোনো ইচ্ছামতো মূল্যের লিস্টিং নেই"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "কোনো ব্যক্তি পাওয়া যায়নি"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "কোনো ভৌত লিস্টিং নেই"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "{category}-এ কোনো ভৌত লিস্টিং নেই"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3191,6 +3249,14 @@ msgstr "কোনো বিক্রি নেই"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "কোনো সাবস্ক্রাইবার নেই"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "কোনো সাবস্ক্রিপশন লিস্টিং নেই"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "{category}-এ কোনো সাবস্ক্রিপশন লিস্টিং নেই"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3506,9 +3572,13 @@ msgstr "আপনি যা চান তা দিন"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "পেমেন্ট চেকআউট শুরু করা যায়নি — বিক্রেতা সম্ভবত পেমেন্ট সেটআপ সম্পূর্ণ করেননি"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "পেমেন্ট ব্যর্থ হয়েছে"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "পেমেন্ট সম্পন্ন হয়নি"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "পেমেন্টটি আমি করিনি"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3596,18 @@ msgstr "পেমেন্টের সময়সীমা পেরিয়�
 msgid "Payment pending"
 msgstr "পেমেন্ট মুলতুবি"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "পেমেন্ট প্রক্রিয়াধীন"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "পেমেন্ট গৃহীত হয়েছে"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "অর্ডারবিহীন পেমেন্ট"
+msgid "Payment unavailable"
+msgstr "পেমেন্ট উপলব্ধ নয়"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3620,6 @@ msgstr "মুলতুবি"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "ব্যক্তিরা"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "প্রতি সময়কালে"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3709,6 +3779,7 @@ msgid "Publishing..."
 msgstr "প্রকাশ করা হচ্ছে..."
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "কেনাকাটা নিশ্চিত হয়েছে — পেমেন্ট সম্পূর্ণ করুন"
 
@@ -3831,12 +3902,24 @@ msgid "Refund approved"
 msgstr "রিফান্ড অনুমোদিত হয়েছে"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "Stripe রিফান্ড নিশ্চিত করেছে"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "রিফান্ড প্রত্যাখ্যান করা হয়েছে"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "রিফান্ড ব্যর্থ হয়েছে"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "রিফান্ড প্রদান করা হয়েছে"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "Stripe-এ রিফান্ড করা হয়েছে"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +3951,14 @@ msgstr "রিফান্ড করা হয়েছে"
 msgid "Refunded (partial)"
 msgstr "রিফান্ড করা হয়েছে (আংশিক)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "স্টাফ রিফান্ড করেছেন"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "বিক্রেতা রিফান্ড করেছেন"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +3976,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "অঞ্চল"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -4128,9 +4220,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "সংরক্ষিত মূল্য ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "সংরক্ষিত মূল্য প্রারম্ভিক বিডের চেয়ে বেশি হতে হবে।"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "সংরক্ষিত মূল্য এখনই কিনুন মূল্যের চেয়ে বেশি হতে পারবে না।"
@@ -4147,6 +4241,7 @@ msgstr "গেম থেকে পদত্যাগ করবেন?"
 msgid "Resolved (buyer)"
 msgstr "সমাধান করা হয়েছে (ক্রেতা)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "সমাধান হয়েছে (বিক্রেতা)"
@@ -4222,8 +4317,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "<0>{0}</0> থেকে রিভিউ"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "রিভিউ লুকানো হয়েছে"
+msgid "Review period ended"
+msgstr "রিভিউয়ের সময়কাল শেষ হয়েছে"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4574,6 +4669,10 @@ msgstr "উৎস ও গন্তব্য সেট করুন"
 msgid "Settings"
 msgstr "সেটিংস"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "রিফান্ডের মাধ্যমে নিষ্পত্তি হয়েছে"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4694,6 +4793,11 @@ msgstr "স্প্যাম বা স্ক্যাম"
 msgid "Split"
 msgstr "ভাগ করুন"
 
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "স্টাফ"
+
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
 msgstr "স্টাফ সদস্য যোগ করা হয়েছে"
@@ -4745,14 +4849,23 @@ msgstr "দেখা বন্ধ করুন"
 msgid "Stripe access revoked"
 msgstr "Stripe অ্যাক্সেস প্রত্যাহার করা হয়েছে"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "Stripe অ্যাকাউন্টটি অন্য একটি অ্যাকাউন্টের সাথে সংযুক্ত"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "Stripe অ্যাকাউন্ট এখনও সম্পূর্ণরূপে সেট আপ হয়নি"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "Stripe অ্যাকাউন্টে পৌঁছানো যাচ্ছে না"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe প্রতি লেনদেনের জন্য নিজস্ব প্রসেসিং ফি এবং প্রতি চার্জব্যাকের জন্য একটি নির্দিষ্ট ফি নেয়। আপনার মুদ্রা এবং অঞ্চলের বর্তমান হার আপনার Stripe ড্যাশবোর্ডে তালিকাভুক্ত।"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4905,6 +5018,10 @@ msgstr "সাবস্ক্রিপশন পুনরায় সক্র�
 msgid "Subscription resumed"
 msgstr "সাবস্ক্রিপশন পুনরায় শুরু হয়েছে"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "সাবস্ক্রিপশন শুরু হয়েছে"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -5002,6 +5119,10 @@ msgstr "ক্যামেরাটি ইতিমধ্যে ব্যবহ�
 msgid "The camera request was not answered"
 msgstr "ক্যামেরা অনুরোধের উত্তর দেওয়া হয়নি"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The dispute closes for the seller, and the order goes back to where it was."
+msgstr "বিরোধটি বিক্রেতার পক্ষে বন্ধ হয়, এবং অর্ডারটি আগের অবস্থায় ফিরে যায়।"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "The draft will be permanently deleted."
 msgstr "খসড়াটি স্থায়ীভাবে মুছে ফেলা হবে।"
@@ -5085,22 +5206,14 @@ msgstr "এই বিক্রেতা বর্তমানে নতুন �
 msgid "This seller is not currently accepting new orders."
 msgstr "এই বিক্রেতা বর্তমানে নতুন অর্ডার গ্রহণ করছে না।"
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "এটি বর্তমান বিলিং সময়কালের শেষে {0} সক্রিয় {1, plural, one {সাবস্ক্রিপশন} other {সাবস্ক্রিপশন}} বাতিল করবে। সাবস্ক্রাইবারদের অবহিত করা হবে। তালিকাটি ক্রেতাদের কাছ থেকে লুকানো হবে।"
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "এটি এখনই {cancelTitle} বাতিল করবে। এর নবায়নের পেমেন্ট ব্যর্থ হয়েছে, তাই অ্যাক্সেস সঙ্গে সঙ্গে শেষ হয়ে যাবে।"
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "এটি {cancelTitle} বাতিল করবে। আপনি {0} পর্যন্ত অ্যাক্সেস রাখবেন, এরপর এটি আর নবায়ন হবে না।"
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "এটি নিলাম বাতিল করবে এবং {0} সক্রিয় {1, plural, one {দরদাতা} other {দরদাতাদের}} বিজ্ঞপ্তি দেবে। তালিকাটি ক্রেতাদের কাছ থেকে লুকানো হবে; আপনি পরে এটিকে নতুন খসড়া হিসাবে পুনরায় তালিকাভুক্ত করতে পারেন।"
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5122,6 +5235,7 @@ msgstr "বৃহস্পতিবার"
 msgid "Time left"
 msgstr "অবশিষ্ট সময়"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
@@ -5212,6 +5326,7 @@ msgstr "মঙ্গলবার"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "ধরন"
 
@@ -5240,10 +5355,6 @@ msgstr "দূরবর্তী সার্ভারে সংযোগ কর
 msgid "Unable to redirect to login. Please try again."
 msgstr "লগইনে রিডাইরেক্ট করা যাচ্ছে না। অনুগ্রহ করে আবার চেষ্টা করুন।"
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "অনুমোদিত নয়"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "অনুপলব্ধ"
@@ -5251,6 +5362,10 @@ msgstr "অনুপলব্ধ"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "নিষেধাজ্ঞা প্রত্যাহার করা হয়েছে"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "পর্যালোচনাধীন"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5281,18 +5396,14 @@ msgstr "যুক্তরাষ্ট্র"
 msgid "Unknown"
 msgstr "অজানা"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "অজানা ইতিহাস চাওয়া হয়েছে"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "অজানা চার্জ"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "সীমাহীন"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "অচেনা চার্জ"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5329,6 +5440,10 @@ msgstr "শিরোনামবিহীন তালিকা"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "{dec} দশমিক স্থান পর্যন্ত"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "পেমেন্ট পদ্ধতি আপডেট করুন"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5514,6 +5629,21 @@ msgstr "কেন এই লিস্টিং পুনর্বিবেচন
 msgid "Winning bid"
 msgstr "বিজয়ী বিড"
 
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "বিরোধ প্রত্যাহার করুন"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "বিরোধ প্রত্যাহার করবেন?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "ক্রেতা প্রত্যাহার করেছেন"
+
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
 msgid "Won"
@@ -5593,6 +5723,11 @@ msgstr "আপনার বিড"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "আপনার দর (সর্বনিম্ন {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "আপনার বিড এখনই-কিনুন মূল্যে পৌঁছেছে, তাই এটি এখনই {0}-এ আইটেমটি কিনে নেয়। এরপর পেমেন্ট করার জন্য আপনার হাতে 96 ঘণ্টা থাকবে।"
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

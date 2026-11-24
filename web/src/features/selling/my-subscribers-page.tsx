@@ -78,7 +78,10 @@ export function MySubscribersPage() {
                   <div className='min-w-0'>
                     <p className='truncate font-medium'>
                       <Link
-                        to={APP_ROUTES.PROFILE(sub.buyer)}
+                        to={APP_ROUTES.PROFILE(
+                          sub.buyer,
+                          sub.buyer_fingerprint
+                        )}
                         className='hover:text-foreground underline'
                       >
                         {sub.buyer_name ||

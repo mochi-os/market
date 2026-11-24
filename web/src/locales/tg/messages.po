@@ -40,10 +40,6 @@ msgstr "(аз {0})"
 msgid "(kept by Stripe)"
 msgstr "(нигоҳ дошташуда аз ҷониби Stripe)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(ҳадди ақал)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -78,16 +74,6 @@ msgstr "{0, plural, =1 {Огоҳӣ аз кормандон} other {Огоҳиҳ�
 #: src/features/listing/listing-page.tsx
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# дастрас} other {# дастрас}}"
-
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# пешниҳод} other {# пешниҳод}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# категория} other {# категория}}"
 
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
@@ -125,9 +111,17 @@ msgstr "{0, plural, one {# ситора} other {# ситора}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# дохилӣ} other {+# дохилӣ}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {Ин дар охири давраи ҷории ҳисоббарорӣ # обунаи фаъолро бекор мекунад. Ба обуначиён хабар дода мешавад. Эълон аз харидорон пинҳон карда мешавад.} other {Ин дар охири давраи ҷории ҳисоббарорӣ # обунаи фаъолро бекор мекунад. Ба обуначиён хабар дода мешавад. Эълон аз харидорон пинҳон карда мешавад.}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {Ин музоядаро бекор мекунад ва ба # иштирокчии фаъол хабар медиҳад. Эълон аз харидорон пинҳон карда мешавад; шумо метавонед баъдтар онро ҳамчун сиёҳнависи нав аз нав эълон кунед.} other {Ин музоядаро бекор мекунад ва ба # иштирокчии фаъол хабар медиҳад. Эълон аз харидорон пинҳон карда мешавад; шумо метавонед баъдтар онро ҳамчун сиёҳнависи нав аз нав эълон кунед.}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} рӯз"
@@ -148,6 +142,10 @@ msgstr "{0} дар як сол"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "{0}% барои ҳар фурӯш"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {# пешниҳод} other {# пешниҳод}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -197,6 +195,10 @@ msgstr "{m} дақ {s} сон"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, one {# ситора} other {# ситора}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} хеле калон аст. Андозаи файл бояд на бештар аз {maximum} бошад."
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} баробариро пешниҳод кард"
@@ -208,6 +210,14 @@ msgstr "{price} дар як моҳ"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "{price} дар як сол"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} рӯз)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -587,6 +597,11 @@ msgid "Apply"
 msgstr "Татбиқ кардан"
 
 #: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "Тасдиқшуда"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
 msgstr "Аз ҷониби кормандон тасдиқ карда шуд"
@@ -829,10 +844,6 @@ msgstr "Ранги ҳошия"
 msgid "Browse"
 msgstr "Тамошо кардан"
 
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "Тамошои категорияҳо"
-
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
 msgstr "Тамошои обунаҳо"
@@ -868,9 +879,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "Нархи имрӯз харидан ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "Нархи имрӯз харидан бояд аз пешниҳоди оғозӣ баландтар бошад."
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "Ҳозир харидан?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "Ҳозир харидан"
@@ -953,7 +970,6 @@ msgstr "Бекоркунӣ ба нақша гирифта шуд"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Cancelled"
@@ -993,16 +1009,7 @@ msgstr "Интиқолдиҳанда"
 msgid "Category"
 msgstr "Категория"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "Категория эҷод шуд"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "Категория нест карда шуд"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "Категория навсозӣ шуд"
 
@@ -1286,14 +1293,14 @@ msgstr "Барои гузоштани ин фармоиш пардохтро а�
 msgid "Completed"
 msgstr "Анҷомшуда"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "Ба таври худкор анҷом ёфт"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "Ҳолат"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "Танзимот навсозӣ шуд"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1493,6 +1500,7 @@ msgid "Credit not processed"
 msgstr "Кредит коркард нашуд"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "Асъор"
 
@@ -1541,8 +1549,8 @@ msgid "Days"
 msgstr "Рӯзҳо"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "Дебит иҷозат дода нашуд"
+msgid "Debit not allowed"
+msgstr "Хориҷкунӣ иҷозат дода нашудааст"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1769,6 +1777,10 @@ msgstr "Раднамуда"
 msgid "Displays the mobile sidebar."
 msgstr "Панели канории мобилиро намоиш медиҳад."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "Баҳс бозпас гирифта шуд"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "Баҳсшуда"
@@ -1785,6 +1797,7 @@ msgstr "Иҷро шуд"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "Боргирӣ"
 
@@ -1914,6 +1927,10 @@ msgstr "Ба охир расид (фурӯхта шуд)"
 msgid "Ended (unsold)"
 msgstr "Ба охир расид (фурӯхта нашуд)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "Бе фурӯш анҷом ёфт"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "Пеш аз оғоз ба анҷом мерасад"
@@ -1975,7 +1992,6 @@ msgstr "Ҳамаро васеъ кардан"
 msgid "Expand sidebar"
 msgstr "Васеъ кардани панели канорӣ"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2038,10 @@ msgstr "Бекор кардани пардохт ноком шуд"
 msgid "Failed to check status"
 msgstr "Тафтиши ҳолат ба анҷом нарасид"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "Санҷиши пардохт ба анҷом нарасид"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "Тоза кардани эълон ба анҷом нарасид"
@@ -2042,6 +2062,7 @@ msgid "Failed to copy"
 msgstr "Нусхабардорӣ ба анҷом нарасид"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Эҷоди пайванд ба анҷом нарасид"
@@ -2086,6 +2107,7 @@ msgstr "Ҳазфи акс ба анҷом нарасид"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "Боргирӣ ба анҷом нарасид"
 
@@ -2205,6 +2227,11 @@ msgstr "Аломатгузорӣ ҳамчун ирсолшуда ба анҷом
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "Интиқол ноком шуд"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "Кушодани танзимоти пардохт ба анҷом нарасид"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2370,10 @@ msgstr "Боркунии замима ба анҷом нарасид"
 msgid "Failed to upload photo"
 msgstr "Боркунии акс ба анҷом нарасид"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "Бозпас гирифтани баҳс ба анҷом нарасид"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "Пардохтҳо"
@@ -2410,10 +2441,6 @@ msgstr "Аз мавзӯъ"
 msgid "Full name"
 msgstr "Номи пурра"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "Идоракунии ояндаи фурӯшанда"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "Умумӣ"
@@ -2440,6 +2467,7 @@ msgstr "Гурӯҳбандӣ аз рӯи"
 msgid "Group: {0}"
 msgstr "Гурӯҳ: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "Барои баррасӣ нигоҳ дошта шуд"
@@ -2521,6 +2549,10 @@ msgstr "Аватари ҳарфҳои аввал"
 msgid "Initials avatar for {name}"
 msgstr "Аватари ҳарфҳои аввал барои {name}"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "Хариди фаврӣ"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "Маблағ нокифоя"
@@ -2533,6 +2565,7 @@ msgstr "Таваҷҷуҳ {weight}"
 msgid "Interests"
 msgstr "Шавқҳо"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "Фосила"
@@ -2662,10 +2695,6 @@ msgstr "Эълон сохта шуд"
 msgid "Listing deleted"
 msgstr "Эълон ҳазф шуд"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "Эълон таҳрир шуд"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2706,7 @@ msgid "Listing published"
 msgstr "Эълон нашр шуд"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "Эълон бартараф карда шуд"
@@ -2686,6 +2716,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "Эълон фиристода шуд. Кормандони Mochi онро пеш аз фаъол шуданаш баррасӣ мекунанд."
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2881,6 +2912,7 @@ msgstr "Мин"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "Ҳадди ақал {minDisplay}"
 
@@ -2896,17 +2928,21 @@ msgstr "Нархи ҳадди ақалл"
 msgid "Misleading description"
 msgstr "Тавсифи нодуруст"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "Намерасад: {0}"
+msgid "Missing: {missingFields}"
+msgstr "Намерасад: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Хароҷоти Mochi ({0}%): <0>{1}</0> → пардохти тахминӣ{minor}: <1>~{2}</1> пеш аз хароҷоти коркарди Stripe."
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Ҳаққи Mochi ({platform}%): <0>{charged}</0> → пардохти тахминӣ (ҳадди ақал): <1>~{paid}</1> пеш аз ҳаққи коркарди Stripe."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Ҳаққи Mochi ({platform}%): <0>{charged}</0> → пардохти тахминӣ барои ҳар давра: <1>~{paid}</1> пеш аз ҳаққи коркарди Stripe."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Ҳаққи Mochi ({platform}%): <0>{charged}</0> → пардохти тахминӣ: <1>~{paid}</1> пеш аз ҳаққи коркарди Stripe."
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +2964,13 @@ msgid "Mochi web"
 msgstr "Mochi веб"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "Модел"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "Модератсия"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "Остонаҳои модератсия навсозӣ шуданд"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2962,10 +2995,6 @@ msgstr "Амалҳои бештар"
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "Имконоти бештар"
-
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "Бо дастрас шуданашон идоракунии иловагии ҳисоби фурӯшанда дар ин ҷо пайдо мешавад."
 
 #: src/config/constants.ts
 msgid "Most recent"
@@ -3053,17 +3082,6 @@ msgstr "Соли оянда"
 msgid "No"
 msgstr "Не"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "Ягон эълони {0} нест"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "Ягон эълони {0} дар {1} нест"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "Ягон {parentClassNames} барои илова кардан нест"
@@ -3076,7 +3094,16 @@ msgstr "Ягон қоидаи дастрасӣ танзим нашудааст. 
 msgid "No activity yet"
 msgstr "То ҳол ягон фаъолият нест"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "Эълонҳои музояда нестанд"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "Дар {category} эълонҳои музояда нестанд"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "Ягон пешниҳод нест"
 
@@ -3091,6 +3118,22 @@ msgstr "Ҳеҷ тағйирот барои намоиш нест"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "То ҳол ягон шарҳ нест"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "Эълонҳои рақамӣ нестанд"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "Дар {category} эълонҳои рақамӣ нестанд"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "Эълонҳо бо нархи муқарраршуда нестанд"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "Дар {category} эълонҳо бо нархи муқарраршуда нестанд"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3161,9 @@ msgstr "Ягон эълон нест"
 msgid "No listings found"
 msgstr "Ягон эълон ёфт нашуд"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "Ягон эълон дар {0} нест"
+msgid "No listings in {category}"
+msgstr "Дар {category} эълонҳо нестанд"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3185,26 @@ msgstr "То ҳол ягон паём нест"
 msgid "No options found."
 msgstr "Ягон вариант ёфт нашуд."
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "Эълонҳои «Чӣ қадар хоҳӣ пардохт кун» нестанд"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "Дар {category} эълонҳои «Чӣ қадар хоҳӣ пардохт кун» нестанд"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "Ягон шахс ёфт нашуд"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "Эълонҳои ҷисмонӣ нестанд"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "Дар {category} эълонҳои ҷисмонӣ нестанд"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3191,6 +3249,14 @@ msgstr "Ягон фурӯш нест"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "Ягон обуначӣ нест"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "Эълонҳои обуна нестанд"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "Дар {category} эълонҳои обуна нестанд"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3506,9 +3572,13 @@ msgstr "Чӣ кадар хоҳӣ пардохт кун"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "Сабтбахши пардохт оғоз нашуд — фурӯшанда шояд танзимоти пардохтро анҷом надода бошад"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "Пардохт ноком шуд"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "Пардохт анҷом наёфт"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "Пардохтро ман накардаам"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3596,18 @@ msgstr "Пардохт мӯҳлаташ гузаштааст"
 msgid "Payment pending"
 msgstr "Пардохт дар интизор аст"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "Пардохт коркард мешавад"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "Пардохт қабул шуд"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "Пардохт бе фармоиш"
+msgid "Payment unavailable"
+msgstr "Пардохт дастрас нест"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3620,6 @@ msgstr "Дар интизор"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "Одамон"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "дар як давра"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3709,6 +3779,7 @@ msgid "Publishing..."
 msgstr "Нашр кардан..."
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "Харид тасдиқ шуд — пардохтро анҷом диҳед"
 
@@ -3831,12 +3902,24 @@ msgid "Refund approved"
 msgstr "Бозгардонӣ тасдиқ шуд"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "Бозгардонии маблағро Stripe тасдиқ кард"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "Бозгардонӣ рад карда шуд"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "Бозгардонии маблағ ноком шуд"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "Бозгардонӣ дода шуд"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "Бозгардонии маблағ дар Stripe анҷом дода шуд"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +3951,14 @@ msgstr "Бозгардонидашуда"
 msgid "Refunded (partial)"
 msgstr "Бозгардонидашуда (қисман)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "Аз ҷониби кормандон баргардонида шуд"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "Аз ҷониби фурӯшанда баргардонида шуд"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +3976,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "Минтақа"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -4128,9 +4220,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "Нархи захира ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "Нархи захира бояд аз пешниҳоди оғозӣ баландтар бошад."
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "Нархи захира набояд аз нархи имрӯз харидан зиёд бошад."
@@ -4147,6 +4241,7 @@ msgstr "Аз бозӣ таслим шудан?"
 msgid "Resolved (buyer)"
 msgstr "Ҳалшуда (харидор)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "Ҳалшуда (фурӯшанда)"
@@ -4222,8 +4317,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "Шарҳ аз <0>{0}</0>"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "Шарҳ пинҳон шуд"
+msgid "Review period ended"
+msgstr "Давраи шарҳҳо ба охир расид"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4574,6 +4669,10 @@ msgstr "Сарчашма ва таъиноти манзилро таъин ку�
 msgid "Settings"
 msgstr "Танзимот"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "Бо бозгардонии маблағ ҳал шуд"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4694,6 +4793,11 @@ msgstr "Спам ё қаллобӣ"
 msgid "Split"
 msgstr "Тақсим"
 
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "Кормандон"
+
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
 msgstr "Корманди штат илова карда шуд"
@@ -4745,14 +4849,23 @@ msgstr "Назоратро қатъ кардан"
 msgid "Stripe access revoked"
 msgstr "Дастрасӣ ба Stripe бозхонд карда шуд"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "Ҳисоби Stripe ба ҳисоби дигар пайваст аст"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "Ҳисоби Stripe ҳанӯз пурра танзим нашудааст"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "Ҳисоби Stripe дастнорас аст"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe барои ҳар муомила ҳаққи коркарди худро ва барои ҳар бозгашти пардохт ҳаққи собит меситонад. Меъёрҳои ҷории асъор ва минтақаи шумо дар панели Stripe-и шумо нишон дода шудаанд."
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4905,6 +5018,10 @@ msgstr "Обуна аз нав фаъол карда шуд"
 msgid "Subscription resumed"
 msgstr "Обуна аз сар гирифта шуд"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "Обуна оғоз ёфт"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -5002,6 +5119,10 @@ msgstr "Камера аллакай истифода мешавад"
 msgid "The camera request was not answered"
 msgstr "Ба дархости камера ҷавоб дода нашуд"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The dispute closes for the seller, and the order goes back to where it was."
+msgstr "Баҳс барои фурӯшанда баста мешавад ва фармоиш ба ҳолати қаблӣ бармегардад."
+
 #: src/features/selling/my-listings-page.tsx
 msgid "The draft will be permanently deleted."
 msgstr "Сиёҳнавис ба таври доимӣ нест карда мешавад."
@@ -5085,22 +5206,14 @@ msgstr "Ин фурӯшанда ҳозир пешниҳодҳои навро қ�
 msgid "This seller is not currently accepting new orders."
 msgstr "Ин фурӯшанда ҳозир фармоишҳои навро қабул намекунад."
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "Ин {0} {1, plural, one {обунаи} other {обунаҳои}} фаъолро дар охири давраи ҷории ҳисобкунӣ бекор мекунад. Ба обуначиён хабар дода мешавад. Рӯйхат аз харидорон пинҳон карда мешавад."
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "Ин {cancelTitle}-ро ҳозир бекор мекунад. Пардохти тамдиди он ноком шуд, бинобар ин дастрасӣ фавран қатъ мегардад."
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "Ин {cancelTitle}-ро бекор мекунад. Шумо то {0} дастрасӣ хоҳед дошт, пас аз он он нав намешавад."
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "Ин аукционро бекор мекунад ва ба {0} {1, plural, one {пешниҳодкунандаи} other {пешниҳодкунандагони}} фаъол хабар медиҳад. Рӯйхат аз харидорон пинҳон карда мешавад; шумо метавонед баъдтар онро ҳамчун сиёҳнависи нав дубора рӯйхат кунед."
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5122,6 +5235,7 @@ msgstr "Панҷшанбе"
 msgid "Time left"
 msgstr "Вақти боқимонда"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
@@ -5212,6 +5326,7 @@ msgstr "Сешанбе"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "Намуд"
 
@@ -5240,10 +5355,6 @@ msgstr "Пайвастшавӣ ба сервери дурдаст имконно
 msgid "Unable to redirect to login. Please try again."
 msgstr "Ба воридшавӣ равона кардан имконнопазир аст. Лутфан дубора кӯшиш кунед."
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "Иҷозат дода нашуд"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "Дастрас нест"
@@ -5251,6 +5362,10 @@ msgstr "Дастрас нест"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "Аз манъ хориҷ карда шуд"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "Дар баррасӣ"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5281,18 +5396,14 @@ msgstr "Иёлоти Муттаҳида"
 msgid "Unknown"
 msgstr "Номаълум"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "Таърихи номаълум дархост шуд"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "Пардохти номаълум"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "Беҳудуд"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "Хадамоти эътирофнашуда"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5329,6 +5440,10 @@ msgstr "Рӯйхати беном"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "То {dec} рақамҳои даҳӣ"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "Навсозии усули пардохт"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5514,6 +5629,21 @@ msgstr "Чаро ин рӯйхат бояд аз нав баррасӣ кард�
 msgid "Winning bid"
 msgstr "Пешниҳоди ғолиб"
 
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "Баҳсро бозпас гирифтан"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "Баҳсро бозпас гирифтан?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "Харидор бозпас гирифт"
+
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
 msgid "Won"
@@ -5593,6 +5723,11 @@ msgstr "Пешниҳоди шумо"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "Пешниҳоди шумо (ҳадди ақал {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "Пешниҳоди шумо ба нархи «Бо нархи имрӯз харидан» мерасад, бинобар ин мол ҳозир ба {0} харида мешавад. Баъд шумо барои пардохт 96 соат доред."
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

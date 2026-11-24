@@ -18,17 +18,20 @@ import { ListingPage } from './listing-page'
 const state = vi.hoisted(() => ({
   listing: null as unknown,
   account: null as { id: string } | null,
+  seller: {} as Record<string, unknown>,
   shared: [] as { share: () => { text: string; url?: string } }[],
 }))
 
 vi.mock('@tanstack/react-router', () => ({
-  Link: ({ children }: { children: ReactNode }) => <div>{children}</div>,
+  Link: ({ children, to }: { children: ReactNode; to?: string }) => (
+    <div data-to={to}>{children}</div>
+  ),
   useLoaderData: () => ({
     data: {
       listing: state.listing,
       shipping: [],
       assets: [],
-      seller: { id: 's1', name: 'Seller', status: 'active' },
+      seller: state.seller,
       auction: null,
       bids: [],
       threads: 0,
@@ -124,6 +127,7 @@ describe('Share on a listing page', () => {
     i18n.activate('en')
     state.listing = listing
     state.account = { id: 'buyer' }
+    state.seller = { id: 's1', name: 'Seller', status: 'active' }
     state.shared = []
     useAuthStore.setState({ isAuthenticated: true })
     window.history.replaceState(null, '', '/market/listings/l1')
@@ -137,7 +141,9 @@ describe('Share on a listing page', () => {
     show()
     expect(share()).not.toHaveLength(0)
     expect(state.shared[state.shared.length - 1]?.share()).toEqual({
-      text: 'Teapot\n£12.50\n\nHolds four cups.',
+      // The title, then the price as a paragraph of its own; the page says
+      // the rest, the description included.
+      text: 'Teapot\n\n£12.50',
       url: window.location.origin + '/market/listings/l1',
     })
   })
@@ -160,5 +166,34 @@ describe('Share on a listing page', () => {
     state.listing = { ...listing, status: 'sold' }
     show()
     expect(share()).toHaveLength(0)
+  })
+})
+
+describe("The seller's profile link", () => {
+  beforeEach(() => {
+    i18n.load('en', {})
+    i18n.activate('en')
+    state.listing = listing
+    state.account = { id: 'buyer' }
+    state.shared = []
+  })
+
+  const profiles = () =>
+    Array.from(document.querySelectorAll('[data-to^="/account/"]')).map(
+      (link) => link.getAttribute('data-to')
+    )
+
+  it('addresses the profile by the fingerprint the Comptroller sends', () => {
+    state.seller = { id: 's1', fingerprint: 'Abc234xyz', name: 'Seller' }
+    show()
+    expect(profiles()).not.toHaveLength(0)
+    expect(new Set(profiles())).toEqual(new Set(['/account/Abc234xyz']))
+  })
+
+  it('falls back to the id from a Comptroller that sends none', () => {
+    state.seller = { id: 's1', name: 'Seller' }
+    show()
+    expect(profiles()).not.toHaveLength(0)
+    expect(new Set(profiles())).toEqual(new Set(['/account/s1']))
   })
 })

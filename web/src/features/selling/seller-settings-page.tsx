@@ -249,20 +249,6 @@ export function SellerSettingsPage() {
                   </p>
                 )}
               </SummarySection>
-
-              {isSeller && (
-                <div className='bg-muted/20 rounded-lg border border-dashed p-4 text-sm'>
-                  <p className='font-medium'>
-                    <Trans>Future seller controls</Trans>
-                  </p>
-                  <p className='text-muted-foreground mt-1'>
-                    <Trans>
-                      More seller account controls will appear here as they
-                      become available.
-                    </Trans>
-                  </p>
-                </div>
-              )}
             </aside>
           </div>
         </div>

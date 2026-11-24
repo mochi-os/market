@@ -40,10 +40,6 @@ msgstr "({0} irraa)"
 msgid "(kept by Stripe)"
 msgstr "(Stripe biratti kuufame)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(xiqqaa)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -78,16 +74,6 @@ msgstr "{0, plural, =1 {Akeekkachiisa hojjettoota irraa} other {Akeekkachiisawwa
 #: src/features/listing/listing-page.tsx
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# ni jira} other {# ni jira}}"
-
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# gaaffii} other {# gaaffii}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {ramaddii #} other {ramaddiilee #}}"
 
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
@@ -125,9 +111,17 @@ msgstr "{0, plural, one {# urjii} other {# urjiiwwan}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# keessa} other {+# keessa}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {Kun dhuma yeroo kaffaltii ammaa irratti galaa'iinsa hojii irra jiru # haqa. Galaa'otni ni beeksifamu. Tarreeffamni bittootarraa ni dhokfama.} other {Kun dhuma yeroo kaffaltii ammaa irratti galaa'iinsota hojii irra jiran # haqa. Galaa'otni ni beeksifamu. Tarreeffamni bittootarraa ni dhokfama.}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {Kun gurgurtaa caaltuu haqee iyyataa hojii irra jiru # beeksisa. Tarreeffamni bittootarraa ni dhokfama; booda akka wixinee haaraatti irra deebitee tarreessuu dandeessa.} other {Kun gurgurtaa caaltuu haqee iyyattoota hojii irra jiran # beeksisa. Tarreeffamni bittootarraa ni dhokfama; booda akka wixinee haaraatti irra deebitee tarreessuu dandeessa.}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "guyyaa {0}"
@@ -148,6 +142,10 @@ msgstr "{0} waggaa hundaaf"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "{0}% gurgurtaa tokkoon"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {iyyannoo #} other {iyyannoo #}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -197,6 +195,10 @@ msgstr "{m} d {s} se"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, one {# urjii} other {# urjiiwwan}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} baay'ee guddaa dha. Faayiliin tokko hamma {maximum} qofa ta'uu danda'a."
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} qixxee dhiyeesse"
@@ -208,6 +210,14 @@ msgstr "{price} ji'aa hundaaf"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "{price} waggaa hundaaf"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} (guyyaa {days})"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -587,6 +597,11 @@ msgid "Apply"
 msgstr "Raawwadhu"
 
 #: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "Mirkanaa'e"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
 msgstr "Hojjettootaan mirkanaa'e"
@@ -829,10 +844,6 @@ msgstr "Halluu marsaa"
 msgid "Browse"
 msgstr "Daawwadhu"
 
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "Ramaddilee daawwadhu"
-
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
 msgstr "Soraawwan daawwadhu"
@@ -868,9 +879,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "Gatii amma bittaa ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "Gatiin amma bittaa kan tarreeffama jalqabaa irra ol ta'uu qaba."
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "Amma bitattaa?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "Amma bitadhu"
@@ -953,7 +970,6 @@ msgstr "Haquu yeroon eeggame"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Cancelled"
@@ -993,16 +1009,7 @@ msgstr "Geessaa"
 msgid "Category"
 msgstr "Ramaddii"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "Ramaddiin uumame"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "Ramaddiin haqame"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "Ramaddiin haaromfame"
 
@@ -1286,14 +1293,14 @@ msgstr "Ajaja kana gochuuf kaffaltii keessan xumurudhaa. Kaffaltiin erga raawwat
 msgid "Completed"
 msgstr "Xumurame"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "Ofumaan xumurame"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "Haala"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "Qindaa'inni haaromfame"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1493,6 +1500,7 @@ msgid "Credit not processed"
 msgstr "Kireedittin hin hojjetamne"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "Maallaqa"
 
@@ -1541,8 +1549,8 @@ msgid "Days"
 msgstr "Guyyoota"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "Debit hayyamamaa miti"
+msgid "Debit not allowed"
+msgstr "Herregarraa hir'isuun hin hayyamamne"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1769,6 +1777,10 @@ msgstr "Dhiisame"
 msgid "Displays the mobile sidebar."
 msgstr "Cinaa moobaayilaa mul'isa."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "Falmiin deebi'ee fudhatame"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "Mormii qabu"
@@ -1785,6 +1797,7 @@ msgstr "Xumurame"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "Buufadhu"
 
@@ -1914,6 +1927,10 @@ msgstr "Xumurame (gurguramee)"
 msgid "Ended (unsold)"
 msgstr "Xumurame (hin gurguramne)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "Gurgurtaa malee xumurame"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "Osoo hin jalqabin xumurama"
@@ -1975,7 +1992,6 @@ msgstr "Hunda babalʼisi"
 msgid "Expand sidebar"
 msgstr "Sidebar baldhisi"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2038,10 @@ msgstr "Kaffaltii haquun hin milkoofne"
 msgid "Failed to check status"
 msgstr "Haala mirkaneessuu hin dandeenye"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "Kaffaltii mirkaneessuun hin danda'amne"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "Tarreeffama haquu hin dandeenye"
@@ -2042,6 +2062,7 @@ msgid "Failed to copy"
 msgstr "Garagalchuu hin dandeenye"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Hidhaa uumuu hin dandeenye"
@@ -2086,6 +2107,7 @@ msgstr "Suuraa haquu hin dandeenye"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "Buufachuu hin dandeenye"
 
@@ -2205,6 +2227,11 @@ msgstr "Erge jechuu mallatteessuu hin dandeenye"
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "Sochuun hin milkoofne"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "Qindaa'ina kaffaltii banuun hin danda'amne"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2370,10 @@ msgstr "Mallattoo olkaa'uu hin dandeenye"
 msgid "Failed to upload photo"
 msgstr "Suuraa olkaa'uu hin dandeenye"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "Falmii deebisanii fudhachuun hin danda'amne"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "Kaffaltiiwwan"
@@ -2410,10 +2441,6 @@ msgstr "Bifa irraa"
 msgid "Full name"
 msgstr "Maqaa guutuu"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "To'annoo gurguraa gara fuulduraa"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "Waliigalaa"
@@ -2440,6 +2467,7 @@ msgstr "Akkaataa gareessuu"
 msgid "Group: {0}"
 msgstr "Garee: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "Madaallii eeggate"
@@ -2521,6 +2549,10 @@ msgstr "Fakkii qubee jalqabaa"
 msgid "Initials avatar for {name}"
 msgstr "Fakkii qubee jalqabaa {name}"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "Bittaa hatattamaa"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "Maallaqni gahaa miti"
@@ -2533,6 +2565,7 @@ msgstr "Fedhii {weight}"
 msgid "Interests"
 msgstr "Fedhota"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "Sa'aatii"
@@ -2662,10 +2695,6 @@ msgstr "Tarreeffamni uumame"
 msgid "Listing deleted"
 msgstr "Tarreeffamni haqame"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "Tarreeffamni sirreeffame"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2706,7 @@ msgid "Listing published"
 msgstr "Tarreeffamni maxxansame"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "Tarreeffamni haqame"
@@ -2686,6 +2716,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "Tarreeffamni galfameera. Hojjettoonni Mochi utuu inni hin argamin dura ni gamaaggamu."
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2881,6 +2912,7 @@ msgstr "Xiqqaa"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "Xiqqaate {minDisplay}"
 
@@ -2896,17 +2928,21 @@ msgstr "Gatii xiqqaa"
 msgid "Misleading description"
 msgstr "Ibsa dogoggoraa"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "Hin argamne: {0}"
+msgid "Missing: {missingFields}"
+msgstr "Hir'ate: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Kaffaltii Mochi ({0}%): <0>{1}</0> → bittaa{minor}: <1>~{2}</1> kaffaltii Stripe dura."
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Kaffaltii Mochi ({platform}%): <0>{charged}</0> → kaffaltii tilmaamame (xiqqaate): <1>~{paid}</1> kaffaltii hojii Stripe dura."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Kaffaltii Mochi ({platform}%): <0>{charged}</0> → kaffaltii tilmaamame yeroo tokkoon: <1>~{paid}</1> kaffaltii hojii Stripe dura."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Kaffaltii Mochi ({platform}%): <0>{charged}</0> → kaffaltii tilmaamame: <1>~{paid}</1> kaffaltii hojii Stripe dura."
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +2964,13 @@ msgid "Mochi web"
 msgstr "Mochi marsariitii"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "Moodelii"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "To'annoo"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "Daangaaleen to'annaa haaromfaman"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2962,10 +2995,6 @@ msgstr "Sochiwwan dabalataa"
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "Filannoo dabalataa"
-
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "To'annoon akaawuntii gurguraa dabalataa yeroo argamu asitti ni mul'ata."
 
 #: src/config/constants.ts
 msgid "Most recent"
@@ -3053,17 +3082,6 @@ msgstr "Waggaa itti aanu"
 msgid "No"
 msgstr "Lakki"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "Tarreeffamni {0} hin jiru"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "{1} keessa tarreeffamni {0} hin jiru"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "{parentClassNames} itti dabaluuf hin jiru"
@@ -3076,7 +3094,16 @@ msgstr "Seerri itti seenumsaa hin qindaa'amne. Eenyu qabeenya kana itti seenuu d
 msgid "No activity yet"
 msgstr "Hanga ammaatti sochiin hin jiru"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "Tarreeffamni gurgurtaa caaltuu hin jiru"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "{category} keessatti tarreeffamni gurgurtaa caaltuu hin jiru"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "Murtii gatii hin jiru"
 
@@ -3091,6 +3118,22 @@ msgstr "Jijjiiramni mul'ifamu hin jiru"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "Hanga ammaatti yaadni hin jiru"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "Tarreeffamni dijitaalaa hin jiru"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "{category} keessatti tarreeffamni dijitaalaa hin jiru"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "Tarreeffamni gatii fixamee hin jiru"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "{category} keessatti tarreeffamni gatii fixamee hin jiru"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3161,9 @@ msgstr "Tarreeffamni hin jiru"
 msgid "No listings found"
 msgstr "Tarreeffamni hin argamne"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "{0} keessa tarreeffamni hin jiru"
+msgid "No listings in {category}"
+msgstr "{category} keessatti tarreeffamni hin jiru"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3185,26 @@ msgstr "Hanga ammaatti ergaawwan hin jiran"
 msgid "No options found."
 msgstr "Filannoowwan hin argamne."
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "Tarreeffamni waan barbaaddu kaffali hin jiru"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "{category} keessatti tarreeffamni waan barbaaddu kaffali hin jiru"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "Namoonni hin argamne"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "Tarreeffamni qaamaa hin jiru"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "{category} keessatti tarreeffamni qaamaa hin jiru"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3191,6 +3249,14 @@ msgstr "Gurguraan hin jiru"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "Galmaa'oonni hin jiran"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "Tarreeffamni galaa'iinsaa hin jiru"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "{category} keessatti tarreeffamni galaa'iinsaa hin jiru"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3506,9 +3572,13 @@ msgstr "Waan barbaaddu kaffali"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "Kaffaltiin jalqabamuu hin dandeenye — gurguraan qindaa'ina kaffaltii xumuruu dhiisuu danda'a"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "Kaffaltiin kufe"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "Kaffaltiin hin xumuramne"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "Kaffaltii kana ani hin raawwanne"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3596,18 @@ msgstr "Kaffaltiin yeroo darbe"
 msgid "Payment pending"
 msgstr "Kaffaltiin eegamaa jira"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "Kaffaltiin hojjetamaa jira"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "Kaffaltiin argame"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "Kaffaltii ajaja malee"
+msgid "Payment unavailable"
+msgstr "Kaffaltiin hin argamu"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3620,6 @@ msgstr "Eegaa jira"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "Namoota"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "yeroo tokkoof"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3709,6 +3779,7 @@ msgid "Publishing..."
 msgstr "Maxxansaa jira..."
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "Bittaan mirkanaa'e — kaffaltii xumuri"
 
@@ -3831,12 +3902,24 @@ msgid "Refund approved"
 msgstr "Deebiin kaffaltii mirkanaa'e"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "Deebiin kaffaltii Stripe'n mirkanaa'e"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "Deebiin kaffaltii hin fudhatamne"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "Deebiin kaffaltii hin milkoofne"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "Deebiin kaffaltii kennamee"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "Deebiin kaffaltii Stripe irratti raawwatame"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +3951,14 @@ msgstr "Deebi'e"
 msgid "Refunded (partial)"
 msgstr "Deebi'e (xiqqoo)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "Hojjettootaan deebi'e"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "Gurguraan deebi'e"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +3976,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "Naannoo"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -4128,9 +4220,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "Gatii daangaa ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "Gatiin daangaa kan tarreeffama jalqabaa irra ol ta'uu qaba."
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "Gatiin daangaa gatii amma bittaa caaluu hin qabu."
@@ -4147,6 +4241,7 @@ msgstr "Taphaa keessaa ba'uuf?"
 msgid "Resolved (buyer)"
 msgstr "Furamee (bituu)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "Furamee (gurguraa)"
@@ -4222,8 +4317,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "Gamaaggama <0>{0}</0> irraa"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "Gamaaggami dhokfame"
+msgid "Review period ended"
+msgstr "Yeroon gamaaggamaa dhumeera"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4574,6 +4669,10 @@ msgstr "Madda fi galma qindeessi"
 msgid "Settings"
 msgstr "Qindaa'inoota"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "Deebii kaffaltiitiin furame"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4694,6 +4793,11 @@ msgstr "Hin barbaachisne ykn fakkeessuu"
 msgid "Split"
 msgstr "Hiri"
 
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "Hojjettoota"
+
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
 msgstr "Miseensa hojjettootaa dabalameera"
@@ -4745,14 +4849,23 @@ msgstr "Daawwannaa dhaabsisi"
 msgid "Stripe access revoked"
 msgstr "Argamni Stripe deebifatameera"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "Herregni Stripe herrega biraa wajjin walqabate"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "Stripe ammallee guutummaatti hin qophoofne"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "Herregni Stripe hin argamu"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe gatii adeemsisuu mataasaa fi gatii dabalataa chaargii deebi'e waliin agarsiisa. Gatiiwwan ammaa kan sharafa fi naannoo keetiif Stripe Dashboard keessa tarreeffamaniiru."
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4905,6 +5018,10 @@ msgstr "Galaa'iinsi deebi'ee ka'eera"
 msgid "Subscription resumed"
 msgstr "Galaa'iinsi itti fufeera"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "Galaa'iinsi jalqabame"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -5002,6 +5119,10 @@ msgstr "Kaameraan duraanuu fayyadamaa jira"
 msgid "The camera request was not answered"
 msgstr "Gaaffiin kaameraa deebii hin arganne"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The dispute closes for the seller, and the order goes back to where it was."
+msgstr "Falmiin gurguraadhaaf ni cufama, ajajni immoo haala duraan tureetti deebi'a."
+
 #: src/features/selling/my-listings-page.tsx
 msgid "The draft will be permanently deleted."
 msgstr "Tasgabbiin sun bara baraan haqama."
@@ -5085,22 +5206,14 @@ msgstr "Gurguraan kun yeroo ammaa qabxii haaraa hin fudhatu."
 msgid "This seller is not currently accepting new orders."
 msgstr "Gurguraan kun yeroo ammaa ajaja haaraa hin fudhatu."
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "Kun {0} {1, plural, one {galaa'iinsa} other {galaa'iinsoota}} ka'aa yeroo kaffaltii dhumarratti dhaabsisa. Galaa'aatonni beeksifamu. Tarreeffamni bittootarraa dhokfama."
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "Kun {cancelTitle} amma haqa. Kaffaltiin haaromsaa isaa hin milkoofne, kanaaf seensi battalumatti dhaabbata."
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "Kun {cancelTitle} ni dhaamsa. Hanga {0}tti dandeettii argachuu ittuma fufta, achii booda hin haaromfamu."
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "Kun gurgurtaa caalbaasii dhaabsisa, {0} {1, plural, one {bittu} other {bittoota}} ka'aa beeksisa. Tarreeffamni bittootarraa dhokfama; ati boodaa irra deebitee akka qabxii haaraatti tarreessuu dandeessa."
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5122,6 +5235,7 @@ msgstr "Kamisa"
 msgid "Time left"
 msgstr "Yeroo hafe"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
@@ -5212,6 +5326,7 @@ msgstr "Kibxata"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "Akaakuu"
 
@@ -5240,10 +5355,6 @@ msgstr "Sarvara fagoo waliin walqunnamuu hin dandeenye"
 msgid "Unable to redirect to login. Please try again."
 msgstr "Galaa'uutti deebi'uu hin dandeenye. Mee deebi'iitii yaali."
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "Hin hayyamamne"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "Hin argamu"
@@ -5251,6 +5362,10 @@ msgstr "Hin argamu"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "Hidhuu kaafameera"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "Madaallii irra jira"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5281,18 +5396,14 @@ msgstr "Yunaaytid Isteeths"
 msgid "Unknown"
 msgstr "Hin beekamu"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "Seenaan hin beekamne gaafatame"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "Kaffaltii hin beekamne"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "Daangaa hin qabu"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "Gatii hin beekamne"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5329,6 +5440,10 @@ msgstr "Tarreeffama mata dureen hin qabne"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "Hanga bakka kurnyaa {dec}"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "Mala kaffaltii haaromsi"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5514,6 +5629,21 @@ msgstr "Maaliif tarreeffamni kun irra deebi'amee ilaalama?"
 msgid "Winning bid"
 msgstr "Qabxii mo'ataa"
 
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "Falmii deebisii fudhadhu"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "Falmii deebisii fudhattaa?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "Bittaan deebisee fudhate"
+
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
 msgid "Won"
@@ -5593,6 +5723,11 @@ msgstr "Caalbaasii kee"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "Gaaffii kee (xiqqaate {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "Iyyannoon kee gatii amma bitadhu ga'eera, kanaaf meeshaa amma {0}n bita. Achiis kaffaluuf sa'aatii 96 qabda."
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

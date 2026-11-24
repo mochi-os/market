@@ -14,6 +14,8 @@ const state = vi.hoisted(() => ({
   search: vi.fn(),
   error: vi.fn(),
   loaded: null as unknown as Record<string, unknown>,
+  // The router's search, one object as the router keeps it between renders.
+  route: {} as Record<string, unknown>,
   // The list's end is in view: every observer is told so as it starts.
   observers: [] as Array<() => void>,
 }))
@@ -21,7 +23,7 @@ const state = vi.hoisted(() => ({
 vi.mock('@tanstack/react-router', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@tanstack/react-router')>()),
   useLoaderData: () => state.loaded,
-  useSearch: () => ({}),
+  useSearch: () => state.route,
   useNavigate: () => vi.fn(),
   Link: ({ children }: { children: React.ReactNode }) => <a>{children}</a>,
 }))
@@ -73,6 +75,7 @@ beforeEach(() => {
   state.search.mockReset()
   state.error.mockReset()
   state.observers = []
+  state.route = {}
   vi.stubGlobal('IntersectionObserver', Observer)
   state.loaded = {
     results: {
@@ -138,5 +141,68 @@ describe('Home listings', () => {
     await settle()
     expect(state.search).toHaveBeenCalledTimes(2)
     expect(screen.getByText('Listing b')).toBeInTheDocument()
+  })
+})
+
+// Inside the shell the frame's own address can stay on the page it was loaded
+// with, so it is not the route.
+describe('Home filters', () => {
+  beforeEach(() => {
+    window.history.replaceState(null, '', '/market/?query=stale&min=9900')
+  })
+  afterEach(() => {
+    window.history.replaceState(null, '', '/')
+  })
+
+  it("asks for the next page with the router's filters", async () => {
+    state.route = { query: 'lamp', category: '3' }
+    state.search.mockResolvedValue({ listings: [], total: 1, next: '' })
+    show()
+    await settle()
+    expect(state.search).toHaveBeenCalledWith({
+      sort: 'recent',
+      query: 'lamp',
+      category: '3',
+      page: 2,
+      limit: 24,
+      after: 'c1',
+    })
+  })
+
+  it("seeds the search box and the price range from the router's filters", async () => {
+    state.route = { query: 'lamp', currency: 'gbp', min: 500, max: 2500 }
+    state.search.mockResolvedValue({ listings: [], total: 1, next: '' })
+    show()
+    await settle()
+    expect(
+      screen.getByPlaceholderText('Search listings, categories, sellers')
+    ).toHaveValue('lamp')
+    fireEvent.click(screen.getByRole('button', { name: 'Price range' }))
+    expect(screen.getByPlaceholderText('Min')).toHaveValue(5)
+    expect(screen.getByPlaceholderText('Max')).toHaveValue(25)
+  })
+})
+
+// A translator sees each title whole, the kind inside its sentence.
+describe('Home empty result title', () => {
+  beforeEach(() => {
+    state.loaded = {
+      results: { listings: [], total: 0, limit: 24, offset: 0, next: '' },
+      categories: [{ id: 3, name: 'Books' }],
+      error: null,
+    }
+  })
+
+  it.each([
+    [{ type: 'digital', category: '3' }, 'No digital listings in Books'],
+    [{ type: 'physical' }, 'No physical listings'],
+    [{ pricing: 'pwyw', category: '3' }, 'No pay-what-you-want listings in Books'],
+    [{ pricing: 'auction' }, 'No auction listings'],
+    [{ category: '3' }, 'No listings in Books'],
+  ])('names %o as one sentence', async (route, title) => {
+    state.route = route
+    show()
+    await settle()
+    expect(screen.getByText(title)).toBeInTheDocument()
   })
 })

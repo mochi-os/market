@@ -30,14 +30,16 @@ export function PriceDisplay({ listing }: PriceDisplayProps) {
     )
   }
 
-  if (listing.pricing === 'subscription') {
-    if (listing.interval === 'yearly') {
-      return (
-        <span>
-          <Trans>{price} per year</Trans>
-        </span>
-      )
-    }
+  // A row that does not say its period (a profile's listing card) shows the
+  // price alone rather than guess one.
+  if (listing.pricing === 'subscription' && listing.interval === 'yearly') {
+    return (
+      <span>
+        <Trans>{price} per year</Trans>
+      </span>
+    )
+  }
+  if (listing.pricing === 'subscription' && listing.interval === 'monthly') {
     return (
       <span>
         <Trans>{price} per month</Trans>

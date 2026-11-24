@@ -40,10 +40,6 @@ msgstr "({0}-დან)"
 msgid "(kept by Stripe)"
 msgstr "(შენარჩუნებულია Stripe-ის მიერ)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(მინიმუმი)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -78,16 +74,6 @@ msgstr "{0, plural, other {გაფრთხილება პერსონ�
 #: src/features/listing/listing-page.tsx
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, other {# ხელმისაწვდომია}}"
-
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, other {# შეთავაზება}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# კატეგორია} other {# კატეგორია}}"
 
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
@@ -125,9 +111,17 @@ msgstr "{0, plural, one {# ვარსკვლავი} other {# ვარს
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# ჩადგმული} other {+# ჩადგმული}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, other {ეს მიმდინარე საანგარიშო პერიოდის ბოლოს გააუქმებს # აქტიურ გამოწერას. გამომწერებს ეცნობებათ. განცხადება მყიდველებისთვის დაიმალება.}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, other {ეს გააუქმებს აუქციონს და აცნობებს # აქტიურ მონაწილეს. განცხადება მყიდველებისთვის დაიმალება; მოგვიანებით შეგიძლიათ ხელახლა განათავსოთ ის ახალ მონახაზად.}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} დღე"
@@ -148,6 +142,10 @@ msgstr "{0} წელიწადში"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "{0}% თითო გაყიდვაზე"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, other {# ფსონი}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -197,6 +195,10 @@ msgstr "{m} წთ {s} წმ"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, one {# ვარსკვლავი} other {# ვარსკვლავი}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} ძალიან დიდია. ფაილი შეიძლება იყოს მაქსიმუმ {maximum}."
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName}-მა ფრე შემოგთავაზათ"
@@ -208,6 +210,14 @@ msgstr "{price} თვეში"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "{price} წელიწადში"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} დღე)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -587,6 +597,11 @@ msgid "Apply"
 msgstr "გამოყენება"
 
 #: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "დამტკიცებული"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
 msgstr "პერსონალის მიერ დამტკიცებული"
@@ -829,10 +844,6 @@ msgstr "კონტურის ფერი"
 msgid "Browse"
 msgstr "დათვალიერება"
 
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "კატეგორიების დათვალიერება"
-
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
 msgstr "ხელმოწერების დათვალიერება"
@@ -868,9 +879,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "ახლავე ყიდვის ფასი ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "ახლავე ყიდვის ფასი უნდა იყოს საწყის ფსონზე მაღალი."
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "იყიდით ახლავე?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "ახლავე ყიდვა"
@@ -953,7 +970,6 @@ msgstr "გაუქმება დაგეგმილია"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Cancelled"
@@ -993,16 +1009,7 @@ msgstr "გადამზიდავი"
 msgid "Category"
 msgstr "კატეგორია"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "კატეგორია შეიქმნა"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "კატეგორია წაიშალა"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "კატეგორია განახლდა"
 
@@ -1286,14 +1293,14 @@ msgstr "შეასრულეთ გადახდა შეკვეთი�
 msgid "Completed"
 msgstr "დასრულდა"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "ავტომატურად დასრულდა"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "მდგომარეობა"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "კონფიგურაცია განახლდა"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1493,6 +1500,7 @@ msgid "Credit not processed"
 msgstr "კრედიტი არ დამუშავდა"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "ვალუტა"
 
@@ -1541,8 +1549,8 @@ msgid "Days"
 msgstr "დღეები"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "დებეტი არ იყო ავტორიზებული"
+msgid "Debit not allowed"
+msgstr "დებეტი არ არის ნებადართული"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1769,6 +1777,10 @@ msgstr "უარყოფილია"
 msgid "Displays the mobile sidebar."
 msgstr "აჩვენებს მობილურის გვერდით პანელს."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "დავა გამოხმობილია"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "სადავო"
@@ -1785,6 +1797,7 @@ msgstr "მზადაა"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "ჩამოტვირთვა"
 
@@ -1914,6 +1927,10 @@ msgstr "დასრულდა (გაყიდული)"
 msgid "Ended (unsold)"
 msgstr "დასრულდა (გაუყიდველი)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "დასრულდა გაყიდვის გარეშე"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "სრულდება დაწყებამდე"
@@ -1975,7 +1992,6 @@ msgstr "ყველას გაშლა"
 msgid "Expand sidebar"
 msgstr "გვერდითი პანელის გაშლა"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2038,10 @@ msgstr "შეკვეთის გაუქმება ვერ მოხე
 msgid "Failed to check status"
 msgstr "სტატუსის შემოწმება ვერ მოხერხდა"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "გადახდის შემოწმება ვერ მოხერხდა"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "განცხადების გასუფთავება ვერ მოხერხდა"
@@ -2042,6 +2062,7 @@ msgid "Failed to copy"
 msgstr "კოპირება ვერ მოხერხდა"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "ბმულის შექმნა ვერ მოხერხდა"
@@ -2086,6 +2107,7 @@ msgstr "ფოტოს წაშლა ვერ მოხერხდა"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "ჩამოტვირთვა ვერ მოხერხდა"
 
@@ -2205,6 +2227,11 @@ msgstr "გაგზავნილად მონიშვნა ვერ მ
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "გადატანა ვერ მოხერხდა"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "გადახდის პარამეტრების გახსნა ვერ მოხერხდა"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2370,10 @@ msgstr "დანართის ატვირთვა ვერ მოხე
 msgid "Failed to upload photo"
 msgstr "ფოტოს ატვირთვა ვერ მოხერხდა"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "დავის გამოხმობა ვერ მოხერხდა"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "საფასური"
@@ -2410,10 +2441,6 @@ msgstr "თემიდან"
 msgid "Full name"
 msgstr "სრული სახელი"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "გამყიდველის სამომავლო პარამეტრები"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "ზოგადი"
@@ -2440,6 +2467,7 @@ msgstr "დაჯგუფება"
 msgid "Group: {0}"
 msgstr "ჯგუფი: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "შემოწმებისთვის შეჩერებული"
@@ -2521,6 +2549,10 @@ msgstr "ინიციალების ავატარი"
 msgid "Initials avatar for {name}"
 msgstr "{name}-ის ინიციალების ავატარი"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "მყისიერი შეძენა"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "არასაკმარისი თანხა"
@@ -2533,6 +2565,7 @@ msgstr "ინტერესი {weight}"
 msgid "Interests"
 msgstr "ინტერესები"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "ინტერვალი"
@@ -2662,10 +2695,6 @@ msgstr "ჩამონათვალი შეიქმნა"
 msgid "Listing deleted"
 msgstr "ჩამონათვალი წაიშალა"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "განცხადება რედაქტირდა"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2706,7 @@ msgid "Listing published"
 msgstr "ჩამონათვალი გამოქვეყნდა"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "ჩამონათვალი წაშლილია"
@@ -2686,6 +2716,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "განცხადება გაიგზავნა. Mochi-ის თანამშრომლები მას გადახედავენ გამოქვეყნებამდე."
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2881,6 +2912,7 @@ msgstr "მინ"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "მინიმუმი {minDisplay}"
 
@@ -2896,17 +2928,21 @@ msgstr "მინიმალური ფასი"
 msgid "Misleading description"
 msgstr "შეცდომაში შემყვანი აღწერა"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "აკლია: {0}"
+msgid "Missing: {missingFields}"
+msgstr "აკლია: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Mochi საკომისიო ({0}%): <0>{1}</0> → სავარაუდო გადახდა{minor}: <1>~{2}</1> Stripe-ის დამუშავების საკომისიოამდე."
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi-ის საფასური ({platform}%): <0>{charged}</0> → სავარაუდო ჩარიცხვა (მინიმუმ): <1>~{paid}</1> Stripe-ის დამუშავების საფასურამდე."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi-ის საფასური ({platform}%): <0>{charged}</0> → სავარაუდო ჩარიცხვა პერიოდზე: <1>~{paid}</1> Stripe-ის დამუშავების საფასურამდე."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi-ის საფასური ({platform}%): <0>{charged}</0> → სავარაუდო ჩარიცხვა: <1>~{paid}</1> Stripe-ის დამუშავების საფასურამდე."
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +2964,13 @@ msgid "Mochi web"
 msgstr "Mochi ვები"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "მოდელი"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "მოდერაცია"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "მოდერაციის ზღვრები განახლდა"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2962,10 +2995,6 @@ msgstr "მეტი მოქმედება"
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "მეტი ვარიანტი"
-
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "გამყიდველის ანგარიშის დამატებითი პარამეტრები გამოჩნდება აქ, როგორც კი ხელმისაწვდომი გახდება."
 
 #: src/config/constants.ts
 msgid "Most recent"
@@ -3053,17 +3082,6 @@ msgstr "შემდეგი წელი"
 msgid "No"
 msgstr "არა"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "{0} განცხადებები არ არის"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "{0} განცხადებები არ არის {1}-ში"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "დასამატებელი {parentClassNames} არ არის"
@@ -3076,7 +3094,16 @@ msgstr "წვდომის წესები არ არის კონ�
 msgid "No activity yet"
 msgstr "აქტივობა ჯერ არ არის"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "აუქციონის განცხადებები არ არის"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "{category}-ში აუქციონის განცხადებები არ არის"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "ფსონები არ არის"
 
@@ -3091,6 +3118,22 @@ msgstr "საჩვენებელი ცვლილებები არ 
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "კომენტარები ჯერ არ არის"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "ციფრული განცხადებები არ არის"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "{category}-ში ციფრული განცხადებები არ არის"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "ფიქსირებული ფასის განცხადებები არ არის"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "{category}-ში ფიქსირებული ფასის განცხადებები არ არის"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3161,9 @@ msgstr "განცხადებები არ არის"
 msgid "No listings found"
 msgstr "განცხადებები ვერ მოიძებნა"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "განცხადებები არ არის {0}-ში"
+msgid "No listings in {category}"
+msgstr "{category}-ში განცხადებები არ არის"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3185,26 @@ msgstr "შეტყობინებები ჯერ არ არის"
 msgid "No options found."
 msgstr "ვარიანტები ვერ მოიძებნა."
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "თავისუფალი ფასის განცხადებები არ არის"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "{category}-ში თავისუფალი ფასის განცხადებები არ არის"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "ხალხი ვერ მოიძებნა"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "ფიზიკური განცხადებები არ არის"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "{category}-ში ფიზიკური განცხადებები არ არის"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3191,6 +3249,14 @@ msgstr "გაყიდვები არ არის"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "გამომწერები არ არის"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "გამოწერის განცხადებები არ არის"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "{category}-ში გამოწერის განცხადებები არ არის"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3506,9 +3572,13 @@ msgstr "გადაიხადეთ რამდენიც გნება�
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "გადახდის გაფორმება ვერ დაიწყო — შესაძლოა გამყიდველმა ვერ დაასრულა გადახდის კონფიგურაცია"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "გადახდა ვერ მოხერხდა"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "გადახდა არ დასრულებულა"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "გადახდა მე არ განმიხორციელებია"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3596,18 @@ msgstr "გადახდის ვადა გავიდა"
 msgid "Payment pending"
 msgstr "გადახდა მოლოდინშია"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "გადახდა მუშავდება"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "გადახდა მიღებულია"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "გადახდა შეკვეთის გარეშე"
+msgid "Payment unavailable"
+msgstr "გადახდა მიუწვდომელია"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3620,6 @@ msgstr "მოლოდინში"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "ადამიანები"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "პერიოდში"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3709,6 +3779,7 @@ msgid "Publishing..."
 msgstr "გამოქვეყნება..."
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "შესყიდვა დადასტურდა — დაასრულეთ გადახდა"
 
@@ -3831,12 +3902,24 @@ msgid "Refund approved"
 msgstr "დაბრუნება დამტკიცდა"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "თანხის დაბრუნება დაადასტურა Stripe-მა"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "დაბრუნება უარყოფილია"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "თანხის დაბრუნება ვერ მოხერხდა"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "დაბრუნება გაცემულია"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "თანხა დაბრუნდა Stripe-ში"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +3951,14 @@ msgstr "დაბრუნებული"
 msgid "Refunded (partial)"
 msgstr "დაბრუნებული (ნაწილობრივი)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "თანხა დააბრუნა პერსონალმა"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "დაბრუნებულია გამყიდველის მიერ"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +3976,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "ზონა"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -4128,9 +4220,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "სარეზერვო ფასი ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "სარეზერვო ფასი უნდა იყოს საწყის ფსონზე მაღალი."
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "სარეზერვო ფასი არ უნდა აღემატებოდეს ახლავე ყიდვის ფასს."
@@ -4147,6 +4241,7 @@ msgstr "თამაშის ჩაბარება?"
 msgid "Resolved (buyer)"
 msgstr "გადაწყვეტილი (მყიდველი)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "გადაწყვეტილი (გამყიდველი)"
@@ -4222,8 +4317,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "მიმოხილვა <0>{0}</0>-დან"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "მიმოხილვა დამალულია"
+msgid "Review period ended"
+msgstr "მიმოხილვის პერიოდი დასრულდა"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4574,6 +4669,10 @@ msgstr "წყაროს და დანიშნულების დაყ
 msgid "Settings"
 msgstr "პარამეტრები"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "მოგვარდა თანხის დაბრუნებით"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4694,6 +4793,11 @@ msgstr "სპამი ან თაღლითობა"
 msgid "Split"
 msgstr "გაყოფა"
 
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "პერსონალი"
+
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
 msgstr "თანამშრომელი დაემატა"
@@ -4745,14 +4849,23 @@ msgstr "ყურების შეწყვეტა"
 msgid "Stripe access revoked"
 msgstr "Stripe-ზე წვდომა გაწვეულია"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "Stripe-ის ანგარიში დაკავშირებულია სხვა ანგარიშთან"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "Stripe ანგარიში ჯერ ბოლომდე არ არის გამართული"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "Stripe-ის ანგარიში მიუწვდომელია"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe იღებს საკუთარ დამუშავების საფასურს ტრანზაქციაზე და ფიქსირებულ საფასურს გადახდის გასაჩივრებაზე. მიმდინარე ტარიფები თქვენი ვალუტისა და რეგიონისთვის ჩამოთვლილია თქვენს Stripe დაფაზე."
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4905,6 +5018,10 @@ msgstr "გამოწერა ხელახლა გააქტიურ�
 msgid "Subscription resumed"
 msgstr "გამოწერა განახლდა"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "გამოწერა დაიწყო"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -5002,6 +5119,10 @@ msgstr "კამერა უკვე გამოიყენება"
 msgid "The camera request was not answered"
 msgstr "კამერის მოთხოვნას პასუხი არ მოჰყვა"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The dispute closes for the seller, and the order goes back to where it was."
+msgstr "დავა იხურება გამყიდველის სასარგებლოდ და შეკვეთა უბრუნდება წინა მდგომარეობას."
+
 #: src/features/selling/my-listings-page.tsx
 msgid "The draft will be permanently deleted."
 msgstr "ეს დრაფტი სამუდამოდ წაიშლება."
@@ -5085,22 +5206,14 @@ msgstr "ეს გამყიდველი ამჟამად არ ი�
 msgid "This seller is not currently accepting new orders."
 msgstr "ეს გამყიდველი ამჟამად არ იღებს ახალ შეკვეთებს."
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "ეს გააუქმებს {0} აქტიურ {1, plural, other {გამოწერას}} მიმდინარე ბილინგ პერიოდის ბოლოს. გამომწერებს ეცნობებათ. ლისტინგი დაიმალება მყიდველებისგან."
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "ეს ახლავე გააუქმებს {cancelTitle}-ს. განახლების გადახდა ვერ შესრულდა, ამიტომ წვდომა დაუყოვნებლივ წყდება."
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "ეს გააუქმებს {cancelTitle}-ს. წვდომა შეგრჩებათ {0}-მდე, რის შემდეგაც ის აღარ განახლდება."
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "ეს გააუქმებს აუქციონს და შეატყობინებს {0} აქტიურ {1, plural, other {მონაწილეს}}. ლისტინგი დაიმალება მყიდველებისგან; შეგიძლიათ მოგვიანებით ხელახლა ჩამოთვალოთ ახალ დრაფტად."
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5122,6 +5235,7 @@ msgstr "ხუთშაბათი"
 msgid "Time left"
 msgstr "დარჩენილი დრო"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
@@ -5212,6 +5326,7 @@ msgstr "სამშაბათი"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "ტიპი"
 
@@ -5240,10 +5355,6 @@ msgstr "დისტანციურ სერვერთან დაკა�
 msgid "Unable to redirect to login. Please try again."
 msgstr "შესვლის გვერდზე გადამისამართება ვერ ხერხდება. გთხოვთ, სცადოთ ხელახლა."
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "არაავტორიზებული"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "მიუწვდომელი"
@@ -5251,6 +5362,10 @@ msgstr "მიუწვდომელი"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "აკრძალვა მოხსნილია"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "განიხილება"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5281,18 +5396,14 @@ msgstr "შეერთებული შტატები"
 msgid "Unknown"
 msgstr "უცნობი"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "მოთხოვნილია უცნობი ისტორია"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "უცნობი ჩამოჭრა"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "შეუზღუდავი"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "ამოუცნობი გადახდა"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5329,6 +5440,10 @@ msgstr "უსათაურო განცხადება"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "{dec}-მდე ათობითი ციფრი"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "გადახდის მეთოდის განახლება"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5514,6 +5629,21 @@ msgstr "რატომ უნდა გადაიხედოს ეს გ�
 msgid "Winning bid"
 msgstr "გამარჯვებული ფსონი"
 
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "დავის გამოხმობა"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "გსურთ დავის გამოხმობა?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "გამოიხმო მყიდველმა"
+
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
 msgid "Won"
@@ -5593,6 +5723,11 @@ msgstr "თქვენი ფსონი"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "თქვენი შეთავაზება (მინიმუმ {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "თქვენი ფსონი აღწევს ახლავე ყიდვის ფასს, ამიტომ ის ახლავე ყიდულობს ნივთს {0}-ად. ამის შემდეგ გადასახდელად გაქვთ 96 საათი."
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

@@ -5,7 +5,11 @@
 //
 // A relisted auction's settings, handed from the page that relisted it to the
 // editor of the new draft: the Comptroller answers them with the relist and
-// does not keep them on the draft.
+// does not keep them on the draft. Both pages are in this one app, so the
+// settings are held in memory, as the Android client's repository holds them.
+// Storage was used once and lost them all: relisting needs a signed-in seller,
+// who is inside the shell's sandboxed frame, whose opaque origin refuses
+// sessionStorage, so every relisted auction lost its reserve.
 
 export interface RelistAuction {
   reserve: number
@@ -26,9 +30,10 @@ export interface RelistSettings {
   extension?: number
 }
 
-function key(listing: string): string {
-  return `relist:${listing}`
-}
+// The settings of each draft relisted while this page has been open, by the
+// draft's id. Kept after the editor reads them, so a render repeated in
+// development, or the editor opened again, reads the same.
+const held = new Map<string, RelistSettings>()
 
 // nearestDuration(seconds, offered) -> string: The offered length in days
 // nearest to the auction's, so the editor's picker shows one of its own.
@@ -44,53 +49,24 @@ export function nearestDuration(seconds: number, offered: string[]): string {
 }
 
 // rememberRelist(listing, auction, offered): Hold the relisted auction's
-// settings for the new draft's editor. Best-effort: sessionStorage can throw on
-// an opaque origin in strict browsers, and losing them must not stop the relist.
+// settings for the new draft's editor.
 export function rememberRelist(
   listing: string,
   auction: RelistAuction,
   offered: string[]
 ): void {
-  const settings: RelistSettings = {
-    reserve: auction.reserve,
-    instant: auction.instant,
+  held.set(listing, {
+    reserve: Number(auction.reserve) || 0,
+    instant: Number(auction.instant) || 0,
     duration: nearestDuration(auction.closes - auction.opens, offered),
-    extend: auction.extend,
-    extension: auction.extension,
-  }
-  try {
-    sessionStorage.setItem(key(listing), JSON.stringify(settings))
-  } catch {
-    // the settings are lost; the relist stands
-  }
+    extend: auction.extend === undefined ? undefined : Number(auction.extend),
+    extension:
+      auction.extension === undefined ? undefined : Number(auction.extension),
+  })
 }
 
-// Settings already taken this session, so a render repeated in development
-// reads what the first one took.
-const taken = new Map<string, RelistSettings>()
-
-// takeRelist(listing) -> settings or null: The settings held for a draft,
-// taken out of storage on the first read.
+// takeRelist(listing) -> settings or null: The settings held for a draft, or
+// null for one this page did not relist.
 export function takeRelist(listing: string): RelistSettings | null {
-  const held = taken.get(listing)
-  if (held) return held
-  try {
-    const raw = sessionStorage.getItem(key(listing))
-    sessionStorage.removeItem(key(listing))
-    if (!raw) return null
-    const value = JSON.parse(raw) as Partial<RelistSettings> | null
-    if (!value || typeof value !== 'object') return null
-    const settings: RelistSettings = {
-      reserve: Number(value.reserve) || 0,
-      instant: Number(value.instant) || 0,
-      duration: String(value.duration ?? '7'),
-      extend: value.extend === undefined ? undefined : Number(value.extend),
-      extension:
-        value.extension === undefined ? undefined : Number(value.extension),
-    }
-    taken.set(listing, settings)
-    return settings
-  } catch {
-    return null
-  }
+  return held.get(listing) ?? null
 }

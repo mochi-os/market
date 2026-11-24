@@ -7,12 +7,13 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import type { Listing } from '@/types'
 import { i18n } from '@lingui/core'
 import { I18nProvider } from '@lingui/react'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { MyListingsPage } from './my-listings-page'
 
 const state = vi.hoisted(() => ({
   listings: [] as Listing[],
+  removal: vi.fn(),
   // What each listing's Share was handed, by the listing it was drawn for.
   shared: [] as { share: () => { text: string; url?: string } }[],
 }))
@@ -37,6 +38,13 @@ vi.mock('@mochi/web', async (importOriginal) => ({
 vi.mock('@/stores/account-store', () => ({
   useAccountStore: () => ({ isSeller: true, isOnboarded: true }),
 }))
+vi.mock('@/api/listings', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/api/listings')>()
+  return {
+    ...actual,
+    listingsApi: { ...actual.listingsApi, removalCheck: state.removal },
+  }
+})
 
 const listing: Listing = {
   id: 'l1',
@@ -116,7 +124,9 @@ describe('Sharing a listing', () => {
     expect(menu()).toBeNull()
   })
 
-  it('shares its title, price and description, and its page here', () => {
+  // The title, then the price as a paragraph of its own; the page says the
+  // rest, the description included.
+  it('shares its title and price, and its page here', () => {
     show({
       ...listing,
       price: 1250,
@@ -124,8 +134,51 @@ describe('Sharing a listing', () => {
     })
     expect(menu()).not.toBeNull()
     expect(state.shared[state.shared.length - 1]?.share()).toEqual({
-      text: 'Teapot\n£12.50\n\nHolds four cups.',
+      text: 'Teapot\n\n£12.50',
       url: window.location.origin + '/market/listings/l1',
     })
+  })
+})
+
+// The messages the page asked for, as a translator sees them.
+function asked(spy: { mock: { calls: unknown[][] } }): string[] {
+  return spy.mock.calls.map(([first, , options]) =>
+    typeof first === 'object' && first !== null
+      ? String((first as { message?: string }).message ?? '')
+      : String((options as { message?: string } | undefined)?.message ?? '')
+  )
+}
+
+// A translator sees the removal warning whole, the count inside it.
+describe('Removing a listing with bidders or subscribers', () => {
+  const remove = async () => {
+    fireEvent.pointerDown(
+      screen.getByRole('button', { name: 'More actions' }),
+      { button: 0, pointerType: 'mouse' }
+    )
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Remove listing' }))
+    await act(() => Promise.resolve())
+    await act(() => Promise.resolve())
+  }
+
+  it.each([
+    [
+      { has_active_auction: true, active_bidders: 1, active_subscribers: 0 },
+      'This will cancel the auction and notify 1 active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.',
+      /^\{\w+, plural, one \{This will cancel the auction and notify # active bidder\. .*\} other \{This will cancel the auction and notify # active bidders\. /,
+    ],
+    [
+      { has_active_auction: false, active_bidders: 0, active_subscribers: 3 },
+      'This will cancel 3 active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.',
+      /^\{\w+, plural, one \{This will cancel # active subscription at .*\} other \{This will cancel # active subscriptions at /,
+    ],
+  ])('warns in one message', async (check, text, message) => {
+    state.removal.mockResolvedValue({ has_active_orders: false, ...check })
+    const spy = vi.spyOn(i18n, '_')
+    show(listing)
+    await remove()
+    expect(screen.getByText(text)).toBeInTheDocument()
+    expect(asked(spy).some((asked) => message.test(asked))).toBe(true)
+    spy.mockRestore()
   })
 })

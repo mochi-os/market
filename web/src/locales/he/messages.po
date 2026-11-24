@@ -40,10 +40,6 @@ msgstr "(מתוך {0})"
 msgid "(kept by Stripe)"
 msgstr "(נשמר על ידי Stripe)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(מינימום)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -78,16 +74,6 @@ msgstr "{0, plural, =1 {אזהרה מהצוות} two {שתי אזהרות מהצ
 #: src/features/listing/listing-page.tsx
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# זמינים} two {# זמינים} many {# זמינים} other {# זמינים}}"
-
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {הצעה אחת} two {שתי הצעות} many {# הצעות} other {# הצעות}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {קטגוריה אחת} two {# קטגוריות} many {# קטגוריות} other {# קטגוריות}}"
 
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
@@ -125,9 +111,17 @@ msgstr "{0, plural, one {כוכב #} two {# כוכבים} many {# כוכבים} 
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# מקונן} two {+# מקוננים} many {+# מקוננים} other {+# מקוננים}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {פעולה זו תבטל # מינוי פעיל בסוף תקופת החיוב הנוכחית. המנויים יקבלו הודעה. המודעה תוסתר מהקונים.} two {פעולה זו תבטל # מינויים פעילים בסוף תקופת החיוב הנוכחית. המנויים יקבלו הודעה. המודעה תוסתר מהקונים.} many {פעולה זו תבטל # מינויים פעילים בסוף תקופת החיוב הנוכחית. המנויים יקבלו הודעה. המודעה תוסתר מהקונים.} other {פעולה זו תבטל # מינויים פעילים בסוף תקופת החיוב הנוכחית. המנויים יקבלו הודעה. המודעה תוסתר מהקונים.}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {פעולה זו תבטל את המכירה הפומבית ותודיע ל-# מציע פעיל. המודעה תוסתר מהקונים; ניתן לפרסם אותה מחדש מאוחר יותר כטיוטה חדשה.} two {פעולה זו תבטל את המכירה הפומבית ותודיע ל-# מציעים פעילים. המודעה תוסתר מהקונים; ניתן לפרסם אותה מחדש מאוחר יותר כטיוטה חדשה.} many {פעולה זו תבטל את המכירה הפומבית ותודיע ל-# מציעים פעילים. המודעה תוסתר מהקונים; ניתן לפרסם אותה מחדש מאוחר יותר כטיוטה חדשה.} other {פעולה זו תבטל את המכירה הפומבית ותודיע ל-# מציעים פעילים. המודעה תוסתר מהקונים; ניתן לפרסם אותה מחדש מאוחר יותר כטיוטה חדשה.}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} ימים"
@@ -148,6 +142,10 @@ msgstr "{0} לשנה"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "{0}% לכל מכירה"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {# הצעה} two {# הצעות} many {# הצעות} other {# הצעות}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -197,6 +195,10 @@ msgstr "{m} ד {s} שנ"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, one {כוכב #} two {# כוכבים} many {# כוכבים} other {# כוכבים}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} גדול מדי. גודל קובץ יכול להיות {maximum} לכל היותר."
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} הציע תיקו"
@@ -208,6 +210,14 @@ msgstr "{price} לחודש"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "{price} לשנה"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} ימים)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -587,6 +597,11 @@ msgid "Apply"
 msgstr "החל"
 
 #: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "אושר"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
 msgstr "אושר על ידי הצוות"
@@ -829,10 +844,6 @@ msgstr "צבע מסגרת"
 msgid "Browse"
 msgstr "עיון"
 
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "עיון בקטגוריות"
-
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
 msgstr "עיין במינויים"
@@ -868,9 +879,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "מחיר קנה עכשיו ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "מחיר קנה עכשיו חייב להיות גבוה מהצעת הפתיחה."
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "לקנות עכשיו?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "קנה עכשיו"
@@ -953,7 +970,6 @@ msgstr "ביטול תוזמן"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Cancelled"
@@ -993,16 +1009,7 @@ msgstr "חברת שילוח"
 msgid "Category"
 msgstr "קטגוריה"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "הקטגוריה נוצרה"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "הקטגוריה נמחקה"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "הקטגוריה עודכנה"
 
@@ -1286,14 +1293,14 @@ msgstr "השלם את התשלום כדי לבצע את ההזמנה. המוכר
 msgid "Completed"
 msgstr "הושלם"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "הושלם אוטומטית"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "מצב"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "התצורה עודכנה"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1493,6 +1500,7 @@ msgid "Credit not processed"
 msgstr "האשראי לא עובד"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "מטבע"
 
@@ -1541,8 +1549,8 @@ msgid "Days"
 msgstr "ימים"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "החיוב לא מאושר"
+msgid "Debit not allowed"
+msgstr "החיוב לא הותר"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1769,6 +1777,10 @@ msgstr "נסגר"
 msgid "Displays the mobile sidebar."
 msgstr "מציג את סרגל הצד למובייל."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "המחלוקת נמשכה"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "במחלוקת"
@@ -1785,6 +1797,7 @@ msgstr "בוצע"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "הורדה"
 
@@ -1914,6 +1927,10 @@ msgstr "הסתיים (נמכר)"
 msgid "Ended (unsold)"
 msgstr "הסתיים (לא נמכר)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "הסתיים ללא מכירה"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "מסתיים לפני שהתחיל"
@@ -1975,7 +1992,6 @@ msgstr "הרחבת הכול"
 msgid "Expand sidebar"
 msgstr "הרחב סרגל צד"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2038,10 @@ msgstr "ביטול התשלום נכשל"
 msgid "Failed to check status"
 msgstr "בדיקת המצב נכשלה"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "בדיקת התשלום נכשלה"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "ניקוי הרישום נכשל"
@@ -2042,6 +2062,7 @@ msgid "Failed to copy"
 msgstr "ההעתקה נכשלה"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "יצירת הקישור נכשלה"
@@ -2086,6 +2107,7 @@ msgstr "מחיקת התמונה נכשלה"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "ההורדה נכשלה"
 
@@ -2205,6 +2227,11 @@ msgstr "הסימון כנשלח נכשל"
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "ההעברה נכשלה"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "פתיחת הגדרות התשלום נכשלה"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2370,10 @@ msgstr "העלאת הקובץ המצורף נכשלה"
 msgid "Failed to upload photo"
 msgstr "העלאת התמונה נכשלה"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "משיכת המחלוקת נכשלה"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "עמלות"
@@ -2410,10 +2441,6 @@ msgstr "מערכת נושא"
 msgid "Full name"
 msgstr "שם מלא"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "בקרות מוכר עתידיות"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "כללי"
@@ -2440,6 +2467,7 @@ msgstr "קבץ לפי"
 msgid "Group: {0}"
 msgstr "קבוצה: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "מוחזק לסקירה"
@@ -2521,6 +2549,10 @@ msgstr "אווטר ראשי תיבות"
 msgid "Initials avatar for {name}"
 msgstr "אווטר ראשי תיבות של {name}"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "רכישה מיידית"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "אין מספיק כספים"
@@ -2533,6 +2565,7 @@ msgstr "עניין {weight}"
 msgid "Interests"
 msgstr "תחומי עניין"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "מרווח"
@@ -2662,10 +2695,6 @@ msgstr "המודעה נוצרה"
 msgid "Listing deleted"
 msgstr "המודעה נמחקה"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "המודעה נערכה"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2706,7 @@ msgid "Listing published"
 msgstr "המודעה פורסמה"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "המודעה הוסרה"
@@ -2686,6 +2716,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "המודעה נשלחה. צוות Mochi יבדוק אותה לפני שהיא תפורסם."
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2881,6 +2912,7 @@ msgstr "מינימום"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "מינימום {minDisplay}"
 
@@ -2896,17 +2928,21 @@ msgstr "מחיר מינימלי"
 msgid "Misleading description"
 msgstr "תיאור מטעה"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "חסר: {0}"
+msgid "Missing: {missingFields}"
+msgstr "חסר: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "עמלת Mochi ({0}%): <0>{1}</0> ← תשלום משוער{minor}: <1>~{2}</1> לפני עמלות עיבוד של Stripe."
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "עמלת Mochi ({platform}%): <0>{charged}</0> → תשלום משוער (מינימום): <1>~{paid}</1> לפני עמלות העיבוד של Stripe."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "עמלת Mochi ({platform}%): <0>{charged}</0> → תשלום משוער לכל תקופה: <1>~{paid}</1> לפני עמלות העיבוד של Stripe."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "עמלת Mochi ({platform}%): <0>{charged}</0> → תשלום משוער: <1>~{paid}</1> לפני עמלות העיבוד של Stripe."
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +2964,13 @@ msgid "Mochi web"
 msgstr "Mochi ברשת"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "מודל"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "ניהול תוכן"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "ספי ניהול התוכן עודכנו"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2962,10 +2995,6 @@ msgstr "פעולות נוספות"
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "אפשרויות נוספות"
-
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "בקרות נוספות לחשבון המוכר יופיעו כאן ככל שיהיו זמינות."
 
 #: src/config/constants.ts
 msgid "Most recent"
@@ -3053,17 +3082,6 @@ msgstr "השנה הבאה"
 msgid "No"
 msgstr "לא"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "אין מודעות {0}"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "אין מודעות {0} ב-{1}"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "אין {parentClassNames} להוסיף אליו"
@@ -3076,7 +3094,16 @@ msgstr "לא הוגדרו כללי גישה. הוסף כללים כדי לשלו
 msgid "No activity yet"
 msgstr "עדיין אין פעילות"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "אין מודעות מכירה פומבית"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "אין מודעות מכירה פומבית ב-{category}"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "אין הצעות"
 
@@ -3091,6 +3118,22 @@ msgstr "אין שינויים להציג"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "עדיין אין תגובות"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "אין מודעות דיגיטליות"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "אין מודעות דיגיטליות ב-{category}"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "אין מודעות במחיר קבוע"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "אין מודעות במחיר קבוע ב-{category}"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3161,9 @@ msgstr "אין רישומים"
 msgid "No listings found"
 msgstr "לא נמצאו רישומים"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "אין מודעות ב-{0}"
+msgid "No listings in {category}"
+msgstr "אין מודעות ב-{category}"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3185,26 @@ msgstr "עדיין אין הודעות"
 msgid "No options found."
 msgstr "לא נמצאו אפשרויות."
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "אין מודעות מסוג שלמו כמה שתרצו"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "אין מודעות מסוג שלמו כמה שתרצו ב-{category}"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "לא נמצאו אנשים"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "אין מודעות פיזיות"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "אין מודעות פיזיות ב-{category}"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3191,6 +3249,14 @@ msgstr "אין מכירות"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "אין מנויים"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "אין מודעות מינוי"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "אין מודעות מינוי ב-{category}"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3506,9 +3572,13 @@ msgstr "שלמו כמה שתרצו"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "לא ניתן היה להתחיל את תהליך התשלום — ייתכן שהמוכר לא השלים את הגדרת התשלומים"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "התשלום נכשל"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "התשלום לא הושלם"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "התשלום לא בוצע על ידי"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3596,18 @@ msgstr "התשלום בפיגור"
 msgid "Payment pending"
 msgstr "תשלום ממתין"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "התשלום בעיבוד"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "התשלום התקבל"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "תשלום ללא הזמנה"
+msgid "Payment unavailable"
+msgstr "התשלום אינו זמין"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3620,6 @@ msgstr "ממתין"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "אנשים"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "לתקופה"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3709,6 +3779,7 @@ msgid "Publishing..."
 msgstr "מפרסם..."
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "הרכישה אושרה — השלם את התשלום"
 
@@ -3831,12 +3902,24 @@ msgid "Refund approved"
 msgstr "ההחזר אושר"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "ההחזר אושר על ידי Stripe"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "ההחזר נדחה"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "ההחזר נכשל"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "הוחזר"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "ההחזר בוצע ב-Stripe"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +3951,14 @@ msgstr "הוחזר"
 msgid "Refunded (partial)"
 msgstr "הוחזר (חלקית)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "הוחזר על ידי הצוות"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "הוחזר על ידי המוכר"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +3976,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "אזור"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -4128,9 +4220,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "מחיר מינימום ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "מחיר המינימום חייב להיות גבוה מהצעת הפתיחה."
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "מחיר המינימום אינו יכול לחרוג ממחיר קנה עכשיו."
@@ -4147,6 +4241,7 @@ msgstr "לפרוש מהמשחק?"
 msgid "Resolved (buyer)"
 msgstr "נפתר (קונה)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "נפתר (מוכר)"
@@ -4222,8 +4317,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "ביקורת מ-<0>{0}</0>"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "הביקורת הוסתרה"
+msgid "Review period ended"
+msgstr "תקופת הביקורות הסתיימה"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4574,6 +4669,10 @@ msgstr "קבע מקור ויעד"
 msgid "Settings"
 msgstr "הגדרות"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "הוסדר בהחזר"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4694,6 +4793,11 @@ msgstr "ספאם או הונאה"
 msgid "Split"
 msgstr "פצל"
 
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "צוות"
+
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
 msgstr "חבר צוות נוסף"
@@ -4745,14 +4849,23 @@ msgstr "הפסק לעקוב"
 msgid "Stripe access revoked"
 msgstr "הגישה ל-Stripe נשללה"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "חשבון Stripe מקושר לחשבון אחר"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "חשבון Stripe עדיין לא הוגדר במלואו"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "חשבון Stripe אינו נגיש"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe גובה עמלת עיבוד משלה לכל עסקה ועמלה קבועה לכל ביטול חיוב. שיעורים נוכחיים עבור המטבע והאזור שלך מפורטים בלוח הבקרה של Stripe."
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4905,6 +5018,10 @@ msgstr "המנוי הופעל מחדש"
 msgid "Subscription resumed"
 msgstr "המנוי חודש"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "המינוי התחיל"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -5002,6 +5119,10 @@ msgstr "המצלמה כבר בשימוש"
 msgid "The camera request was not answered"
 msgstr "בקשת המצלמה לא נענתה"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The dispute closes for the seller, and the order goes back to where it was."
+msgstr "המחלוקת נסגרת לטובת המוכר, וההזמנה חוזרת למצבה הקודם."
+
 #: src/features/selling/my-listings-page.tsx
 msgid "The draft will be permanently deleted."
 msgstr "הטיוטה תימחק לצמיתות."
@@ -5085,22 +5206,14 @@ msgstr "המוכר הזה לא מקבל הצעות חדשות כרגע."
 msgid "This seller is not currently accepting new orders."
 msgstr "המוכר הזה לא מקבל הזמנות חדשות כרגע."
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "פעולה זו תבטל {0} {1, plural, one {מנוי פעיל} two {מנויים פעילים} other {מנויים פעילים}} בסוף תקופת החיוב הנוכחית. למנויים תישלח הודעה. הרישום יוסתר מקונים."
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "פעולה זו תבטל את {cancelTitle} כעת. תשלום החידוש נכשל, ולכן הגישה מסתיימת מיד."
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "פעולה זו תבטל את {cancelTitle}. הגישה תישמר עד {0}, ולאחר מכן המנוי לא יתחדש."
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "פעולה זו תבטל את המכירה הפומבית ותודיע ל-{0} {1, plural, one {מציע פעיל} two {מציעים פעילים} other {מציעים פעילים}}. הרישום יוסתר מקונים; תוכל לרשום אותו שוב מאוחר יותר כטיוטה חדשה."
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5122,6 +5235,7 @@ msgstr "יום חמישי"
 msgid "Time left"
 msgstr "זמן שנותר"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
@@ -5212,6 +5326,7 @@ msgstr "יום שלישי"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "סוג"
 
@@ -5240,10 +5355,6 @@ msgstr "לא ניתן להתחבר לשרת המרוחק"
 msgid "Unable to redirect to login. Please try again."
 msgstr "לא ניתן להפנות להתחברות. נסה שוב."
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "לא מורשה"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "לא זמין"
@@ -5251,6 +5362,10 @@ msgstr "לא זמין"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "החסימה בוטלה"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "בבדיקה"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5281,18 +5396,14 @@ msgstr "ארצות הברית"
 msgid "Unknown"
 msgstr "לא ידוע"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "התבקשה היסטוריה לא ידועה"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "חיוב לא מוכר"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "ללא הגבלה"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "חיוב לא מזוהה"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5329,6 +5440,10 @@ msgstr "מודעה ללא כותרת"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "עד {dec} מקומות עשרוניים"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "עדכון אמצעי התשלום"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5514,6 +5629,21 @@ msgstr "מדוע יש לשקול מחדש רישום זה?"
 msgid "Winning bid"
 msgstr "הצעה זוכה"
 
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "משיכת המחלוקת"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "למשוך את המחלוקת?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "נמשכה על ידי הקונה"
+
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
 msgid "Won"
@@ -5593,6 +5723,11 @@ msgstr "ההצעה שלך"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "ההצעה שלך (מינימום {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "ההצעה שלך מגיעה למחיר הקנייה המיידית, ולכן היא קונה את הפריט עכשיו ב-{0}. לאחר מכן יש לך 96 שעות לשלם."
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

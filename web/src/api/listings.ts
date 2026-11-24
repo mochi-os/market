@@ -50,7 +50,9 @@ export interface ListingDetailResponse {
   threads: number
   my_order: { id: string; status: string } | null
   my_reservation: { id: string; type: string; created: number } | null
-  my_subscription: { id: string; status: string } | null
+  // entitled: the subscription gives file access now (live and paid through
+  // a date still to come), as the Comptroller judges it for downloads.
+  my_subscription: { id: string; status: string; entitled?: boolean } | null
   appeal_pending: boolean
   warnings: Array<{ reason: string; created: number }>
   // The server's clock as it answered, from a Comptroller that sends it.

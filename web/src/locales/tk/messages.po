@@ -40,10 +40,6 @@ msgstr "({0}-dan)"
 msgid "(kept by Stripe)"
 msgstr "(Stripe tarapyndan saklanýar)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(iň pes)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -78,16 +74,6 @@ msgstr "{0, plural, =1 {Işgärlerden duýduryş} other {Işgärlerden duýdury�
 #: src/features/listing/listing-page.tsx
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# elýeterli} other {# elýeterli}}"
-
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# teklip} other {# teklip}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# kategoriýa} other {# kategoriýa}}"
 
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
@@ -125,9 +111,17 @@ msgstr "{0, plural, one {# ýyldyz} other {# ýyldyz}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# içki} other {+# içki}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {Bu häzirki hasaplaşyk döwrüniň ahyrynda # işjeň abunalygy ýatyrar. Abunaçylara habar beriler. Sanaw alyjylardan gizleniler.} other {Bu häzirki hasaplaşyk döwrüniň ahyrynda # işjeň abunalygy ýatyrar. Abunaçylara habar beriler. Sanaw alyjylardan gizleniler.}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {Bu auksiony ýatyrar we # işjeň teklip berijä habar berer. Sanaw alyjylardan gizleniler; soň ony täze çernowik hökmünde täzeden sanawlap bilersiňiz.} other {Bu auksiony ýatyrar we # işjeň teklip berijä habar berer. Sanaw alyjylardan gizleniler; soň ony täze çernowik hökmünde täzeden sanawlap bilersiňiz.}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} gün"
@@ -148,6 +142,10 @@ msgstr "ýylyna {0}"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "Her satuwdan {0}%"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {# teklip} other {# teklip}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -197,6 +195,10 @@ msgstr "{m} min {s} sek"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, one {# ýyldyz} other {# ýyldyz}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} gaty uly. Faýl iň köp {maximum} bolup biler."
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} deňme-deň teklip etdi"
@@ -208,6 +210,14 @@ msgstr "aýyna {price}"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "ýylyna {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} gün)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -587,6 +597,11 @@ msgid "Apply"
 msgstr "Ulanmak"
 
 #: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "Tassyklandy"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
 msgstr "Işgärler tarapyndan tassyklandy"
@@ -829,10 +844,6 @@ msgstr "Çäk reňki"
 msgid "Browse"
 msgstr "Görmek"
 
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "Kategoriýalara göz aýla"
-
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
 msgstr "Abunalary görmek"
@@ -868,9 +879,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "Häzir satyn almak bahasy ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "Häzir satyn almak bahasy başlangyç teklipden ýokary bolmaly."
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "Häzir satyn almalymy?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "Häzir satyn almak"
@@ -953,7 +970,6 @@ msgstr "Ýatyrmak meýilleşdirildi"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Cancelled"
@@ -993,16 +1009,7 @@ msgstr "Daşaýjy"
 msgid "Category"
 msgstr "Kategoriýa"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "Kategoriýa döredildi"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "Kategoriýa pozuldy"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "Kategoriýa täzelendi"
 
@@ -1286,14 +1293,14 @@ msgstr "Bu sargyt bermek üçin tölegiňizi tamamlaň. Töleg geçirilenden so�
 msgid "Completed"
 msgstr "Tamamlandy"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "Awtomatik tamamlandy"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "Ýagdaýy"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "Konfiguratsiýa täzelendi"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1493,6 +1500,7 @@ msgid "Credit not processed"
 msgstr "Kredit işlenmedi"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "Walýuta"
 
@@ -1541,8 +1549,8 @@ msgid "Days"
 msgstr "Günler"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "Debet rugsat berilmedi"
+msgid "Debit not allowed"
+msgstr "Hasapdan çykarmaga rugsat berilmedi"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1769,6 +1777,10 @@ msgstr "Goýberildi"
 msgid "Displays the mobile sidebar."
 msgstr "Mobil gapdal paneli görkezýär."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "Jedel yzyna alyndy"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "Jedelli"
@@ -1785,6 +1797,7 @@ msgstr "Taýýar"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "Ýükläp al"
 
@@ -1914,6 +1927,10 @@ msgstr "Tamamlandy (satyldy)"
 msgid "Ended (unsold)"
 msgstr "Tamamlandy (satylmady)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "Satuwsyz tamamlandy"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "Başlamanka tamamlanýar"
@@ -1975,7 +1992,6 @@ msgstr "Hemmesini giňelt"
 msgid "Expand sidebar"
 msgstr "Gapdal paneli giňelt"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2038,10 @@ msgstr "Tölegi ýatyrmak başartmady"
 msgid "Failed to check status"
 msgstr "Ýagdaý barlanmady"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "Tölegi barlap bolmady"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "Sanaw arassalanmady"
@@ -2042,6 +2062,7 @@ msgid "Failed to copy"
 msgstr "Göçürilmedi"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Baglanyşyk döredilmedi"
@@ -2086,6 +2107,7 @@ msgstr "Surat pozulmady"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "Ýüklenip alynmady"
 
@@ -2205,6 +2227,11 @@ msgstr "Iberildi diýip belgilenmedi"
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "Göçürmek başartmady"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "Töleg sazlamalaryny açyp bolmady"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2370,10 @@ msgstr "Goşundy ýüklenmedi"
 msgid "Failed to upload photo"
 msgstr "Surat ýüklenmedi"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "Jedeli yzyna alyp bolmady"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "Tölegler"
@@ -2410,10 +2441,6 @@ msgstr "Temadan"
 msgid "Full name"
 msgstr "Doly ady"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "Geljekki satyjy dolandyryşlary"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "Umumy"
@@ -2440,6 +2467,7 @@ msgstr "Boýunça topla"
 msgid "Group: {0}"
 msgstr "Topar: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "Synlama üçin saklanyldy"
@@ -2521,6 +2549,10 @@ msgstr "Baş harplar awatary"
 msgid "Initials avatar for {name}"
 msgstr "{name} üçin baş harplar awatary"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "Derrew satyn alma"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "Ýeterlik serişde ýok"
@@ -2533,6 +2565,7 @@ msgstr "Gyzyklanma {weight}"
 msgid "Interests"
 msgstr "Gyzyklanmalar"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "Aralyk"
@@ -2662,10 +2695,6 @@ msgstr "Sanaw döredildi"
 msgid "Listing deleted"
 msgstr "Sanaw pozuldy"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "Sanaw düzedildi"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2706,7 @@ msgid "Listing published"
 msgstr "Sanaw çap edildi"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "Sanaw aýryldy"
@@ -2686,6 +2716,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "Bildiriş iberildi. Mochi işgärleri ony işjeňleşmezinden ozal gözden geçirer."
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2881,6 +2912,7 @@ msgstr "Minimum"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "Iň azy {minDisplay}"
 
@@ -2896,17 +2928,21 @@ msgstr "Minimum baha"
 msgid "Misleading description"
 msgstr "Çolaşdyryjy düşündiriş"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "Ýetmeýän: {0}"
+msgid "Missing: {missingFields}"
+msgstr "Ýetmeýär: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Mochi tölegi ({0}%): <0>{1}</0> → çaklanýan töleg{minor}: <1>~{2}</1> Stripe işleýiş tölegleri öň."
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi ýygymy ({platform}%): <0>{charged}</0> → çak edilýän töleg (iň az): <1>~{paid}</1> Stripe işleýiş ýygymlaryndan öň."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi ýygymy ({platform}%): <0>{charged}</0> → her döwür üçin çak edilýän töleg: <1>~{paid}</1> Stripe işleýiş ýygymlaryndan öň."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi ýygymy ({platform}%): <0>{charged}</0> → çak edilýän töleg: <1>~{paid}</1> Stripe işleýiş ýygymlaryndan öň."
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +2964,13 @@ msgid "Mochi web"
 msgstr "Mochi web"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "Model"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "Moderasiýa"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "Moderasiýa bosagalary täzelendi"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2962,10 +2995,6 @@ msgstr "Has köp hereket"
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "Goşmaça opsiýalar"
-
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "Elýeterli boldugyça goşmaça satyjy hasap dolandyryşlary şu ýerde peýda bolar."
 
 #: src/config/constants.ts
 msgid "Most recent"
@@ -3053,17 +3082,6 @@ msgstr "Indiki ýyl"
 msgid "No"
 msgstr "Ýok"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "{0} sanawlary ýok"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "{1} -de {0} sanawlary ýok"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "Goşmak üçin {parentClassNames} ýok"
@@ -3076,7 +3094,16 @@ msgstr "Giriş düzgünleri ýok. Bu çeşmä kim girip biljekdigini dolandyrmak
 msgid "No activity yet"
 msgstr "Heniz işjeňlik ýok"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "Auksion sanawlary ýok"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "{category} bölüminde auksion sanawlary ýok"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "Teklipler ýok"
 
@@ -3091,6 +3118,22 @@ msgstr "Görkezmek üçin üýtgeşiklikler ýok"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "Heniz teswirler ýok"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "Sanly sanawlar ýok"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "{category} bölüminde sanly sanawlar ýok"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "Bellenen bahaly sanawlar ýok"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "{category} bölüminde bellenen bahaly sanawlar ýok"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3161,9 @@ msgstr "Sanawlar ýok"
 msgid "No listings found"
 msgstr "Sanawlar tapylmady"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "{0} sanawlary ýok"
+msgid "No listings in {category}"
+msgstr "{category} bölüminde sanawlar ýok"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3185,26 @@ msgstr "Heniz habarlar ýok"
 msgid "No options found."
 msgstr "Wariantlar tapylmady."
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "«Islän zadyňy töle» sanawlary ýok"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "{category} bölüminde «Islän zadyňy töle» sanawlary ýok"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "Adamlar tapylmady"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "Fiziki sanawlar ýok"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "{category} bölüminde fiziki sanawlar ýok"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3191,6 +3249,14 @@ msgstr "Satuwlar ýok"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "Abonentler ýok"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "Abuna sanawlary ýok"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "{category} bölüminde abuna sanawlary ýok"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3506,9 +3572,13 @@ msgstr "Islän zadyňy töle"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "Töleg checkout-y başlap bilmedi — satyjy töleg gurnamasyny tamamlamadyk bolup biler"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "Töleg şowsuz boldy"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "Töleg tamamlanmady"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "Tölegi men etmedim"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3596,18 @@ msgstr "Töleg möhleti geçen"
 msgid "Payment pending"
 msgstr "Töleg garaşylýar"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "Töleg işlenýär"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "Töleg alyndy"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "Sargytsyz töleg"
+msgid "Payment unavailable"
+msgstr "Töleg elýeterli däl"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3620,6 @@ msgstr "Garaşylýar"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "Adamlar"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "döwür başyna"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3709,6 +3779,7 @@ msgid "Publishing..."
 msgstr "Çap edilýär..."
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "Satyn alyş tassyklandy — tölegi tamamla"
 
@@ -3831,12 +3902,24 @@ msgid "Refund approved"
 msgstr "Yzyna gaýtaryş tassyklandy"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "Yzyna gaýtaryşy Stripe tassyklady"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "Yzyna gaýtaryş ret edildi"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "Yzyna gaýtaryş başa barmady"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "Yzyna gaýtaryş çykaryldy"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "Yzyna gaýtaryş Stripe-da edildi"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +3951,14 @@ msgstr "Yzyna gaýtaryldy"
 msgid "Refunded (partial)"
 msgstr "Yzyna gaýtaryldy (bölekleýin)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "Işgärler tarapyndan yzyna gaýtaryldy"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "Satyjy tarapyndan yzyna gaýtaryldy"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +3976,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "Zona"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -4128,9 +4220,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "Rezerw bahasy ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "Rezerw bahasy başlangyç teklipden ýokary bolmaly."
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "Rezerw bahasy häzir satyn almak bahasyndan geçmeli däl."
@@ -4147,6 +4241,7 @@ msgstr "Oýny resign etmek?"
 msgid "Resolved (buyer)"
 msgstr "Çözüldi (alyjy)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "Çözüldi (satyjy)"
@@ -4222,8 +4317,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "<0>{0}</0> tarapyndan syn"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "Syn gizlenildi"
+msgid "Review period ended"
+msgstr "Syn döwri tamamlandy"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4574,6 +4669,10 @@ msgstr "Başlangyç we baryljak ýeri belle"
 msgid "Settings"
 msgstr "Sazlamalar"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "Yzyna gaýtaryş bilen çözüldi"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4694,6 +4793,11 @@ msgstr "Spam ýa-da galp"
 msgid "Split"
 msgstr "Bölmek"
 
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "Işgärler"
+
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
 msgstr "Işgär goşuldy"
@@ -4745,14 +4849,23 @@ msgstr "Synlamagy bes et"
 msgid "Stripe access revoked"
 msgstr "Stripe rugsady yzyna alyndy"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "Stripe hasaby başga hasaba baglanan"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "Stripe hasaby entek doly gurulmady"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "Stripe hasabyna ýetip bolmaýar"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe her amaldan öz işleýiş tölegini we yza gaýtarma üçin tekiz töleg alýar. Walýutaň we sebitiň üçin häzirki bahalar Stripe Dashboard-yňda görkezilýär."
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4905,6 +5018,10 @@ msgstr "Abuna täzeden işjeňleşdirildi"
 msgid "Subscription resumed"
 msgstr "Abuna dowam etdirildi"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "Abunalyk başlandy"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -5002,6 +5119,10 @@ msgstr "Kamera eýýäm ulanylýar"
 msgid "The camera request was not answered"
 msgstr "Kamera haýyşyna jogap berilmedi"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The dispute closes for the seller, and the order goes back to where it was."
+msgstr "Jedel satyjy üçin ýapylýar we sargyt öňki ýagdaýyna gaýdýar."
+
 #: src/features/selling/my-listings-page.tsx
 msgid "The draft will be permanently deleted."
 msgstr "Çernowik hemişelik pozular."
@@ -5085,22 +5206,14 @@ msgstr "Bu satyjy häzir täze tekliplerini kabul etmeýär."
 msgid "This seller is not currently accepting new orders."
 msgstr "Bu satyjy häzir täze sargytlary kabul etmeýär."
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "Bu häzirki tölegli döwrüň ahyrynda {0} işjeň {1, plural, one {abunany} other {abunalary}} ýatyrar. Abuna ýazyjylara habar berler. Sanaw alyjylardan gizleniler."
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "Bu {cancelTitle} häzir ýatyrar. Onuň täzelenme tölegi başa barmady, şonuň üçin elýeterlilik derrew gutarýar."
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "Bu {cancelTitle} ýatyrar. {0} senesine çenli elýeterliligi saklarsyňyz, şondan soň ol täzelenmez."
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "Bu auksiýony ýatyrar we {0} işjeň {1, plural, one {teklip berijä} other {teklip berijä}} habar berer. Sanaw alyjylardan gizleniler; soň ony täze çernowik hökmünde täzeden sanawlap bolar."
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5122,6 +5235,7 @@ msgstr "Penşenbe"
 msgid "Time left"
 msgstr "Galan wagt"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
@@ -5212,6 +5326,7 @@ msgstr "Sişenbe"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "Görnüş"
 
@@ -5240,10 +5355,6 @@ msgstr "Uzakdaky servere birikmek başartmady"
 msgid "Unable to redirect to login. Please try again."
 msgstr "Girişe ugradyp bolmady. Gaýtadan synanyş."
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "Rugsatsyz"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "Elýeterli däl"
@@ -5251,6 +5362,10 @@ msgstr "Elýeterli däl"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "Bany aýryldy"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "Gözden geçirilýär"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5281,18 +5396,14 @@ msgstr "Birleşen Ştatlar"
 msgid "Unknown"
 msgstr "Näbelli"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "Näbelli taryh soraldy"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "Näbelli töleg"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "Çäksiz"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "Tanalmadyk töleg"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5329,6 +5440,10 @@ msgstr "Atsyz sanaw"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "{dec} onluk orna çenli"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "Töleg usulyny täzele"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5514,6 +5629,21 @@ msgstr "Bu sanaw näme üçin gaýtadan göz öňünde tutulmalydyr?"
 msgid "Winning bid"
 msgstr "Ýeňiş teklibi"
 
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "Jedeli yzyna al"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "Jedeli yzyna almalymy?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "Alyjy tarapyndan yzyna alyndy"
+
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
 msgid "Won"
@@ -5593,6 +5723,11 @@ msgstr "Siziň teklibiňiz"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "Siziň teklibiňiz (iň az {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "Teklibiňiz «Häzir satyn almak» bahasyna ýetýär, şonuň üçin haryt häzir {0} bahadan satyn alynýar. Soňra tölemek üçin 96 sagadyňyz bar."
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

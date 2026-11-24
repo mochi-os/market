@@ -40,10 +40,6 @@ msgstr "(nga {0})"
 msgid "(kept by Stripe)"
 msgstr "(mbajtur nga Stripe)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(minimumi)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -78,16 +74,6 @@ msgstr "{0, plural, =1 {Paralajmërim nga stafi} other {Paralajmërime nga stafi
 #: src/features/listing/listing-page.tsx
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# në dispozicion} other {# në dispozicion}}"
-
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# ofertë} other {# oferta}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# kategori} other {# kategori}}"
 
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
@@ -125,9 +111,17 @@ msgstr "{0, plural, one {# yll} other {# yje}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# i ndërfutur} other {+# të ndërfutur}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {Kjo do të anulojë # abonim aktiv në fund të periudhës aktuale të faturimit. Abonentët do të njoftohen. Shpallja do të fshihet nga blerësit.} other {Kjo do të anulojë # abonime aktive në fund të periudhës aktuale të faturimit. Abonentët do të njoftohen. Shpallja do të fshihet nga blerësit.}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {Kjo do të anulojë ankandin dhe do të njoftojë # ofertues aktiv. Shpallja do të fshihet nga blerësit; mund ta rilistosh më vonë si një draft të ri.} other {Kjo do të anulojë ankandin dhe do të njoftojë # ofertues aktivë. Shpallja do të fshihet nga blerësit; mund ta rilistosh më vonë si një draft të ri.}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} ditë"
@@ -148,6 +142,10 @@ msgstr "{0} në vit"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "{0}% për shitje"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {# ofertë} other {# oferta}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -197,6 +195,10 @@ msgstr "{m} min {s} s"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, one {# yll} other {# yje}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} është shumë i madh. Një skedar mund të jetë maksimumi {maximum}."
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} ofroi një barazim"
@@ -208,6 +210,14 @@ msgstr "{price} në muaj"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "{price} në vit"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} ditë)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -587,6 +597,11 @@ msgid "Apply"
 msgstr "Apliko"
 
 #: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "I miratuar"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
 msgstr "Miratuar nga stafi"
@@ -829,10 +844,6 @@ msgstr "Ngjyra e kornizës"
 msgid "Browse"
 msgstr "Shfleto"
 
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "Shfleto kategoritë"
-
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
 msgstr "Shfleto abonimet"
@@ -868,9 +879,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "Çmimi për ta blerë tani ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "Çmimi për ta blerë tani duhet të jetë më i lartë se oferta fillestare."
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "Ta blesh tani?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "Bli tani"
@@ -953,7 +970,6 @@ msgstr "Anulimi u planifikua"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Cancelled"
@@ -993,16 +1009,7 @@ msgstr "Transportuesi"
 msgid "Category"
 msgstr "Kategoria"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "Kategoria u krijua"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "Kategoria u fshi"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "Kategoria u përditësua"
 
@@ -1286,14 +1293,14 @@ msgstr "Përfundo pagesën për të vendosur këtë porosi. Shitësi do të njof
 msgid "Completed"
 msgstr "I përfunduar"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "Përfunduar automatikisht"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "Gjendja"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "Konfigurimi u përditësua"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1493,6 +1500,7 @@ msgid "Credit not processed"
 msgstr "Krediti nuk u procesua"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "Monedha"
 
@@ -1541,8 +1549,8 @@ msgid "Days"
 msgstr "Ditë"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "Debiti i paautorizuar"
+msgid "Debit not allowed"
+msgstr "Debitimi nuk lejohet"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1769,6 +1777,10 @@ msgstr "I hedhur poshtë"
 msgid "Displays the mobile sidebar."
 msgstr "Shfaq anën mobile."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "Mosmarrëveshja u tërhoq"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "I kontestuar"
@@ -1785,6 +1797,7 @@ msgstr "Përfunduar"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "Shkarko"
 
@@ -1914,6 +1927,10 @@ msgstr "Përfunduar (e shitur)"
 msgid "Ended (unsold)"
 msgstr "Përfunduar (e pashitur)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "Përfundoi pa shitje"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "Mbaron para se të fillojë"
@@ -1975,7 +1992,6 @@ msgstr "Zgjero të gjitha"
 msgid "Expand sidebar"
 msgstr "Zgjero shiritin anësor"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2038,10 @@ msgstr "Anulimi i arkëtimit dështoi"
 msgid "Failed to check status"
 msgstr "Kontrolli i statusit dështoi"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "Kontrolli i pagesës dështoi"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "Pastrimi i listimit dështoi"
@@ -2042,6 +2062,7 @@ msgid "Failed to copy"
 msgstr "Kopjimi dështoi"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Krijimi i lidhjes dështoi"
@@ -2086,6 +2107,7 @@ msgstr "Fshirja e fotos dështoi"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "Shkarkimi dështoi"
 
@@ -2205,6 +2227,11 @@ msgstr "Shënimi si i dërguar dështoi"
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "Zhvendosja dështoi"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "Hapja e cilësimeve të pagesës dështoi"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2370,10 @@ msgstr "Ngarkimi i bashkëngjitjes dështoi"
 msgid "Failed to upload photo"
 msgstr "Ngarkimi i fotos dështoi"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "Tërheqja e mosmarrëveshjes dështoi"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "Tarifat"
@@ -2410,10 +2441,6 @@ msgstr "Nga tema"
 msgid "Full name"
 msgstr "Emri i plotë"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "Kontrollet e ardhshme të shitësit"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "Të përgjithshme"
@@ -2440,6 +2467,7 @@ msgstr "Grupo sipas"
 msgid "Group: {0}"
 msgstr "Grupi: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "Mbajtur për shqyrtim"
@@ -2521,6 +2549,10 @@ msgstr "Avatar me inicialet"
 msgid "Initials avatar for {name}"
 msgstr "Avatar me inicialet për {name}"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "Blerje e menjëhershme"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "Fonde të pamjaftueshme"
@@ -2533,6 +2565,7 @@ msgstr "Interesi {weight}"
 msgid "Interests"
 msgstr "Interesat"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "Intervali"
@@ -2662,10 +2695,6 @@ msgstr "Shpallja u krijua"
 msgid "Listing deleted"
 msgstr "Shpallja u fshi"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "Shpallja u modifikua"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2706,7 @@ msgid "Listing published"
 msgstr "Shpallja u publikua"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "Shpallja u hoq"
@@ -2686,6 +2716,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "Njoftimi u dorëzua. Stafi i Mochi do ta shqyrtojë përpara se të bëhet aktiv."
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2881,6 +2912,7 @@ msgstr "Min"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "Minimumi {minDisplay}"
 
@@ -2896,17 +2928,21 @@ msgstr "Çmimi minimal"
 msgid "Misleading description"
 msgstr "Përshkrim mashtrues"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "Mungon: {0}"
+msgid "Missing: {missingFields}"
+msgstr "Mungon: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Mochi merr ({0}%): <0>{1}</0> → pagesa e parashikuar{minor}: <1>~{2}</1> para tarifave të përpunimit të Stripe."
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Tarifa e Mochi ({platform}%): <0>{charged}</0> → pagesa e vlerësuar (minimumi): <1>~{paid}</1> para tarifave të përpunimit të Stripe."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Tarifa e Mochi ({platform}%): <0>{charged}</0> → pagesa e vlerësuar për periudhë: <1>~{paid}</1> para tarifave të përpunimit të Stripe."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Tarifa e Mochi ({platform}%): <0>{charged}</0> → pagesa e vlerësuar: <1>~{paid}</1> para tarifave të përpunimit të Stripe."
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +2964,13 @@ msgid "Mochi web"
 msgstr "Mochi në shfletues"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "Modeli"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "Moderimi"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "Pragjet e moderimit u përditësuan"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2962,10 +2995,6 @@ msgstr "Më shumë veprime"
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "Më shumë opsione"
-
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "Më shumë kontrolle të llogarisë së shitësit do të shfaqen këtu sapo të bëhen të disponueshme."
 
 #: src/config/constants.ts
 msgid "Most recent"
@@ -3053,17 +3082,6 @@ msgstr "Viti tjetër"
 msgid "No"
 msgstr "Jo"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "Asnjë listim {0}"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "Asnjë listim {0} në {1}"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "Asnjë {parentClassNames} për të shtuar"
@@ -3076,7 +3094,16 @@ msgstr "Asnjë rregull qasjeje i konfiguruar. Shto rregulla për të kontrolluar
 msgid "No activity yet"
 msgstr "Ende pa aktivitet"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "Asnjë shpallje ankandi"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "Asnjë shpallje ankandi në {category}"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "Asnjë ofertë"
 
@@ -3091,6 +3118,22 @@ msgstr "Asnjë ndryshim për të shfaqur"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "Ende pa komente"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "Asnjë shpallje dixhitale"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "Asnjë shpallje dixhitale në {category}"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "Asnjë shpallje me çmim fiks"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "Asnjë shpallje me çmim fiks në {category}"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3161,9 @@ msgstr "Asnjë listim"
 msgid "No listings found"
 msgstr "S'u gjet asnjë listim"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "Asnjë listim në {0}"
+msgid "No listings in {category}"
+msgstr "Asnjë shpallje në {category}"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3185,26 @@ msgstr "Ende pa mesazhe"
 msgid "No options found."
 msgstr "S'u gjet asnjë opsion."
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "Asnjë shpallje «Paguani sa dëshironi»"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "Asnjë shpallje «Paguani sa dëshironi» në {category}"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "S'u gjet asnjë person"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "Asnjë shpallje fizike"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "Asnjë shpallje fizike në {category}"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3191,6 +3249,14 @@ msgstr "Asnjë shitje"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "Asnjë abonues"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "Asnjë shpallje abonimi"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "Asnjë shpallje abonimi në {category}"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3506,9 +3572,13 @@ msgstr "Paguani sa dëshironi"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "Pagesa nuk mund të nisej — shitësi mund të mos ketë përfunduar konfigurimin e pagesës"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "Pagesa dështoi"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "Pagesa nuk u përfundua"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "Pagesa nuk është bërë nga unë"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3596,18 @@ msgstr "Pagesa e kaluar afatit"
 msgid "Payment pending"
 msgstr "Pagesa në pritje"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "Pagesa po përpunohet"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "Pagesa u mor"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "Pagesë pa porosi"
+msgid "Payment unavailable"
+msgstr "Pagesa e padisponueshme"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3620,6 @@ msgstr "Në pritje"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "Njerëz"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "për periudhë"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3709,6 +3779,7 @@ msgid "Publishing..."
 msgstr "Duke publikuar..."
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "Blerja u konfirmua — përfundoni pagesën"
 
@@ -3831,12 +3902,24 @@ msgid "Refund approved"
 msgstr "Rimbursimi u miratua"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "Rimbursimi u konfirmua nga Stripe"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "Rimbursimi u refuzua"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "Rimbursimi dështoi"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "Rimbursimi u lëshua"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "Rimbursimi u bë në Stripe"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +3951,14 @@ msgstr "I rimbursuar"
 msgid "Refunded (partial)"
 msgstr "I rimbursuar (i pjesshëm)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "Rimbursuar nga stafi"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "Rimbursuar nga shitësi"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +3976,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "Rajoni"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -4128,9 +4220,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "Çmimi i rezervës ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "Çmimi i rezervës duhet të jetë më i lartë se oferta fillestare."
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "Çmimi i rezervës nuk duhet ta tejkalojë çmimin për ta blerë tani."
@@ -4147,6 +4241,7 @@ msgstr "Të dorëzohesh nga loja?"
 msgid "Resolved (buyer)"
 msgstr "I zgjidhur (blerës)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "I zgjidhur (shitës)"
@@ -4222,8 +4317,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "Vlerësim nga <0>{0}</0>"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "Vlerësimi u fsheh"
+msgid "Review period ended"
+msgstr "Periudha e vlerësimeve përfundoi"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4574,6 +4669,10 @@ msgstr "Vendos origjinën dhe destinacionin"
 msgid "Settings"
 msgstr "Cilësimet"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "Zgjidhur me rimbursim"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4694,6 +4793,11 @@ msgstr "Spam ose mashtrim"
 msgid "Split"
 msgstr "Ndaj"
 
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "Stafi"
+
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
 msgstr "Anëtari i stafit u shtua"
@@ -4745,14 +4849,23 @@ msgstr "Ndalo shikimin"
 msgid "Stripe access revoked"
 msgstr "Qasja te Stripe u revokua"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "Llogaria Stripe është e lidhur me një llogari tjetër"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "Llogaria Stripe nuk është konfiguruar plotësisht ende"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "Llogaria Stripe është e paarritshme"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe ngarkon tarifën e vet të përpunimit për transaksion dhe një tarifë fikse për çdo chargeback. Tarifat aktuale për valutën dhe rajonin tuaj janë të listuara në Panelin tuaj Stripe."
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4905,6 +5018,10 @@ msgstr "Abonimi u riaktivizua"
 msgid "Subscription resumed"
 msgstr "Abonimi u rifilloi"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "Abonimi filloi"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -5002,6 +5119,10 @@ msgstr "Kamera është tashmë në përdorim"
 msgid "The camera request was not answered"
 msgstr "Kërkesa për kamerë nuk mori përgjigje"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The dispute closes for the seller, and the order goes back to where it was."
+msgstr "Mosmarrëveshja mbyllet për shitësin dhe porosia kthehet aty ku ishte."
+
 #: src/features/selling/my-listings-page.tsx
 msgid "The draft will be permanently deleted."
 msgstr "Drafti do të fshihet përgjithmonë."
@@ -5085,22 +5206,14 @@ msgstr "Ky shitës nuk po pranon oferta të reja për momentin."
 msgid "This seller is not currently accepting new orders."
 msgstr "Ky shitës nuk po pranon porosi të reja për momentin."
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "Kjo do të anulojë {0} {1, plural, one {abonim aktiv} other {abonime aktive}} në fund të periudhës aktuale të faturimit. Abonuesit do të njoftohen. Shpallja do të fshihet nga blerësit."
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "Kjo do të anulojë {cancelTitle} tani. Pagesa e rinovimit dështoi, ndaj qasja përfundon menjëherë."
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "Kjo do të anulojë {cancelTitle}. Do ta ruani aksesin deri më {0}, pas së cilës nuk do të rinovohet."
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "Kjo do të anulojë ankandin dhe do të njoftojë {0} {1, plural, one {ofertues aktiv} other {ofertues aktivë}}. Shpallja do të fshihet nga blerësit; mund ta rilistosh më vonë si një draft të ri."
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5122,6 +5235,7 @@ msgstr "E enjte"
 msgid "Time left"
 msgstr "Koha e mbetur"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
@@ -5212,6 +5326,7 @@ msgstr "E martë"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "Lloji"
 
@@ -5240,10 +5355,6 @@ msgstr "Nuk u lidh dot me serverin në distancë"
 msgid "Unable to redirect to login. Please try again."
 msgstr "Nuk mund të ridrejtohet te hyrja. Ju lutemi provoni përsëri."
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "I paautorizuar"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "I padisponueshëm"
@@ -5251,6 +5362,10 @@ msgstr "I padisponueshëm"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "Ndalimi u hoq"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "Në shqyrtim"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5281,18 +5396,14 @@ msgstr "Shtetet e Bashkuara"
 msgid "Unknown"
 msgstr "I panjohur"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "U kërkua histori e panjohur"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "Pagesë e panjohur"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "Pa kufi"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "Tarifë e panjohur"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5329,6 +5440,10 @@ msgstr "Shpallje pa titull"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "Deri në {dec} vende dhjetore"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "Përditëso mënyrën e pagesës"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5514,6 +5629,21 @@ msgstr "Pse duhet të rishqyrtohet kjo shpallje?"
 msgid "Winning bid"
 msgstr "Oferta fituese"
 
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "Tërhiq mosmarrëveshjen"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "Të tërhiqet mosmarrëveshja?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "Tërhequr nga blerësi"
+
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
 msgid "Won"
@@ -5593,6 +5723,11 @@ msgstr "Oferta juaj"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "Oferta juaj (minimumi {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "Oferta jote arrin çmimin «Blije tani», kështu që e blen artikullin tani për {0}. Pastaj ke 96 orë për të paguar."
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

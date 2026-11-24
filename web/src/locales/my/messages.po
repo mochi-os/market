@@ -40,10 +40,6 @@ msgstr "({0} မှ)"
 msgid "(kept by Stripe)"
 msgstr "(Stripe မှ ထိန်းသိမ်းထားသည်)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(အနည်းဆုံး)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -78,16 +74,6 @@ msgstr "{0, plural, other {ဝန်ထမ်းများထံမှ သတ�
 #: src/features/listing/listing-page.tsx
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, other {# ခု ရနိုင်သည်}}"
-
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, other {# ဈေးနှုန်း}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, other {အမျိုးအစား #}}"
 
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
@@ -125,9 +111,17 @@ msgstr "{0, plural, other {ကြယ် # လုံး}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, other {+# ခု အတွင်း}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, other {၎င်းသည် လက်ရှိ ငွေတောင်းခံကာလ အဆုံးတွင် အသက်ဝင်နေသော စာရင်းသွင်းမှု # ခုကို ပယ်ဖျက်ပါမည်။ စာရင်းသွင်းသူများကို အကြောင်းကြားပါမည်။ စာရင်းကို ဝယ်သူများထံမှ ဝှက်ထားပါမည်။}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, other {၎င်းသည် လေလံကို ပယ်ဖျက်ပြီး အသက်ဝင်နေသော လေလံဆွဲသူ # ဦးကို အကြောင်းကြားပါမည်။ စာရင်းကို ဝယ်သူများထံမှ ဝှက်ထားပါမည်; နောက်မှ မူကြမ်းအသစ်အဖြစ် ပြန်တင်နိုင်သည်။}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} ရက်"
@@ -148,6 +142,10 @@ msgstr "နှစ်စဉ် {0}"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "ရောင်းချမှုတစ်ခုလျှင် {0}%"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, other {လေလံ # ခု}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -197,6 +195,10 @@ msgstr "{m} မိနစ် {s} စက္ကန့်"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, other {ကြယ် # လုံး}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} သည် အလွန်ကြီးပါသည်။ ဖိုင်တစ်ခုသည် အများဆုံး {maximum} ဖြစ်နိုင်သည်။"
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} က သရေ ပေးခဲ့သည်"
@@ -208,6 +210,14 @@ msgstr "လစဉ် {price}"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "နှစ်စဉ် {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} ရက်)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -587,6 +597,11 @@ msgid "Apply"
 msgstr "သုံးမည်"
 
 #: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "အတည်ပြုပြီး"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
 msgstr "ဝန်ထမ်းမှ အတည်ပြုပြီး"
@@ -829,10 +844,6 @@ msgstr "ဘောင်အရောင်"
 msgid "Browse"
 msgstr "ရှာဖွေကြည့်မည်"
 
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "အမျိုးအစားများ ရှာဖွေကြည့်မည်"
-
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
 msgstr "subscription များ ရှာဖွေကြည့်မည်"
@@ -868,9 +879,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "ယခုပင် ဝယ်ယူသည့်စျေး ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "ယခုပင် ဝယ်ယူသည့်စျေးသည် စတင်ဈေးနှုန်းထက် မြင့်ရမည်။"
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "ယခုပင် ဝယ်မလား?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "ယခု ဝယ်မည်"
@@ -953,7 +970,6 @@ msgstr "ဖျက်သိမ်းမှု စီစဉ်ပြီး"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Cancelled"
@@ -993,16 +1009,7 @@ msgstr "သယ်ယူပို့ဆောင်ရေး"
 msgid "Category"
 msgstr "အမျိုးအစား"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "အမျိုးအစား ဖန်တီးပြီး"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "အမျိုးအစား ဖျက်ပြီး"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "အမျိုးအစား ပြောင်းပြီး"
 
@@ -1286,14 +1293,14 @@ msgstr "ဤမှာယူမှုကို တင်ရန် ငွေပေ�
 msgid "Completed"
 msgstr "ပြီးစီးပြီး"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "အလိုအလျောက် ပြီးစီးခဲ့သည်"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "အခြေအနေ"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "ပြင်ဆင်သတ်မှတ်ချက် ပြောင်းပြီး"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1493,6 +1500,7 @@ msgid "Credit not processed"
 msgstr "ငွေပြန်သွင်းမှု လုပ်ဆောင်မှု မရှိပါ"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "ငွေကြေး"
 
@@ -1541,8 +1549,8 @@ msgid "Days"
 msgstr "ရက်များ"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "ငွေနုတ်ယူမှု ကို ခွင့်မပြုပါ"
+msgid "Debit not allowed"
+msgstr "ငွေနုတ်ယူခွင့် မပြုပါ"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1769,6 +1777,10 @@ msgstr "ပယ်ပြီး"
 msgid "Displays the mobile sidebar."
 msgstr "မိုဘိုင်း ဘေးဘားကို ပြသသည်။"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "အငြင်းပွားမှုကို ပြန်ရုပ်သိမ်းပြီး"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "အငြင်းပွားနေသည်"
@@ -1785,6 +1797,7 @@ msgstr "ပြီးပါပြီ"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "ဒေါင်းလုဒ်"
 
@@ -1914,6 +1927,10 @@ msgstr "ပြီးဆုံး (ရောင်းပြီး)"
 msgid "Ended (unsold)"
 msgstr "ပြီးဆုံး (မရောင်းရ)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "အရောင်းမရှိဘဲ ပြီးဆုံးခဲ့သည်"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "မစတင်မီ ပြီးဆုံးသည်"
@@ -1975,7 +1992,6 @@ msgstr "အားလုံး ချဲ့ရန်"
 msgid "Expand sidebar"
 msgstr "ဘေးဘားကို ချဲ့ပါ"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2038,10 @@ msgstr "ငွေပေးချေမှု ပယ်ဖျက်၍မရပ�
 msgid "Failed to check status"
 msgstr "အခြေအနေ စစ်ဆေး၍ မရပါ"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "ငွေပေးချေမှုကို စစ်ဆေး၍ မရပါ"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "စာရင်း ရှင်းလင်း၍ မရပါ"
@@ -2042,6 +2062,7 @@ msgid "Failed to copy"
 msgstr "ကူးယူ၍ မရပါ"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "လင့် ဖန်တီး၍ မရပါ"
@@ -2086,6 +2107,7 @@ msgstr "ဓာတ်ပုံ ဖျက်၍ မရပါ"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "ဒေါင်းလုဒ် မရပါ"
 
@@ -2205,6 +2227,11 @@ msgstr "ပို့ဆောင်ပြီးအဖြစ် မှတ်၍ �
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "ရွှေ့၍ မရပါ"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "ငွေပေးချေမှု ဆက်တင်များကို ဖွင့်၍ မရပါ"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2370,10 @@ msgstr "တွဲဖက်ဖိုင် တင်၍ မရပါ"
 msgid "Failed to upload photo"
 msgstr "ဓာတ်ပုံ တင်၍ မရပါ"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "အငြင်းပွားမှုကို ပြန်ရုပ်သိမ်း၍ မရပါ"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "အခကြေးငွေ"
@@ -2410,10 +2441,6 @@ msgstr "အပြင်အဆင်မှ"
 msgid "Full name"
 msgstr "အမည်အပြည့်အစုံ"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "အနာဂတ် ရောင်းသူ ထိန်းချုပ်မှုများ"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "အထွေထွေ"
@@ -2440,6 +2467,7 @@ msgstr "အလိုက် အုပ်စုဖွဲ့ရန်"
 msgid "Group: {0}"
 msgstr "အုပ်စု- {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "သုံးသပ်ရန် ကိုင်ထား"
@@ -2521,6 +2549,10 @@ msgstr "အမည်အစအက္ခရာ အသွင်ပုံ"
 msgid "Initials avatar for {name}"
 msgstr "{name} အတွက် အမည်အစအက္ခရာ အသွင်ပုံ"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "ချက်ချင်းဝယ်ယူမှု"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "ငွေ မလုံလောက်ပါ"
@@ -2533,6 +2565,7 @@ msgstr "စိတ်ဝင်စားမှု {weight}"
 msgid "Interests"
 msgstr "စိတ်ဝင်စားမှုများ"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "အကြားကာလ"
@@ -2662,10 +2695,6 @@ msgstr "စာရင်း ဖန်တီးပြီးပါပြီ"
 msgid "Listing deleted"
 msgstr "စာရင်း ဖျက်ပြီးပါပြီ"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "စာရင်း တည်းဖြတ်ပြီးပါပြီ"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2706,7 @@ msgid "Listing published"
 msgstr "စာရင်း ထုတ်ဝေပြီးပါပြီ"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "စာရင်း ဖယ်ရှားပြီးပါပြီ"
@@ -2686,6 +2716,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "စာရင်းသွင်းမှုကို တင်သွင်းပြီးပါပြီ။ ထုတ်ဖော်ပြသမီ Mochi ဝန်ထမ်းများက ၎င်းကို စိစစ်သုံးသပ်ပါမည်။"
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2881,6 +2912,7 @@ msgstr "အနည်းဆုံး"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "အနည်းဆုံး {minDisplay}"
 
@@ -2896,17 +2928,21 @@ msgstr "အနည်းဆုံး စျေးနှုန်း"
 msgid "Misleading description"
 msgstr "လှည့်စားသော ဖော်ပြချက်"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "ပျောက် - {0}"
+msgid "Missing: {missingFields}"
+msgstr "ပျောက်နေသည်: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Mochi အခကြေးငွေ ({0}%) - <0>{1}</0> → ခန့်မှန်း ပေးချေငွေ{minor} - <1>~{2}</1> Stripe လုပ်ဆောင်ခ မတိုင်မီ။"
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi ကြေး ({platform}%): <0>{charged}</0> → ခန့်မှန်း ပေးချေမှု (အနည်းဆုံး): <1>~{paid}</1> Stripe လုပ်ဆောင်ခ မနုတ်မီ။"
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi ကြေး ({platform}%): <0>{charged}</0> → ကာလတစ်ခုစီအတွက် ခန့်မှန်း ပေးချေမှု: <1>~{paid}</1> Stripe လုပ်ဆောင်ခ မနုတ်မီ။"
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi ကြေး ({platform}%): <0>{charged}</0> → ခန့်မှန်း ပေးချေမှု: <1>~{paid}</1> Stripe လုပ်ဆောင်ခ မနုတ်မီ။"
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +2964,13 @@ msgid "Mochi web"
 msgstr "Mochi ဝဘ်"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "မော်ဒယ်"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "စိစစ်မှု"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "စိစစ်မှု အကန့်အသတ်များ ပြင်ဆင်ပြီးပါပြီ"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2962,10 +2995,6 @@ msgstr "ပိုလုပ်ဆောင်ချက်များ"
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "နောက်ထပ် ရွေးချယ်စရာများ"
-
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "ရရှိနိုင်လာသည်နှင့်အမျှ နောက်ထပ် ရောင်းသူအကောင့် ထိန်းချုပ်မှုများ ဤနေရာတွင် ပေါ်လာပါမည်။"
 
 #: src/config/constants.ts
 msgid "Most recent"
@@ -3053,17 +3082,6 @@ msgstr "နောက်နှစ်"
 msgid "No"
 msgstr "မဟုတ်"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "{0} စာရင်းများ မရှိ"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "{1} တွင် {0} စာရင်းများ မရှိပါ"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "ထည့်ရန် {parentClassNames} မရှိပါ"
@@ -3076,7 +3094,16 @@ msgstr "ဝင်ရောက်ခွင့်စည်းမျဉ်းမျ
 msgid "No activity yet"
 msgstr "လှုပ်ရှားမှုများ မရှိသေးပါ"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "လေလံ စာရင်းများ မရှိပါ"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "{category} တွင် လေလံ စာရင်းများ မရှိပါ"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "ဈေးဆွဲမှု မရှိ"
 
@@ -3091,6 +3118,22 @@ msgstr "ပြသရန် ပြောင်းလဲမှုများ မ�
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "comment များ မရှိသေးပါ"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "ဒစ်ဂျစ်တယ် စာရင်းများ မရှိပါ"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "{category} တွင် ဒစ်ဂျစ်တယ် စာရင်းများ မရှိပါ"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "ပုံသေစျေးနှုန်း စာရင်းများ မရှိပါ"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "{category} တွင် ပုံသေစျေးနှုန်း စာရင်းများ မရှိပါ"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3161,9 @@ msgstr "စာရင်းများ မရှိ"
 msgid "No listings found"
 msgstr "စာရင်းများ မတွေ့ပါ"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "{0} တွင် စာရင်းများ မရှိပါ"
+msgid "No listings in {category}"
+msgstr "{category} တွင် စာရင်းများ မရှိပါ"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3185,26 @@ msgstr "မက်ဆေ့ချ်များ မရှိသေးပါ"
 msgid "No options found."
 msgstr "ရွေးချယ်စရာများ မတွေ့ပါ။"
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "သင်ပေးချင်သည်ကိုပေး စာရင်းများ မရှိပါ"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "{category} တွင် သင်ပေးချင်သည်ကိုပေး စာရင်းများ မရှိပါ"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "လူများ မတွေ့ပါ"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "ရုပ်ပိုင်း စာရင်းများ မရှိပါ"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "{category} တွင် ရုပ်ပိုင်း စာရင်းများ မရှိပါ"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3191,6 +3249,14 @@ msgstr "ရောင်းအား မရှိ"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "subscriber များ မရှိ"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "စာရင်းသွင်းမှု စာရင်းများ မရှိပါ"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "{category} တွင် စာရင်းသွင်းမှု စာရင်းများ မရှိပါ"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3506,9 +3572,13 @@ msgstr "သင်ပေးချင်သည်ကိုပေး"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "ငွေပေးချေမှု ကို စတင်၍မရပါ — ရောင်းသူသည် ငွေပေးချေမှု စနစ် မပြီးမြောက်သေးနိုင်ပါ"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "ငွေပေးချေမှု မအောင်မြင်ပါ"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "ငွေပေးချေမှု မပြီးစီးပါ"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "ငွေပေးချေမှုကို ကျွန်ုပ် မပြုလုပ်ခဲ့ပါ"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3596,18 @@ msgstr "ငွေပေးချေမှု ရက်လွန်နေသည�
 msgid "Payment pending"
 msgstr "ငွေပေးချေမှု စောင့်ဆိုင်းနေသည်"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "ငွေပေးချေမှု လုပ်ဆောင်နေသည်"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "ငွေပေးချေမှု လက်ခံရရှိပြီး"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "အော်ဒါမရှိသော ငွေပေးချေမှု"
+msgid "Payment unavailable"
+msgstr "ငွေပေးချေမှု မရရှိနိုင်ပါ"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3620,6 @@ msgstr "ဆိုင်းငံ့ထား"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "လူများ"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "တစ်ကာလလျှင်"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3709,6 +3779,7 @@ msgid "Publishing..."
 msgstr "ထုတ်လွှင့်နေသည်..."
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "ဝယ်ယူမှု အတည်ပြုပြီး — ငွေပေးချေမှု ပြီးအောင် လုပ်ဆောင်ပါ"
 
@@ -3831,12 +3902,24 @@ msgid "Refund approved"
 msgstr "ပြန်အမ်းမှု အတည်ပြုပြီး"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "Stripe မှ ငွေပြန်အမ်းမှုကို အတည်ပြုပြီး"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "ပြန်အမ်းမှု ငြင်းပယ်ပြီး"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "ငွေပြန်အမ်းမှု မအောင်မြင်ပါ"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "ပြန်အမ်းပြီး"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "Stripe တွင် ငွေပြန်အမ်းခဲ့သည်"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +3951,14 @@ msgstr "ပြန်အမ်းပြီး"
 msgid "Refunded (partial)"
 msgstr "ပြန်အမ်းပြီး (တစ်စိတ်တစ်ပိုင်း)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "ဝန်ထမ်းမှ ပြန်အမ်းပြီး"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "ရောင်းသူမှ ပြန်အမ်းပြီး"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +3976,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "ဒေသ"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -4128,9 +4220,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "သတ်မှတ်ကာလ စျေးနှုန်း ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "သတ်မှတ်ကာလ စျေးနှုန်းသည် စတင်ဈေးနှုန်းထက် မြင့်ရမည်။"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "သတ်မှတ်ကာလ စျေးနှုန်းသည် ယခုပင် ဝယ်ယူသည့်စျေးထက် မပိုရပါ။"
@@ -4147,6 +4241,7 @@ msgstr "ဂိမ်း ရှုံးကြောင်းပြောမလ�
 msgid "Resolved (buyer)"
 msgstr "ဖြေရှင်းပြီး (ဝယ်သူ)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "ဖြေရှင်းပြီး (ရောင်းသူ)"
@@ -4222,8 +4317,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "<0>{0}</0> မှ သုံးသပ်ချက်"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "သုံးသပ်ချက် ဖျောက်ထားပြီး"
+msgid "Review period ended"
+msgstr "သုံးသပ်ချက်ကာလ ပြီးဆုံးပြီ"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4574,6 +4669,10 @@ msgstr "မူရင်းနှင့် ဦးတည်ရာ သတ်မှ�
 msgid "Settings"
 msgstr "ဆက်တင်များ"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "ငွေပြန်အမ်းခြင်းဖြင့် ဖြေရှင်းပြီး"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4694,6 +4793,11 @@ msgstr "စပမ်း သို့မဟုတ် လိမ်လည်မှ�
 msgid "Split"
 msgstr "ခွဲခြားမည်"
 
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "ဝန်ထမ်း"
+
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
 msgstr "ဝန်ထမ်း ထည့်ပြီး"
@@ -4745,14 +4849,23 @@ msgstr "ကြည့်ရှုခြင်း ရပ်မည်"
 msgid "Stripe access revoked"
 msgstr "Stripe ဝင်ခွင့် ရုပ်သိမ်းပြီး"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "Stripe အကောင့်ကို အခြားအကောင့်နှင့် ချိတ်ဆက်ထားသည်"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "Stripe အကောင့်ကို အပြည့်အဝ မပြင်ဆင်ရသေးပါ"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "Stripe အကောင့်ကို ဆက်သွယ်၍ မရပါ"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe သည် ငွေပေးချေမှုတစ်ခုစီတိုင်းတွင် မိမိ၏ ငွေပေးချေမှုကြေးနှင့် ပြန်အမ်းငွေတောင်းခံမှု တစ်ခုစီအတွက် တစ်ဦးတည်းကြေးကို ကောက်ခံသည်။ သင်၏ ငွေကြေးနှင့် ဒေသအတွက် လက်ရှိနှုန်းထားများကို သင်၏ Stripe ဒက်ရှ်ဘုတ် တွင် ဖော်ပြထားသည်။"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4905,6 +5018,10 @@ msgstr "စာရင်းသွင်းမှု ပြန်စတင်ပ�
 msgid "Subscription resumed"
 msgstr "စာရင်းသွင်းမှု ပြန်စတင်ပြီး"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "စာရင်းသွင်းမှု စတင်ပြီး"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -5002,6 +5119,10 @@ msgstr "ကင်မရာကို အသုံးပြုနေပြီး�
 msgid "The camera request was not answered"
 msgstr "ကင်မရာ တောင်းဆိုမှုကို မဖြေကြားခဲ့ပါ"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The dispute closes for the seller, and the order goes back to where it was."
+msgstr "ရောင်းသူအတွက် အငြင်းပွားမှု ပိတ်သွားပြီး အော်ဒါသည် ယခင်အခြေအနေသို့ ပြန်သွားပါမည်။"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "The draft will be permanently deleted."
 msgstr "မူကြမ်း ကို အပြီးတိုင်ဖျက်လိုက်ပါမည်။"
@@ -5085,22 +5206,14 @@ msgstr "ဤရောင်းသူသည် လောလောဆယ် ဈေ�
 msgid "This seller is not currently accepting new orders."
 msgstr "ဤရောင်းသူသည် လောလောဆယ် အမှာစာအသစ်များ မလက်ခံပါ။"
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "၎င်းသည် လက်ရှိ စာရင်းသွင်းမှု {0} ခု ({1, plural, other {ခု}}) ကို လက်ရှိ ငွေတောင်းခံကာလ ကုန်ဆုံးချိန်တွင် ပယ်ဖျက်ပါမည်။ စာရင်းသွင်းသူများကို အကြောင်းကြားပါမည်။ စာရင်းသွင်းပစ္စည်းကို ဝယ်သူများထံမှ ဝှက်ထားပါမည်။"
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "၎င်းသည် {cancelTitle} ကို ယခုပင် ပယ်ဖျက်ပါမည်။ သက်တမ်းတိုး ငွေပေးချေမှု မအောင်မြင်သောကြောင့် ဝင်ရောက်ခွင့် ချက်ချင်း ပြီးဆုံးပါမည်။"
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "ဤသည်က {cancelTitle} ကို ပယ်ဖျက်ပါမည်။ {0} အထိ သင်ဆက်လက်အသုံးပြုနိုင်ပြီး ထို့နောက်တွင် သက်တမ်းတိုးမည်မဟုတ်ပါ။"
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "၎င်းသည် လေလံ ကို ပယ်ဖျက်ပြီး {0} ဦးရှိ {1, plural, other {ဈေးပြိုင်သူ}} ကို အသိပေးပါမည်။ စာရင်းသွင်းပစ္စည်းကို ဝယ်သူများထံမှ ဝှက်ထားပါမည်; နောက်မှ မူကြမ်း အသစ်အဖြစ် ပြန်တင်နိုင်သည်။"
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5122,6 +5235,7 @@ msgstr "ကြာသပတေး"
 msgid "Time left"
 msgstr "ကျန်ချိန်"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
@@ -5212,6 +5326,7 @@ msgstr "အင်္ဂါ"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "အမျိုးအစား"
 
@@ -5240,10 +5355,6 @@ msgstr "အဝေးထိန်းဆာဗာသို့ ချိတ်ဆ�
 msgid "Unable to redirect to login. Please try again."
 msgstr "ဝင်ရောက်ခြင်း သို့ လမ်းကြောင်းလွှဲ၍ မရပါ။ ထပ်ကြိုးစားပါ။"
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "ခွင့်ပြုမထား"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "မရရှိနိုင်ပါ"
@@ -5251,6 +5362,10 @@ msgstr "မရရှိနိုင်ပါ"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "Ban ဖြုတ်ပြီး"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "သုံးသပ်နေဆဲ"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5281,18 +5396,14 @@ msgstr "အမေရိကန်ပြည်ထောင်စု"
 msgid "Unknown"
 msgstr "မသိရသော"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "မသိသော မှတ်တမ်းကို တောင်းဆိုထားသည်"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "မသိသော ငွေကောက်ခံမှု"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "အကန့်အသတ်မဲ့"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "မသိသော ငွေတောင်းခံမှု"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5329,6 +5440,10 @@ msgstr "ခေါင်းစဉ်မရှိသော စာရင်းသ�
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "ဒသမနေရာ {dec} အထိ"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "ငွေပေးချေမှုနည်းလမ်းကို အပ်ဒိတ်လုပ်ရန်"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5514,6 +5629,21 @@ msgstr "ဤစာရင်းသွင်းပစ္စည်းကို အ�
 msgid "Winning bid"
 msgstr "အနိုင်ရ ဈေးပြိုင်ချက်"
 
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "အငြင်းပွားမှုကို ပြန်ရုပ်သိမ်းမည်"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "အငြင်းပွားမှုကို ပြန်ရုပ်သိမ်းမလား?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "ဝယ်သူမှ ပြန်ရုပ်သိမ်းပြီး"
+
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
 msgid "Won"
@@ -5593,6 +5723,11 @@ msgstr "သင့်လေလံ"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "သင့်ဈေးနှုန်း (အနည်းဆုံး {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "သင့်လေလံသည် ယခုပင်ဝယ်မည် စျေးနှုန်းသို့ ရောက်ရှိသောကြောင့် ပစ္စည်းကို {0} ဖြင့် ယခုပင် ဝယ်ယူပါမည်။ ထို့နောက် ငွေပေးချေရန် 96 နာရီ ရှိပါမည်။"
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

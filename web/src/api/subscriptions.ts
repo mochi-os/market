@@ -66,4 +66,14 @@ export const subscriptionsApi = {
     client
       .post<{ data: Subscription }>(endpoints.subscriptions.reactivate, { id })
       .then((r) => r.data),
+
+  // A Stripe billing portal session for the subscription's customer, to
+  // change the card a renewal failed on. redirect is the same-origin path the
+  // shell may navigate the top window to; url is Stripe's own address.
+  portal: (params: { id: string; return: string }) =>
+    client
+      .post<{
+        data: { url: string; redirect?: string }
+      }>(endpoints.subscriptions.portal, params)
+      .then((r) => r.data),
 }

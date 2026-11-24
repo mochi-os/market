@@ -40,10 +40,6 @@ msgstr "(iz {0})"
 msgid "(kept by Stripe)"
 msgstr "(zadržao Stripe)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(minimum)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -78,16 +74,6 @@ msgstr "{0, plural, =1 {Upozorenje od osoblja} one {Upozorenja od osoblja} few {
 #: src/features/listing/listing-page.tsx
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# dostupno} few {# dostupno} other {# dostupno}}"
-
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# ponuda} few {# ponude} other {# ponuda}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# kategorija} few {# kategorije} other {# kategorija}}"
 
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
@@ -125,9 +111,17 @@ msgstr "{0, plural, one {# zvjezdica} few {# zvjezdice} other {# zvjezdica}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# ugniježđen} few {+# ugniježđena} other {+# ugniježđenih}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {Ovime ćete otkazati # aktivnu pretplatu na kraju trenutačnog obračunskog razdoblja. Pretplatnici će biti obaviješteni. Oglas će biti skriven od kupaca.} few {Ovime ćete otkazati # aktivne pretplate na kraju trenutačnog obračunskog razdoblja. Pretplatnici će biti obaviješteni. Oglas će biti skriven od kupaca.} other {Ovime ćete otkazati # aktivnih pretplata na kraju trenutačnog obračunskog razdoblja. Pretplatnici će biti obaviješteni. Oglas će biti skriven od kupaca.}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {Ovime ćete otkazati aukciju i obavijestiti # aktivnog ponuditelja. Oglas će biti skriven od kupaca; kasnije ga možete ponovno objaviti kao novi nacrt.} few {Ovime ćete otkazati aukciju i obavijestiti # aktivna ponuditelja. Oglas će biti skriven od kupaca; kasnije ga možete ponovno objaviti kao novi nacrt.} other {Ovime ćete otkazati aukciju i obavijestiti # aktivnih ponuditelja. Oglas će biti skriven od kupaca; kasnije ga možete ponovno objaviti kao novi nacrt.}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} dana"
@@ -148,6 +142,10 @@ msgstr "{0} godišnje"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "{0} % po prodaji"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {# ponuda} few {# ponude} other {# ponuda}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -197,6 +195,10 @@ msgstr "{m} min {s} s"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, one {# zvjezdica} few {# zvjezdice} other {# zvjezdica}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} je prevelik. Datoteka može imati najviše {maximum}."
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} je ponudio neriješeno"
@@ -208,6 +210,14 @@ msgstr "{price} mjesečno"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "{price} godišnje"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} dana)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -587,6 +597,11 @@ msgid "Apply"
 msgstr "Primijeni"
 
 #: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "Odobreno"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
 msgstr "Odobrilo osoblje"
@@ -829,10 +844,6 @@ msgstr "Boja ruba"
 msgid "Browse"
 msgstr "Pregledaj"
 
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "Pregledaj kategorije"
-
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
 msgstr "Pregledaj pretplate"
@@ -868,9 +879,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "Cijena Kupi odmah ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "Cijena Kupi odmah mora biti viša od početne ponude."
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "Kupiti odmah?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "Kupi sada"
@@ -953,7 +970,6 @@ msgstr "Otkazivanje zakazano"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Cancelled"
@@ -993,16 +1009,7 @@ msgstr "Prijevoznik"
 msgid "Category"
 msgstr "Kategorija"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "Kategorija stvorena"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "Kategorija obrisana"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "Kategorija ažurirana"
 
@@ -1286,14 +1293,14 @@ msgstr "Dovršite plaćanje kako biste postavili narudžbu. Prodavač će biti o
 msgid "Completed"
 msgstr "Završeno"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "Automatski završeno"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "Stanje"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "Konfiguracija ažurirana"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1493,6 +1500,7 @@ msgid "Credit not processed"
 msgstr "Kredit nije obrađen"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "Valuta"
 
@@ -1541,8 +1549,8 @@ msgid "Days"
 msgstr "Dani"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "Zaduženje nije ovlašteno"
+msgid "Debit not allowed"
+msgstr "Terećenje nije dopušteno"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1769,6 +1777,10 @@ msgstr "Odbačeno"
 msgid "Displays the mobile sidebar."
 msgstr "Prikazuje mobilnu bočnu traku."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "Spor povučen"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "Sporno"
@@ -1785,6 +1797,7 @@ msgstr "Gotovo"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "Preuzmi"
 
@@ -1914,6 +1927,10 @@ msgstr "Završeno (prodano)"
 msgid "Ended (unsold)"
 msgstr "Završeno (neprodano)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "Završeno bez prodaje"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "Završava prije nego što počne"
@@ -1975,7 +1992,6 @@ msgstr "Proširi sve"
 msgid "Expand sidebar"
 msgstr "Proširi bočnu traku"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2038,10 @@ msgstr "Otkazivanje plaćanja nije uspjelo"
 msgid "Failed to check status"
 msgstr "Provjera statusa nije uspjela"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "Provjera plaćanja nije uspjela"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "Čišćenje oglasa nije uspjelo"
@@ -2042,6 +2062,7 @@ msgid "Failed to copy"
 msgstr "Kopiranje nije uspjelo"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Stvaranje veze nije uspjelo"
@@ -2086,6 +2107,7 @@ msgstr "Brisanje fotografije nije uspjelo"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "Preuzimanje nije uspjelo"
 
@@ -2205,6 +2227,11 @@ msgstr "Označavanje kao poslano nije uspjelo"
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "Premještanje nije uspjelo"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "Otvaranje postavki plaćanja nije uspjelo"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2370,10 @@ msgstr "Učitavanje privitka nije uspjelo"
 msgid "Failed to upload photo"
 msgstr "Učitavanje fotografije nije uspjelo"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "Povlačenje spora nije uspjelo"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "Naknade"
@@ -2410,10 +2441,6 @@ msgstr "Iz teme"
 msgid "Full name"
 msgstr "Puno ime"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "Buduće postavke prodavatelja"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "Općenito"
@@ -2440,6 +2467,7 @@ msgstr "Grupiraj prema"
 msgid "Group: {0}"
 msgstr "Grupa: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "Zadržano za pregled"
@@ -2521,6 +2549,10 @@ msgstr "Avatar s inicijalima"
 msgid "Initials avatar for {name}"
 msgstr "Avatar s inicijalima za {name}"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "Trenutna kupnja"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "Nedovoljno sredstava"
@@ -2533,6 +2565,7 @@ msgstr "Interes {weight}"
 msgid "Interests"
 msgstr "Interesi"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "Razmak"
@@ -2662,10 +2695,6 @@ msgstr "Oglas stvoren"
 msgid "Listing deleted"
 msgstr "Oglas izbrisan"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "Oglas uređen"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2706,7 @@ msgid "Listing published"
 msgstr "Oglas objavljen"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "Oglas uklonjen"
@@ -2686,6 +2716,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "Oglas je poslan. Osoblje Mochija pregledat će ga prije objave."
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2881,6 +2912,7 @@ msgstr "Min"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "Najmanje {minDisplay}"
 
@@ -2896,17 +2928,21 @@ msgstr "Minimalna cijena"
 msgid "Misleading description"
 msgstr "Pogrešan opis"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "Nedostaje: {0}"
+msgid "Missing: {missingFields}"
+msgstr "Nedostaje: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Mochi naknada ({0}%): <0>{1}</0> → procijenjena isplata{minor}: <1>~{2}</1> prije Stripe naknada za obradu."
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi naknada ({platform}%): <0>{charged}</0> → procijenjena isplata (najmanje): <1>~{paid}</1> prije Stripe naknada za obradu."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi naknada ({platform}%): <0>{charged}</0> → procijenjena isplata po razdoblju: <1>~{paid}</1> prije Stripe naknada za obradu."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi naknada ({platform}%): <0>{charged}</0> → procijenjena isplata: <1>~{paid}</1> prije Stripe naknada za obradu."
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +2964,13 @@ msgid "Mochi web"
 msgstr "Mochi web"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "Model"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "Moderiranje"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "Pragovi moderacije ažurirani"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2962,10 +2995,6 @@ msgstr "Više akcija"
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "Više opcija"
-
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "Više postavki prodajnog računa pojavit će se ovdje kada postanu dostupne."
 
 #: src/config/constants.ts
 msgid "Most recent"
@@ -3053,17 +3082,6 @@ msgstr "Sljedeća godina"
 msgid "No"
 msgstr "Ne"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "Nema {0} oglasa"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "Nema {0} oglasa u {1}"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "Nema {parentClassNames} za dodavanje"
@@ -3076,7 +3094,16 @@ msgstr "Nisu konfigurirana pravila pristupa. Dodajte pravila za kontrolu pristup
 msgid "No activity yet"
 msgstr "Još nema aktivnosti"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "Nema aukcijskih oglasa"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "Nema aukcijskih oglasa u kategoriji {category}"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "Nema ponuda"
 
@@ -3091,6 +3118,22 @@ msgstr "Nema promjena za prikaz"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "Još nema komentara"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "Nema digitalnih oglasa"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "Nema digitalnih oglasa u kategoriji {category}"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "Nema oglasa s fiksnom cijenom"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "Nema oglasa s fiksnom cijenom u kategoriji {category}"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3161,9 @@ msgstr "Nema oglasa"
 msgid "No listings found"
 msgstr "Nije pronađen nijedan oglas"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "Nema oglasa u {0}"
+msgid "No listings in {category}"
+msgstr "Nema oglasa u kategoriji {category}"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3185,26 @@ msgstr "Još nema poruka"
 msgid "No options found."
 msgstr "Nije pronađena nijedna opcija."
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "Nema oglasa „plati koliko želiš”"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "Nema oglasa „plati koliko želiš” u kategoriji {category}"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "Nije pronađen nijedan korisnik"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "Nema fizičkih oglasa"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "Nema fizičkih oglasa u kategoriji {category}"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3191,6 +3249,14 @@ msgstr "Nema prodaja"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "Nema pretplatnika"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "Nema oglasa s pretplatom"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "Nema oglasa s pretplatom u kategoriji {category}"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3506,9 +3572,13 @@ msgstr "Plati koliko želiš"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "Naplata nije mogla biti pokrenuta — prodavatelj možda nije dovršio postavljanje plaćanja"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "Plaćanje neuspješno"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "Plaćanje nije dovršeno"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "Plaćanje nisam izvršio ja"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3596,18 @@ msgstr "Plaćanje zakasnilo"
 msgid "Payment pending"
 msgstr "Plaćanje na čekanju"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "Plaćanje se obrađuje"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "Plaćanje primljeno"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "Plaćanje bez narudžbe"
+msgid "Payment unavailable"
+msgstr "Plaćanje nije dostupno"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3620,6 @@ msgstr "Na čekanju"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "Osobe"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "po razdoblju"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3709,6 +3779,7 @@ msgid "Publishing..."
 msgstr "Objavljujem..."
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "Kupnja potvrđena — dovršite plaćanje"
 
@@ -3831,12 +3902,24 @@ msgid "Refund approved"
 msgstr "Povrat odobren"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "Stripe je potvrdio povrat"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "Povrat odbijen"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "Povrat nije uspio"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "Povrat izdan"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "Povrat izvršen na Stripeu"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +3951,14 @@ msgstr "Vraćeno"
 msgid "Refunded (partial)"
 msgstr "Vraćeno (djelomično)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "Vratilo osoblje"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "Vratio prodavač"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +3976,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "Regija"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -4128,9 +4220,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "Rezervna cijena ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "Rezervna cijena mora biti viša od početne ponude."
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "Rezervna cijena ne smije premašiti cijenu Kupi odmah."
@@ -4147,6 +4241,7 @@ msgstr "Predati igru?"
 msgid "Resolved (buyer)"
 msgstr "Riješeno (kupac)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "Riješeno (prodavatelj)"
@@ -4222,8 +4317,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "Recenzija od <0>{0}</0>"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "Recenzija skrivena"
+msgid "Review period ended"
+msgstr "Razdoblje za recenzije završilo"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4574,6 +4669,10 @@ msgstr "Postavi polazište i odredište"
 msgid "Settings"
 msgstr "Postavke"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "Riješeno povratom"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4694,6 +4793,11 @@ msgstr "Spam ili prijevara"
 msgid "Split"
 msgstr "Podijeli"
 
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "Osoblje"
+
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
 msgstr "Član osoblja dodan"
@@ -4745,14 +4849,23 @@ msgstr "Prestani pratiti"
 msgid "Stripe access revoked"
 msgstr "Pristup Stripeu opozvan"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "Stripe račun povezan je s drugim računom"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "Stripe račun još nije u potpunosti postavljen"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "Stripe račun nedostupan"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe naplaćuje vlastitu naknadu za obradu po transakciji i fiksnu naknadu po povratu sredstava. Trenutne stope za vašu valutu i regiju navedene su u vašem Stripe Dashboardu."
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4905,6 +5018,10 @@ msgstr "Pretplata reaktivirana"
 msgid "Subscription resumed"
 msgstr "Pretplata nastavljena"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "Pretplata je započela"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -5002,6 +5119,10 @@ msgstr "Kamera se već koristi"
 msgid "The camera request was not answered"
 msgstr "Na zahtjev za kameru nije odgovoreno"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The dispute closes for the seller, and the order goes back to where it was."
+msgstr "Spor se zatvara u korist prodavača, a narudžba se vraća u prethodno stanje."
+
 #: src/features/selling/my-listings-page.tsx
 msgid "The draft will be permanently deleted."
 msgstr "Skica će biti trajno izbrisana."
@@ -5085,22 +5206,14 @@ msgstr "Ovaj prodavač trenutno ne prihvaća nove ponude."
 msgid "This seller is not currently accepting new orders."
 msgstr "Ovaj prodavač trenutno ne prihvaća nove narudžbe."
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "Ovo će otkazati {0} aktivn{1, plural, one {u pretplatu} few {e pretplate} other {ih pretplata}} na kraju trenutnog razdoblja naplate. Pretplatnici će biti obaviješteni. Oglas će biti skriven od kupaca."
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "Ovime ćete odmah otkazati {cancelTitle}. Plaćanje obnove nije uspjelo, pa pristup odmah prestaje."
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "Time ćete otkazati {cancelTitle}. Pristup zadržavate do {0}, nakon čega se neće obnoviti."
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "Ovo će otkazati aukciju i obavijestiti {0} aktivn{1, plural, one {og ponuđača} few {a ponuđača} other {ih ponuđača}}. Oglas će biti skriven od kupaca; možete ga kasnije ponovno objaviti kao novu skicu."
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5122,6 +5235,7 @@ msgstr "Četvrtak"
 msgid "Time left"
 msgstr "Preostalo vrijeme"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
@@ -5212,6 +5326,7 @@ msgstr "Utorak"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "Tip"
 
@@ -5240,10 +5355,6 @@ msgstr "Nije moguće povezati se s udaljenim poslužiteljem"
 msgid "Unable to redirect to login. Please try again."
 msgstr "Nije moguće preusmjeriti na prijavu. Pokušajte ponovno."
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "Neovlašteno"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "Nedostupno"
@@ -5251,6 +5362,10 @@ msgstr "Nedostupno"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "Zabrana uklonjena"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "U pregledu"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5281,18 +5396,14 @@ msgstr "Sjedinjene Američke Države"
 msgid "Unknown"
 msgstr "Nepoznato"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "Zatražena nepoznata povijest"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "Nepoznato terećenje"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "Neograničeno"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "Neprepoznato terećenje"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5329,6 +5440,10 @@ msgstr "Oglas bez naslova"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "Do {dec} decimalnih mjesta"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "Ažuriraj način plaćanja"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5514,6 +5629,21 @@ msgstr "Zašto bi se ovaj oglas trebao ponovno razmotriti?"
 msgid "Winning bid"
 msgstr "Pobjednička ponuda"
 
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "Povuci spor"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "Povući spor?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "Povukao kupac"
+
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
 msgid "Won"
@@ -5593,6 +5723,11 @@ msgstr "Vaša ponuda"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "Vaša ponuda (najmanje {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "Vaša ponuda doseže cijenu za kupnju odmah, pa sada kupuje artikl za {0}. Zatim imate 96 sati za plaćanje."
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

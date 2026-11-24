@@ -150,4 +150,30 @@ describe('Checkout', () => {
     expect(summary().queryByText('£15.00')).toBeNull()
     expect(summary().getAllByText('£10.00')).toHaveLength(2)
   })
+
+  // The seller's delivery time is free text ("3-5"), so an option is one whole
+  // message a translator can order as the language needs.
+  it('names an option and its delivery time in one message', async () => {
+    fixture.shipping[0].days = '3-5'
+    const spy = vi.spyOn(i18n, '_')
+    try {
+      await shipped()
+      fireEvent.keyDown(
+        screen.getByRole('combobox', { name: 'Shipping option' }),
+        { key: 'Enter' }
+      )
+      expect(
+        screen.getByRole('option', { name: 'Europe — £5.00 (3-5 days)' })
+      ).toBeInTheDocument()
+      const messages = spy.mock.calls.map(([first]) =>
+        typeof first === 'object' && first !== null
+          ? String((first as { message?: string }).message ?? '')
+          : ''
+      )
+      expect(messages).toContain('{region} — {price} ({days} days)')
+    } finally {
+      spy.mockRestore()
+      fixture.shipping[0].days = ''
+    }
+  })
 })

@@ -11,7 +11,12 @@ import { useStripeConnect } from './use-stripe-connect'
 
 const mocks = vi.hoisted(() => ({
   search: {} as Record<string, string>,
+  // The router's location: where the seller is, whatever the frame's own
+  // address says.
+  location: { publicHref: '/market/' },
   complete: vi.fn(),
+  onboarding: vi.fn(),
+  navigate: vi.fn(),
   refresh: vi.fn(),
   success: vi.fn(),
   info: vi.fn(),
@@ -21,13 +26,18 @@ const mocks = vi.hoisted(() => ({
 vi.mock('@tanstack/react-router', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@tanstack/react-router')>()),
   useSearch: () => mocks.search,
+  useRouter: () => ({ state: { location: mocks.location } }),
 }))
 vi.mock('@mochi/web', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@mochi/web')>()),
   toast: { success: mocks.success, info: mocks.info, error: mocks.error },
+  shellNavigateTop: mocks.navigate,
 }))
 vi.mock('@/api/accounts', () => ({
-  accountsApi: { stripeComplete: mocks.complete, stripeOnboarding: vi.fn() },
+  accountsApi: {
+    stripeComplete: mocks.complete,
+    stripeOnboarding: mocks.onboarding,
+  },
 }))
 // The store hands out the refresh function the test last set, so a re-render
 // can give the effect a new dependency, as a late language change does to t.
@@ -76,7 +86,7 @@ describe('a handed-back Stripe connection', () => {
     rerender()
     await new Promise((resolve) => setTimeout(resolve, 0))
     expect(mocks.complete).toHaveBeenCalledTimes(1)
-    expect(mocks.complete).toHaveBeenCalledWith('', 'st_1')
+    expect(mocks.complete).toHaveBeenCalledWith('st_1')
     expect(first).toHaveBeenCalledWith({ force: true })
     expect(mocks.error).not.toHaveBeenCalled()
   })
@@ -109,5 +119,38 @@ describe('a handed-back Stripe connection', () => {
     mocks.search = { stripe_code: 'ac_1' }
     renderHook(() => useStripeConnect(), { wrapper })
     expect(mocks.complete).not.toHaveBeenCalled()
+  })
+})
+
+// Inside the shell WebKit leaves the frame's own address on the page it was
+// loaded with, so the return address is built from the router's location.
+describe('starting a Stripe connection', () => {
+  beforeEach(() => {
+    window.history.replaceState(null, '', '/market/?_shell=1')
+  })
+
+  it("returns the seller to the router's page, not the frame's address", async () => {
+    mocks.location = {
+      publicHref: '/market/account/seller?tab=payouts&stripe_state=st_0',
+    }
+    mocks.onboarding.mockResolvedValue({ redirect: '/market/-/redirect?id=r1' })
+    const { result } = renderHook(() => useStripeConnect(), { wrapper })
+    await result.current.connect()
+    expect(mocks.onboarding).toHaveBeenCalledWith(
+      `${window.location.origin}/market/account/seller?tab=payouts`
+    )
+    expect(mocks.navigate).toHaveBeenCalledWith('/market/-/redirect?id=r1')
+  })
+
+  it("sheds the shell's private markers", async () => {
+    mocks.location = {
+      publicHref: '/market/listings/l1/edit?_shell=1&_reload=2',
+    }
+    mocks.onboarding.mockResolvedValue({ redirect: '/market/-/redirect?id=r1' })
+    const { result } = renderHook(() => useStripeConnect(), { wrapper })
+    await result.current.connect()
+    expect(mocks.onboarding).toHaveBeenCalledWith(
+      `${window.location.origin}/market/listings/l1/edit`
+    )
   })
 })

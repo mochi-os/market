@@ -40,10 +40,6 @@ msgstr "({0}-ൽ നിന്ന്)"
 msgid "(kept by Stripe)"
 msgstr "(Stripe സൂക്ഷിച്ചിരിക്കുന്നു)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(കുറഞ്ഞത്)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -78,16 +74,6 @@ msgstr "{0, plural, =1 {സ്റ്റാഫിൽ നിന്നുള്ള 
 #: src/features/listing/listing-page.tsx
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# ലഭ്യമാണ്} other {# ലഭ്യമാണ്}}"
-
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# ലേലം} other {# ലേലങ്ങൾ}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# വിഭാഗം} other {# വിഭാഗങ്ങൾ}}"
 
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
@@ -125,9 +111,17 @@ msgstr "{0, plural, one {# നക്ഷത്രം} other {# നക്ഷത്
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# നെസ്റ്റഡ്} other {+# നെസ്റ്റഡ്}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {നിലവിലെ ബില്ലിംഗ് കാലയളവിന്റെ അവസാനം ഇത് # സജീവ സബ്സ്ക്രിപ്ഷൻ റദ്ദാക്കും. സബ്സ്ക്രൈബർമാരെ അറിയിക്കും. ലിസ്റ്റിംഗ് വാങ്ങുന്നവരിൽ നിന്ന് മറയ്ക്കും.} other {നിലവിലെ ബില്ലിംഗ് കാലയളവിന്റെ അവസാനം ഇത് # സജീവ സബ്സ്ക്രിപ്ഷനുകൾ റദ്ദാക്കും. സബ്സ്ക്രൈബർമാരെ അറിയിക്കും. ലിസ്റ്റിംഗ് വാങ്ങുന്നവരിൽ നിന്ന് മറയ്ക്കും.}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {ഇത് ലേലം റദ്ദാക്കുകയും # സജീവ ബിഡ്ഡറെ അറിയിക്കുകയും ചെയ്യും. ലിസ്റ്റിംഗ് വാങ്ങുന്നവരിൽ നിന്ന് മറയ്ക്കും; നിങ്ങൾക്ക് ഇത് പിന്നീട് ഒരു പുതിയ ഡ്രാഫ്റ്റായി വീണ്ടും ലിസ്റ്റ് ചെയ്യാം.} other {ഇത് ലേലം റദ്ദാക്കുകയും # സജീവ ബിഡ്ഡർമാരെ അറിയിക്കുകയും ചെയ്യും. ലിസ്റ്റിംഗ് വാങ്ങുന്നവരിൽ നിന്ന് മറയ്ക്കും; നിങ്ങൾക്ക് ഇത് പിന്നീട് ഒരു പുതിയ ഡ്രാഫ്റ്റായി വീണ്ടും ലിസ്റ്റ് ചെയ്യാം.}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} ദിവസം"
@@ -148,6 +142,10 @@ msgstr "വർഷത്തിൽ {0}"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "ഓരോ വിൽപ്പനയ്ക്കും {0}%"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {# ബിഡ്} other {# ബിഡുകൾ}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -197,6 +195,10 @@ msgstr "{m} മി {s} സെ"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, one {# നക്ഷത്രം} other {# നക്ഷത്രങ്ങൾ}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} വളരെ വലുതാണ്. ഒരു ഫയൽ പരമാവധി {maximum} ആകാം."
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} സമനില വാഗ്ദാനം ചെയ്തു"
@@ -208,6 +210,14 @@ msgstr "മാസത്തിൽ {price}"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "വർഷത്തിൽ {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} ദിവസം)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -587,6 +597,11 @@ msgid "Apply"
 msgstr "പ്രയോഗിക്കുക"
 
 #: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "അംഗീകരിച്ചു"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
 msgstr "സ്റ്റാഫ് അംഗീകരിച്ചു"
@@ -829,10 +844,6 @@ msgstr "ബോർഡർ നിറം"
 msgid "Browse"
 msgstr "ബ്രൗസ് ചെയ്യുക"
 
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "വിഭാഗങ്ങൾ ബ്രൗസ് ചെയ്യുക"
-
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
 msgstr "സബ്സ്ക്രിപ്ഷനുകൾ ബ്രൗസ് ചെയ്യുക"
@@ -868,9 +879,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "ഇപ്പോൾ വാങ്ങുക വില ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "ഇപ്പോൾ വാങ്ങുക വില ആരംഭ ബിഡിനെക്കാൾ കൂടുതലായിരിക്കണം."
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "ഇപ്പോൾ വാങ്ങണോ?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "ഇപ്പോൾ വാങ്ങുക"
@@ -953,7 +970,6 @@ msgstr "റദ്ദാക്കൽ ഷെഡ്യൂൾ ചെയ്തു"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Cancelled"
@@ -993,16 +1009,7 @@ msgstr "കാരിയർ"
 msgid "Category"
 msgstr "വിഭാഗം"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "വിഭാഗം സൃഷ്ടിച്ചു"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "വിഭാഗം ഇല്ലാതാക്കി"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "വിഭാഗം അപ്ഡേറ്റ് ചെയ്തു"
 
@@ -1286,14 +1293,14 @@ msgstr "ഈ ഓർഡർ നൽകാൻ പേയ്മെന്റ് പൂ�
 msgid "Completed"
 msgstr "പൂർത്തിയായി"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "സ്വയമേവ പൂർത്തിയായി"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "അവസ്ഥ"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "കോൺഫിഗ് അപ്ഡേറ്റ് ചെയ്തു"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1493,6 +1500,7 @@ msgid "Credit not processed"
 msgstr "ക്രെഡിറ്റ് പ്രോസസ് ചെയ്തിട്ടില്ല"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "കറൻസി"
 
@@ -1541,8 +1549,8 @@ msgid "Days"
 msgstr "ദിവസങ്ങൾ"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "ഡെബിറ്റ് അംഗീകരിച്ചിട്ടില്ല"
+msgid "Debit not allowed"
+msgstr "ഡെബിറ്റ് അനുവദനീയമല്ല"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1769,6 +1777,10 @@ msgstr "ഒഴിവാക്കി"
 msgid "Displays the mobile sidebar."
 msgstr "മൊബൈൽ സൈഡ്‌ബാർ പ്രദർശിപ്പിക്കുന്നു."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "തർക്കം പിൻവലിച്ചു"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "തർക്കത്തിലുള്ളത്"
@@ -1785,6 +1797,7 @@ msgstr "പൂർത്തിയായി"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "ഡൗൺലോഡ്"
 
@@ -1914,6 +1927,10 @@ msgstr "അവസാനിച്ചു (വിറ്റു)"
 msgid "Ended (unsold)"
 msgstr "അവസാനിച്ചു (വിൽക്കാത്ത)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "വിൽപ്പനയില്ലാതെ അവസാനിച്ചു"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "തുടങ്ങുന്നതിനു മുമ്പ് അവസാനിക്കുന്നു"
@@ -1975,7 +1992,6 @@ msgstr "എല്ലാം വികസിപ്പിക്കുക"
 msgid "Expand sidebar"
 msgstr "സൈഡ്‌ബാർ വികസിപ്പിക്കുക"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2038,10 @@ msgstr "ചെക്ക്ഔട്ട് റദ്ദാക്കാൻ കഴ�
 msgid "Failed to check status"
 msgstr "സ്റ്റാറ്റസ് പരിശോധിക്കുന്നതിൽ പരാജയപ്പെട്ടു"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "പേയ്മെന്റ് പരിശോധിക്കുന്നതിൽ പരാജയപ്പെട്ടു"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "ലിസ്റ്റിംഗ് മായ്ക്കാൻ കഴിഞ്ഞില്ല"
@@ -2042,6 +2062,7 @@ msgid "Failed to copy"
 msgstr "പകർത്തുന്നതിൽ പരാജയപ്പെട്ടു"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "ലിങ്ക് സൃഷ്ടിക്കുന്നതിൽ പരാജയപ്പെട്ടു"
@@ -2086,6 +2107,7 @@ msgstr "ഫോട്ടോ ഇല്ലാതാക്കുന്നതിൽ �
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "ഡൗൺലോഡ് ചെയ്യുന്നതിൽ പരാജയപ്പെട്ടു"
 
@@ -2205,6 +2227,11 @@ msgstr "ഷിപ്പ് ചെയ്തതായി അടയാളപ്പ�
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "നീക്കാനായില്ല"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "പേയ്മെന്റ് ക്രമീകരണങ്ങൾ തുറക്കുന്നതിൽ പരാജയപ്പെട്ടു"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2370,10 @@ msgstr "അറ്റാച്ച്മെന്റ് അപ്‌ലോഡ് �
 msgid "Failed to upload photo"
 msgstr "ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുന്നതിൽ പരാജയപ്പെട്ടു"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "തർക്കം പിൻവലിക്കുന്നതിൽ പരാജയപ്പെട്ടു"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "ഫീസുകൾ"
@@ -2410,10 +2441,6 @@ msgstr "തീമിൽ നിന്ന്"
 msgid "Full name"
 msgstr "പൂർണ്ണനാമം"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "ഭാവിയിലെ വിൽപ്പനക്കാരൻ നിയന്ത്രണങ്ങൾ"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "പൊതുവായവ"
@@ -2440,6 +2467,7 @@ msgstr "ഇത് പ്രകാരം ഗ്രൂപ്പുചെയ്യ�
 msgid "Group: {0}"
 msgstr "ഗ്രൂപ്പ്: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "അവലോകനത്തിനായി കൈവശം വച്ചു"
@@ -2521,6 +2549,10 @@ msgstr "ഇനിഷ്യൽ അവതാർ"
 msgid "Initials avatar for {name}"
 msgstr "{name}-ന്റെ ഇനിഷ്യൽ അവതാർ"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "തൽക്ഷണ വാങ്ങൽ"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "അപര്യാപ്തമായ ഫണ്ടുകൾ"
@@ -2533,6 +2565,7 @@ msgstr "താൽപ്പര്യം {weight}"
 msgid "Interests"
 msgstr "താൽപ്പര്യങ്ങൾ"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "ഇടവേള"
@@ -2662,10 +2695,6 @@ msgstr "ലിസ്റ്റിംഗ് സൃഷ്ടിച്ചു"
 msgid "Listing deleted"
 msgstr "ലിസ്റ്റിംഗ് ഇല്ലാതാക്കി"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "ലിസ്റ്റിംഗ് എഡിറ്റ് ചെയ്തു"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2706,7 @@ msgid "Listing published"
 msgstr "ലിസ്റ്റിംഗ് പ്രസിദ്ധീകരിച്ചു"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "ലിസ്റ്റിംഗ് നീക്കം ചെയ്തു"
@@ -2686,6 +2716,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "ലിസ്റ്റിംഗ് സമർപ്പിച്ചു. ലൈവ് ആകുന്നതിന് മുമ്പ് Mochi ജീവനക്കാർ ഇത് അവലോകനം ചെയ്യും."
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2881,6 +2912,7 @@ msgstr "കുറഞ്ഞത്"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "കുറഞ്ഞത് {minDisplay}"
 
@@ -2896,17 +2928,21 @@ msgstr "ഏറ്റവും കുറഞ്ഞ വില"
 msgid "Misleading description"
 msgstr "തെറ്റിദ്ധരിപ്പിക്കുന്ന വിവരണം"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "നഷ്ടം: {0}"
+msgid "Missing: {missingFields}"
+msgstr "കാണുന്നില്ല: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Mochi ഫീസ് ({0}%): <0>{1}</0> → കണക്കാക്കിയ പേയൗട്ട്{minor}: <1>~{2}</1> Stripe പ്രോസസ്സിംഗ് ഫീസിന് മുമ്പ്."
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi ഫീസ് ({platform}%): <0>{charged}</0> → കണക്കാക്കിയ പേഔട്ട് (കുറഞ്ഞത്): <1>~{paid}</1>, Stripe പ്രോസസ്സിംഗ് ഫീസുകൾക്ക് മുമ്പ്."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi ഫീസ് ({platform}%): <0>{charged}</0> → ഓരോ കാലയളവിലും കണക്കാക്കിയ പേഔട്ട്: <1>~{paid}</1>, Stripe പ്രോസസ്സിംഗ് ഫീസുകൾക്ക് മുമ്പ്."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi ഫീസ് ({platform}%): <0>{charged}</0> → കണക്കാക്കിയ പേഔട്ട്: <1>~{paid}</1>, Stripe പ്രോസസ്സിംഗ് ഫീസുകൾക്ക് മുമ്പ്."
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +2964,13 @@ msgid "Mochi web"
 msgstr "Mochi വെബ്"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "മോഡൽ"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "മോഡറേഷൻ"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "മോഡറേഷൻ പരിധികൾ അപ്ഡേറ്റ് ചെയ്തു"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2962,10 +2995,6 @@ msgstr "കൂടുതൽ പ്രവർത്തനങ്ങൾ"
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "കൂടുതൽ ഓപ്ഷനുകൾ"
-
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "കൂടുതൽ വിൽപ്പനക്കാരൻ അക്കൗണ്ട് നിയന്ത്രണങ്ങൾ ലഭ്യമാകുമ്പോൾ ഇവിടെ ദൃശ്യമാകും."
 
 #: src/config/constants.ts
 msgid "Most recent"
@@ -3053,17 +3082,6 @@ msgstr "അടുത്ത വർഷം"
 msgid "No"
 msgstr "ഇല്ല"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "{0} ലിസ്റ്റിങ്ങുകളൊന്നുമില്ല"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "{1}-ൽ {0} ലിസ്റ്റിങ്ങുകളൊന്നുമില്ല"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "ചേർക്കാൻ {parentClassNames} ഇല്ല"
@@ -3076,7 +3094,16 @@ msgstr "ആക്സസ് നിയമങ്ങളൊന്നും കോൺ�
 msgid "No activity yet"
 msgstr "പ്രവർത്തനം ഇതുവരെയില്ല"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "ലേല ലിസ്റ്റിംഗുകളൊന്നുമില്ല"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "{category}-ൽ ലേല ലിസ്റ്റിംഗുകളൊന്നുമില്ല"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "ബിഡുകളൊന്നുമില്ല"
 
@@ -3091,6 +3118,22 @@ msgstr "പ്രദർശിപ്പിക്കാൻ മാറ്റങ്�
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "അഭിപ്രായങ്ങളൊന്നും ഇതുവരെ ഇല്ല"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "ഡിജിറ്റൽ ലിസ്റ്റിംഗുകളൊന്നുമില്ല"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "{category}-ൽ ഡിജിറ്റൽ ലിസ്റ്റിംഗുകളൊന്നുമില്ല"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "നിശ്ചിത വില ലിസ്റ്റിംഗുകളൊന്നുമില്ല"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "{category}-ൽ നിശ്ചിത വില ലിസ്റ്റിംഗുകളൊന്നുമില്ല"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3161,9 @@ msgstr "ലിസ്റ്റിങ്ങുകളൊന്നുമില്ല
 msgid "No listings found"
 msgstr "ലിസ്റ്റിങ്ങുകളൊന്നും കണ്ടെത്തിയില്ല"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "{0}-ൽ ലിസ്റ്റിങ്ങുകളൊന്നുമില്ല"
+msgid "No listings in {category}"
+msgstr "{category}-ൽ ലിസ്റ്റിംഗുകളൊന്നുമില്ല"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3185,26 @@ msgstr "സന്ദേശങ്ങളൊന്നും ഇതുവരെ ഇ�
 msgid "No options found."
 msgstr "ഓപ്ഷനുകളൊന്നും കണ്ടെത്തിയില്ല."
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "ഇഷ്ടമുള്ളത് നൽകാവുന്ന ലിസ്റ്റിംഗുകളൊന്നുമില്ല"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "{category}-ൽ ഇഷ്ടമുള്ളത് നൽകാവുന്ന ലിസ്റ്റിംഗുകളൊന്നുമില്ല"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "ആളുകളെ കണ്ടെത്തിയില്ല"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "ഫിസിക്കൽ ലിസ്റ്റിംഗുകളൊന്നുമില്ല"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "{category}-ൽ ഫിസിക്കൽ ലിസ്റ്റിംഗുകളൊന്നുമില്ല"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3191,6 +3249,14 @@ msgstr "വിൽപ്പനകളൊന്നുമില്ല"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "വരിക്കാരൊന്നുമില്ല"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "സബ്സ്ക്രിപ്ഷൻ ലിസ്റ്റിംഗുകളൊന്നുമില്ല"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "{category}-ൽ സബ്സ്ക്രിപ്ഷൻ ലിസ്റ്റിംഗുകളൊന്നുമില്ല"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3506,9 +3572,13 @@ msgstr "നിങ്ങൾക്ക് താൽപ്പര്യമുള്�
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "പേയ്മെന്റ് ചെക്ക്ഔട്ട് ആരംഭിക്കാൻ കഴിഞ്ഞില്ല — വിൽക്കുന്നയാൾ പേയ്മെന്റ് സജ്ജീകരണം പൂർത്തിയാക്കിയിട്ടില്ലായിരിക്കാം"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "പേയ്മെന്റ് പരാജയപ്പെട്ടു"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "പേയ്മെന്റ് പൂർത്തിയായിട്ടില്ല"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "പേയ്മെന്റ് ഞാൻ നടത്തിയതല്ല"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3596,18 @@ msgstr "പേയ്മെന്റ് കാലാവധി കഴിഞ്ഞ�
 msgid "Payment pending"
 msgstr "പേയ്മെന്റ് കാത്തിരിക്കുന്നു"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "പേയ്മെന്റ് പ്രോസസ്സ് ചെയ്യുന്നു"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "പേയ്മെന്റ് ലഭിച്ചു"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "ഓർഡറില്ലാത്ത പേയ്മെന്റ്"
+msgid "Payment unavailable"
+msgstr "പേയ്മെന്റ് ലഭ്യമല്ല"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3620,6 @@ msgstr "തീർപ്പുകൽപ്പിക്കാത്തത്"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "ആളുകൾ"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "ഓരോ കാലയളവിനും"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3709,6 +3779,7 @@ msgid "Publishing..."
 msgstr "പ്രസിദ്ധീകരിക്കുന്നു..."
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "വാങ്ങൽ സ്ഥിരീകരിച്ചു — പേയ്‌മെന്റ് പൂർത്തിയാക്കുക"
 
@@ -3831,12 +3902,24 @@ msgid "Refund approved"
 msgstr "റീഫണ്ട് അംഗീകരിച്ചു"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "റീഫണ്ട് Stripe സ്ഥിരീകരിച്ചു"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "റീഫണ്ട് നിരസിച്ചു"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "റീഫണ്ട് പരാജയപ്പെട്ടു"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "റീഫണ്ട് നൽകി"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "Stripe-ൽ റീഫണ്ട് നടത്തി"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +3951,14 @@ msgstr "റീഫണ്ട് ചെയ്തു"
 msgid "Refunded (partial)"
 msgstr "റീഫണ്ട് ചെയ്തു (ഭാഗികം)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "ജീവനക്കാർ റീഫണ്ട് ചെയ്തു"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "വിൽപ്പനക്കാരൻ റീഫണ്ട് ചെയ്തു"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +3976,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "പ്രദേശം"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -4128,9 +4220,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "റിസർവ് വില ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "റിസർവ് വില ആരംഭ ബിഡിനെക്കാൾ കൂടുതലായിരിക്കണം."
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "റിസർവ് വില ഇപ്പോൾ വാങ്ങുക വിലയിൽ കൂടരുത്."
@@ -4147,6 +4241,7 @@ msgstr "ഗെയിമിൽ നിന്ന് പിന്മാറണോ?"
 msgid "Resolved (buyer)"
 msgstr "പരിഹരിച്ചു (വാങ്ങുന്നയാൾ)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "പരിഹരിച്ചു (വിൽപ്പനക്കാരൻ)"
@@ -4222,8 +4317,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "<0>{0}</0>-ൽ നിന്നുള്ള അവലോകനം"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "അവലോകനം മറച്ചു"
+msgid "Review period ended"
+msgstr "അവലോകന കാലയളവ് അവസാനിച്ചു"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4574,6 +4669,10 @@ msgstr "ഉത്ഭവവും ലക്ഷ്യസ്ഥാനവും സ�
 msgid "Settings"
 msgstr "ക്രമീകരണങ്ങൾ"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "റീഫണ്ട് വഴി തീർപ്പാക്കി"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4694,6 +4793,11 @@ msgstr "സ്പാം അല്ലെങ്കിൽ തട്ടിപ്പ�
 msgid "Split"
 msgstr "സ്പ്ലിറ്റ്"
 
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "സ്റ്റാഫ്"
+
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
 msgstr "ജീവനക്കാരനെ ചേർത്തു"
@@ -4745,14 +4849,23 @@ msgstr "നിരീക്ഷണം നിർത്തുക"
 msgid "Stripe access revoked"
 msgstr "Stripe ആക്‌സസ് പിൻവലിച്ചു"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "Stripe അക്കൗണ്ട് മറ്റൊരു അക്കൗണ്ടുമായി ലിങ്ക് ചെയ്തിരിക്കുന്നു"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "Stripe അക്കൗണ്ട് ഇതുവരെ പൂർണ്ണമായി സജ്ജമാക്കിയിട്ടില്ല"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "Stripe അക്കൗണ്ടിൽ എത്താനാകുന്നില്ല"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe ഓരോ ഇടപാടിനും അതിന്റെ പ്രോസസ്സിംഗ് ഫീസും ഓരോ ചാർജ്ബാക്കിനും ഫ്ലാറ്റ് ഫീസും ഈടാക്കുന്നു. നിങ്ങളുടെ കറൻസിയും പ്രദേശവുമുള്ള നിലവിലെ നിരക്കുകൾ നിങ്ങളുടെ Stripe ഡാഷ്‌ബോർഡിൽ ലിസ്റ്റ് ചെയ്തിട്ടുണ്ട്."
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4905,6 +5018,10 @@ msgstr "സബ്സ്ക്രിപ്ഷൻ വീണ്ടും സജീ�
 msgid "Subscription resumed"
 msgstr "സബ്സ്ക്രിപ്ഷൻ പുനരാരംഭിച്ചു"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "സബ്സ്ക്രിപ്ഷൻ ആരംഭിച്ചു"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -5002,6 +5119,10 @@ msgstr "ക്യാമറ ഇതിനകം ഉപയോഗത്തിലാ�
 msgid "The camera request was not answered"
 msgstr "ക്യാമറ അഭ്യർത്ഥനയ്ക്ക് മറുപടി ലഭിച്ചില്ല"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The dispute closes for the seller, and the order goes back to where it was."
+msgstr "വിൽപ്പനക്കാരന് തർക്കം അവസാനിക്കുന്നു, ഓർഡർ മുമ്പത്തെ അവസ്ഥയിലേക്ക് മടങ്ങുന്നു."
+
 #: src/features/selling/my-listings-page.tsx
 msgid "The draft will be permanently deleted."
 msgstr "ഡ്രാഫ്റ്റ് ശാശ്വതമായി ഇല്ലാതാക്കും."
@@ -5085,22 +5206,14 @@ msgstr "ഈ വിൽപ്പനക്കാരൻ നിലവിൽ പുത
 msgid "This seller is not currently accepting new orders."
 msgstr "ഈ വിൽപ്പനക്കാരൻ നിലവിൽ പുതിയ ഓർഡറുകൾ സ്വീകരിക്കുന്നില്ല."
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "ഇത് നിലവിലെ ബില്ലിംഗ് കാലയളവിന്റെ അവസാനത്തിൽ {0} സജീവ {1, plural, one {സബ്സ്ക്രിപ്ഷൻ} other {സബ്സ്ക്രിപ്ഷനുകൾ}} റദ്ദാക്കും. വരിക്കാർക്ക് അറിയിപ്പ് നൽകും. ലിസ്റ്റിംഗ് വാങ്ങുന്നവരിൽ നിന്ന് മറയ്ക്കും."
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "ഇത് ഇപ്പോൾ {cancelTitle} റദ്ദാക്കും. ഇതിന്റെ പുതുക്കൽ പേയ്മെന്റ് പരാജയപ്പെട്ടു, അതിനാൽ ആക്സസ് ഉടൻ അവസാനിക്കും."
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "ഇത് {cancelTitle} റദ്ദാക്കും. {0} വരെ നിങ്ങൾക്ക് ആക്സസ് ലഭിക്കും, അതിനുശേഷം അത് പുതുക്കില്ല."
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "ഇത് ലേലം റദ്ദാക്കുകയും {0} സജീവ {1, plural, one {ലേലക്കാരനെ} other {ലേലക്കാരെ}} അറിയിക്കുകയും ചെയ്യും. ലിസ്റ്റിംഗ് വാങ്ങുന്നവരിൽ നിന്ന് മറയ്ക്കും; നിങ്ങൾക്ക് ഇത് പിന്നീട് ഒരു പുതിയ ഡ്രാഫ്റ്റായി വീണ്ടും ലിസ്റ്റ് ചെയ്യാം."
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5122,6 +5235,7 @@ msgstr "വ്യാഴാഴ്ച"
 msgid "Time left"
 msgstr "ബാക്കിയുള്ള സമയം"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
@@ -5212,6 +5326,7 @@ msgstr "ചൊവ്വാഴ്ച"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "തരം"
 
@@ -5240,10 +5355,6 @@ msgstr "റിമോട്ട് സെർവറുമായി കണക്റ�
 msgid "Unable to redirect to login. Please try again."
 msgstr "ലോഗിനിലേക്ക് റീഡയറക്റ്റ് ചെയ്യാൻ കഴിയുന്നില്ല. വീണ്ടും ശ്രമിക്കുക."
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "അനുവദിച്ചിട്ടില്ല"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "ലഭ്യമല്ല"
@@ -5251,6 +5362,10 @@ msgstr "ലഭ്യമല്ല"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "നിരോധനം നീക്കി"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "അവലോകനത്തിലാണ്"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5281,18 +5396,14 @@ msgstr "യുണൈറ്റഡ് സ്റ്റേറ്റ്സ്"
 msgid "Unknown"
 msgstr "അജ്ഞാതം"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "അജ്ഞാത ചരിത്രം അഭ്യർത്ഥിച്ചു"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "അജ്ഞാത ചാർജ്"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "പരിധിയില്ല"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "തിരിച്ചറിയാത്ത ചാർജ്"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5329,6 +5440,10 @@ msgstr "ശീർഷകമില്ലാത്ത ലിസ്റ്റിം�
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "{dec} ദശാംശ സ്ഥാനങ്ങൾ വരെ"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "പേയ്മെന്റ് രീതി അപ്ഡേറ്റ് ചെയ്യുക"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5514,6 +5629,21 @@ msgstr "ഈ ലിസ്റ്റിംഗ് എന്തുകൊണ്ട് 
 msgid "Winning bid"
 msgstr "വിജയിച്ച ബിഡ്"
 
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "തർക്കം പിൻവലിക്കുക"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "തർക്കം പിൻവലിക്കണോ?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "വാങ്ങുന്നയാൾ പിൻവലിച്ചു"
+
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
 msgid "Won"
@@ -5593,6 +5723,11 @@ msgstr "നിങ്ങളുടെ ബിഡ്"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "നിങ്ങളുടെ ലേലം (കുറഞ്ഞത് {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "നിങ്ങളുടെ ബിഡ് ഇപ്പോൾ വാങ്ങുക വിലയിൽ എത്തുന്നു, അതിനാൽ ഇനം ഇപ്പോൾ {0}-ന് വാങ്ങുന്നു. തുടർന്ന് പണമടയ്ക്കാൻ നിങ്ങൾക്ക് 96 മണിക്കൂർ ഉണ്ട്."
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

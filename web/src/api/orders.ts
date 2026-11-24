@@ -12,6 +12,7 @@ import type {
 import { client } from './client'
 import type { Dispute } from './disputes'
 import { endpoints } from './endpoints'
+import { reviewFromWire } from './reviews'
 
 export const ordersApi = {
   create: (params: Record<string, unknown>) =>
@@ -68,7 +69,13 @@ export const ordersApi = {
           can_review: boolean
         }
       }>(endpoints.orders.get, { id })
-      .then((r) => r.data),
+      .then((r) => ({
+        ...r.data,
+        review: r.data.review ? reviewFromWire(r.data.review) : null,
+        peer_review: r.data.peer_review
+          ? reviewFromWire(r.data.peer_review)
+          : null,
+      })),
 
   // ship and confirm answer the order as get answers it.
   ship: (params: {
@@ -98,6 +105,24 @@ export const ordersApi = {
         endpoints.orders.refund,
         params
       )
+      .then((r) => r.data),
+}
+
+// What Stripe says of a Checkout session the buyer came back from: paid, still
+// processing (a delayed method), or unpaid or expired. A paid session is
+// fulfilled as the webhook would be, so the order or subscription exists.
+export interface CheckoutConfirmation {
+  status: 'paid' | 'processing' | 'unpaid' | 'expired'
+  order: string
+  subscription: string
+}
+
+export const checkoutApi = {
+  confirm: (session: string) =>
+    client
+      .post<{ data: CheckoutConfirmation }>(endpoints.checkout.confirm, {
+        session,
+      })
       .then((r) => r.data),
 }
 

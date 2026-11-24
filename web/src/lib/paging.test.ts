@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // This file is part of Mochi, licensed under the GNU AGPL v3 with the
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
-import { act, renderHook } from '@testing-library/react'
+import { act, renderHook, waitFor } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   appendPage,
@@ -179,5 +179,59 @@ describe('useCursorList', () => {
     expect(result.current.failed).toBe(true)
     expect(toasts.error).toHaveBeenCalledWith('Comptroller unreachable')
     expect(result.current.items).toEqual(rows('a'))
+  })
+})
+
+describe('useCursorList filters', () => {
+  function filtered() {
+    const fetcher = vi.fn(
+      async (_params: { status: string } & CursorRequest) => ({
+        items: rows('fetched'),
+        total: 1,
+        next: '',
+      })
+    )
+    const hook = renderHook(
+      ({ status, items }: { status: string; items: Row[] }) =>
+        useCursorList<Row, { status: string }>({
+          fetcher,
+          initial: { items, total: items.length, next: '' },
+          params: { status },
+          id,
+          failure: 'Failed',
+        }),
+      { initialProps: { status: 'active', items: rows('a', 'b') } }
+    )
+    return { fetcher, ...hook }
+  }
+
+  it("takes a filter's first page from the loader that answered it", async () => {
+    // My bids: the route's loader is keyed on the status it reads.
+    const { fetcher, result, rerender } = filtered()
+    const won = rows('w')
+    rerender({ status: 'won', items: won })
+    await waitFor(() => expect(result.current.items).toEqual(won))
+    expect(fetcher).not.toHaveBeenCalled()
+  })
+
+  it('asks for a filter the loader does not read', async () => {
+    // My listings: the status is the page's own state.
+    const { fetcher, result, rerender } = filtered()
+    const held = result.current.items
+    rerender({ status: 'won', items: held })
+    await waitFor(() => expect(result.current.items).toEqual(rows('fetched')))
+    expect(fetcher).toHaveBeenCalledTimes(1)
+    expect(fetcher.mock.calls[0][0]).toMatchObject({ status: 'won', page: 1 })
+  })
+
+  it('asks for a filter it returns to after the loader re-read the page', async () => {
+    const { fetcher, rerender } = filtered()
+    const reread = rows('r')
+    rerender({ status: 'active', items: reread })
+    rerender({ status: 'won', items: reread })
+    await waitFor(() => expect(fetcher).toHaveBeenCalledTimes(1))
+    rerender({ status: 'active', items: reread })
+    await waitFor(() => expect(fetcher).toHaveBeenCalledTimes(2))
+    expect(fetcher.mock.calls[1][0]).toMatchObject({ status: 'active' })
   })
 })

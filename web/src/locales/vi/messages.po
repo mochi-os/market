@@ -40,10 +40,6 @@ msgstr "(từ {0})"
 msgid "(kept by Stripe)"
 msgstr "(do Stripe giữ lại)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(tối thiểu)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -78,16 +74,6 @@ msgstr "{0, plural, =1 {Cảnh báo từ nhân viên} other {Cảnh báo từ nh
 #: src/features/listing/listing-page.tsx
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# có sẵn} other {# có sẵn}}"
-
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# lượt đặt giá} other {# lượt đặt giá}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# danh mục} other {# danh mục}}"
 
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
@@ -125,9 +111,17 @@ msgstr "{0, plural, other {# sao}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, other {+# lồng nhau}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, other {Thao tác này sẽ hủy # gói đăng ký đang hoạt động vào cuối kỳ thanh toán hiện tại. Người đăng ký sẽ được thông báo. Tin đăng sẽ bị ẩn khỏi người mua.}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, other {Thao tác này sẽ hủy phiên đấu giá và thông báo cho # người trả giá đang hoạt động. Tin đăng sẽ bị ẩn khỏi người mua; bạn có thể đăng lại sau dưới dạng bản nháp mới.}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} ngày"
@@ -148,6 +142,10 @@ msgstr "{0}/năm"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "{0}% mỗi lần bán"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, other {# lượt trả giá}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -197,6 +195,10 @@ msgstr "{m} phút {s} giây"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, other {# sao}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} quá lớn. Mỗi tệp tối đa {maximum}."
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} đã đề nghị hòa"
@@ -208,6 +210,14 @@ msgstr "{price}/tháng"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "{price}/năm"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} ngày)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -587,6 +597,11 @@ msgid "Apply"
 msgstr "Áp dụng"
 
 #: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "Đã phê duyệt"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
 msgstr "Đã được nhân viên phê duyệt"
@@ -829,10 +844,6 @@ msgstr "Màu viền"
 msgid "Browse"
 msgstr "Duyệt"
 
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "Duyệt danh mục"
-
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
 msgstr "Duyệt các đăng ký"
@@ -868,9 +879,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "Giá Mua Ngay ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "Giá Mua Ngay phải cao hơn giá khởi điểm đấu giá."
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "Mua ngay?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "Mua ngay"
@@ -953,7 +970,6 @@ msgstr "Đã lên lịch hủy"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Cancelled"
@@ -993,16 +1009,7 @@ msgstr "Đơn vị vận chuyển"
 msgid "Category"
 msgstr "Danh mục"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "Đã tạo danh mục"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "Đã xóa danh mục"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "Đã cập nhật danh mục"
 
@@ -1286,14 +1293,14 @@ msgstr "Hoàn tất thanh toán để đặt đơn hàng này. Người bán s�
 msgid "Completed"
 msgstr "Hoàn tất"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "Tự động hoàn tất"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "Tình trạng"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "Đã cập nhật cấu hình"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1493,6 +1500,7 @@ msgid "Credit not processed"
 msgstr "Tín dụng chưa được xử lý"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "Tiền tệ"
 
@@ -1541,8 +1549,8 @@ msgid "Days"
 msgstr "Ngày"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "Khoản ghi nợ chưa được cho phép"
+msgid "Debit not allowed"
+msgstr "Không cho phép ghi nợ"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1769,6 +1777,10 @@ msgstr "Đã bỏ qua"
 msgid "Displays the mobile sidebar."
 msgstr "Hiển thị thanh bên di động."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "Đã rút tranh chấp"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "Đang tranh chấp"
@@ -1785,6 +1797,7 @@ msgstr "Xong"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "Tải xuống"
 
@@ -1914,6 +1927,10 @@ msgstr "Đã kết thúc (đã bán)"
 msgid "Ended (unsold)"
 msgstr "Đã kết thúc (chưa bán)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "Kết thúc mà không bán được"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "Kết thúc trước khi bắt đầu"
@@ -1975,7 +1992,6 @@ msgstr "Mở rộng tất cả"
 msgid "Expand sidebar"
 msgstr "Mở rộng thanh bên"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2038,10 @@ msgstr "Không thể hủy thanh toán"
 msgid "Failed to check status"
 msgstr "Không kiểm tra trạng thái được"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "Không kiểm tra được thanh toán"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "Không thể xoá tin đăng"
@@ -2042,6 +2062,7 @@ msgid "Failed to copy"
 msgstr "Không sao chép được"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Không tạo liên kết được"
@@ -2086,6 +2107,7 @@ msgstr "Không xoá ảnh được"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "Không tải xuống được"
 
@@ -2205,6 +2227,11 @@ msgstr "Không đánh dấu là đã giao được"
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "Không thể di chuyển"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "Không mở được cài đặt thanh toán"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2370,10 @@ msgstr "Không tải tệp đính kèm lên được"
 msgid "Failed to upload photo"
 msgstr "Không tải ảnh lên được"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "Không rút được tranh chấp"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "Phí"
@@ -2410,10 +2441,6 @@ msgstr "Từ giao diện"
 msgid "Full name"
 msgstr "Họ và tên"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "Tùy chọn người bán trong tương lai"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "Chung"
@@ -2440,6 +2467,7 @@ msgstr "Nhóm theo"
 msgid "Group: {0}"
 msgstr "Nhóm: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "Đang chờ xét duyệt"
@@ -2521,6 +2549,10 @@ msgstr "Ảnh đại diện chữ cái đầu"
 msgid "Initials avatar for {name}"
 msgstr "Ảnh đại diện chữ cái đầu của {name}"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "Mua tức thì"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "Không đủ tiền"
@@ -2533,6 +2565,7 @@ msgstr "Mức quan tâm {weight}"
 msgid "Interests"
 msgstr "Sở thích"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "Khoảng thời gian"
@@ -2662,10 +2695,6 @@ msgstr "Đã tạo tin đăng"
 msgid "Listing deleted"
 msgstr "Đã xoá tin đăng"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "Đã sửa tin đăng"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2706,7 @@ msgid "Listing published"
 msgstr "Đã xuất bản tin đăng"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "Đã xoá tin đăng"
@@ -2686,6 +2716,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "Đã gửi tin đăng. Nhân viên Mochi sẽ xem xét trước khi tin được đăng."
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2881,6 +2912,7 @@ msgstr "Tối thiểu"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "Tối thiểu {minDisplay}"
 
@@ -2896,17 +2928,21 @@ msgstr "Giá tối thiểu"
 msgid "Misleading description"
 msgstr "Mô tả gây hiểu nhầm"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "Thiếu: {0}"
+msgid "Missing: {missingFields}"
+msgstr "Còn thiếu: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Phí Mochi ({0}%): <0>{1}</0> → khoản thanh toán ước tính{minor}: <1>~{2}</1> trước phí xử lý của Stripe."
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Phí Mochi ({platform}%): <0>{charged}</0> → khoản chi trả ước tính (tối thiểu): <1>~{paid}</1> trước phí xử lý của Stripe."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Phí Mochi ({platform}%): <0>{charged}</0> → khoản chi trả ước tính mỗi kỳ: <1>~{paid}</1> trước phí xử lý của Stripe."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Phí Mochi ({platform}%): <0>{charged}</0> → khoản chi trả ước tính: <1>~{paid}</1> trước phí xử lý của Stripe."
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +2964,13 @@ msgid "Mochi web"
 msgstr "Web Mochi"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "Mô hình"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "Kiểm duyệt"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "Đã cập nhật ngưỡng kiểm duyệt"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2962,10 +2995,6 @@ msgstr "Hành động khác"
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "Tùy chọn khác"
-
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "Thêm tùy chọn tài khoản người bán sẽ hiển thị tại đây khi có sẵn."
 
 #: src/config/constants.ts
 msgid "Most recent"
@@ -3053,17 +3082,6 @@ msgstr "Năm sau"
 msgid "No"
 msgstr "Không"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "Không có tin đăng {0}"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "Không có tin đăng {0} trong {1}"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "Không có {parentClassNames} để thêm vào"
@@ -3076,7 +3094,16 @@ msgstr "Chưa cấu hình quy tắc truy cập. Thêm quy tắc để kiểm so�
 msgid "No activity yet"
 msgstr "Chưa có hoạt động"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "Không có tin đăng đấu giá"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "Không có tin đăng đấu giá trong {category}"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "Không có lượt đặt giá"
 
@@ -3091,6 +3118,22 @@ msgstr "Không có thay đổi để hiển thị"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "Chưa có bình luận"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "Không có tin đăng kỹ thuật số"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "Không có tin đăng kỹ thuật số trong {category}"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "Không có tin đăng giá cố định"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "Không có tin đăng giá cố định trong {category}"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3161,9 @@ msgstr "Không có tin đăng"
 msgid "No listings found"
 msgstr "Không tìm thấy tin đăng nào"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "Không có tin đăng trong {0}"
+msgid "No listings in {category}"
+msgstr "Không có tin đăng trong {category}"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3185,26 @@ msgstr "Chưa có tin nhắn"
 msgid "No options found."
 msgstr "Không tìm thấy tuỳ chọn nào."
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "Không có tin đăng trả tùy ý"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "Không có tin đăng trả tùy ý trong {category}"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "Không tìm thấy người nào"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "Không có tin đăng hàng vật lý"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "Không có tin đăng hàng vật lý trong {category}"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3191,6 +3249,14 @@ msgstr "Không có doanh số"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "Không có người đăng ký"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "Không có tin đăng gói đăng ký"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "Không có tin đăng gói đăng ký trong {category}"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3506,9 +3572,13 @@ msgstr "Trả tùy ý"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "Không thể bắt đầu thanh toán — người bán có thể chưa hoàn tất thiết lập thanh toán"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "Thanh toán thất bại"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "Thanh toán chưa hoàn tất"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "Thanh toán không phải do tôi thực hiện"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3596,18 @@ msgstr "Thanh toán quá hạn"
 msgid "Payment pending"
 msgstr "Đang chờ thanh toán"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "Đang xử lý thanh toán"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "Đã nhận thanh toán"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "Thanh toán không có đơn hàng"
+msgid "Payment unavailable"
+msgstr "Thanh toán không khả dụng"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3620,6 @@ msgstr "Đang chờ"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "Mọi người"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "mỗi kỳ"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3709,6 +3779,7 @@ msgid "Publishing..."
 msgstr "Đang xuất bản..."
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "Đã xác nhận mua — hoàn tất thanh toán"
 
@@ -3831,12 +3902,24 @@ msgid "Refund approved"
 msgstr "Đã phê duyệt hoàn tiền"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "Stripe đã xác nhận hoàn tiền"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "Đã từ chối hoàn tiền"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "Hoàn tiền thất bại"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "Đã hoàn tiền"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "Đã hoàn tiền trên Stripe"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +3951,14 @@ msgstr "Đã hoàn tiền"
 msgid "Refunded (partial)"
 msgstr "Đã hoàn tiền (một phần)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "Nhân viên đã hoàn tiền"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "Người bán đã hoàn tiền"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +3976,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "Vùng"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -4128,9 +4220,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "Giá sàn ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "Giá sàn phải cao hơn giá khởi điểm đấu giá."
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "Giá sàn không được vượt quá Giá Mua Ngay."
@@ -4147,6 +4241,7 @@ msgstr "Đầu hàng trận đấu?"
 msgid "Resolved (buyer)"
 msgstr "Đã giải quyết (người mua)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "Đã giải quyết (người bán)"
@@ -4222,8 +4317,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "Đánh giá từ <0>{0}</0>"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "Đã ẩn đánh giá"
+msgid "Review period ended"
+msgstr "Thời hạn đánh giá đã kết thúc"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4574,6 +4669,10 @@ msgstr "Đặt điểm xuất phát và điểm đến"
 msgid "Settings"
 msgstr "Cài đặt"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "Đã giải quyết bằng hoàn tiền"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4694,6 +4793,11 @@ msgstr "Thư rác hoặc lừa đảo"
 msgid "Split"
 msgstr "Chia"
 
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "Nhân viên"
+
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
 msgstr "Đã thêm nhân viên"
@@ -4745,14 +4849,23 @@ msgstr "Ngừng theo dõi"
 msgid "Stripe access revoked"
 msgstr "Đã thu hồi quyền truy cập Stripe"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "Tài khoản Stripe đã liên kết với tài khoản khác"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "Tài khoản Stripe chưa được thiết lập đầy đủ"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "Không thể truy cập tài khoản Stripe"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe tính phí xử lý riêng của mình cho mỗi giao dịch và phí cố định cho mỗi hoàn trả tranh chấp. Mức phí hiện tại cho tiền tệ và khu vực của bạn được liệt kê trong Bảng điều khiển Stripe."
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4905,6 +5018,10 @@ msgstr "Đã kích hoạt lại gói đăng ký"
 msgid "Subscription resumed"
 msgstr "Đã tiếp tục gói đăng ký"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "Đã bắt đầu gói đăng ký"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -5002,6 +5119,10 @@ msgstr "Máy ảnh đang được sử dụng"
 msgid "The camera request was not answered"
 msgstr "Yêu cầu máy ảnh không được trả lời"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The dispute closes for the seller, and the order goes back to where it was."
+msgstr "Tranh chấp được đóng đối với người bán và đơn hàng trở về trạng thái trước đó."
+
 #: src/features/selling/my-listings-page.tsx
 msgid "The draft will be permanently deleted."
 msgstr "Bản nháp sẽ bị xóa vĩnh viễn."
@@ -5085,22 +5206,14 @@ msgstr "Người bán này hiện không chấp nhận đặt giá mới."
 msgid "This seller is not currently accepting new orders."
 msgstr "Người bán này hiện không chấp nhận đơn hàng mới."
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "Việc này sẽ hủy {0} {1, plural, one {gói đăng ký đang hoạt động} other {gói đăng ký đang hoạt động}} vào cuối kỳ thanh toán hiện tại. Người đăng ký sẽ được thông báo. Tin đăng sẽ bị ẩn khỏi người mua."
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "Thao tác này sẽ hủy {cancelTitle} ngay bây giờ. Thanh toán gia hạn đã thất bại nên quyền truy cập kết thúc ngay lập tức."
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "Thao tác này sẽ hủy {cancelTitle}. Bạn vẫn có quyền truy cập đến {0}, sau đó gói sẽ không gia hạn."
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "Việc này sẽ hủy phiên đấu giá và thông báo cho {0} {1, plural, one {người đặt giá đang hoạt động} other {người đặt giá đang hoạt động}}. Tin đăng sẽ bị ẩn khỏi người mua; bạn có thể đăng lại sau dưới dạng bản nháp mới."
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5122,6 +5235,7 @@ msgstr "Thứ năm"
 msgid "Time left"
 msgstr "Thời gian còn lại"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
@@ -5212,6 +5326,7 @@ msgstr "Thứ ba"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "Loại"
 
@@ -5240,10 +5355,6 @@ msgstr "Không thể kết nối đến máy chủ từ xa"
 msgid "Unable to redirect to login. Please try again."
 msgstr "Không thể chuyển hướng đến trang đăng nhập. Vui lòng thử lại."
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "Không được phép"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "Không khả dụng"
@@ -5251,6 +5362,10 @@ msgstr "Không khả dụng"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "Đã bỏ cấm"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "Đang xét duyệt"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5281,18 +5396,14 @@ msgstr "Hoa Kỳ"
 msgid "Unknown"
 msgstr "Không rõ"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "Đã yêu cầu lịch sử không xác định"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "Khoản phí không xác định"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "Không giới hạn"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "Khoản phí không xác định"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5329,6 +5440,10 @@ msgstr "Tin đăng không tiêu đề"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "Tối đa {dec} chữ số thập phân"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "Cập nhật phương thức thanh toán"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5514,6 +5629,21 @@ msgstr "Vì sao danh sách này nên được xem xét lại?"
 msgid "Winning bid"
 msgstr "Giá thắng"
 
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "Rút tranh chấp"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "Rút tranh chấp?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "Người mua đã rút"
+
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
 msgid "Won"
@@ -5593,6 +5723,11 @@ msgstr "Mức đặt giá của bạn"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "Giá bạn đặt (tối thiểu {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "Giá bạn trả đạt mức giá Mua ngay, nên bạn mua món hàng ngay với giá {0}. Sau đó bạn có 96 giờ để thanh toán."
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

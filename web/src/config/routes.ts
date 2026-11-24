@@ -24,5 +24,8 @@ export const APP_ROUTES = {
   ACCOUNT: '/account',
   SELLER_SETTINGS: '/account/seller',
   BECOME_SELLER: '/become-seller',
-  PROFILE: (id: string): string => `/account/${id}`,
+  // A profile is addressed by the account's fingerprint where the Comptroller
+  // sends one, else by its id, which the Comptroller accepts as well.
+  PROFILE: (id: string, fingerprint?: string | null): string =>
+    `/account/${fingerprint || id}`,
 } as const

@@ -488,13 +488,20 @@ export function CheckoutPage() {
                       />
                     </SelectTrigger>
                     <SelectContent>
-                      {shippingOptions.map((s) => (
-                        <SelectItem key={s.id} value={String(s.id)}>
-                          {regionName(s.region)} &mdash;{' '}
-                          {formatPrice(s.price, s.currency)}
-                          {s.days && ' (' + t`${s.days} days` + ')'}
-                        </SelectItem>
-                      ))}
+                      {shippingOptions.map((s) => {
+                        // One whole message: days is the seller's own text
+                        // ("3-5"), so it cannot take a plural.
+                        const region = regionName(s.region)
+                        const price = formatPrice(s.price, s.currency)
+                        const days = s.days
+                        return (
+                          <SelectItem key={s.id} value={String(s.id)}>
+                            {days
+                              ? t`${region} — ${price} (${days} days)`
+                              : t`${region} — ${price}`}
+                          </SelectItem>
+                        )
+                      })}
                     </SelectContent>
                   </Select>
                 </div>

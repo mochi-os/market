@@ -40,10 +40,6 @@ msgstr "(dari {0})"
 msgid "(kept by Stripe)"
 msgstr "(disimpan oleh Stripe)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(minimum)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -78,16 +74,6 @@ msgstr "{0, plural, =1 {Peringatan dari staf} other {Peringatan dari staf}}"
 #: src/features/listing/listing-page.tsx
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# tersedia} other {# tersedia}}"
-
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# tawaran} other {# tawaran}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# kategori} other {# kategori}}"
 
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
@@ -125,9 +111,17 @@ msgstr "{0, plural, other {# bintang}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, other {+# bersarang}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {Ini akan membatalkan # langganan aktif pada akhir periode penagihan saat ini. Pelanggan akan diberi tahu. Listing akan disembunyikan dari pembeli.} other {Ini akan membatalkan # langganan aktif pada akhir periode penagihan saat ini. Pelanggan akan diberi tahu. Listing akan disembunyikan dari pembeli.}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {Ini akan membatalkan lelang dan memberi tahu # penawar aktif. Listing akan disembunyikan dari pembeli; Anda dapat memasangnya kembali nanti sebagai draf baru.} other {Ini akan membatalkan lelang dan memberi tahu # penawar aktif. Listing akan disembunyikan dari pembeli; Anda dapat memasangnya kembali nanti sebagai draf baru.}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} hari"
@@ -148,6 +142,10 @@ msgstr "{0} per tahun"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "{0}% per penjualan"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {# tawaran} other {# tawaran}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -197,6 +195,10 @@ msgstr "{m} mnt {s} dtk"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, other {# bintang}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} terlalu besar. Ukuran file maksimal {maximum}."
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} menawarkan remis"
@@ -208,6 +210,14 @@ msgstr "{price} per bulan"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "{price} per tahun"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} hari)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -587,6 +597,11 @@ msgid "Apply"
 msgstr "Terapkan"
 
 #: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "Disetujui"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
 msgstr "Disetujui oleh staf"
@@ -829,10 +844,6 @@ msgstr "Warna border"
 msgid "Browse"
 msgstr "Telusuri"
 
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "Jelajahi kategori"
-
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
 msgstr "Telusuri langganan"
@@ -868,9 +879,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "Harga Beli Sekarang ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "Harga Beli Sekarang harus lebih tinggi daripada tawaran awal."
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "Beli sekarang?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "Beli sekarang"
@@ -953,7 +970,6 @@ msgstr "Pembatalan dijadwalkan"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Cancelled"
@@ -993,16 +1009,7 @@ msgstr "Kurir"
 msgid "Category"
 msgstr "Kategori"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "Kategori dibuat"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "Kategori dihapus"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "Kategori diperbarui"
 
@@ -1286,14 +1293,14 @@ msgstr "Selesaikan pembayaran untuk menempatkan pesanan ini. Penjual akan diberi
 msgid "Completed"
 msgstr "Selesai"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "Selesai secara otomatis"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "Kondisi"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "Konfigurasi diperbarui"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1493,6 +1500,7 @@ msgid "Credit not processed"
 msgstr "Kredit tidak diproses"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "Mata uang"
 
@@ -1541,8 +1549,8 @@ msgid "Days"
 msgstr "Hari"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "Debit tidak diotorisasi"
+msgid "Debit not allowed"
+msgstr "Pendebitan tidak diizinkan"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1769,6 +1777,10 @@ msgstr "Ditutup"
 msgid "Displays the mobile sidebar."
 msgstr "Menampilkan sidebar seluler."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "Sengketa ditarik"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "Disengketakan"
@@ -1785,6 +1797,7 @@ msgstr "Selesai"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "Unduh"
 
@@ -1914,6 +1927,10 @@ msgstr "Berakhir (terjual)"
 msgid "Ended (unsold)"
 msgstr "Berakhir (tidak terjual)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "Berakhir tanpa penjualan"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "Berakhir sebelum dimulai"
@@ -1975,7 +1992,6 @@ msgstr "Perluas semua"
 msgid "Expand sidebar"
 msgstr "Perluas sidebar"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2038,10 @@ msgstr "Gagal membatalkan checkout"
 msgid "Failed to check status"
 msgstr "Gagal memeriksa status"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "Gagal memeriksa pembayaran"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "Gagal membersihkan daftar"
@@ -2042,6 +2062,7 @@ msgid "Failed to copy"
 msgstr "Gagal menyalin"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Gagal membuat tautan"
@@ -2086,6 +2107,7 @@ msgstr "Gagal menghapus foto"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "Gagal mengunduh"
 
@@ -2205,6 +2227,11 @@ msgstr "Gagal menandai sebagai sudah dikirim"
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "Gagal memindahkan"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "Gagal membuka pengaturan pembayaran"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2370,10 @@ msgstr "Gagal mengunggah lampiran"
 msgid "Failed to upload photo"
 msgstr "Gagal mengunggah foto"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "Gagal menarik sengketa"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "Biaya"
@@ -2410,10 +2441,6 @@ msgstr "Dari tema"
 msgid "Full name"
 msgstr "Nama lengkap"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "Kontrol penjual mendatang"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "Umum"
@@ -2440,6 +2467,7 @@ msgstr "Kelompokkan menurut"
 msgid "Group: {0}"
 msgstr "Grup: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "Ditahan untuk peninjauan"
@@ -2521,6 +2549,10 @@ msgstr "Avatar inisial"
 msgid "Initials avatar for {name}"
 msgstr "Avatar inisial untuk {name}"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "Pembelian instan"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "Saldo tidak mencukupi"
@@ -2533,6 +2565,7 @@ msgstr "Minat {weight}"
 msgid "Interests"
 msgstr "Minat"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "Interval"
@@ -2662,10 +2695,6 @@ msgstr "Daftar dibuat"
 msgid "Listing deleted"
 msgstr "Daftar dihapus"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "Daftar diedit"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2706,7 @@ msgid "Listing published"
 msgstr "Daftar diterbitkan"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "Daftar dihapus"
@@ -2686,6 +2716,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "Iklan dikirim. Staf Mochi akan meninjaunya sebelum tayang."
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2881,6 +2912,7 @@ msgstr "Min"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "Minimum {minDisplay}"
 
@@ -2896,17 +2928,21 @@ msgstr "Harga minimum"
 msgid "Misleading description"
 msgstr "Deskripsi menyesatkan"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "Hilang: {0}"
+msgid "Missing: {missingFields}"
+msgstr "Kurang: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Biaya Mochi ({0}%): <0>{1}</0> → perkiraan pembayaran{minor}: <1>~{2}</1> sebelum biaya pemrosesan Stripe."
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Biaya Mochi ({platform}%): <0>{charged}</0> → perkiraan pencairan (minimum): <1>~{paid}</1> sebelum biaya pemrosesan Stripe."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Biaya Mochi ({platform}%): <0>{charged}</0> → perkiraan pencairan per periode: <1>~{paid}</1> sebelum biaya pemrosesan Stripe."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Biaya Mochi ({platform}%): <0>{charged}</0> → perkiraan pencairan: <1>~{paid}</1> sebelum biaya pemrosesan Stripe."
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +2964,13 @@ msgid "Mochi web"
 msgstr "Mochi web"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "Model"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "Moderasi"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "Ambang batas moderasi diperbarui"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2962,10 +2995,6 @@ msgstr "Tindakan lainnya"
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "Opsi lainnya"
-
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "Kontrol akun penjual lainnya akan muncul di sini saat tersedia."
 
 #: src/config/constants.ts
 msgid "Most recent"
@@ -3053,17 +3082,6 @@ msgstr "Tahun berikutnya"
 msgid "No"
 msgstr "Tidak"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "Tidak ada listing {0}"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "Tidak ada listing {0} di {1}"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "Tidak ada {parentClassNames} untuk ditambahkan"
@@ -3076,7 +3094,16 @@ msgstr "Tidak ada aturan akses yang dikonfigurasi. Tambahkan aturan untuk mengon
 msgid "No activity yet"
 msgstr "Belum ada aktivitas"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "Tidak ada listing lelang"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "Tidak ada listing lelang di {category}"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "Tidak ada tawaran"
 
@@ -3091,6 +3118,22 @@ msgstr "Tidak ada perubahan untuk ditampilkan"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "Belum ada komentar"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "Tidak ada listing digital"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "Tidak ada listing digital di {category}"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "Tidak ada listing harga tetap"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "Tidak ada listing harga tetap di {category}"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3161,9 @@ msgstr "Tidak ada listing"
 msgid "No listings found"
 msgstr "Tidak ada listing yang ditemukan"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "Tidak ada listing di {0}"
+msgid "No listings in {category}"
+msgstr "Tidak ada listing di {category}"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3185,26 @@ msgstr "Belum ada pesan"
 msgid "No options found."
 msgstr "Tidak ada opsi yang ditemukan."
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "Tidak ada listing bayar sesukamu"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "Tidak ada listing bayar sesukamu di {category}"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "Tidak ada orang yang ditemukan"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "Tidak ada listing fisik"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "Tidak ada listing fisik di {category}"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3191,6 +3249,14 @@ msgstr "Tidak ada penjualan"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "Tidak ada subscriber"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "Tidak ada listing langganan"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "Tidak ada listing langganan di {category}"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3506,9 +3572,13 @@ msgstr "Bayar sesukamu"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "Checkout pembayaran tidak dapat dimulai — penjual mungkin belum menyelesaikan pengaturan pembayaran"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "Pembayaran gagal"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "Pembayaran belum selesai"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "Bukan saya yang melakukan pembayaran"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3596,18 @@ msgstr "Pembayaran melewati jatuh tempo"
 msgid "Payment pending"
 msgstr "Menunggu pembayaran"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "Pembayaran sedang diproses"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "Pembayaran diterima"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "Pembayaran tanpa pesanan"
+msgid "Payment unavailable"
+msgstr "Pembayaran tidak tersedia"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3620,6 @@ msgstr "Tertunda"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "Orang"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "per periode"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3709,6 +3779,7 @@ msgid "Publishing..."
 msgstr "Menerbitkan..."
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "Pembelian dikonfirmasi — selesaikan pembayaran"
 
@@ -3831,12 +3902,24 @@ msgid "Refund approved"
 msgstr "Pengembalian dana disetujui"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "Pengembalian dana dikonfirmasi oleh Stripe"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "Pengembalian dana ditolak"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "Pengembalian dana gagal"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "Pengembalian dana diterbitkan"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "Pengembalian dana dilakukan di Stripe"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +3951,14 @@ msgstr "Dikembalikan"
 msgid "Refunded (partial)"
 msgstr "Dikembalikan (sebagian)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "Dikembalikan oleh staf"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "Dikembalikan oleh penjual"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +3976,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "Wilayah"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -4128,9 +4220,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "Harga cadangan ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "Harga cadangan harus lebih tinggi daripada tawaran awal."
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "Harga cadangan tidak boleh melebihi Harga Beli Sekarang."
@@ -4147,6 +4241,7 @@ msgstr "Menyerah dalam permainan?"
 msgid "Resolved (buyer)"
 msgstr "Diselesaikan (pembeli)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "Diselesaikan (penjual)"
@@ -4222,8 +4317,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "Ulasan dari <0>{0}</0>"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "Ulasan disembunyikan"
+msgid "Review period ended"
+msgstr "Periode ulasan berakhir"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4574,6 +4669,10 @@ msgstr "Tetapkan asal dan tujuan"
 msgid "Settings"
 msgstr "Pengaturan"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "Diselesaikan dengan pengembalian dana"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4694,6 +4793,11 @@ msgstr "Spam atau penipuan"
 msgid "Split"
 msgstr "Bagi"
 
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "Staf"
+
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
 msgstr "Anggota staf ditambahkan"
@@ -4745,14 +4849,23 @@ msgstr "Berhenti memantau"
 msgid "Stripe access revoked"
 msgstr "Akses Stripe dicabut"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "Akun Stripe ditautkan ke akun lain"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "Akun Stripe belum sepenuhnya disiapkan"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "Akun Stripe tidak dapat dijangkau"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe mengenakan biaya pemrosesannya sendiri per transaksi dan biaya tetap per chargeback. Tarif terkini untuk mata uang dan wilayah Anda tercantum di Dasbor Stripe Anda."
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4905,6 +5018,10 @@ msgstr "Langganan diaktifkan kembali"
 msgid "Subscription resumed"
 msgstr "Langganan dilanjutkan"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "Langganan dimulai"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -5002,6 +5119,10 @@ msgstr "Kamera sudah digunakan"
 msgid "The camera request was not answered"
 msgstr "Permintaan kamera tidak dijawab"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The dispute closes for the seller, and the order goes back to where it was."
+msgstr "Sengketa ditutup untuk penjual, dan pesanan kembali ke status sebelumnya."
+
 #: src/features/selling/my-listings-page.tsx
 msgid "The draft will be permanently deleted."
 msgstr "Draf akan dihapus secara permanen."
@@ -5085,22 +5206,14 @@ msgstr "Penjual ini saat ini tidak menerima tawaran baru."
 msgid "This seller is not currently accepting new orders."
 msgstr "Penjual ini saat ini tidak menerima pesanan baru."
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "Ini akan membatalkan {0} {1, plural, one {langganan aktif} other {langganan aktif}} pada akhir periode penagihan saat ini. Pelanggan akan diberi tahu. Daftar akan disembunyikan dari pembeli."
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "Ini akan membatalkan {cancelTitle} sekarang. Pembayaran perpanjangannya gagal, sehingga akses langsung berakhir."
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "Ini akan membatalkan {cancelTitle}. Anda tetap memiliki akses hingga {0}, setelah itu langganan tidak akan diperpanjang."
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "Ini akan membatalkan lelang dan memberitahu {0} {1, plural, one {penawar aktif} other {penawar aktif}}. Daftar akan disembunyikan dari pembeli; Anda dapat mendaftarkannya kembali nanti sebagai draf baru."
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5122,6 +5235,7 @@ msgstr "Kamis"
 msgid "Time left"
 msgstr "Sisa waktu"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
@@ -5212,6 +5326,7 @@ msgstr "Selasa"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "Tipe"
 
@@ -5240,10 +5355,6 @@ msgstr "Tidak dapat terhubung ke server jarak jauh"
 msgid "Unable to redirect to login. Please try again."
 msgstr "Tidak dapat mengalihkan ke halaman masuk. Silakan coba lagi."
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "Tidak diizinkan"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "Tidak tersedia"
@@ -5251,6 +5362,10 @@ msgstr "Tidak tersedia"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "Larangan dicabut"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "Sedang ditinjau"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5281,18 +5396,14 @@ msgstr "Amerika Serikat"
 msgid "Unknown"
 msgstr "Tidak diketahui"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "Riwayat tak dikenal diminta"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "Tagihan tidak dikenal"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "Tak terbatas"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "Biaya tidak dikenali"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5329,6 +5440,10 @@ msgstr "Iklan tanpa judul"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "Hingga {dec} angka desimal"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "Perbarui metode pembayaran"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5514,6 +5629,21 @@ msgstr "Mengapa daftar ini harus dipertimbangkan kembali?"
 msgid "Winning bid"
 msgstr "Tawaran pemenang"
 
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "Tarik sengketa"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "Tarik sengketa?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "Ditarik oleh pembeli"
+
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
 msgid "Won"
@@ -5593,6 +5723,11 @@ msgstr "Tawaran Anda"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "Tawaran Anda (minimum {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "Tawaran Anda mencapai harga beli sekarang, sehingga barang langsung terbeli seharga {0}. Setelah itu Anda punya waktu 96 jam untuk membayar."
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

@@ -89,15 +89,21 @@ def comptroller_ask(event, params):
         return None
     return answer
 
-# Open a P2P stream to the Comptroller, write raw upload data, then read the status message.
-def comptroller_upload(a, event, params, data):
+# Open a P2P stream to the Comptroller, send the file uploaded in `field` as its
+# body without reading it into memory, then read the status message. The
+# Comptroller may refuse before reading the file, and the write then answers
+# False: the status is read either way, so the seller sees why.
+def comptroller_upload(a, event, params, field):
     s = mochi.remote.stream(COMPTROLLER, "market", event, params)
     if not s:
         a.error.label(502, "errors.comptroller_is_not_available")
         return None
-    s.write.raw(data)
-    s.close()
+    written = s.write.upload(field)
     if not _check_status(a, s, event):
+        return None
+    if written == False:
+        # Accepted, though the Comptroller stopped taking the file part way.
+        a.error.label(502, "errors.comptroller_request_failed", event=event)
         return None
     return s
 
@@ -194,6 +200,7 @@ def action_accounts_profile(a):
     account = s.read() or {}
     return {"data": {
         "id": account.get("id"),
+        "fingerprint": account.get("fingerprint"),
         "name": account.get("name"),
         "biography": account.get("biography"),
         "business": account.get("business"),
@@ -230,11 +237,12 @@ def action_accounts_stripe_onboarding(a):
     return result
 
 # The app half of an app-platform ceremony: the Comptroller's redirect, where
-# Stripe returns the browser, handed its code and state to the app scheme, and
-# the app presents them here with its own token, so the Comptroller sees the
-# seller as the signed sender.
+# Stripe returns the browser, hands its state to the page or the app scheme,
+# and the client presents it here with its own token, so the Comptroller sees
+# the seller as the signed sender. Stripe's code never leaves the Comptroller,
+# which spends the one it stored against the state.
 def action_accounts_stripe_oauth_complete(a):
-    return proxy(a, "accounts/stripe/oauth/exchange", forward(a, ["code", "state", "error", "error_description"]))
+    return proxy(a, "accounts/stripe/oauth/exchange", forward(a, ["state", "error", "error_description"]))
 
 # Redirect rows: the shell only lets the top window navigate same-origin, so
 # off-origin Stripe hops go through a same-origin path backed by a row only this
@@ -487,10 +495,11 @@ def action_shipping_set(a):
 
 # Upload a listing photo via stream to Comptroller
 def action_photos_upload(a):
-    file = a.file("file")
-    if not file:
+    files = a.files("file")
+    if not files:
         a.error.label(400, "errors.no_file_uploaded")
         return
+    file = files[0]
     listing = a.input("listing")
     if not listing:
         a.error.label(400, "errors.listing_required")
@@ -501,7 +510,7 @@ def action_photos_upload(a):
         "filename": file["name"],
         "mime": file["content_type"],
         "size": file["size"],
-    }, file["data"])
+    }, "file")
     if not s:
         return
     return {"data": s.read()}
@@ -590,12 +599,15 @@ def _proxy_photo(a, variant, event="photos/get", cache="public, max-age=86400"):
 
 # ---- Assets ----
 
-# Upload a digital asset file via stream to Comptroller
+# Upload a digital asset file via stream to Comptroller. Streamed from the
+# request, so a file above what a.file reads into memory reaches the
+# Comptroller, which refuses one above its own maximum with a label naming it.
 def action_assets_upload(a):
-    file = a.file("file")
-    if not file:
+    files = a.files("file")
+    if not files:
         a.error.label(400, "errors.no_file_uploaded")
         return
+    file = files[0]
     listing = a.input("listing")
     if not listing:
         a.error.label(400, "errors.listing_required")
@@ -606,7 +618,7 @@ def action_assets_upload(a):
         "filename": file["name"],
         "mime": file["content_type"],
         "size": file["size"],
-    }, file["data"])
+    }, "file")
     if not s:
         return
     return {"data": s.read()}
@@ -721,6 +733,13 @@ def action_orders_refund(a):
 def action_reservations_cancel(a):
     return proxy(a, "reservations/cancel", forward(a, ["listing"]))
 
+# How a checkout stands on return from Stripe, by the session id Stripe sent
+# the buyer back with: paid, processing, unpaid or expired, and the order or
+# subscription it became. The Comptroller fulfils a paid one if its webhook
+# has not yet.
+def action_checkout_confirm(a):
+    return proxy(a, "checkout/confirm", forward(a, ["session"]))
+
 # ---- Subscriptions ----
 
 # Create a subscription
@@ -752,6 +771,16 @@ def action_subscriptions_resume(a):
 # Reactivate a subscription that is scheduled for cancellation
 def action_subscriptions_reactivate(a):
     return proxy(a, "subscriptions/reactivate", forward(a, ["id"]))
+
+# Open Stripe's billing portal for a subscription, where the buyer changes the
+# card a renewal failed on. return is the page Stripe sends them back to. The
+# portal is off-origin: web reaches it through the same-origin "redirect"
+# path, as it reaches Checkout; the raw "url" stays for clients outside the
+# shell.
+def action_subscriptions_portal(a):
+    result = proxy(a, "subscriptions/portal", forward(a, ["id", "return"]))
+    _attach_redirect(a, result, "url", "redirect")
+    return result
 
 # ---- Threads ----
 
@@ -820,6 +849,10 @@ def action_disputes_get(a):
 # Respond to a dispute
 def action_disputes_respond(a):
     return proxy(a, "disputes/respond", forward(a, ["id", "body"]))
+
+# The buyer withdraws their own open dispute
+def action_disputes_withdraw(a):
+    return proxy(a, "disputes/withdraw", forward(a, ["id"]))
 
 # Per-object audit timeline (server enforces ownership/staff)
 def action_audit_object(a):

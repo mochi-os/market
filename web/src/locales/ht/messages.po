@@ -40,10 +40,6 @@ msgstr "(soti nan {0})"
 msgid "(kept by Stripe)"
 msgstr "(kenbe pa Stripe)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(minimòm)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -78,16 +74,6 @@ msgstr "{0, plural, other {Avètisman nan men anplwaye yo}}"
 #: src/features/listing/listing-page.tsx
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, other {# disponib}}"
-
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, other {# òf}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, other {# kategori}}"
 
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
@@ -125,9 +111,17 @@ msgstr "{0, plural, one {# zetwal} other {# zetwal}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# anndan} other {+# anndan}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, other {Sa ap anile # abònman aktif nan fen peryòd faktirasyon aktyèl la. Abòne yo ap resevwa yon notifikasyon. Lis la ap kache pou achtè yo.}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, other {Sa ap anile lavant lan epi avèti # moun ki fè òf aktif. Lis la ap kache pou achtè yo; ou ka mete l ankò pita kòm yon nouvo bouyon.}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} jou"
@@ -148,6 +142,10 @@ msgstr "{0} pa ane"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "{0}% pou chak vant"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, other {# enchè}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -197,6 +195,10 @@ msgstr "{m} min {s} s"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, one {# zetwal} other {# zetwal}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} twò gwo. Yon fichye ka gen {maximum} pi plis."
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} ofri yon egal"
@@ -208,6 +210,14 @@ msgstr "{price} pa mwa"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "{price} pa ane"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} jou)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -587,6 +597,11 @@ msgid "Apply"
 msgstr "Aplike"
 
 #: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "Apwouve"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
 msgstr "Apwouve pa pèsonèl"
@@ -829,10 +844,6 @@ msgstr "Koulè bòdi"
 msgid "Browse"
 msgstr "Navige"
 
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "Navige kategori"
-
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
 msgstr "Navige abònman"
@@ -868,9 +879,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "Pri achte kounye a ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "Pri achte kounye a dwe pi wo pase òf kòmansman an."
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "Achte li kounye a?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "Achte kounye a"
@@ -953,7 +970,6 @@ msgstr "Anilasyon planifye"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Cancelled"
@@ -993,16 +1009,7 @@ msgstr "Konpayi livrezon"
 msgid "Category"
 msgstr "Kategori"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "Kategori kreye"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "Kategori efase"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "Kategori mete ajou"
 
@@ -1286,14 +1293,14 @@ msgstr "Fin peman ou pou pase kòmand sa a. Vandè a ap resevwa yon notifikasyon
 msgid "Completed"
 msgstr "Konplete"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "Konplete otomatikman"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "Kondisyon"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "Konfigirasyon mete ajou"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1493,6 +1500,7 @@ msgid "Credit not processed"
 msgstr "Kredi pa trete"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "Lajan"
 
@@ -1541,8 +1549,8 @@ msgid "Days"
 msgstr "Jou"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "Debi pa otorize"
+msgid "Debit not allowed"
+msgstr "Debi pa pèmèt"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1769,6 +1777,10 @@ msgstr "Rejte"
 msgid "Displays the mobile sidebar."
 msgstr "Afiche ba kote mobil la."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "Diskisyon retire"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "Konteste"
@@ -1785,6 +1797,7 @@ msgstr "Fini"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "Telechaje"
 
@@ -1914,6 +1927,10 @@ msgstr "Fini (vann)"
 msgid "Ended (unsold)"
 msgstr "Fini (pa vann)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "Fini san vann"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "Li fini anvan li kòmanse"
@@ -1975,7 +1992,6 @@ msgstr "Elaji tout"
 msgid "Expand sidebar"
 msgstr "Elaji ba kote"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2038,10 @@ msgstr "Nou pa t kapab anile peman an"
 msgid "Failed to check status"
 msgstr "Echwe pou tcheke estati"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "Echwe pou verifye peman an"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "Echwe pou efase lis"
@@ -2042,6 +2062,7 @@ msgid "Failed to copy"
 msgstr "Echwe pou kopye"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Echwe pou kreye lyen"
@@ -2086,6 +2107,7 @@ msgstr "Echwe pou efase foto"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "Echwe pou telechaje"
 
@@ -2205,6 +2227,11 @@ msgstr "Echwe pou make kòm voye"
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "Echèk deplasman"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "Echwe pou louvri paramèt peman yo"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2370,10 @@ msgstr "Echwe pou telechaje atachman"
 msgid "Failed to upload photo"
 msgstr "Echwe pou telechaje foto"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "Echwe pou retire diskisyon an"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "Frè"
@@ -2410,10 +2441,6 @@ msgstr "Soti nan tèm"
 msgid "Full name"
 msgstr "Non konplè"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "Lòt opsyon vandè k ap vini"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "Jeneral"
@@ -2440,6 +2467,7 @@ msgstr "Gwoupe pa"
 msgid "Group: {0}"
 msgstr "Gwoup: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "Kenbe pou revizyon"
@@ -2521,6 +2549,10 @@ msgstr "Avata ak inisyal"
 msgid "Initials avatar for {name}"
 msgstr "Avata ak inisyal pou {name}"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "Acha imedya"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "Lajan ensifizan"
@@ -2533,6 +2565,7 @@ msgstr "Enterè {weight}"
 msgid "Interests"
 msgstr "Enterè"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "Entèval"
@@ -2662,10 +2695,6 @@ msgstr "Lis kreye"
 msgid "Listing deleted"
 msgstr "Lis efase"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "Lis modifye"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2706,7 @@ msgid "Listing published"
 msgstr "Lis pibliye"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "Lis retire"
@@ -2686,6 +2716,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "Anons soumèt. Anplwaye Mochi yo pral revize l anvan li pibliye."
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2881,6 +2912,7 @@ msgstr "Min"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "Minimòm {minDisplay}"
 
@@ -2896,17 +2928,21 @@ msgstr "Pri minimòm"
 msgid "Misleading description"
 msgstr "Deskripsyon twonpè"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "Manke: {0}"
+msgid "Missing: {missingFields}"
+msgstr "Manke: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Frè Mochi ({0}%): <0>{1}</0> → peman estime{minor}: <1>~{2}</1> avan frè pwosesis Stripe."
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Frè Mochi ({platform}%): <0>{charged}</0> → peman estime (minimòm): <1>~{paid}</1> anvan frè tretman Stripe yo."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Frè Mochi ({platform}%): <0>{charged}</0> → peman estime pa peryòd: <1>~{paid}</1> anvan frè tretman Stripe yo."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Frè Mochi ({platform}%): <0>{charged}</0> → peman estime: <1>~{paid}</1> anvan frè tretman Stripe yo."
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +2964,13 @@ msgid "Mochi web"
 msgstr "Mochi wèb"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "Modèl"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "Moderasyon"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "Limit modérasyon mete ajou"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2962,10 +2995,6 @@ msgstr "Plis aksyon"
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "Plis opsyon"
-
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "Plis opsyon kont vandè ap parèt isit la lè yo vin disponib."
 
 #: src/config/constants.ts
 msgid "Most recent"
@@ -3053,17 +3082,6 @@ msgstr "Ane pwochen"
 msgid "No"
 msgstr "Non"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "Pa gen lis {0}"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "Pa gen lis {0} nan {1}"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "Pa gen {parentClassNames} pou ajoute"
@@ -3076,7 +3094,16 @@ msgstr "Pa gen règ aksè konfigire. Ajoute règ pou kontwole kiyès ki ka jwenn
 msgid "No activity yet"
 msgstr "Poko gen aktivite"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "Pa gen lis lavant"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "Pa gen lis lavant nan {category}"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "Pa gen òf"
 
@@ -3091,6 +3118,22 @@ msgstr "Pa gen chanjman pou afiche"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "Poko gen kòmantè"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "Pa gen lis dijital"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "Pa gen lis dijital nan {category}"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "Pa gen lis pri fiks"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "Pa gen lis pri fiks nan {category}"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3161,9 @@ msgstr "Pa gen lis"
 msgid "No listings found"
 msgstr "Pa gen lis ki jwenn"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "Pa gen lis nan {0}"
+msgid "No listings in {category}"
+msgstr "Pa gen lis nan {category}"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3185,26 @@ msgstr "Poko gen mesaj"
 msgid "No options found."
 msgstr "Pa gen opsyon ki jwenn."
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "Pa gen lis peye sa ou vle"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "Pa gen lis peye sa ou vle nan {category}"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "Pa gen moun ki jwenn"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "Pa gen lis fizik"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "Pa gen lis fizik nan {category}"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3191,6 +3249,14 @@ msgstr "Pa gen vant"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "Pa gen abone"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "Pa gen lis abònman"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "Pa gen lis abònman nan {category}"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3506,9 +3572,13 @@ msgstr "Peye sa ou vle"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "Checkout peman pa kapab kòmanse — vandè a ka pa fini konfigirasyon peman"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "Peman echwe"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "Peman pa konplete"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "Se pa mwen ki fè peman an"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3596,18 @@ msgstr "Peman an reta"
 msgid "Payment pending"
 msgstr "Peman an ap tann"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "Peman an ap trete"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "Peman resevwa"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "Peman san kòmand"
+msgid "Payment unavailable"
+msgstr "Peman pa disponib"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3620,6 @@ msgstr "Annatant"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "Moun"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "pa peryòd"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3709,6 +3779,7 @@ msgid "Publishing..."
 msgstr "Ap pibliye..."
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "Acha konfime — fini peman"
 
@@ -3831,12 +3902,24 @@ msgid "Refund approved"
 msgstr "Ranbousman apwouve"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "Stripe konfime ranbousman an"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "Ranbousman refize"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "Ranbousman echwe"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "Ranbousman bay"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "Ranbousman fèt sou Stripe"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +3951,14 @@ msgstr "Ranbouse"
 msgid "Refunded (partial)"
 msgstr "Ranbouse (pasyèl)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "Pèsonèl la ranbouse"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "Vandè a ranbouse"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +3976,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "Rejyon"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -4128,9 +4220,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "Pri rezèv ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "Pri rezèv la dwe pi wo pase òf kòmansman an."
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "Pri rezèv la pa dwe depase pri achte kounye a."
@@ -4147,6 +4241,7 @@ msgstr "Demisyone jwèt?"
 msgid "Resolved (buyer)"
 msgstr "Rezoud (achtè)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "Rezoud (vandè)"
@@ -4222,8 +4317,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "Revizyon de <0>{0}</0>"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "Revizyon kache"
+msgid "Review period ended"
+msgstr "Peryòd revizyon fini"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4574,6 +4669,10 @@ msgstr "Mete orijin ak destinasyon"
 msgid "Settings"
 msgstr "Paramèt"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "Rezoud ak yon ranbousman"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4694,6 +4793,11 @@ msgstr "Spam oswa eskwo"
 msgid "Split"
 msgstr "Divize"
 
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "Pèsonèl"
+
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
 msgstr "Manm staff ajoute"
@@ -4745,14 +4849,23 @@ msgstr "Sispann gade"
 msgid "Stripe access revoked"
 msgstr "Aksè Stripe revoke"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "Kont Stripe lye ak yon lòt kont"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "Kont Stripe poko konplètman konfigire"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "Pa ka jwenn kont Stripe la"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe pran pwòp frè pwosesis li pa tranzaksyon ak yon frè plat pa chargeback. Pri kounye a pou lajan ak rejyon w ye nan Stripe Dashboard w la."
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4905,6 +5018,10 @@ msgstr "Abònman reaktive"
 msgid "Subscription resumed"
 msgstr "Abònman repran"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "Abònman kòmanse"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -5002,6 +5119,10 @@ msgstr "Kamera a deja ap sèvi"
 msgid "The camera request was not answered"
 msgstr "Demann kamera a pa jwenn repons"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The dispute closes for the seller, and the order goes back to where it was."
+msgstr "Diskisyon an fèmen an favè vandè a, epi kòmand lan retounen jan li te ye a."
+
 #: src/features/selling/my-listings-page.tsx
 msgid "The draft will be permanently deleted."
 msgstr "Bouyon an pral efase pèmanan."
@@ -5085,22 +5206,14 @@ msgstr "Vandè sa pa aksepte nouvo òf kounye a."
 msgid "This seller is not currently accepting new orders."
 msgstr "Vandè sa pa aksepte nouvo lòd kounye a."
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "Sa pral anile {0} {1, plural, one {abònman} other {abònman}} aktif nan fen peryòd faktirasyon aktyèl la. Abone yo pral notifye. Lis la pral kache nan men acheteur."
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "Sa ap anile {cancelTitle} kounye a. Peman renouvèlman an echwe, kidonk aksè a fini touswit."
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "Sa pral anile {cancelTitle}. W ap kenbe aksè jiska {0}, apre sa li p ap renouvle."
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "Sa pral anile vant lan epi notifye {0} {1, plural, one {ofrè} other {ofrè}} aktif. Lis la pral kache nan men acheteur; ou ka relis li pita kòm yon nouvo bouyon."
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5122,6 +5235,7 @@ msgstr "Jedi"
 msgid "Time left"
 msgstr "Tan ki rete"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
@@ -5212,6 +5326,7 @@ msgstr "Madi"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "Tip"
 
@@ -5240,10 +5355,6 @@ msgstr "Pa kapab konekte ak sèvè aleka a"
 msgid "Unable to redirect to login. Please try again."
 msgstr "Pa ka redireksyone pou login. Tanpri eseye ankò."
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "Pa otorize"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "Pa disponib"
@@ -5251,6 +5362,10 @@ msgstr "Pa disponib"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "Entèdiksyon leve"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "Anba revizyon"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5281,18 +5396,14 @@ msgstr "Etazini"
 msgid "Unknown"
 msgstr "Enkoni"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "Yo mande yon istwa enkoni"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "Chaj enkoni"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "Ilimite"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "Frè pa rekonèt"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5329,6 +5440,10 @@ msgstr "Lis san tit"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "Jiska {dec} plas desimal"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "Mete metòd peman an ajou"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5514,6 +5629,21 @@ msgstr "Poukisa lis sa ta dwe rekonsidere?"
 msgid "Winning bid"
 msgstr "Òf gayan"
 
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "Retire diskisyon an"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "Retire diskisyon an?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "Achtè a retire l"
+
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
 msgid "Won"
@@ -5593,6 +5723,11 @@ msgstr "Òf ou"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "Òf ou (minimòm {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "Enchè ou rive nan pri achte kounye a, kidonk li achte atik la kounye a pou {0}. Apre sa ou gen 96 èdtan pou peye."
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

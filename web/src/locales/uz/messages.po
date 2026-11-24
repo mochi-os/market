@@ -40,10 +40,6 @@ msgstr "({0} dan)"
 msgid "(kept by Stripe)"
 msgstr "(Stripe tomonidan saqlangan)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(eng kam)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -78,16 +74,6 @@ msgstr "{0, plural, =1 {Xodimlardan ogohlantirish} other {Xodimlardan ogohlantir
 #: src/features/listing/listing-page.tsx
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# mavjud} other {# mavjud}}"
-
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# taklif} other {# taklif}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# toifa} other {# toifalar}}"
 
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
@@ -125,9 +111,17 @@ msgstr "{0, plural, one {# yulduz} other {# yulduz}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# ichki} other {+# ichki}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {Bu joriy hisob-kitob davri oxirida # ta faol obunani bekor qiladi. Obunachilarga xabar beriladi. Eʼlon xaridorlardan yashiriladi.} other {Bu joriy hisob-kitob davri oxirida # ta faol obunani bekor qiladi. Obunachilarga xabar beriladi. Eʼlon xaridorlardan yashiriladi.}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {Bu auksionni bekor qiladi va # ta faol ishtirokchiga xabar beradi. Eʼlon xaridorlardan yashiriladi; uni keyinroq yangi qoralama sifatida qayta eʼlon qilishingiz mumkin.} other {Bu auksionni bekor qiladi va # ta faol ishtirokchiga xabar beradi. Eʼlon xaridorlardan yashiriladi; uni keyinroq yangi qoralama sifatida qayta eʼlon qilishingiz mumkin.}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} kun"
@@ -148,6 +142,10 @@ msgstr "{0} yiliga"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "Har bir sotuvdan {0}%"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {# ta taklif} other {# ta taklif}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -197,6 +195,10 @@ msgstr "{m} daq {s} son"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, one {# yulduz} other {# yulduz}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} juda katta. Fayl hajmi koʻpi bilan {maximum} boʻlishi mumkin."
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} durang taklif qildi"
@@ -208,6 +210,14 @@ msgstr "{price} oyiga"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "{price} yiliga"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} kun)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -587,6 +597,11 @@ msgid "Apply"
 msgstr "Qoʻllash"
 
 #: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "Tasdiqlandi"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
 msgstr "Xodim tomonidan tasdiqlandi"
@@ -829,10 +844,6 @@ msgstr "Hoshiya rangi"
 msgid "Browse"
 msgstr "Koʻrish"
 
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "Toifalarni koʻrish"
-
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
 msgstr "Obunalarni koʻrish"
@@ -868,9 +879,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "Hozir sotib olish narxi ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "Hozir sotib olish narxi boshlangʻich taklifdan yuqori boʻlishi kerak."
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "Hozir sotib olasizmi?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "Hozir sotib oling"
@@ -953,7 +970,6 @@ msgstr "Bekor qilish rejalashtirildi"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Cancelled"
@@ -993,16 +1009,7 @@ msgstr "Yetkazib beruvchi"
 msgid "Category"
 msgstr "Toifa"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "Toifa yaratildi"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "Toifa oʻchirildi"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "Toifa yangilandi"
 
@@ -1286,14 +1293,14 @@ msgstr "Ushbu buyurtmani berish uchun to'lovni yakunlang. To'lov amalga oshirilg
 msgid "Completed"
 msgstr "Yakunlandi"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "Avtomatik yakunlandi"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "Holat"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "Konfiguratsiya yangilandi"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1493,6 +1500,7 @@ msgid "Credit not processed"
 msgstr "Kredit qayta ishlanmadi"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "Valyuta"
 
@@ -1541,8 +1549,8 @@ msgid "Days"
 msgstr "Kunlar"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "Debet ruxsat etilmadi"
+msgid "Debit not allowed"
+msgstr "Hisobdan yechishga ruxsat berilmagan"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1769,6 +1777,10 @@ msgstr "Bekor qilingan"
 msgid "Displays the mobile sidebar."
 msgstr "Mobil yon panelni koʻrsatadi."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "Nizo qaytarib olindi"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "Bahslashilgan"
@@ -1785,6 +1797,7 @@ msgstr "Bajarildi"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "Yuklab olish"
 
@@ -1914,6 +1927,10 @@ msgstr "Tugadi (sotildi)"
 msgid "Ended (unsold)"
 msgstr "Tugadi (sotilmadi)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "Sotuvsiz yakunlandi"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "Boshlanishidan oldin tugaydi"
@@ -1975,7 +1992,6 @@ msgstr "Hammasini yoyish"
 msgid "Expand sidebar"
 msgstr "Yon panelni kengaytirish"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2038,10 @@ msgstr "Toʻlovni bekor qilib boʻlmadi"
 msgid "Failed to check status"
 msgstr "Holatni tekshirib boʻlmadi"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "Toʻlovni tekshirib boʻlmadi"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "Eʼlonni tozalab boʻlmadi"
@@ -2042,6 +2062,7 @@ msgid "Failed to copy"
 msgstr "Nusxalab boʻlmadi"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Havola yaratib boʻlmadi"
@@ -2086,6 +2107,7 @@ msgstr "Rasmni oʻchirib boʻlmadi"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "Yuklab olib boʻlmadi"
 
@@ -2205,6 +2227,11 @@ msgstr "Joʻnatildi deb belgilab boʻlmadi"
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "Ko'chirib bo'lmadi"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "Toʻlov sozlamalarini ochib boʻlmadi"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2370,10 @@ msgstr "Ilovani yuklab boʻlmadi"
 msgid "Failed to upload photo"
 msgstr "Rasmni yuklab boʻlmadi"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "Nizoni qaytarib olib boʻlmadi"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "To'lovlar"
@@ -2410,10 +2441,6 @@ msgstr "Mavzudan"
 msgid "Full name"
 msgstr "To'liq ism"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "Kelajakdagi sotuvchi boshqaruvlari"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "Umumiy"
@@ -2440,6 +2467,7 @@ msgstr "Boʻyicha guruhlash"
 msgid "Group: {0}"
 msgstr "Guruh: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "Tekshiruv uchun ushlab turilgan"
@@ -2521,6 +2549,10 @@ msgstr "Bosh harflar avatari"
 msgid "Initials avatar for {name}"
 msgstr "{name} uchun bosh harflar avatari"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "Bir zumda xarid"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "Mablagʻ yetarli emas"
@@ -2533,6 +2565,7 @@ msgstr "Qiziqish {weight}"
 msgid "Interests"
 msgstr "Qiziqishlar"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "Oraliq"
@@ -2662,10 +2695,6 @@ msgstr "Eʼlon yaratildi"
 msgid "Listing deleted"
 msgstr "Eʼlon oʻchirildi"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "Eʼlon tahrirlandi"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2706,7 @@ msgid "Listing published"
 msgstr "Eʼlon eʼlon qilindi"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "Eʼlon olib tashlandi"
@@ -2686,6 +2716,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "E'lon yuborildi. Mochi xodimlari uni faol bo'lishidan oldin ko'rib chiqadi."
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2881,6 +2912,7 @@ msgstr "Min"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "Eng kami {minDisplay}"
 
@@ -2896,17 +2928,21 @@ msgstr "Minimum narx"
 msgid "Misleading description"
 msgstr "Chalgʻituvchi tavsif"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "Yetishmayapti: {0}"
+msgid "Missing: {missingFields}"
+msgstr "Yetishmayapti: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Mochi toʻlovi ({0}%): <0>{1}</0> → taxminiy toʻlov{minor}: <1>~{2}</1> Stripe qayta ishlash toʻlovlaridan oldin."
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi komissiyasi ({platform}%): <0>{charged}</0> → taxminiy toʻlov (kamida): <1>~{paid}</1>, Stripe ishlov berish komissiyalaridan oldin."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi komissiyasi ({platform}%): <0>{charged}</0> → har bir davr uchun taxminiy toʻlov: <1>~{paid}</1>, Stripe ishlov berish komissiyalaridan oldin."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi komissiyasi ({platform}%): <0>{charged}</0> → taxminiy toʻlov: <1>~{paid}</1>, Stripe ishlov berish komissiyalaridan oldin."
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +2964,13 @@ msgid "Mochi web"
 msgstr "Mochi veb"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "Model"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "Moderatsiya"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "Moderatsiya chegaralari yangilandi"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2962,10 +2995,6 @@ msgstr "Koʻproq amallar"
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "Boshqa variantlar"
-
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "Qo'shimcha sotuvchi hisobi boshqaruvlari mavjud bo'lishi bilan bu yerda paydo bo'ladi."
 
 #: src/config/constants.ts
 msgid "Most recent"
@@ -3053,17 +3082,6 @@ msgstr "Keyingi yil"
 msgid "No"
 msgstr "Yoʻq"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "{0} ga oid eʼlonlar yoʻq"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "{1} da {0} ga oid eʼlonlar yoʻq"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "Qoʻshish uchun {parentClassNames} yoʻq"
@@ -3076,7 +3094,16 @@ msgstr "Kirish qoidalari sozlanmagan. Bu resursga kim kirishini boshqarish uchun
 msgid "No activity yet"
 msgstr "Hozircha faollik yoʻq"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "Auksion eʼlonlari yoʻq"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "{category} turkumida auksion eʼlonlari yoʻq"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "Takliflar yoʻq"
 
@@ -3091,6 +3118,22 @@ msgstr "Koʻrsatish uchun oʻzgarishlar yoʻq"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "Hozircha izohlar yoʻq"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "Raqamli eʼlonlar yoʻq"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "{category} turkumida raqamli eʼlonlar yoʻq"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "Belgilangan narxli eʼlonlar yoʻq"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "{category} turkumida belgilangan narxli eʼlonlar yoʻq"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3161,9 @@ msgstr "Eʼlonlar yoʻq"
 msgid "No listings found"
 msgstr "Eʼlonlar topilmadi"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "{0} da eʼlonlar yoʻq"
+msgid "No listings in {category}"
+msgstr "{category} turkumida eʼlonlar yoʻq"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3185,26 @@ msgstr "Hozircha xabarlar yoʻq"
 msgid "No options found."
 msgstr "Variantlar topilmadi."
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "«Xohlagan narxingizni toʻlang» eʼlonlari yoʻq"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "{category} turkumida «Xohlagan narxingizni toʻlang» eʼlonlari yoʻq"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "Odamlar topilmadi"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "Jismoniy eʼlonlar yoʻq"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "{category} turkumida jismoniy eʼlonlar yoʻq"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3191,6 +3249,14 @@ msgstr "Sotuvlar yoʻq"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "Obunachilar yoʻq"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "Obuna eʼlonlari yoʻq"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "{category} turkumida obuna eʼlonlari yoʻq"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3506,9 +3572,13 @@ msgstr "Xohlagan narxingizni toʻlang"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "Toʻlovni boshlab boʻlmadi — sotuvchi toʻlov sozlamalarini tugatmagan boʻlishi mumkin"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "Toʻlov amalga oshmadi"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "Toʻlov yakunlanmadi"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "Toʻlovni men qilmaganman"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3596,18 @@ msgstr "Toʻlov muddati oʻtdi"
 msgid "Payment pending"
 msgstr "To'lov kutilmoqda"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "Toʻlov qayta ishlanmoqda"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "Toʻlov qabul qilindi"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "Buyurtmasiz to'lov"
+msgid "Payment unavailable"
+msgstr "Toʻlov mavjud emas"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3620,6 @@ msgstr "Kutilmoqda"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "Odamlar"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "davriga"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3709,6 +3779,7 @@ msgid "Publishing..."
 msgstr "Nashr etilmoqda..."
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "Xarid tasdiqlandi — toʻlovni yakunlang"
 
@@ -3831,12 +3902,24 @@ msgid "Refund approved"
 msgstr "Qaytarish tasdiqlandi"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "Pul qaytarilishi Stripe tomonidan tasdiqlandi"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "Qaytarish rad etildi"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "Pulni qaytarib boʻlmadi"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "Pul qaytarildi"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "Pul Stripe orqali qaytarildi"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +3951,14 @@ msgstr "Qaytarildi"
 msgid "Refunded (partial)"
 msgstr "Qaytarildi (qisman)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "Xodimlar tomonidan qaytarildi"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "Sotuvchi tomonidan qaytarildi"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +3976,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "Hudud"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -4128,9 +4220,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "Zaxira narxi ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "Zaxira narxi boshlangʻich taklifdan yuqori boʻlishi kerak."
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "Zaxira narxi hozir sotib olish narxidan oshmasligi kerak."
@@ -4147,6 +4241,7 @@ msgstr "Oʻyindan voz kechilsinmi?"
 msgid "Resolved (buyer)"
 msgstr "Hal qilindi (xaridor)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "Hal qilindi (sotuvchi)"
@@ -4222,8 +4317,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "<0>{0}</0> dan sharh"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "Sharh yashiringan"
+msgid "Review period ended"
+msgstr "Sharh muddati tugadi"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4574,6 +4669,10 @@ msgstr "Boshlang‘ich va manzilni belgilash"
 msgid "Settings"
 msgstr "Sozlamalar"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "Pul qaytarish bilan hal qilindi"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4694,6 +4793,11 @@ msgstr "Spam yoki firibgarlik"
 msgid "Split"
 msgstr "Boʻlish"
 
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "Xodimlar"
+
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
 msgstr "Xodim qoʻshildi"
@@ -4745,14 +4849,23 @@ msgstr "Kuzatishni toʻxtatish"
 msgid "Stripe access revoked"
 msgstr "Stripe ruxsati qaytarib olindi"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "Stripe hisobi boshqa hisobga bogʻlangan"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "Stripe akkaunti hali toʻliq sozlanmagan"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "Stripe hisobiga ulanib bo'lmaydi"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe har tranzaksiya uchun oʻzining ishlov berish toʻlovini va har bir chargeback uchun qatʼiy toʻlovni undiradi. Sizning valyutangiz va mintaqangiz uchun joriy stavkalar Stripe Dashboardda keltirilgan."
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4905,6 +5018,10 @@ msgstr "Obuna qayta faollashtirildi"
 msgid "Subscription resumed"
 msgstr "Obuna davom ettirildi"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "Obuna boshlandi"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -5002,6 +5119,10 @@ msgstr "Kamera allaqachon ishlatilmoqda"
 msgid "The camera request was not answered"
 msgstr "Kamera so‘roviga javob berilmadi"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The dispute closes for the seller, and the order goes back to where it was."
+msgstr "Nizo sotuvchi uchun yopiladi va buyurtma avvalgi holatiga qaytadi."
+
 #: src/features/selling/my-listings-page.tsx
 msgid "The draft will be permanently deleted."
 msgstr "Qoralama doimiy ravishda oʻchiriladi."
@@ -5085,22 +5206,14 @@ msgstr "Bu sotuvchi hozircha yangi takliflarni qabul qilmayapti."
 msgid "This seller is not currently accepting new orders."
 msgstr "Bu sotuvchi hozircha yangi buyurtmalarni qabul qilmayapti."
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "Bu joriy hisob-kitob davri oxirida {0} faol {1, plural, one {obunani} other {obunalarni}} bekor qiladi. Obunachilarga xabar beriladi. Eʼlon xaridorlardan yashiriladi."
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "Bu {cancelTitle} obunasini hozir bekor qiladi. Uning yangilash toʻlovi amalga oshmadi, shuning uchun kirish darhol tugaydi."
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "Bu {cancelTitle} ni bekor qiladi. {0} sanasigacha kirish imkoningiz saqlanadi, shundan so‘ng u yangilanmaydi."
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "Bu auksionni bekor qiladi va {0} faol {1, plural, one {takliflovchi} other {takliflovchilar}} ga xabar beradi. Eʼlon xaridorlardan yashiriladi; uni keyinroq yangi qoralama sifatida qayta eʼlon qilishingiz mumkin."
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5122,6 +5235,7 @@ msgstr "Payshanba"
 msgid "Time left"
 msgstr "Qolgan vaqt"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
@@ -5212,6 +5326,7 @@ msgstr "Seshanba"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "Tur"
 
@@ -5240,10 +5355,6 @@ msgstr "Masofaviy serverga ulanib bo‘lmadi"
 msgid "Unable to redirect to login. Please try again."
 msgstr "Kirish sahifasiga yoʻnaltirib boʻlmadi. Qayta urinib koʻring."
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "Ruxsatsiz"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "Mavjud emas"
@@ -5251,6 +5362,10 @@ msgstr "Mavjud emas"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "Ban olib tashlandi"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "Koʻrib chiqilmoqda"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5281,18 +5396,14 @@ msgstr "Amerika Qoʻshma Shtatlari"
 msgid "Unknown"
 msgstr "Nomaʼlum"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "Noma'lum tarix so'raldi"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "Nomaʼlum toʻlov"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "Cheksiz"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "Notanish toʻlov"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5329,6 +5440,10 @@ msgstr "Sarlavhasiz eʼlon"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "{dec} ta kasr raqamigacha"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "Toʻlov usulini yangilash"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5514,6 +5629,21 @@ msgstr "Nima uchun bu eʼlon qayta koʻrib chiqilishi kerak?"
 msgid "Winning bid"
 msgstr "Yutuvchi taklif"
 
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "Nizoni qaytarib olish"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "Nizoni qaytarib olasizmi?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "Xaridor qaytarib oldi"
+
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
 msgid "Won"
@@ -5593,6 +5723,11 @@ msgstr "Sizning taklifingiz"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "Sizning taklifingiz (kamida {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "Taklifingiz «Hozir sotib olish» narxiga yetdi, shuning uchun mahsulot hozir {0} ga sotib olinadi. Keyin toʻlash uchun 96 soatingiz bor."
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

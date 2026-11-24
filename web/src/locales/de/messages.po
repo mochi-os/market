@@ -40,10 +40,6 @@ msgstr "(von {0})"
 msgid "(kept by Stripe)"
 msgstr "(von Stripe einbehalten)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(Minimum)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -78,16 +74,6 @@ msgstr "{0, plural, =1 {Verwarnung vom Team} other {Verwarnungen vom Team}}"
 #: src/features/listing/listing-page.tsx
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# verfügbar} other {# verfügbar}}"
-
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# Gebot} other {# Gebote}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# Kategorie} other {# Kategorien}}"
 
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
@@ -125,9 +111,17 @@ msgstr "{0, plural, one {# Stern} other {# Sterne}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# verschachtelt} other {+# verschachtelt}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {Dadurch wird # aktives Abonnement zum Ende des aktuellen Abrechnungszeitraums gekündigt. Abonnenten werden benachrichtigt. Das Angebot wird für Käufer ausgeblendet.} other {Dadurch werden # aktive Abonnements zum Ende des aktuellen Abrechnungszeitraums gekündigt. Abonnenten werden benachrichtigt. Das Angebot wird für Käufer ausgeblendet.}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {Dadurch wird die Auktion abgebrochen und # aktiver Bieter benachrichtigt. Das Angebot wird für Käufer ausgeblendet; Sie können es später als neuen Entwurf erneut einstellen.} other {Dadurch wird die Auktion abgebrochen, und # aktive Bieter werden benachrichtigt. Das Angebot wird für Käufer ausgeblendet; Sie können es später als neuen Entwurf erneut einstellen.}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} Tage"
@@ -148,6 +142,10 @@ msgstr "{0} pro Jahr"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "{0} % pro Verkauf"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {# Gebot} other {# Gebote}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -197,6 +195,10 @@ msgstr "{m} Min {s} Sek"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, one {# Stern} other {# Sterne}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} ist zu groß. Eine Datei darf höchstens {maximum} groß sein."
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} hat ein Remis angeboten"
@@ -208,6 +210,14 @@ msgstr "{price} pro Monat"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "{price} pro Jahr"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} Tage)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -587,6 +597,11 @@ msgid "Apply"
 msgstr "Anwenden"
 
 #: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "Genehmigt"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
 msgstr "Vom Personal genehmigt"
@@ -829,10 +844,6 @@ msgstr "Randfarbe"
 msgid "Browse"
 msgstr "Durchsuchen"
 
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "Kategorien durchsuchen"
-
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
 msgstr "Abonnements durchsuchen"
@@ -868,9 +879,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "Sofort-Kaufen-Preis ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "Der Sofort-Kaufen-Preis muss höher als das Startgebot sein."
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "Sofort kaufen?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "Jetzt kaufen"
@@ -953,7 +970,6 @@ msgstr "Kündigung geplant"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Cancelled"
@@ -993,16 +1009,7 @@ msgstr "Versanddienstleister"
 msgid "Category"
 msgstr "Kategorie"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "Kategorie erstellt"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "Kategorie gelöscht"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "Kategorie aktualisiert"
 
@@ -1286,14 +1293,14 @@ msgstr "Schließen Sie Ihre Zahlung ab, um die Bestellung aufzugeben. Der Verkä
 msgid "Completed"
 msgstr "Abgeschlossen"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "Automatisch abgeschlossen"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "Zustand"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "Konfiguration aktualisiert"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1493,6 +1500,7 @@ msgid "Credit not processed"
 msgstr "Gutschrift nicht verarbeitet"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "Währung"
 
@@ -1541,8 +1549,8 @@ msgid "Days"
 msgstr "Tage"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "Lastschrift nicht autorisiert"
+msgid "Debit not allowed"
+msgstr "Lastschrift nicht erlaubt"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1769,6 +1777,10 @@ msgstr "Geschlossen"
 msgid "Displays the mobile sidebar."
 msgstr "Zeigt die mobile Seitenleiste an."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "Streitfall zurückgezogen"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "Strittig"
@@ -1785,6 +1797,7 @@ msgstr "Fertig"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "Herunterladen"
 
@@ -1914,6 +1927,10 @@ msgstr "Beendet (verkauft)"
 msgid "Ended (unsold)"
 msgstr "Beendet (unverkauft)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "Ohne Verkauf beendet"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "Endet vor dem Beginn"
@@ -1975,7 +1992,6 @@ msgstr "Alle ausklappen"
 msgid "Expand sidebar"
 msgstr "Seitenleiste erweitern"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2038,10 @@ msgstr "Bezahlvorgang konnte nicht abgebrochen werden"
 msgid "Failed to check status"
 msgstr "Status konnte nicht geprüft werden"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "Zahlung konnte nicht geprüft werden"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "Angebot konnte nicht entfernt werden"
@@ -2042,6 +2062,7 @@ msgid "Failed to copy"
 msgstr "Kopieren fehlgeschlagen"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Link konnte nicht erstellt werden"
@@ -2086,6 +2107,7 @@ msgstr "Foto konnte nicht gelöscht werden"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "Download fehlgeschlagen"
 
@@ -2205,6 +2227,11 @@ msgstr "Konnte nicht als versandt markiert werden"
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "Verschieben fehlgeschlagen"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "Zahlungseinstellungen konnten nicht geöffnet werden"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2370,10 @@ msgstr "Anhang konnte nicht hochgeladen werden"
 msgid "Failed to upload photo"
 msgstr "Foto konnte nicht hochgeladen werden"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "Streitfall konnte nicht zurückgezogen werden"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "Gebühren"
@@ -2410,10 +2441,6 @@ msgstr "Vom Theme"
 msgid "Full name"
 msgstr "Vollständiger Name"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "Künftige Verkäuferoptionen"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "Allgemein"
@@ -2440,6 +2467,7 @@ msgstr "Gruppieren nach"
 msgid "Group: {0}"
 msgstr "Gruppe: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "Zur Prüfung zurückgehalten"
@@ -2521,6 +2549,10 @@ msgstr "Initialen-Avatar"
 msgid "Initials avatar for {name}"
 msgstr "Initialen-Avatar für {name}"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "Sofortkauf"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "Unzureichende Mittel"
@@ -2533,6 +2565,7 @@ msgstr "Interesse {weight}"
 msgid "Interests"
 msgstr "Interessen"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "Intervall"
@@ -2662,10 +2695,6 @@ msgstr "Angebot erstellt"
 msgid "Listing deleted"
 msgstr "Angebot gelöscht"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "Angebot bearbeitet"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2706,7 @@ msgid "Listing published"
 msgstr "Angebot veröffentlicht"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "Angebot entfernt"
@@ -2686,6 +2716,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "Anzeige eingereicht. Das Mochi-Team prüft sie, bevor sie live geht."
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2881,6 +2912,7 @@ msgstr "Min."
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "Mindestens {minDisplay}"
 
@@ -2896,17 +2928,21 @@ msgstr "Mindestpreis"
 msgid "Misleading description"
 msgstr "Irreführende Beschreibung"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "Fehlt: {0}"
+msgid "Missing: {missingFields}"
+msgstr "Fehlt: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Mochi-Gebühr ({0}%): <0>{1}</0> → geschätzte Auszahlung{minor}: <1>~{2}</1> vor Stripe-Bearbeitungsgebühren."
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi-Gebühr ({platform}%): <0>{charged}</0> → geschätzte Auszahlung (mindestens): <1>~{paid}</1> vor den Bearbeitungsgebühren von Stripe."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi-Gebühr ({platform}%): <0>{charged}</0> → geschätzte Auszahlung pro Zeitraum: <1>~{paid}</1> vor den Bearbeitungsgebühren von Stripe."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi-Gebühr ({platform}%): <0>{charged}</0> → geschätzte Auszahlung: <1>~{paid}</1> vor den Bearbeitungsgebühren von Stripe."
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +2964,13 @@ msgid "Mochi web"
 msgstr "Mochi Web"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "Modell"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "Moderation"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "Moderationsschwellen aktualisiert"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2962,10 +2995,6 @@ msgstr "Weitere Aktionen"
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "Weitere Optionen"
-
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "Weitere Verkäuferkonto-Optionen erscheinen hier, sobald sie verfügbar sind."
 
 #: src/config/constants.ts
 msgid "Most recent"
@@ -3053,17 +3082,6 @@ msgstr "Nächstes Jahr"
 msgid "No"
 msgstr "Nein"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "Keine Angebote für {0}"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "Keine Angebote für {0} in {1}"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "Keine {parentClassNames} zum Hinzufügen"
@@ -3076,7 +3094,16 @@ msgstr "Keine Zugriffsregeln konfiguriert. Fügen Sie Regeln hinzu, um den Zugri
 msgid "No activity yet"
 msgstr "Noch keine Aktivität"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "Keine Auktionsangebote"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "Keine Auktionsangebote in {category}"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "Keine Gebote"
 
@@ -3091,6 +3118,22 @@ msgstr "Keine Änderungen zum Anzeigen"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "Noch keine Kommentare"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "Keine digitalen Angebote"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "Keine digitalen Angebote in {category}"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "Keine Festpreisangebote"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "Keine Festpreisangebote in {category}"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3161,9 @@ msgstr "Keine Angebote"
 msgid "No listings found"
 msgstr "Keine Angebote gefunden"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "Keine Angebote in {0}"
+msgid "No listings in {category}"
+msgstr "Keine Angebote in {category}"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3185,26 @@ msgstr "Noch keine Nachrichten"
 msgid "No options found."
 msgstr "Keine Optionen gefunden."
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "Keine Angebote mit freier Preiswahl"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "Keine Angebote mit freier Preiswahl in {category}"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "Keine Personen gefunden"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "Keine physischen Angebote"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "Keine physischen Angebote in {category}"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3191,6 +3249,14 @@ msgstr "Keine Verkäufe"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "Keine Abonnenten"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "Keine Abonnementangebote"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "Keine Abonnementangebote in {category}"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3506,9 +3572,13 @@ msgstr "Zahlen Sie, was Sie möchten"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "Bezahlvorgang konnte nicht gestartet werden — der Verkäufer hat möglicherweise die Zahlungseinrichtung nicht abgeschlossen"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "Zahlung fehlgeschlagen"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "Zahlung nicht abgeschlossen"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "Zahlung nicht von mir getätigt"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3596,18 @@ msgstr "Zahlung überfällig"
 msgid "Payment pending"
 msgstr "Zahlung ausstehend"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "Zahlung wird verarbeitet"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "Zahlung erhalten"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "Zahlung ohne Bestellung"
+msgid "Payment unavailable"
+msgstr "Zahlung nicht verfügbar"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3620,6 @@ msgstr "Ausstehend"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "Personen"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "pro Periode"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3709,6 +3779,7 @@ msgid "Publishing..."
 msgstr "Wird veröffentlicht …"
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "Kauf bestätigt — Zahlung abschließen"
 
@@ -3831,12 +3902,24 @@ msgid "Refund approved"
 msgstr "Erstattung genehmigt"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "Erstattung von Stripe bestätigt"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "Erstattung abgelehnt"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "Erstattung fehlgeschlagen"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "Erstattung ausgestellt"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "Erstattung in Stripe vorgenommen"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +3951,14 @@ msgstr "Erstattet"
 msgid "Refunded (partial)"
 msgstr "Erstattet (teilweise)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "Vom Personal erstattet"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "Vom Verkäufer erstattet"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +3976,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "Region"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -4128,9 +4220,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "Mindestpreis ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "Der Mindestpreis muss höher als das Startgebot sein."
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "Der Mindestpreis darf den Sofort-Kaufen-Preis nicht überschreiten."
@@ -4147,6 +4241,7 @@ msgstr "Spiel aufgeben?"
 msgid "Resolved (buyer)"
 msgstr "Gelöst (Käufer)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "Gelöst (Verkäufer)"
@@ -4222,8 +4317,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "Bewertung von <0>{0}</0>"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "Bewertung ausgeblendet"
+msgid "Review period ended"
+msgstr "Bewertungszeitraum abgelaufen"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4574,6 +4669,10 @@ msgstr "Ausgangspunkt und Ziel festlegen"
 msgid "Settings"
 msgstr "Einstellungen"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "Durch eine Erstattung beigelegt"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4694,6 +4793,11 @@ msgstr "Spam oder Betrug"
 msgid "Split"
 msgstr "Nebeneinander"
 
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "Personal"
+
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
 msgstr "Mitarbeiter hinzugefügt"
@@ -4745,14 +4849,23 @@ msgstr "Nicht mehr beobachten"
 msgid "Stripe access revoked"
 msgstr "Stripe-Zugriff widerrufen"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "Stripe-Konto mit einem anderen Konto verknüpft"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "Stripe-Konto noch nicht vollständig eingerichtet"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "Stripe-Konto nicht erreichbar"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe erhebt seine eigene Bearbeitungsgebühr pro Transaktion und eine Pauschalgebühr pro Rückbuchung. Aktuelle Sätze für Ihre Währung und Region sind in Ihrem Stripe-Dashboard aufgeführt."
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4905,6 +5018,10 @@ msgstr "Abonnement reaktiviert"
 msgid "Subscription resumed"
 msgstr "Abonnement fortgesetzt"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "Abonnement gestartet"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -5002,6 +5119,10 @@ msgstr "Die Kamera wird bereits verwendet"
 msgid "The camera request was not answered"
 msgstr "Die Kamera-Anfrage wurde nicht beantwortet"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The dispute closes for the seller, and the order goes back to where it was."
+msgstr "Der Streitfall wird zugunsten des Verkäufers geschlossen, und die Bestellung kehrt in ihren vorherigen Zustand zurück."
+
 #: src/features/selling/my-listings-page.tsx
 msgid "The draft will be permanently deleted."
 msgstr "Der Entwurf wird dauerhaft gelöscht."
@@ -5085,22 +5206,14 @@ msgstr "Dieser Verkäufer nimmt derzeit keine neuen Gebote an."
 msgid "This seller is not currently accepting new orders."
 msgstr "Dieser Verkäufer nimmt derzeit keine neuen Bestellungen an."
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "Dadurch werden {0} aktive {1, plural, one {Abonnement} other {Abonnements}} am Ende des aktuellen Abrechnungszeitraums gekündigt. Abonnenten werden benachrichtigt. Das Inserat wird vor Käufern verborgen."
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "Dadurch wird {cancelTitle} jetzt gekündigt. Die Verlängerungszahlung ist fehlgeschlagen, daher endet der Zugang sofort."
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "Dadurch wird {cancelTitle} gekündigt. Du behältst den Zugriff bis {0}, danach erfolgt keine Verlängerung."
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "Dadurch wird die Auktion abgebrochen und {0} aktive {1, plural, one {Bieter} other {Bieter}} werden benachrichtigt. Das Inserat wird vor Käufern verborgen; du kannst es später als neuen Entwurf wieder einstellen."
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5122,6 +5235,7 @@ msgstr "Donnerstag"
 msgid "Time left"
 msgstr "Verbleibende Zeit"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
@@ -5212,6 +5326,7 @@ msgstr "Dienstag"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "Typ"
 
@@ -5240,10 +5355,6 @@ msgstr "Verbindung zum Remote-Server nicht möglich"
 msgid "Unable to redirect to login. Please try again."
 msgstr "Weiterleitung zur Anmeldung nicht möglich. Bitte versuchen Sie es erneut."
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "Nicht zugelassen"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "Nicht verfügbar"
@@ -5251,6 +5362,10 @@ msgstr "Nicht verfügbar"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "Sperre aufgehoben"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "In Prüfung"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5281,18 +5396,14 @@ msgstr "Vereinigte Staaten"
 msgid "Unknown"
 msgstr "Unbekannt"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "Unbekannter Verlauf angefordert"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "Unbekannte Belastung"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "Unbegrenzt"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "Unbekannte Belastung"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5329,6 +5440,10 @@ msgstr "Unbenanntes Angebot"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "Bis zu {dec} Dezimalstellen"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "Zahlungsmethode aktualisieren"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5514,6 +5629,21 @@ msgstr "Warum sollte dieses Inserat erneut geprüft werden?"
 msgid "Winning bid"
 msgstr "Höchstgebot"
 
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "Streitfall zurückziehen"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "Streitfall zurückziehen?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "Vom Käufer zurückgezogen"
+
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
 msgid "Won"
@@ -5593,6 +5723,11 @@ msgstr "Ihr Gebot"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "Ihr Gebot (mindestens {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "Ihr Gebot erreicht den Sofort-kaufen-Preis, daher kauft es den Artikel jetzt für {0}. Sie haben dann 96 Stunden Zeit zum Bezahlen."
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

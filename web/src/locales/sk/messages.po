@@ -40,10 +40,6 @@ msgstr "(z {0})"
 msgid "(kept by Stripe)"
 msgstr "(ponecháva si Stripe)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(minimum)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -78,16 +74,6 @@ msgstr "{0, plural, =1 {Upozornenie od personálu} few {Upozornenia od personál
 #: src/features/listing/listing-page.tsx
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# k dispozícii} few {# k dispozícii} many {# k dispozícii} other {# k dispozícii}}"
-
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# ponuka} few {# ponuky} many {# ponuky} other {# ponúk}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# kategória} few {# kategórie} many {# kategórií} other {# kategórií}}"
 
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
@@ -125,9 +111,17 @@ msgstr "{0, plural, one {# hviezda} few {# hviezdy} many {# hviezdy} other {# hv
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# vnorená} few {+# vnorené} many {+# vnorených} other {+# vnorených}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {Týmto sa na konci aktuálneho fakturačného obdobia zruší # aktívne predplatné. Predplatitelia budú upozornení. Inzerát bude skrytý pred kupujúcimi.} few {Týmto sa na konci aktuálneho fakturačného obdobia zrušia # aktívne predplatné. Predplatitelia budú upozornení. Inzerát bude skrytý pred kupujúcimi.} many {Týmto sa na konci aktuálneho fakturačného obdobia zruší # aktívneho predplatného. Predplatitelia budú upozornení. Inzerát bude skrytý pred kupujúcimi.} other {Týmto sa na konci aktuálneho fakturačného obdobia zruší # aktívnych predplatných. Predplatitelia budú upozornení. Inzerát bude skrytý pred kupujúcimi.}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {Týmto sa zruší aukcia a upozorní sa # aktívny dražiteľ. Inzerát bude skrytý pred kupujúcimi; neskôr ho môžete znova zverejniť ako nový koncept.} few {Týmto sa zruší aukcia a upozornia sa # aktívni dražitelia. Inzerát bude skrytý pred kupujúcimi; neskôr ho môžete znova zverejniť ako nový koncept.} many {Týmto sa zruší aukcia a upozorní sa # aktívneho dražiteľa. Inzerát bude skrytý pred kupujúcimi; neskôr ho môžete znova zverejniť ako nový koncept.} other {Týmto sa zruší aukcia a upozorní sa # aktívnych dražiteľov. Inzerát bude skrytý pred kupujúcimi; neskôr ho môžete znova zverejniť ako nový koncept.}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} dní"
@@ -148,6 +142,10 @@ msgstr "{0} ročne"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "{0} % z predaja"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {# ponuka} few {# ponuky} many {# ponuky} other {# ponúk}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -197,6 +195,10 @@ msgstr "{m} min {s} s"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, one {# hviezda} few {# hviezdy} many {# hviezdy} other {# hviezd}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "Súbor {name} je príliš veľký. Súbor môže mať najviac {maximum}."
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} ponúkol remízu"
@@ -208,6 +210,14 @@ msgstr "{price} mesačne"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "{price} ročne"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} dní)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -587,6 +597,11 @@ msgid "Apply"
 msgstr "Použiť"
 
 #: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "Schválené"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
 msgstr "Schválené pracovníkmi"
@@ -829,10 +844,6 @@ msgstr "Farba okraja"
 msgid "Browse"
 msgstr "Prehliadať"
 
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "Prehliadať kategórie"
-
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
 msgstr "Prehliadať odbery"
@@ -868,9 +879,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "Cena pri okamžitom kúpení ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "Cena pri okamžitom kúpení musí byť vyššia než počiatočná ponuka."
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "Kúpiť teraz?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "Kúpiť teraz"
@@ -953,7 +970,6 @@ msgstr "Zrušenie naplánované"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Cancelled"
@@ -993,16 +1009,7 @@ msgstr "Prepravca"
 msgid "Category"
 msgstr "Kategória"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "Kategória vytvorená"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "Kategória odstránená"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "Kategória aktualizovaná"
 
@@ -1286,14 +1293,14 @@ msgstr "Dokončite platbu na zadanie tejto objednávky. Predajca bude informovan
 msgid "Completed"
 msgstr "Dokončené"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "Dokončené automaticky"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "Stav"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "Konfigurácia aktualizovaná"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1493,6 +1500,7 @@ msgid "Credit not processed"
 msgstr "Kredit nespracovaný"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "Mena"
 
@@ -1541,8 +1549,8 @@ msgid "Days"
 msgstr "Dni"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "Inkaso nepovolené"
+msgid "Debit not allowed"
+msgstr "Inkaso nie je povolené"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1769,6 +1777,10 @@ msgstr "Zatvorené"
 msgid "Displays the mobile sidebar."
 msgstr "Zobrazí mobilný bočný panel."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "Spor stiahnutý"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "Sporné"
@@ -1785,6 +1797,7 @@ msgstr "Hotovo"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "Stiahnuť"
 
@@ -1914,6 +1927,10 @@ msgstr "Ukončené (predané)"
 msgid "Ended (unsold)"
 msgstr "Ukončené (nepredané)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "Skončilo bez predaja"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "Končí skôr, ako začne"
@@ -1975,7 +1992,6 @@ msgstr "Rozbaliť všetko"
 msgid "Expand sidebar"
 msgstr "Rozbaliť bočný panel"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2038,10 @@ msgstr "Platbu sa nepodarilo zrušiť"
 msgid "Failed to check status"
 msgstr "Nepodarilo sa overiť stav"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "Nepodarilo sa skontrolovať platbu"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "Nepodarilo sa vymazať inzerát"
@@ -2042,6 +2062,7 @@ msgid "Failed to copy"
 msgstr "Nepodarilo sa skopírovať"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Nepodarilo sa vytvoriť odkaz"
@@ -2086,6 +2107,7 @@ msgstr "Nepodarilo sa zmazať fotografiu"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "Nepodarilo sa stiahnuť"
 
@@ -2205,6 +2227,11 @@ msgstr "Nepodarilo sa označiť ako odoslané"
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "Presunutie sa nepodarilo"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "Nepodarilo sa otvoriť nastavenia platieb"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2370,10 @@ msgstr "Nepodarilo sa nahrať prílohu"
 msgid "Failed to upload photo"
 msgstr "Nepodarilo sa nahrať fotografiu"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "Nepodarilo sa stiahnuť spor"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "Poplatky"
@@ -2410,10 +2441,6 @@ msgstr "Z motívu"
 msgid "Full name"
 msgstr "Celé meno"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "Budúce nastavenia predajcu"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "Všeobecné"
@@ -2440,6 +2467,7 @@ msgstr "Zoskupiť podľa"
 msgid "Group: {0}"
 msgstr "Skupina: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "Zadržané na kontrolu"
@@ -2521,6 +2549,10 @@ msgstr "Avatar s iniciálami"
 msgid "Initials avatar for {name}"
 msgstr "Avatar s iniciálami používateľa {name}"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "Okamžitý nákup"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "Nedostatok prostriedkov"
@@ -2533,6 +2565,7 @@ msgstr "Záujem {weight}"
 msgid "Interests"
 msgstr "Záujmy"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "Interval"
@@ -2662,10 +2695,6 @@ msgstr "Inzerát vytvorený"
 msgid "Listing deleted"
 msgstr "Inzerát zmazaný"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "Inzerát upravený"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2706,7 @@ msgid "Listing published"
 msgstr "Inzerát zverejnený"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "Inzerát odstránený"
@@ -2686,6 +2716,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "Inzerát bol odoslaný. Pracovníci Mochi ho pred zverejnením skontrolujú."
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2881,6 +2912,7 @@ msgstr "Min"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "Minimum {minDisplay}"
 
@@ -2896,17 +2928,21 @@ msgstr "Minimálna cena"
 msgid "Misleading description"
 msgstr "Zavádzajúci popis"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "Chýba: {0}"
+msgid "Missing: {missingFields}"
+msgstr "Chýba: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Poplatok Mochi ({0} %): <0>{1}</0> → odhadovaná výplata{minor}: <1>~{2}</1> pred poplatkami za spracovanie Stripe."
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Poplatok Mochi ({platform}%): <0>{charged}</0> → odhadovaná výplata (minimum): <1>~{paid}</1> pred poplatkami Stripe za spracovanie."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Poplatok Mochi ({platform}%): <0>{charged}</0> → odhadovaná výplata za obdobie: <1>~{paid}</1> pred poplatkami Stripe za spracovanie."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Poplatok Mochi ({platform}%): <0>{charged}</0> → odhadovaná výplata: <1>~{paid}</1> pred poplatkami Stripe za spracovanie."
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +2964,13 @@ msgid "Mochi web"
 msgstr "Mochi v prehliadači"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "Model"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "Moderovanie"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "Prahy moderácie aktualizované"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2962,10 +2995,6 @@ msgstr "Ďalšie akcie"
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "Ďalšie možnosti"
-
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "Ďalšie nastavenia predajného účtu sa tu zobrazia, len čo budú k dispozícii."
 
 #: src/config/constants.ts
 msgid "Most recent"
@@ -3053,17 +3082,6 @@ msgstr "Nasledujúci rok"
 msgid "No"
 msgstr "Nie"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "Žiadne inzeráty {0}"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "Žiadne inzeráty {0} v {1}"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "Žiadne {parentClassNames} na pridanie"
@@ -3076,7 +3094,16 @@ msgstr "Nie sú nakonfigurované žiadne pravidlá prístupu. Pridajte pravidlá
 msgid "No activity yet"
 msgstr "Zatiaľ žiadna aktivita"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "Žiadne aukčné inzeráty"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "Žiadne aukčné inzeráty v kategórii {category}"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "Žiadne ponuky"
 
@@ -3091,6 +3118,22 @@ msgstr "Žiadne zmeny na zobrazenie"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "Zatiaľ žiadne komentáre"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "Žiadne digitálne inzeráty"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "Žiadne digitálne inzeráty v kategórii {category}"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "Žiadne inzeráty s pevnou cenou"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "Žiadne inzeráty s pevnou cenou v kategórii {category}"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3161,9 @@ msgstr "Žiadne inzeráty"
 msgid "No listings found"
 msgstr "Nenašli sa žiadne inzeráty"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "Žiadne inzeráty v {0}"
+msgid "No listings in {category}"
+msgstr "Žiadne inzeráty v kategórii {category}"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3185,26 @@ msgstr "Zatiaľ žiadne správy"
 msgid "No options found."
 msgstr "Nenašli sa žiadne možnosti."
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "Žiadne inzeráty „Zaplaťte, koľko chcete“"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "Žiadne inzeráty „Zaplaťte, koľko chcete“ v kategórii {category}"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "Nenašli sa žiadni ľudia"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "Žiadne fyzické inzeráty"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "Žiadne fyzické inzeráty v kategórii {category}"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3191,6 +3249,14 @@ msgstr "Žiadne predaje"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "Žiadni odberatelia"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "Žiadne inzeráty s predplatným"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "Žiadne inzeráty s predplatným v kategórii {category}"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3506,9 +3572,13 @@ msgstr "Zaplaťte, koľko chcete"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "Platobnú pokladnicu sa nepodarilo spustiť — predajca možno nedokončil nastavenie platieb"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "Platba zlyhala"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "Platba nebola dokončená"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "Platbu som nevykonal ja"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3596,18 @@ msgstr "Platba po splatnosti"
 msgid "Payment pending"
 msgstr "Platba čaká"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "Platba sa spracúva"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "Platba prijatá"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "Platba bez objednávky"
+msgid "Payment unavailable"
+msgstr "Platba nie je dostupná"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3620,6 @@ msgstr "Čaká sa"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "Ľudia"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "za obdobie"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3709,6 +3779,7 @@ msgid "Publishing..."
 msgstr "Publikujem..."
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "Nákup potvrdený — dokončite platbu"
 
@@ -3831,12 +3902,24 @@ msgid "Refund approved"
 msgstr "Refundácia schválená"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "Vrátenie peňazí potvrdil Stripe"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "Refundácia zamietnutá"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "Vrátenie peňazí zlyhalo"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "Refundácia vystavená"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "Vrátenie peňazí vykonané v Stripe"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +3951,14 @@ msgstr "Refundované"
 msgid "Refunded (partial)"
 msgstr "Refundované (čiastočne)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "Vrátené personálom"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "Vrátené predajcom"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +3976,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "Región"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -4128,9 +4220,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "Rezervovaná cena ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "Rezervovaná cena musí byť vyššia než počiatočná ponuka."
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "Rezervovaná cena nesmie prekročiť cenu pri okamžitom kúpení."
@@ -4147,6 +4241,7 @@ msgstr "Vzdať hru?"
 msgid "Resolved (buyer)"
 msgstr "Vyriešené (kupujúci)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "Vyriešené (predajca)"
@@ -4222,8 +4317,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "Recenzia od <0>{0}</0>"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "Recenzia skrytá"
+msgid "Review period ended"
+msgstr "Obdobie na recenzie skončilo"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4574,6 +4669,10 @@ msgstr "Nastaviť pôvod a cieľ"
 msgid "Settings"
 msgstr "Nastavenia"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "Vyriešené vrátením peňazí"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4694,6 +4793,11 @@ msgstr "Spam alebo podvod"
 msgid "Split"
 msgstr "Rozdeliť"
 
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "Personál"
+
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
 msgstr "Člen tímu pridaný"
@@ -4745,14 +4849,23 @@ msgstr "Prestať sledovať"
 msgid "Stripe access revoked"
 msgstr "Prístup k Stripe odvolaný"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "Účet Stripe je prepojený s iným účtom"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "Stripe účet ešte nie je úplne nastavený"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "Účet Stripe je nedostupný"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe si účtuje vlastný spracovateľský poplatok za transakciu a paušálny poplatok za chargeback. Aktuálne sadzby pre vašu menu a región sú uvedené v Stripe Dashboard."
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4905,6 +5018,10 @@ msgstr "Predplatné obnovené"
 msgid "Subscription resumed"
 msgstr "Predplatné obnovené"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "Predplatné začalo"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -5002,6 +5119,10 @@ msgstr "Kamera sa už používa"
 msgid "The camera request was not answered"
 msgstr "Žiadosť o kameru zostala bez odpovede"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The dispute closes for the seller, and the order goes back to where it was."
+msgstr "Spor sa pre predajcu uzavrie a objednávka sa vráti do predchádzajúceho stavu."
+
 #: src/features/selling/my-listings-page.tsx
 msgid "The draft will be permanently deleted."
 msgstr "Koncept bude natrvalo odstránený."
@@ -5085,22 +5206,14 @@ msgstr "Tento predajca momentálne neprijíma nové ponuky."
 msgid "This seller is not currently accepting new orders."
 msgstr "Tento predajca momentálne neprijíma nové objednávky."
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "Týmto sa zruší {0} {1, plural, one {aktívne predplatné} few {aktívne predplatné} many {aktívneho predplatného} other {aktívnych predplatných}} na konci aktuálneho fakturačného obdobia. Odberatelia budú upozornení. Ponuka bude skrytá pred kupujúcimi."
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "Týmto sa teraz zruší {cancelTitle}. Platba za obnovenie zlyhala, takže prístup končí okamžite."
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "Týmto sa zruší {cancelTitle}. Prístup vám zostane do {0}, potom sa už neobnoví."
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "Týmto sa zruší aukcia a upozorní {0} {1, plural, one {aktívneho dražiteľa} few {aktívnych dražiteľov} many {aktívnych dražiteľov} other {aktívnych dražiteľov}}. Ponuka bude skrytá pred kupujúcimi; neskôr ju môžete znova zverejniť ako nový koncept."
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5122,6 +5235,7 @@ msgstr "Štvrtok"
 msgid "Time left"
 msgstr "Zostávajúci čas"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
@@ -5212,6 +5326,7 @@ msgstr "Utorok"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "Typ"
 
@@ -5240,10 +5355,6 @@ msgstr "Nepodarilo sa pripojiť k vzdialenému serveru"
 msgid "Unable to redirect to login. Please try again."
 msgstr "Nemožno presmerovať na prihlásenie. Skúste to znova."
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "Neoprávnené"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "Nedostupné"
@@ -5251,6 +5362,10 @@ msgstr "Nedostupné"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "Zákaz odvolaný"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "Na kontrole"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5281,18 +5396,14 @@ msgstr "Spojené štáty"
 msgid "Unknown"
 msgstr "Neznáme"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "Vyžiadaná neznáma história"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "Neznáma platba"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "Bez obmedzenia"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "Nerozpoznaná platba"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5329,6 +5440,10 @@ msgstr "Ponuka bez názvu"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "Až {dec} desatinných miest"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "Aktualizovať spôsob platby"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5514,6 +5629,21 @@ msgstr "Prečo by mala byť táto ponuka prehodnotená?"
 msgid "Winning bid"
 msgstr "Víťazná ponuka"
 
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "Stiahnuť spor"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "Stiahnuť spor?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "Stiahnuté kupujúcim"
+
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
 msgid "Won"
@@ -5593,6 +5723,11 @@ msgstr "Vaša ponuka"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "Vaša ponuka (minimálne {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "Vaša ponuka dosahuje cenu „Kúpiť teraz“, takže položku kupujete hneď za {0}. Potom máte 96 hodín na zaplatenie."
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

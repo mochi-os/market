@@ -40,10 +40,6 @@ msgstr "(ከ{0})"
 msgid "(kept by Stripe)"
 msgstr "(በStripe የተጠበቀ)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(ቢያንስ)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -78,16 +74,6 @@ msgstr "{0, plural, =1 {ከሠራተኞች የተሰጠ ማስጠንቀቂያ} o
 #: src/features/listing/listing-page.tsx
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# ይገኛል} other {# ይገኛል}}"
-
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# ጨረታ} other {# ጨረታዎች}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# ምድብ} other {# ምድቦች}}"
 
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
@@ -125,9 +111,17 @@ msgstr "{0, plural, one {# ኮከብ} other {# ኮከቦች}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# ውስጠኛ} other {+# ውስጠኛ}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {ይህ # ንቁ ምዝገባን በአሁኑ የክፍያ ጊዜ መጨረሻ ላይ ይሰርዛል። ተመዝጋቢዎች ይነገራቸዋል። ዝርዝሩ ከገዢዎች ይደበቃል።} other {ይህ # ንቁ ምዝገባዎችን በአሁኑ የክፍያ ጊዜ መጨረሻ ላይ ይሰርዛል። ተመዝጋቢዎች ይነገራቸዋል። ዝርዝሩ ከገዢዎች ይደበቃል።}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {ይህ ጨረታውን ይሰርዛል እና # ንቁ ተጫራችን ያሳውቃል። ዝርዝሩ ከገዢዎች ይደበቃል፤ በኋላ እንደ አዲስ ረቂቅ እንደገና ሊዘረዝሩት ይችላሉ።} other {ይህ ጨረታውን ይሰርዛል እና # ንቁ ተጫራቾችን ያሳውቃል። ዝርዝሩ ከገዢዎች ይደበቃል፤ በኋላ እንደ አዲስ ረቂቅ እንደገና ሊዘረዝሩት ይችላሉ።}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} ቀናት"
@@ -148,6 +142,10 @@ msgstr "{0} በዓመት"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "{0}% በአንድ ሽያጭ"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {# ጨረታ} other {# ጨረታዎች}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -197,6 +195,10 @@ msgstr "{m} ደቂ {s} ሰከ"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, one {# ኮከብ} other {# ኮከቦች}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} በጣም ትልቅ ነው። አንድ ፋይል ቢበዛ {maximum} ሊሆን ይችላል።"
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} አቻ አቅርቧል"
@@ -208,6 +210,14 @@ msgstr "{price} በወር"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "{price} በዓመት"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} ቀናት)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -587,6 +597,11 @@ msgid "Apply"
 msgstr "ተግብር"
 
 #: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "ጸድቋል"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
 msgstr "በሰራተኞች ጸድቋል"
@@ -829,10 +844,6 @@ msgstr "የጠርዝ ቀለም"
 msgid "Browse"
 msgstr "ፈልግ"
 
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "ምድቦችን ይመልከቱ"
-
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
 msgstr "ምዝገባዎችን ፈልግ"
@@ -868,9 +879,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "አሁን ይግዙ ዋጋ ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "አሁን ይግዙ ዋጋ ከመጀመሪያው ጨረታ መብለጥ አለበት።"
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "አሁን ይግዙት?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "አሁን ግዛ"
@@ -953,7 +970,6 @@ msgstr "መሰረዝ ተዘጋጅቷል"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Cancelled"
@@ -993,16 +1009,7 @@ msgstr "አጓጓዥ"
 msgid "Category"
 msgstr "ምድብ"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "ምድብ ተፈጥሯል"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "ምድብ ተሰርዟል"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "ምድብ ተዘምኗል"
 
@@ -1286,14 +1293,14 @@ msgstr "ትዕዛዙን ለማስገባት ክፍያዎን ያጠናቅቁ። �
 msgid "Completed"
 msgstr "ተጠናቅቋል"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "በራስ-ሰር ተጠናቅቋል"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "ሁኔታ"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "ውቅር ተዘምኗል"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1493,6 +1500,7 @@ msgid "Credit not processed"
 msgstr "ክሬዲት አልተሰናኘም"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "ምንዛሬ"
 
@@ -1541,7 +1549,7 @@ msgid "Days"
 msgstr "ቀናት"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
+msgid "Debit not allowed"
 msgstr "ዴቢት አልተፈቀደም"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
@@ -1769,6 +1777,10 @@ msgstr "ተሰርዟል"
 msgid "Displays the mobile sidebar."
 msgstr "የሞባይል ጎንደርን ያሳያል።"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "ክርክሩ ተነስቷል"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "ተከራክሯል"
@@ -1785,6 +1797,7 @@ msgstr "ተጠናቅቋል"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "አውርድ"
 
@@ -1914,6 +1927,10 @@ msgstr "አብቅቷል (ተሽጦ)"
 msgid "Ended (unsold)"
 msgstr "አብቅቷል (ሳይሸጥ)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "ያለ ሽያጭ አብቅቷል"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "ከመጀመሩ በፊት ያበቃል"
@@ -1975,7 +1992,6 @@ msgstr "ሁሉንም ዘርጋ"
 msgid "Expand sidebar"
 msgstr "ጎንደርን ዘርጋ"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2038,10 @@ msgstr "ክፍያን መሰረዝ አልተሳካም"
 msgid "Failed to check status"
 msgstr "ሁኔታን ማረጋገጥ አልተሳካም"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "ክፍያውን ማረጋገጥ አልተሳካም"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "ዝርዝር ማጽዳት አልተቻለም"
@@ -2042,6 +2062,7 @@ msgid "Failed to copy"
 msgstr "መቅዳት አልተሳካም"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "አገናኝ መፍጠር አልተሳካም"
@@ -2086,6 +2107,7 @@ msgstr "ፎቶ መሰረዝ አልተሳካም"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "ማውረድ አልተሳካም"
 
@@ -2205,6 +2227,11 @@ msgstr "እንደተላከ ምልክት ማድረግ አልተሳካም"
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "ማንቀሳቀስ አልተሳካም"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "የክፍያ ቅንብሮችን መክፈት አልተሳካም"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2370,10 @@ msgstr "አባሪ መስቀል አልተሳካም"
 msgid "Failed to upload photo"
 msgstr "ፎቶ መስቀል አልተሳካም"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "ክርክሩን ማንሳት አልተሳካም"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "ክፍያዎች"
@@ -2410,10 +2441,6 @@ msgstr "ከገጽታ"
 msgid "Full name"
 msgstr "ሙሉ ስም"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "የወደፊት የሻጭ መቆጣጠሪያዎች"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "አጠቃላይ"
@@ -2440,6 +2467,7 @@ msgstr "በቡድን ይመድቡ"
 msgid "Group: {0}"
 msgstr "ቡድን፦ {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "ለግምገማ ተይዟል"
@@ -2521,6 +2549,10 @@ msgstr "የመነሻ ፊደላት አምሳያ"
 msgid "Initials avatar for {name}"
 msgstr "የ{name} የመነሻ ፊደላት አምሳያ"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "ፈጣን ግዢ"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "በቂ ያልሆነ ገንዘብ"
@@ -2533,6 +2565,7 @@ msgstr "ፍላጎት {weight}"
 msgid "Interests"
 msgstr "ፍላጎቶች"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "ክፍተት"
@@ -2662,10 +2695,6 @@ msgstr "ዝርዝር ተፈጥሯል"
 msgid "Listing deleted"
 msgstr "ዝርዝር ተሰርዟል"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "ዝርዝር ተስተካክሏል"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2706,7 @@ msgid "Listing published"
 msgstr "ዝርዝር ታትሟል"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "ዝርዝር ተወግዷል"
@@ -2686,6 +2716,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "ዝርዝር ቀርቧል። Mochi ሰራተኞች ይፋ ከመሆኑ በፊት ይገመግሙታል።"
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2881,6 +2912,7 @@ msgstr "ዝቅተኛ"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "ዝቅተኛ {minDisplay}"
 
@@ -2896,17 +2928,21 @@ msgstr "ዝቅተኛ ዋጋ"
 msgid "Misleading description"
 msgstr "የተሳሳተ መግለጫ"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "ጠፍቷል: {0}"
+msgid "Missing: {missingFields}"
+msgstr "የጎደሉ፦ {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "የMochi ክፍያ ({0}%): <0>{1}</0> → ግምታዊ ክፍያ{minor}: <1>~{2}</1> ከStripe ሂደት ክፍያዎች በፊት።"
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "የMochi ክፍያ ({platform}%)፦ <0>{charged}</0> → የሚገመት ገቢ (ዝቅተኛ)፦ <1>~{paid}</1> ከStripe ማስኬጃ ክፍያዎች በፊት።"
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "የMochi ክፍያ ({platform}%)፦ <0>{charged}</0> → በየጊዜው የሚገመት ገቢ፦ <1>~{paid}</1> ከStripe ማስኬጃ ክፍያዎች በፊት።"
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "የMochi ክፍያ ({platform}%)፦ <0>{charged}</0> → የሚገመት ገቢ፦ <1>~{paid}</1> ከStripe ማስኬጃ ክፍያዎች በፊት።"
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +2964,13 @@ msgid "Mochi web"
 msgstr "Mochi ድር"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "የዋጋ ሞዴል"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "ቁጥጥር"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "የማስተካከያ ገደቦች ተዘምነዋል"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2962,10 +2995,6 @@ msgstr "ተጨማሪ እርምጃዎች"
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "ተጨማሪ አማራጮች"
-
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "ተጨማሪ የሻጭ መለያ መቆጣጠሪያዎች ሲገኙ እዚህ ይታያሉ።"
 
 #: src/config/constants.ts
 msgid "Most recent"
@@ -3053,17 +3082,6 @@ msgstr "ቀጣይ ዓመት"
 msgid "No"
 msgstr "አይ"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "ምንም የ{0} ዝርዝሮች የሉም"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "በ{1} ውስጥ ምንም የ{0} ዝርዝሮች የሉም"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "ለመጨመር ምንም {parentClassNames} የለም"
@@ -3076,7 +3094,16 @@ msgstr "ምንም የድረሳ ህጎች አልተዋቀሩም። ይህን ሀ�
 msgid "No activity yet"
 msgstr "እስካሁን ምንም እንቅስቃሴ የለም"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "ምንም የጨረታ ዝርዝሮች የሉም"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "በ{category} ውስጥ ምንም የጨረታ ዝርዝሮች የሉም"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "ምንም ጨረታዎች የሉም"
 
@@ -3091,6 +3118,22 @@ msgstr "ለማሳየት ምንም ለውጦች የሉም"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "እስካሁን አስተያየቶች የሉም"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "ምንም ዲጂታል ዝርዝሮች የሉም"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "በ{category} ውስጥ ምንም ዲጂታል ዝርዝሮች የሉም"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "ምንም ቋሚ ዋጋ ያላቸው ዝርዝሮች የሉም"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "በ{category} ውስጥ ምንም ቋሚ ዋጋ ያላቸው ዝርዝሮች የሉም"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3161,9 @@ msgstr "ምንም ዝርዝሮች የሉም"
 msgid "No listings found"
 msgstr "ምንም ዝርዝሮች አልተገኙም"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "በ{0} ውስጥ ዝርዝሮች የሉም"
+msgid "No listings in {category}"
+msgstr "በ{category} ውስጥ ምንም ዝርዝሮች የሉም"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3185,26 @@ msgstr "እስካሁን መልዕክቶች የሉም"
 msgid "No options found."
 msgstr "ምንም አማራጮች አልተገኙም።"
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "ምንም የፈለጉትን ያህል የሚከፈልባቸው ዝርዝሮች የሉም"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "በ{category} ውስጥ ምንም የፈለጉትን ያህል የሚከፈልባቸው ዝርዝሮች የሉም"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "ምንም ሰዎች አልተገኙም"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "ምንም አካላዊ ዝርዝሮች የሉም"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "በ{category} ውስጥ ምንም አካላዊ ዝርዝሮች የሉም"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3191,6 +3249,14 @@ msgstr "ምንም ሽያጮች የሉም"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "ምንም ተመዝጋቢዎች የሉም"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "ምንም የምዝገባ ዝርዝሮች የሉም"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "በ{category} ውስጥ ምንም የምዝገባ ዝርዝሮች የሉም"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3506,9 +3572,13 @@ msgstr "የፈለጉትን ያህል ይክፈሉ"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "የክፍያ ቼክአውት ሊጀመር አልቻለም — ሻጩ የክፍያ ማዋቀርን አላጠናቀቀ ይሆናል"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "ክፍያ አልተሳካም"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "ክፍያ አልተጠናቀቀም"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "ክፍያው በእኔ አልተፈጸመም"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3596,18 @@ msgstr "ክፍያ ጊዜው አልፏል"
 msgid "Payment pending"
 msgstr "ክፍያ በመጠባበቅ ላይ"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "ክፍያ በሂደት ላይ"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "ክፍያ ተቀብሏል"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "ትዕዛዝ የሌለው ክፍያ"
+msgid "Payment unavailable"
+msgstr "ክፍያ አይገኝም"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3620,6 @@ msgstr "በመጠባበቅ ላይ"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "ሰዎች"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "በወቅት"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3709,6 +3779,7 @@ msgid "Publishing..."
 msgstr "በማተም ላይ..."
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "ግዢ ተረጋግጧል — ክፍያን ያጠናቅቁ"
 
@@ -3831,12 +3902,24 @@ msgid "Refund approved"
 msgstr "ተመላሽ ገንዘብ ጸድቋል"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "ተመላሽ ገንዘብ በStripe ተረጋግጧል"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "ተመላሽ ገንዘብ ተቀባይነት አላገኘም"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "ተመላሽ ገንዘብ አልተሳካም"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "ተመላሽ ገንዘብ ተሰጥቷል"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "ተመላሽ ገንዘብ በStripe ላይ ተፈጽሟል"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +3951,14 @@ msgstr "ተመላሽ ተደርጓል"
 msgid "Refunded (partial)"
 msgstr "ተመላሽ ተደርጓል (ከፊል)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "በሰራተኞች ተመላሽ ተደርጓል"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "በሻጩ ተመላሽ ተደርጓል"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +3976,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "ቀጠና"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -4128,9 +4220,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "የተጠበቀ ዋጋ ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "የተጠበቀ ዋጋ ከመጀመሪያው ጨረታ መብለጥ አለበት።"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "የተጠበቀ ዋጋ ከአሁን ይግዙ ዋጋ መብለጥ የለበትም።"
@@ -4147,6 +4241,7 @@ msgstr "ጨዋታ ይለቀቅ?"
 msgid "Resolved (buyer)"
 msgstr "ተፈትቷል (ገዢ)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "ተፈትቷል (ሻጭ)"
@@ -4222,8 +4317,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "ከ<0>{0}</0> ግምገማ"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "ግምገማ ተደብቋል"
+msgid "Review period ended"
+msgstr "የግምገማ ጊዜ አብቅቷል"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4574,6 +4669,10 @@ msgstr "መነሻ እና መድረሻ ያዘጋጁ"
 msgid "Settings"
 msgstr "ቅንብሮች"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "በተመላሽ ገንዘብ ተፈትቷል"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4694,6 +4793,11 @@ msgstr "አይፈለጌ ወይም ማጭበርበር"
 msgid "Split"
 msgstr "ይከፋፍሉ"
 
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "ሰራተኞች"
+
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
 msgstr "የሰራተኛ አባል ተጨምሯል"
@@ -4745,14 +4849,23 @@ msgstr "መከታተል አቁም"
 msgid "Stripe access revoked"
 msgstr "የStripe መዳረሻ ተሽሯል"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "የStripe መለያ ከሌላ መለያ ጋር ተገናኝቷል"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "የStripe መለያ እስካሁን ሙሉ በሙሉ አልተዘጋጀም"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "የStripe መለያ ሊደረስበት አልቻለም"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe በእያንዳንዱ ግብይት የራሱን የሂደት ክፍያ እና በእያንዳንዱ ቻርጅባክ ቋሚ ክፍያ ያስከፍላል። ለእርስዎ ምንዛሬ እና አካባቢ የአሁኑ ተመኖች በStripe ዳሽቦርድዎ ውስጥ ተዘርዝረዋል።"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4905,6 +5018,10 @@ msgstr "ምዝገባ እንደገና ነቅቷል"
 msgid "Subscription resumed"
 msgstr "ምዝገባ ቀጥሏል"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "ምዝገባ ተጀምሯል"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -5002,6 +5119,10 @@ msgstr "ካሜራው አስቀድሞ በጥቅም ላይ ነው"
 msgid "The camera request was not answered"
 msgstr "የካሜራ ጥያቄው መልስ አላገኘም"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The dispute closes for the seller, and the order goes back to where it was."
+msgstr "ክርክሩ ለሻጩ ይዘጋል፣ ትዕዛዙም ወደነበረበት ሁኔታ ይመለሳል።"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "The draft will be permanently deleted."
 msgstr "ረቂቁ ለዘለቄታው ይሰረዛል።"
@@ -5085,22 +5206,14 @@ msgstr "ይህ ሻጭ በአሁኑ ጊዜ አዲስ ጨረታዎችን አይቀ
 msgid "This seller is not currently accepting new orders."
 msgstr "ይህ ሻጭ በአሁኑ ጊዜ አዲስ ትዕዛዞችን አይቀበልም።"
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "ይህ በአሁኑ የክፍያ ጊዜ መጨረሻ {0} ንቁ {1, plural, one {ምዝገባ} other {ምዝገባዎችን}} ይሰርዛል። ተመዝጋቢዎች ይነገራቸዋል። ዝርዝሩ ከገዢዎች ይደበቃል።"
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "ይህ {cancelTitle}ን አሁን ይሰርዛል። የእድሳት ክፍያው አልተሳካም፣ ስለዚህ መዳረሻው ወዲያውኑ ያበቃል።"
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "ይህ {cancelTitle}ን ይሰርዛል። እስከ {0} ድረስ መዳረሻ ይኖርዎታል፣ ከዚያ በኋላ አይታደስም።"
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "ይህ ጨረታውን ይሰርዛል እና {0} ንቁ {1, plural, one {ጨራጭ} other {ጨራጮችን}} ያሳውቃል። ዝርዝሩ ከገዢዎች ይደበቃል፣ በኋላ እንደ አዲስ ረቂቅ እንደገና መዘርዘር ይችላሉ።"
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5122,6 +5235,7 @@ msgstr "ሐሙስ"
 msgid "Time left"
 msgstr "የቀረ ጊዜ"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
@@ -5212,6 +5326,7 @@ msgstr "ማክሰኞ"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "አይነት"
 
@@ -5240,10 +5355,6 @@ msgstr "ከርቀት አገልጋይ ጋር መገናኘት አልተቻለም"
 msgid "Unable to redirect to login. Please try again."
 msgstr "ወደ መግቢያ መዞር አልተቻለም። እባክዎ እንደገና ይሞክሩ።"
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "ያልተፈቀደ"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "የማይገኝ"
@@ -5251,6 +5362,10 @@ msgstr "የማይገኝ"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "እገዳ ተነስቷል"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "በግምገማ ላይ"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5281,18 +5396,14 @@ msgstr "ዩናይትድ ስቴትስ"
 msgid "Unknown"
 msgstr "ያልታወቀ"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "ያልታወቀ ታሪክ ተጠይቋል"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "ያልታወቀ ክፍያ"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "ያልተገደበ"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "ያልታወቀ ክፍያ"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5329,6 +5440,10 @@ msgstr "ርዕስ የለሽ ዝርዝር"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "እስከ {dec} የአስርዮሽ ቦታዎች"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "የክፍያ ዘዴን ያዘምኑ"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5514,6 +5629,21 @@ msgstr "ይህ ዝርዝር ለምን እንደገና መታየት አለበት?
 msgid "Winning bid"
 msgstr "አሸናፊ ጨረታ"
 
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "ክርክሩን አንሳ"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "ክርክሩ ይነሳ?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "በገዢው ተነስቷል"
+
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
 msgid "Won"
@@ -5593,6 +5723,11 @@ msgstr "የእርስዎ ጨረታ"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "የእርስዎ ጨረታ (ዝቅተኛ {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "ጨረታዎ የአሁኑን ግዛ ዋጋ ይደርሳል፣ ስለዚህ እቃውን አሁን በ{0} ይገዛል። ከዚያ ለመክፈል 96 ሰዓታት አለዎት።"
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

@@ -40,10 +40,6 @@ msgstr "({0}-ից)"
 msgid "(kept by Stripe)"
 msgstr "(պահված է Stripe-ի կողմից)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(նվազագույնը)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -78,16 +74,6 @@ msgstr "{0, plural, =1 {Զգուշացում անձնակազմից} other {Զգ
 #: src/features/listing/listing-page.tsx
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# հասանելի} other {# հասանելի}}"
-
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# հայտ} other {# հայտ}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# կատեգորիա} other {# կատեգորիա}}"
 
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
@@ -125,9 +111,17 @@ msgstr "{0, plural, one {# աստղ} other {# աստղ}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# ներդրված} other {+# ներդրված}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {Սա կչեղարկի # ակտիվ բաժանորդագրություն ընթացիկ վճարային ժամանակաշրջանի վերջում։ Բաժանորդները կծանուցվեն։ Հայտարարությունը կթաքցվի գնորդներից։} other {Սա կչեղարկի # ակտիվ բաժանորդագրություն ընթացիկ վճարային ժամանակաշրջանի վերջում։ Բաժանորդները կծանուցվեն։ Հայտարարությունը կթաքցվի գնորդներից։}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {Սա կչեղարկի աճուրդը և կծանուցի # ակտիվ հայտատուի։ Հայտարարությունը կթաքցվի գնորդներից․ հետագայում կարող եք այն նորից տեղադրել որպես նոր սևագիր։} other {Սա կչեղարկի աճուրդը և կծանուցի # ակտիվ հայտատուի։ Հայտարարությունը կթաքցվի գնորդներից․ հետագայում կարող եք այն նորից տեղադրել որպես նոր սևագիր։}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} օր"
@@ -148,6 +142,10 @@ msgstr "{0} տարեկան"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "{0}% յուրաքանչյուր վաճառքից"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {# հայտ} other {# հայտ}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -197,6 +195,10 @@ msgstr "{m} ր {s} վ"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, one {# աստղ} other {# աստղ}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name}-ը չափազանց մեծ է։ Ֆայլը կարող է լինել առավելագույնը {maximum}։"
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName}-ը առաջարկեց ոչ-ոքի"
@@ -208,6 +210,14 @@ msgstr "{price} ամսական"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "{price} տարեկան"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} օր)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -587,6 +597,11 @@ msgid "Apply"
 msgstr "Կիրառել"
 
 #: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "Հաստատված է"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
 msgstr "Հաստատված է անձնակազմի կողմից"
@@ -829,10 +844,6 @@ msgstr "Եզրագծի գույն"
 msgid "Browse"
 msgstr "Թերթել"
 
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "Թերթել կատեգորիաները"
-
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
 msgstr "Թերթել բաժանորդագրությունները"
@@ -868,9 +879,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "Անմիջապես գնելու գին ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "Հենց հիմա գնելու գինը պետք է լինի մեկնարկային գնից բարձր։"
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "Գնե՞լ հիմա"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "Գնել հիմա"
@@ -953,7 +970,6 @@ msgstr "Չեղարկումը ծրագրված է"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Cancelled"
@@ -993,16 +1009,7 @@ msgstr "Փոխադրող"
 msgid "Category"
 msgstr "Կատեգորիա"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "Կատեգորիան ստեղծված է"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "Կատեգորիան ջնջված է"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "Կատեգորիան թարմացվեց"
 
@@ -1286,14 +1293,14 @@ msgstr "Ավարտեք վճարումը՝ այս պատվերը կատարելո
 msgid "Completed"
 msgstr "Ավարտված"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "Ավտոմատ ավարտվել է"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "Վիճակ"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "Կոնֆիգուրացիան թարմացվեց"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1493,6 +1500,7 @@ msgid "Credit not processed"
 msgstr "Կրեդիտը չի մշակվել"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "Արժույթ"
 
@@ -1541,8 +1549,8 @@ msgid "Days"
 msgstr "Օրեր"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "Դեբետը թույլատրված չէ"
+msgid "Debit not allowed"
+msgstr "Դեբետագրումը թույլատրված չէ"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1769,6 +1777,10 @@ msgstr "Մերժված է"
 msgid "Displays the mobile sidebar."
 msgstr "Ցուցադրում է բջջային կողագոտին։"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "Վեճը հետ է վերցվել"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "Վիճարկված է"
@@ -1785,6 +1797,7 @@ msgstr "Կատարված է"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "Ներբեռնել"
 
@@ -1914,6 +1927,10 @@ msgstr "Ավարտված է (վաճառված)"
 msgid "Ended (unsold)"
 msgstr "Ավարտված է (չվաճառված)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "Ավարտվել է առանց վաճառքի"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "Ավարտվում է նախքան սկսվելը"
@@ -1975,7 +1992,6 @@ msgstr "Ծավալել բոլորը"
 msgid "Expand sidebar"
 msgstr "Ընդարձակել կողագոտին"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2038,10 @@ msgstr "Չհաջողվեց չեղարկել վճարումը"
 msgid "Failed to check status"
 msgstr "Չհաջողվեց ստուգել կարգավիճակը"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "Չհաջողվեց ստուգել վճարումը"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "Չհաջողվեց մաքրել հայտարարությունը"
@@ -2042,6 +2062,7 @@ msgid "Failed to copy"
 msgstr "Չհաջողվեց պատճենել"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Չհաջողվեց ստեղծել հղումը"
@@ -2086,6 +2107,7 @@ msgstr "Չհաջողվեց ջնջել լուսանկարը"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "Չհաջողվեց ներբեռնել"
 
@@ -2205,6 +2227,11 @@ msgstr "Չհաջողվեց նշել որպես առաքված"
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "Չհաջողվեց տեղափոխել"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "Չհաջողվեց բացել վճարման կարգավորումները"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2370,10 @@ msgstr "Չհաջողվեց վերբեռնել կցորդը"
 msgid "Failed to upload photo"
 msgstr "Չհաջողվեց վերբեռնել լուսանկարը"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "Չհաջողվեց հետ վերցնել վեճը"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "Վճարներ"
@@ -2410,10 +2441,6 @@ msgstr "Թեմայից"
 msgid "Full name"
 msgstr "Լրիվ անուն"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "Վաճառողի ապագա կառավարման տարրեր"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "Ընդհանուր"
@@ -2440,6 +2467,7 @@ msgstr "Խմբավորել ըստ"
 msgid "Group: {0}"
 msgstr "Խումբ՝ {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "Պահվում է վերանայման համար"
@@ -2521,6 +2549,10 @@ msgstr "Սկզբնատառերի ավատար"
 msgid "Initials avatar for {name}"
 msgstr "{name}-ի սկզբնատառերի ավատար"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "Ակնթարթային գնում"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "Անբավարար միջոցներ"
@@ -2533,6 +2565,7 @@ msgstr "Հետաքրքրություն՝ {weight}"
 msgid "Interests"
 msgstr "Հետաքրքրություններ"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "Միջակայք"
@@ -2662,10 +2695,6 @@ msgstr "Հայտարարությունը ստեղծվեց"
 msgid "Listing deleted"
 msgstr "Հայտարարությունը ջնջվեց"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "Հայտարարությունը խմբագրվեց"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2706,7 @@ msgid "Listing published"
 msgstr "Հայտարարությունը հրապարակվեց"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "Հայտարարությունը հեռացվեց"
@@ -2686,6 +2716,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "Հայտարարությունն ուղարկվեց։ Mochi-ի աշխատակիցները կվերանայեն այն՝ նախքան հրապարակվելը։"
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2881,6 +2912,7 @@ msgstr "Նվազագույն"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "Նվազագույնը {minDisplay}"
 
@@ -2896,17 +2928,21 @@ msgstr "Նվազագույն գին"
 msgid "Misleading description"
 msgstr "Ապակողմնորոշող նկարագրություն"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "Բացակայում է՝ {0}"
+msgid "Missing: {missingFields}"
+msgstr "Բացակայում է՝ {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Mochi-ի վճար ({0}%)՝ <0>{1}</0> → գնահատված վճարում{minor}՝ <1>~{2}</1> Stripe-ի մշակման վճարներից առաջ։"
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi-ի վճար ({platform}%)՝ <0>{charged}</0> → մոտավոր փոխանցում (նվազագույնը)՝ <1>~{paid}</1> մինչև Stripe-ի մշակման վճարները։"
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi-ի վճար ({platform}%)՝ <0>{charged}</0> → մոտավոր փոխանցում յուրաքանչյուր ժամանակաշրջանի համար՝ <1>~{paid}</1> մինչև Stripe-ի մշակման վճարները։"
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi-ի վճար ({platform}%)՝ <0>{charged}</0> → մոտավոր փոխանցում՝ <1>~{paid}</1> մինչև Stripe-ի մշակման վճարները։"
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +2964,13 @@ msgid "Mochi web"
 msgstr "Mochi վեբ"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "Մոդել"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "Մոդերացիա"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "Մոդերացիայի շեմերը թարմացվեցին"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2962,10 +2995,6 @@ msgstr "Լրացուցիչ գործողություններ"
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "Լրացուցիչ ընտրանքներ"
-
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "Վաճառողի հաշվի լրացուցիչ կառավարման տարրերը կհայտնվեն այստեղ, երբ դրանք հասանելի դառնան։"
 
 #: src/config/constants.ts
 msgid "Most recent"
@@ -3053,17 +3082,6 @@ msgstr "Հաջորդ տարի"
 msgid "No"
 msgstr "Ոչ"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "{0} հայտարարություններ չկան"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "{1}-ում {0} հայտարարություններ չկան"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "Ավելացնելու {parentClassNames} չկան"
@@ -3076,7 +3094,16 @@ msgstr "Մուտքի կանոններ կարգավորված չեն։ Ավելա
 msgid "No activity yet"
 msgstr "Դեռ ակտիվություն չկա"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "Աճուրդային հայտարարություններ չկան"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "{category} կատեգորիայում աճուրդային հայտարարություններ չկան"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "Հայտեր չկան"
 
@@ -3091,6 +3118,22 @@ msgstr "Ցուցադրելու փոփոխություններ չկան"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "Դեռ մեկնաբանություններ չկան"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "Թվային հայտարարություններ չկան"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "{category} կատեգորիայում թվային հայտարարություններ չկան"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "Ֆիքսված գնով հայտարարություններ չկան"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "{category} կատեգորիայում ֆիքսված գնով հայտարարություններ չկան"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3161,9 @@ msgstr "Հայտարարություններ չկան"
 msgid "No listings found"
 msgstr "Հայտարարություններ չեն գտնվել"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "{0}-ում հայտարարություններ չկան"
+msgid "No listings in {category}"
+msgstr "{category} կատեգորիայում հայտարարություններ չկան"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3185,26 @@ msgstr "Դեռ հաղորդագրություններ չկան"
 msgid "No options found."
 msgstr "Տարբերակներ չեն գտնվել։"
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "Ազատ գնով հայտարարություններ չկան"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "{category} կատեգորիայում ազատ գնով հայտարարություններ չկան"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "Մարդիկ չեն գտնվել"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "Ֆիզիկական հայտարարություններ չկան"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "{category} կատեգորիայում ֆիզիկական հայտարարություններ չկան"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3191,6 +3249,14 @@ msgstr "Վաճառքներ չկան"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "Բաժանորդներ չկան"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "Բաժանորդագրության հայտարարություններ չկան"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "{category} կատեգորիայում բաժանորդագրության հայտարարություններ չկան"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3506,9 +3572,13 @@ msgstr "Վճարեք որքան ցանկանում եք"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "Վճարման օպերացիան չհաջողվեց սկսել — վաճառողը կարող է դեռ չավարտած լինել վճարման կարգավորումը"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "Վճարումը ձախողվեց"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "Վճարումը չի ավարտվել"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "Վճարումն ինձ կողմից չի կատարվել"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3596,18 @@ msgstr "Վճարման ժամկետն անցել է"
 msgid "Payment pending"
 msgstr "Վճարումը սպասվում է"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "Վճարումը մշակվում է"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "Վճարումը ստացվեց"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "Վճարում առանց պատվերի"
+msgid "Payment unavailable"
+msgstr "Վճարումն անհասանելի է"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3620,6 @@ msgstr "Սպասվող"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "Մարդիկ"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "ժամկետի համար"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3709,6 +3779,7 @@ msgid "Publishing..."
 msgstr "Հրապարակում..."
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "Գնումը հաստատված է — ավարտեք վճարումը"
 
@@ -3831,12 +3902,24 @@ msgid "Refund approved"
 msgstr "Վերադարձը հաստատվեց"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "Վերադարձը հաստատվել է Stripe-ի կողմից"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "Վերադարձը մերժվեց"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "Վերադարձը ձախողվեց"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "Վերադարձը կատարվեց"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "Վերադարձը կատարվել է Stripe-ում"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +3951,14 @@ msgstr "Վերադարձված է"
 msgid "Refunded (partial)"
 msgstr "Վերադարձված է (մասնակի)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "Վերադարձվել է անձնակազմի կողմից"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "Վերադարձվել է վաճառողի կողմից"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +3976,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "Գոտի"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -4128,9 +4220,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "Արգելագին ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "Արգելագինը պետք է լինի մեկնարկային գնից բարձր։"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "Արգելագինը չպետք է գերազանցի հենց հիմա գնելու գինը։"
@@ -4147,6 +4241,7 @@ msgstr "Հանձնվե՞լ խաղում։"
 msgid "Resolved (buyer)"
 msgstr "Լուծվել է (գնորդ)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "Լուծվել է (վաճառող)"
@@ -4222,8 +4317,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "Կարծիք <0>{0}</0>-ից"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "Կարծիքը թաքցված է"
+msgid "Review period ended"
+msgstr "Կարծիքների ժամկետն ավարտվեց"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4574,6 +4669,10 @@ msgstr "Սահմանել ծագումը և նպատակակետը"
 msgid "Settings"
 msgstr "Կարգավորումներ"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "Կարգավորվել է վերադարձով"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4694,6 +4793,11 @@ msgstr "Սպամ կամ խաբեություն"
 msgid "Split"
 msgstr "Բաժանել"
 
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "Անձնակազմ"
+
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
 msgstr "Անձնակազմի անդամը ավելացվեց"
@@ -4745,14 +4849,23 @@ msgstr "Դադարեցնել դիտումը"
 msgid "Stripe access revoked"
 msgstr "Stripe մուտքը հետ վերցվեց"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "Stripe հաշիվը կապված է այլ հաշվի հետ"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "Stripe հաշիվը դեռ լիովին կարգավորված չէ"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "Stripe հաշիվն անհասանելի է"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe-ը գանձում է իր սեփական մշակման վճարը գործարքի համար և հաստատուն վճար հետգանձման համար: Ձեր արժույթի և տարածաշրջանի ընթացիկ դրույքաչափերը նշված են ձեր Stripe-ի կառավարման վահանակում:"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4905,6 +5018,10 @@ msgstr "Բաժանորդագրությունը վերակտիվացվեց"
 msgid "Subscription resumed"
 msgstr "Բաժանորդագրությունը վերականգնվեց"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "Բաժանորդագրությունը սկսվել է"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -5002,6 +5119,10 @@ msgstr "Տեսախցիկն արդեն օգտագործվում է"
 msgid "The camera request was not answered"
 msgstr "Տեսախցիկի հարցումը չպատասխանվեց"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The dispute closes for the seller, and the order goes back to where it was."
+msgstr "Վեճը փակվում է վաճառողի օգտին, և պատվերը վերադառնում է նախկին վիճակին։"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "The draft will be permanently deleted."
 msgstr "Սևագիրը կհեռացվի մշտապես:"
@@ -5085,22 +5206,14 @@ msgstr "Այս վաճառողը ներկայումս նոր առաջարկներ
 msgid "This seller is not currently accepting new orders."
 msgstr "Այս վաճառողը ներկայումս նոր պատվերներ չի ընդունում:"
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "Սա կչեղարկի {0} ակտիվ {1, plural, one {բաժանորդագրություն} other {բաժանորդագրություններ}} ընթացիկ վճարային ժամկետի վերջում: Բաժանորդները կծանուցվեն: Ցանկը կթաքցվի գնորդներից:"
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "Սա հիմա կչեղարկի {cancelTitle}-ը։ Դրա երկարաձգման վճարումը ձախողվեց, ուստի հասանելիությունն անմիջապես ավարտվում է։"
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "Սա կչեղարկի {cancelTitle}-ը։ Մուտքը կպահպանվի մինչև {0}, որից հետո այն չի թարմացվի։"
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "Սա կչեղարկի աճուրդը և կծանուցի {0} ակտիվ {1, plural, one {առաջարկողին} other {առաջարկողներին}}: Ցանկը կթաքցվի գնորդներից, կարող եք այն հետագայում նորից տեղադրել որպես նոր սևագիր:"
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5122,6 +5235,7 @@ msgstr "Հինգշաբթի"
 msgid "Time left"
 msgstr "Մնացած ժամանակ"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
@@ -5212,6 +5326,7 @@ msgstr "Երեքշաբթի"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "Տեսակ"
 
@@ -5240,10 +5355,6 @@ msgstr "Հնարավոր չէ միանալ հեռավոր սերվերին"
 msgid "Unable to redirect to login. Please try again."
 msgstr "Հնարավոր չէ վերահղել մուտք: Խնդրում ենք կրկին փորձել:"
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "Չլիազորված"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "Անհասանելի"
@@ -5251,6 +5362,10 @@ msgstr "Անհասանելի"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "Արգելքը հանվեց"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "Վերանայման փուլում"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5281,18 +5396,14 @@ msgstr "Միացյալ Նահանգներ"
 msgid "Unknown"
 msgstr "Անհայտ"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "Պահանջվել է անհայտ պատմություն"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "Անհայտ գանձում"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "Անսահմանափակ"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "Չճանաչված գանձում"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5329,6 +5440,10 @@ msgstr "Անվերնագիր ցանկ"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "Մինչև {dec} տասնորդական նիշ"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "Թարմացնել վճարման եղանակը"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5514,6 +5629,21 @@ msgstr "Ինչու՞ պետք է վերանայվի այս ցանկը:"
 msgid "Winning bid"
 msgstr "Հաղթող առաջարկ"
 
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "Հետ վերցնել վեճը"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "Հետ վերցնե՞լ վեճը"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "Հետ է վերցվել գնորդի կողմից"
+
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
 msgid "Won"
@@ -5593,6 +5723,11 @@ msgstr "Ձեր հայտը"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "Ձեր հայտը (նվազագույնը {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "Ձեր հայտը հասնում է «Գնել հիմա» գնին, ուստի այն հիմա գնում է ապրանքը {0}-ով։ Այնուհետև վճարելու համար ունեք 96 ժամ։"
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

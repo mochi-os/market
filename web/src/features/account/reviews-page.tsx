@@ -157,7 +157,10 @@ function ReceivedTab() {
                       {review.listing_title ? (
                         <Trans>
                           <Link
-                            to={APP_ROUTES.PROFILE(review.reviewer)}
+                            to={APP_ROUTES.PROFILE(
+                              review.reviewer,
+                              review.reviewer_fingerprint
+                            )}
                             className='hover:text-foreground underline'
                           >
                             {reviewer}
@@ -174,7 +177,10 @@ function ReceivedTab() {
                         </Trans>
                       ) : (
                         <Link
-                          to={APP_ROUTES.PROFILE(review.reviewer)}
+                          to={APP_ROUTES.PROFILE(
+                            review.reviewer,
+                            review.reviewer_fingerprint
+                          )}
                           className='hover:text-foreground underline'
                         >
                           {reviewer}
@@ -318,7 +324,10 @@ function SentTab() {
                     {review.listing_title ? (
                       <Trans>
                         <Link
-                          to={APP_ROUTES.PROFILE(review.subject)}
+                          to={APP_ROUTES.PROFILE(
+                            review.subject,
+                            review.subject_fingerprint
+                          )}
                           className='hover:text-foreground underline'
                         >
                           {subject}
@@ -335,7 +344,10 @@ function SentTab() {
                       </Trans>
                     ) : (
                       <Link
-                        to={APP_ROUTES.PROFILE(review.subject)}
+                        to={APP_ROUTES.PROFILE(
+                          review.subject,
+                          review.subject_fingerprint
+                        )}
                         className='hover:text-foreground underline'
                       >
                         {subject}

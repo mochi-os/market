@@ -40,10 +40,6 @@ msgstr "（來自 {0}）"
 msgid "(kept by Stripe)"
 msgstr "(由Stripe保留)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(最低)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -78,16 +74,6 @@ msgstr "{0, plural, =1 {來自管理團隊的警告} other {來自管理團隊�
 #: src/features/listing/listing-page.tsx
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# 件有貨} other {# 件有貨}}"
-
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# 次出價} other {# 次出價}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# 個分類} other {# 個分類}}"
 
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
@@ -125,9 +111,17 @@ msgstr "{0, plural, other {# 顆星}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, other {+# 個巢狀}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, other {這將在目前計費週期結束時取消 # 個有效訂閱。訂閱者將收到通知。此刊登將對買家隱藏。}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, other {這將取消拍賣並通知 # 位有效出價者。此刊登將對買家隱藏；您可以稍後將其作為新的草稿重新刊登。}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} 天"
@@ -148,6 +142,10 @@ msgstr "{0}/年"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "每筆交易 {0}%"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, other {# 次出價}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -197,6 +195,10 @@ msgstr "{m}分 {s}秒"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, other {# 顆星}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} 太大。單一檔案最大為 {maximum}。"
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} 提議和棋"
@@ -208,6 +210,14 @@ msgstr "{price}/月"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "{price}/年"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} 天)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -587,6 +597,11 @@ msgid "Apply"
 msgstr "套用"
 
 #: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "已核准"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
 msgstr "已由員工核准"
@@ -829,10 +844,6 @@ msgstr "邊框顏色"
 msgid "Browse"
 msgstr "瀏覽"
 
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "瀏覽分類"
-
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
 msgstr "瀏覽訂閱"
@@ -868,9 +879,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "立即購買價 ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "立即購買價必須高於起標價。"
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "立即購買？"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "立即購買"
@@ -953,7 +970,6 @@ msgstr "已排定取消"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Cancelled"
@@ -993,16 +1009,7 @@ msgstr "貨運業者"
 msgid "Category"
 msgstr "類別"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "類別已建立"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "類別已刪除"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "類別已更新"
 
@@ -1286,14 +1293,14 @@ msgstr "請完成付款以送出此訂單。付款成功後，賣家將收到通
 msgid "Completed"
 msgstr "已完成"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "已自動完成"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "狀況"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "設定已更新"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1493,6 +1500,7 @@ msgid "Credit not processed"
 msgstr "信用未處理"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "貨幣"
 
@@ -1541,8 +1549,8 @@ msgid "Days"
 msgstr "天"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "扣款未授權"
+msgid "Debit not allowed"
+msgstr "不允許扣款"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1769,6 +1777,10 @@ msgstr "已關閉"
 msgid "Displays the mobile sidebar."
 msgstr "顯示行動裝置側邊欄。"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "爭議已撤回"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "已提出爭議"
@@ -1785,6 +1797,7 @@ msgstr "完成"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "下載"
 
@@ -1914,6 +1927,10 @@ msgstr "已結束 (已售)"
 msgid "Ended (unsold)"
 msgstr "已結束 (未售)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "未售出即結束"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "結束早於開始"
@@ -1975,7 +1992,6 @@ msgstr "全部展開"
 msgid "Expand sidebar"
 msgstr "展開側邊欄"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2038,10 @@ msgstr "取消結帳失敗"
 msgid "Failed to check status"
 msgstr "檢查狀態失敗"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "檢查付款失敗"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "清除刊登失敗"
@@ -2042,6 +2062,7 @@ msgid "Failed to copy"
 msgstr "複製失敗"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "建立連結失敗"
@@ -2086,6 +2107,7 @@ msgstr "刪除相片失敗"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "下載失敗"
 
@@ -2205,6 +2227,11 @@ msgstr "標示為已寄送失敗"
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "移動失敗"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "開啟付款設定失敗"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2370,10 @@ msgstr "上傳附件失敗"
 msgid "Failed to upload photo"
 msgstr "上傳相片失敗"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "撤回爭議失敗"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "費用"
@@ -2410,10 +2441,6 @@ msgstr "來自主題"
 msgid "Full name"
 msgstr "姓名"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "未來的賣家設定"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "一般"
@@ -2440,6 +2467,7 @@ msgstr "分組依據"
 msgid "Group: {0}"
 msgstr "群組：{0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "等待審核"
@@ -2521,6 +2549,10 @@ msgstr "首字母頭像"
 msgid "Initials avatar for {name}"
 msgstr "{name} 的首字母頭像"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "即時購買"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "餘額不足"
@@ -2533,6 +2565,7 @@ msgstr "興趣 {weight}"
 msgid "Interests"
 msgstr "興趣"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "間隔"
@@ -2662,10 +2695,6 @@ msgstr "刊登已建立"
 msgid "Listing deleted"
 msgstr "刊登已刪除"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "刊登已編輯"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2706,7 @@ msgid "Listing published"
 msgstr "刊登已發佈"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "刊登已移除"
@@ -2686,6 +2716,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "商品已提交。Mochi 工作人員將在其上架前進行審核。"
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2881,6 +2912,7 @@ msgstr "最低"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "最低 {minDisplay}"
 
@@ -2896,17 +2928,21 @@ msgstr "最低價格"
 msgid "Misleading description"
 msgstr "描述具誤導性"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "缺少: {0}"
+msgid "Missing: {missingFields}"
+msgstr "缺少：{missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Mochi費用 ({0}%): <0>{1}</0> → 預計收入{minor}: <1>~{2}</1>(Stripe處理費前)"
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi 費用 ({platform}%)：<0>{charged}</0> → 預估款項（最低）：<1>~{paid}</1>，未扣除 Stripe 手續費。"
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi 費用 ({platform}%)：<0>{charged}</0> → 每期預估款項：<1>~{paid}</1>，未扣除 Stripe 手續費。"
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi 費用 ({platform}%)：<0>{charged}</0> → 預估款項：<1>~{paid}</1>，未扣除 Stripe 手續費。"
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +2964,13 @@ msgid "Mochi web"
 msgstr "Mochi 網頁版"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "模式"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "審核"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "審核閾值已更新"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2962,10 +2995,6 @@ msgstr "更多操作"
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "更多選項"
-
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "更多賣家帳戶設定將在可用時顯示於此處。"
 
 #: src/config/constants.ts
 msgid "Most recent"
@@ -3053,17 +3082,6 @@ msgstr "下一年"
 msgid "No"
 msgstr "否"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "沒有 {0} 商品"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "{1} 中沒有 {0} 商品"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "沒有可加入的 {parentClassNames}"
@@ -3076,7 +3094,16 @@ msgstr "未設定存取規則。新增規則以控制誰可以存取此資源。
 msgid "No activity yet"
 msgstr "尚無活動"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "沒有拍賣刊登"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "{category} 中沒有拍賣刊登"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "無出價"
 
@@ -3091,6 +3118,22 @@ msgstr "無變更可顯示"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "尚無留言"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "沒有數位刊登"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "{category} 中沒有數位刊登"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "沒有固定價格刊登"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "{category} 中沒有固定價格刊登"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3161,9 @@ msgstr "無刊登"
 msgid "No listings found"
 msgstr "找不到刊登"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "{0} 中沒有商品"
+msgid "No listings in {category}"
+msgstr "{category} 中沒有刊登"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3185,26 @@ msgstr "尚無訊息"
 msgid "No options found."
 msgstr "找不到選項。"
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "沒有隨意付刊登"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "{category} 中沒有隨意付刊登"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "找不到人員"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "沒有實體刊登"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "{category} 中沒有實體刊登"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3191,6 +3249,14 @@ msgstr "無銷售"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "無訂閱者"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "沒有訂閱刊登"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "{category} 中沒有訂閱刊登"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3506,9 +3572,13 @@ msgstr "隨意付"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "無法開始結帳 — 賣家可能尚未完成付款設定"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "付款失敗"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "付款未完成"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "此付款並非由我本人進行"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3596,18 @@ msgstr "付款逾期"
 msgid "Payment pending"
 msgstr "等待付款"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "付款處理中"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "已收到付款"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "無訂單的付款"
+msgid "Payment unavailable"
+msgstr "無法使用付款"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3620,6 @@ msgstr "待處理"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "聯絡人"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "每週期"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3709,6 +3779,7 @@ msgid "Publishing..."
 msgstr "發佈中..."
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "購買已確認 — 完成付款"
 
@@ -3831,12 +3902,24 @@ msgid "Refund approved"
 msgstr "退款已核准"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "Stripe 已確認退款"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "退款已拒絕"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "退款失敗"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "已發出退款"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "已在 Stripe 上退款"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +3951,14 @@ msgstr "已退款"
 msgid "Refunded (partial)"
 msgstr "已退款（部分）"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "工作人員已退款"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "賣家已退款"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +3976,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "區域"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -4128,9 +4220,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "底價 ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "底價必須高於起標價。"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "底價不得超過立即購買價。"
@@ -4147,6 +4241,7 @@ msgstr "認輸?"
 msgid "Resolved (buyer)"
 msgstr "已解決（買家）"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "已解決（賣家）"
@@ -4222,8 +4317,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "來自<0>{0}</0>的評論"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "評論已隱藏"
+msgid "Review period ended"
+msgstr "評論期已結束"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4574,6 +4669,10 @@ msgstr "設定出發地與目的地"
 msgid "Settings"
 msgstr "設定"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "已透過退款解決"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4694,6 +4793,11 @@ msgstr "垃圾訊息或詐騙"
 msgid "Split"
 msgstr "分割"
 
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "員工"
+
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
 msgstr "員工已新增"
@@ -4745,14 +4849,23 @@ msgstr "停止關注"
 msgid "Stripe access revoked"
 msgstr "Stripe 存取權已撤銷"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "Stripe 帳戶已連結至其他帳戶"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "Stripe 帳戶尚未完成設定"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "無法連線至 Stripe 帳戶"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe每筆交易收取自己的處理費,每次退單收取固定費用。您的貨幣和地區的當前費率列在您的Stripe儀表板中。"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4905,6 +5018,10 @@ msgstr "訂閱已重新啟用"
 msgid "Subscription resumed"
 msgstr "訂閱已恢復"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "訂閱已開始"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -5002,6 +5119,10 @@ msgstr "相機已在使用中"
 msgid "The camera request was not answered"
 msgstr "相機要求未獲回應"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The dispute closes for the seller, and the order goes back to where it was."
+msgstr "此爭議對賣家關閉，訂單恢復到先前的狀態。"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "The draft will be permanently deleted."
 msgstr "草稿將被永久刪除。"
@@ -5085,22 +5206,14 @@ msgstr "此賣家目前不接受新的出價。"
 msgid "This seller is not currently accepting new orders."
 msgstr "此賣家目前不接受新的訂單。"
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "這將在當前計費週期結束時取消 {0} {1, plural, one {個活躍訂閱} other {個活躍訂閱}}。訂閱者將收到通知。商品將對買家隱藏。"
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "這將立即取消 {cancelTitle}。其續訂付款失敗，因此存取權會立即終止。"
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "此操作將取消 {cancelTitle}。你將保留存取權限至 {0}，之後將不再續訂。"
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "這將取消拍賣並通知 {0} {1, plural, one {位活躍出價者} other {位活躍出價者}}。商品將對買家隱藏;您可以稍後將其作為新的草稿重新發布。"
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5122,6 +5235,7 @@ msgstr "星期四"
 msgid "Time left"
 msgstr "剩餘時間"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
@@ -5212,6 +5326,7 @@ msgstr "星期二"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "類型"
 
@@ -5240,10 +5355,6 @@ msgstr "無法連線至遠端伺服器"
 msgid "Unable to redirect to login. Please try again."
 msgstr "無法重新導向至登入頁面。請重試。"
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "未獲授權"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "無法使用"
@@ -5251,6 +5362,10 @@ msgstr "無法使用"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "已解除封鎖"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "審核中"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5281,18 +5396,14 @@ msgstr "美國"
 msgid "Unknown"
 msgstr "未知"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "請求了未知的歷史記錄"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "不明扣款"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "無限制"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "無法辨識的扣款"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5329,6 +5440,10 @@ msgstr "無標題商品"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "最多 {dec} 位小數"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "更新付款方式"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5514,6 +5629,21 @@ msgstr "為何應重新考量此商品?"
 msgid "Winning bid"
 msgstr "得標出價"
 
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "撤回爭議"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "撤回爭議？"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "買家已撤回"
+
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
 msgid "Won"
@@ -5593,6 +5723,11 @@ msgstr "您的出價"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "您的出價（最低 {0}）"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "您的出價已達立即購買價格，因此將以 {0} 立即購買此商品。之後您有 96 小時完成付款。"
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

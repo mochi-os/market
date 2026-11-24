@@ -40,10 +40,6 @@ msgstr "(ពី {0})"
 msgid "(kept by Stripe)"
 msgstr "(រក្សាទុកដោយ Stripe)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(អប្បបរមា)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -78,16 +74,6 @@ msgstr "{0, plural, other {ការព្រមានពីបុគ្គល�
 #: src/features/listing/listing-page.tsx
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, other {# មាន}}"
-
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, other {# ការដេញថ្លៃ}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, other {# ប្រភេទ}}"
 
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
@@ -125,9 +111,17 @@ msgstr "{0, plural, other {# ផ្កាយ}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, other {+# ជាន់ក្នុង}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, other {វានឹងបោះបង់ការជាវសកម្ម # នៅចុងរយៈពេលចេញវិក្កយបត្របច្ចុប្បន្ន។ អ្នកជាវនឹងត្រូវបានជូនដំណឹង។ ការដាក់លក់នឹងត្រូវបានលាក់ពីអ្នកទិញ។}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, other {វានឹងបោះបង់ការដេញថ្លៃ ហើយជូនដំណឹងដល់អ្នកដេញថ្លៃសកម្ម # នាក់។ ការដាក់លក់នឹងត្រូវបានលាក់ពីអ្នកទិញ; អ្នកអាចដាក់លក់វាឡើងវិញនៅពេលក្រោយជាសេចក្ដីព្រាងថ្មី។}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} ថ្ងៃ"
@@ -148,6 +142,10 @@ msgstr "{0} ក្នុងមួយឆ្នាំ"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "{0}% ក្នុងមួយការលក់"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, other {ការដេញថ្លៃ # ដង}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -197,6 +195,10 @@ msgstr "{m} នាទី {s} វិ"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, other {# ផ្កាយ}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} ធំពេក។ ឯកសារមួយអាចមានទំហំអតិបរមា {maximum}។"
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} បានស្នើស្មើ"
@@ -208,6 +210,14 @@ msgstr "{price} ក្នុងមួយខែ"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "{price} ក្នុងមួយឆ្នាំ"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} ថ្ងៃ)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -587,6 +597,11 @@ msgid "Apply"
 msgstr "អនុវត្ត"
 
 #: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "បានយល់ព្រម"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
 msgstr "យល់ព្រមដោយបុគ្គលិក"
@@ -829,10 +844,6 @@ msgstr "ពណ៌ស៊ុម"
 msgid "Browse"
 msgstr "រកមើល"
 
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "រកមើលប្រភេទ"
-
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
 msgstr "រកមើលការជាវ"
@@ -868,9 +879,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "តម្លៃទិញឥឡូវ ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "តម្លៃទិញឥឡូវត្រូវតែខ្ពស់ជាងការដេញថ្លៃចាប់ផ្តើម។"
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "ទិញឥឡូវនេះ?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "ទិញឥឡូវ"
@@ -953,7 +970,6 @@ msgstr "បានកំណត់ពេលបោះបង់"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Cancelled"
@@ -993,16 +1009,7 @@ msgstr "អ្នកដឹកជញ្ជូន"
 msgid "Category"
 msgstr "ប្រភេទ"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "បានបង្កើតប្រភេទ"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "បានលុបប្រភេទ"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "បានធ្វើបច្ចុប្បន្នភាពប្រភេទ"
 
@@ -1286,14 +1293,14 @@ msgstr "បំពេញការទូទាត់ដើម្បីដាក់
 msgid "Completed"
 msgstr "បានបញ្ចប់"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "បានបញ្ចប់ដោយស្វ័យប្រវត្តិ"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "ស្ថានភាព"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "បានធ្វើបច្ចុប្បន្នភាពការកំណត់រចនាសម្ព័ន្ធ"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1493,6 +1500,7 @@ msgid "Credit not processed"
 msgstr "ឥណទានមិនបានដំណើរការ"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "រូបិយប័ណ្ណ"
 
@@ -1541,8 +1549,8 @@ msgid "Days"
 msgstr "ថ្ងៃ"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "ការដក​ប្រាក់​មិន​ត្រូវ​បាន​អនុញ្ញាត"
+msgid "Debit not allowed"
+msgstr "មិនអនុញ្ញាតឱ្យកាត់ប្រាក់ទេ"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1769,6 +1777,10 @@ msgstr "បានបិទ"
 msgid "Displays the mobile sidebar."
 msgstr "បង្ហាញរបារចំហៀងទូរស័ព្ទ។"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "បានដកវិវាទវិញ"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "មានវិវាទ"
@@ -1785,6 +1797,7 @@ msgstr "រួចរាល់"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "ទាញយក"
 
@@ -1914,6 +1927,10 @@ msgstr "បានបញ្ចប់ (បានលក់)"
 msgid "Ended (unsold)"
 msgstr "បានបញ្ចប់ (មិនបានលក់)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "បានបញ្ចប់ដោយគ្មានការលក់"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "បញ្ចប់មុនពេលចាប់ផ្ដើម"
@@ -1975,7 +1992,6 @@ msgstr "ពង្រីកទាំងអស់"
 msgid "Expand sidebar"
 msgstr "ពង្រីករបារចំហៀង"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2038,10 @@ msgstr "បរាជ័យក្នុងការបោះបង់ការទ
 msgid "Failed to check status"
 msgstr "បរាជ័យក្នុងការពិនិត្យស្ថានភាព"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "បរាជ័យក្នុងការពិនិត្យការទូទាត់"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "បរាជ័យក្នុងការសម្អាតបញ្ជីលក់"
@@ -2042,6 +2062,7 @@ msgid "Failed to copy"
 msgstr "បរាជ័យក្នុងការចម្លង"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "បរាជ័យក្នុងការបង្កើតតំណ"
@@ -2086,6 +2107,7 @@ msgstr "បរាជ័យក្នុងការលុបរូបថត"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "បរាជ័យក្នុងការទាញយក"
 
@@ -2205,6 +2227,11 @@ msgstr "បរាជ័យក្នុងការសម្គាល់ថាប
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "ការផ្លាស់ទីបានបរាជ័យ"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "បរាជ័យក្នុងការបើកការកំណត់ការទូទាត់"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2370,10 @@ msgstr "បរាជ័យក្នុងការផ្ទុកឡើងឯក
 msgid "Failed to upload photo"
 msgstr "បរាជ័យក្នុងការផ្ទុកឡើងរូបថត"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "បរាជ័យក្នុងការដកវិវាទវិញ"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "កម្រៃ"
@@ -2410,10 +2441,6 @@ msgstr "ពីរូបរាង"
 msgid "Full name"
 msgstr "ឈ្មោះពេញ"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "ការគ្រប់គ្រងអ្នកលក់នាពេលអនាគត"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "ទូទៅ"
@@ -2440,6 +2467,7 @@ msgstr "ដាក់ជាក្រុមតាម"
 msgid "Group: {0}"
 msgstr "ក្រុម៖ {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "កំពុងរង់ចាំការត្រួតពិនិត្យ"
@@ -2521,6 +2549,10 @@ msgstr "រូបតំណាងអក្សរកាត់"
 msgid "Initials avatar for {name}"
 msgstr "រូបតំណាងអក្សរកាត់សម្រាប់ {name}"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "ការទិញភ្លាមៗ"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "មូលនិធិមិនគ្រប់គ្រាន់"
@@ -2533,6 +2565,7 @@ msgstr "ចំណាប់អារម្មណ៍ {weight}"
 msgid "Interests"
 msgstr "ចំណាប់អារម្មណ៍"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "ចន្លោះពេល"
@@ -2662,10 +2695,6 @@ msgstr "បានបង្កើតការដាក់លក់"
 msgid "Listing deleted"
 msgstr "បានលុបការដាក់លក់"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "បានកែសម្រួលការដាក់លក់"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2706,7 @@ msgid "Listing published"
 msgstr "បានបោះពុម្ពផ្សាយការដាក់លក់"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "បានដកការដាក់លក់"
@@ -2686,6 +2716,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "បានដាក់ស្នើការចុះបញ្ជី។ បុគ្គលិក Mochi នឹងពិនិត្យវាមុនពេលវាផ្សាយ។"
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2881,6 +2912,7 @@ msgstr "អប្បបរមា"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "អប្បបរមា {minDisplay}"
 
@@ -2896,17 +2928,21 @@ msgstr "តម្លៃអប្បបរមា"
 msgid "Misleading description"
 msgstr "ការពិពណ៌នាបំភាន់"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "បាត់៖ {0}"
+msgid "Missing: {missingFields}"
+msgstr "ខ្វះ៖ {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "កម្រៃ Mochi ({0}%)៖ <0>{1}</0> → ការបង់ប្រាក់ប៉ាន់ស្មាន{minor}៖ <1>~{2}</1> មុនកម្រៃដំណើរការ Stripe។"
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "កម្រៃ Mochi ({platform}%)៖ <0>{charged}</0> → ប្រាក់ទូទាត់ប៉ាន់ស្មាន (អប្បបរមា)៖ <1>~{paid}</1> មុនកម្រៃដំណើរការ Stripe។"
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "កម្រៃ Mochi ({platform}%)៖ <0>{charged}</0> → ប្រាក់ទូទាត់ប៉ាន់ស្មានក្នុងមួយរយៈពេល៖ <1>~{paid}</1> មុនកម្រៃដំណើរការ Stripe។"
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "កម្រៃ Mochi ({platform}%)៖ <0>{charged}</0> → ប្រាក់ទូទាត់ប៉ាន់ស្មាន៖ <1>~{paid}</1> មុនកម្រៃដំណើរការ Stripe។"
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +2964,13 @@ msgid "Mochi web"
 msgstr "Mochi វេប"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "គំរូ"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "ការសម្របសម្រួល"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "បានធ្វើបច្ចុប្បន្នភាពកម្រិតការសម្របសម្រួល"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2962,10 +2995,6 @@ msgstr "សកម្មភាពច្រើនទៀត"
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "ជម្រើសច្រើនទៀត"
-
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "ការគ្រប់គ្រងគណនីអ្នកលក់បន្ថែមនឹងបង្ហាញនៅទីនេះ នៅពេលដែលមាន។"
 
 #: src/config/constants.ts
 msgid "Most recent"
@@ -3053,17 +3082,6 @@ msgstr "ឆ្នាំក្រោយ"
 msgid "No"
 msgstr "ទេ"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "មិនមានបញ្ជីលក់ {0}"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "មិនមានបញ្ជីលក់ {0} នៅក្នុង {1}"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "មិនមាន {parentClassNames} ដើម្បីបន្ថែមទៅ"
@@ -3076,7 +3094,16 @@ msgstr "មិនមានច្បាប់ចូលប្រើបានកំ
 msgid "No activity yet"
 msgstr "មិនទាន់មានសកម្មភាព"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "មិនមានការដាក់លក់ដេញថ្លៃទេ"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "មិនមានការដាក់លក់ដេញថ្លៃនៅក្នុង {category} ទេ"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "មិនមានការដេញថ្លៃ"
 
@@ -3091,6 +3118,22 @@ msgstr "មិនមានការផ្លាស់ប្តូរដើម្
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "មិនទាន់មានមតិយោបល់"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "មិនមានការដាក់លក់ឌីជីថលទេ"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "មិនមានការដាក់លក់ឌីជីថលនៅក្នុង {category} ទេ"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "មិនមានការដាក់លក់តម្លៃថេរទេ"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "មិនមានការដាក់លក់តម្លៃថេរនៅក្នុង {category} ទេ"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3161,9 @@ msgstr "មិនមានបញ្ជីលក់"
 msgid "No listings found"
 msgstr "រកមិនឃើញបញ្ជីលក់"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "មិនមានបញ្ជីលក់នៅក្នុង {0}"
+msgid "No listings in {category}"
+msgstr "មិនមានការដាក់លក់នៅក្នុង {category} ទេ"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3185,26 @@ msgstr "មិនទាន់មានសារ"
 msgid "No options found."
 msgstr "រកមិនឃើញជម្រើស។"
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "មិនមានការដាក់លក់បង់តាមចិត្តទេ"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "មិនមានការដាក់លក់បង់តាមចិត្តនៅក្នុង {category} ទេ"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "រកមិនឃើញមនុស្ស"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "មិនមានការដាក់លក់រូបវន្តទេ"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "មិនមានការដាក់លក់រូបវន្តនៅក្នុង {category} ទេ"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3191,6 +3249,14 @@ msgstr "មិនមានការលក់"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "មិនមានអ្នកជាវ"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "មិនមានការដាក់លក់ការជាវទេ"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "មិនមានការដាក់លក់ការជាវនៅក្នុង {category} ទេ"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3506,9 +3572,13 @@ msgstr "បង់តាមតែអ្នកចង់"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "មិនអាចចាប់ផ្តើមការទូទាត់ — អ្នកលក់អាចមិនទាន់បានបញ្ចប់ការរៀបចំការទូទាត់"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "ការទូទាត់បរាជ័យ"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "ការទូទាត់មិនបានបញ្ចប់"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "ការទូទាត់មិនមែនធ្វើដោយខ្ញុំទេ"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3596,18 @@ msgstr "ការទូទាត់ហួសកាលកំណត់"
 msgid "Payment pending"
 msgstr "កំពុងរង់ចាំការទូទាត់"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "កំពុងដំណើរការការទូទាត់"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "បានទទួលការទូទាត់"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "ការទូទាត់គ្មានការបញ្ជាទិញ"
+msgid "Payment unavailable"
+msgstr "ការទូទាត់មិនអាចប្រើបាន"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3620,6 @@ msgstr "កំពុងរង់ចាំ"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "មនុស្ស"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "ក្នុងរយៈពេល"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3709,6 +3779,7 @@ msgid "Publishing..."
 msgstr "កំពុងផ្សព្វផ្សាយ..."
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "បានបញ្ជាក់ការទិញ — បញ្ចប់ការទូទាត់"
 
@@ -3831,12 +3902,24 @@ msgid "Refund approved"
 msgstr "បានអនុម័តការសងវិញ"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "Stripe បានបញ្ជាក់ការសងប្រាក់វិញ"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "បានបដិសេធការសងវិញ"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "ការសងប្រាក់វិញបានបរាជ័យ"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "បានចេញការសងវិញ"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "បានសងប្រាក់វិញនៅលើ Stripe"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +3951,14 @@ msgstr "បានសងវិញ"
 msgid "Refunded (partial)"
 msgstr "បានសងវិញ (ផ្នែក)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "បានសងវិញដោយបុគ្គលិក"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "អ្នកលក់បានសងវិញ"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +3976,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "តំបន់"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -4128,9 +4220,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "តម្លៃបម្រុង ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "តម្លៃបម្រុងត្រូវតែខ្ពស់ជាងការដេញថ្លៃចាប់ផ្តើម។"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "តម្លៃបម្រុងមិនត្រូវលើសពីតម្លៃទិញឥឡូវទេ។"
@@ -4147,6 +4241,7 @@ msgstr "ចុះចាញ់ហ្គេម?"
 msgid "Resolved (buyer)"
 msgstr "បានដោះស្រាយ (អ្នកទិញ)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "បានដោះស្រាយ (អ្នកលក់)"
@@ -4222,8 +4317,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "ការវាយតម្លៃពី <0>{0}</0>"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "ការវាយតម្លៃត្រូវបានលាក់"
+msgid "Review period ended"
+msgstr "រយៈពេលវាយតម្លៃបានបញ្ចប់"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4574,6 +4669,10 @@ msgstr "កំណត់ចំណុចចេញដំណើរ និងគោ�
 msgid "Settings"
 msgstr "ការកំណត់"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "បានដោះស្រាយដោយការសងប្រាក់វិញ"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4694,6 +4793,11 @@ msgstr "សារឥតបានការ ឬបោកប្រាស់"
 msgid "Split"
 msgstr "បំបែក"
 
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "បុគ្គលិក"
+
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
 msgstr "បានបន្ថែមបុគ្គលិក"
@@ -4745,14 +4849,23 @@ msgstr "បញ្ឈប់ការតាមដាន"
 msgid "Stripe access revoked"
 msgstr "បានដកការចូលប្រើ Stripe"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "គណនី Stripe បានភ្ជាប់ទៅគណនីផ្សេង"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "គណនី Stripe មិនទាន់បានរៀបចំពេញលេញនៅឡើយ"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "មិនអាចភ្ជាប់គណនី Stripe បានទេ"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe គិតថ្លៃដំណើរការផ្ទាល់ខ្លួនក្នុងមួយប្រតិបត្តិការ និងថ្លៃសេវាសម្រាប់ការទាមទារប្រាក់វិញនីមួយៗ។ អត្រាបច្ចុប្បន្នសម្រាប់រូបិយប័ណ្ណ និងតំបន់របស់អ្នកត្រូវបានចុះបញ្ជីនៅក្នុងផ្ទាំងគ្រប់គ្រង Stripeរបស់អ្នក។"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4905,6 +5018,10 @@ msgstr "បានបើកដំណើរការការជាវឡើងវ
 msgid "Subscription resumed"
 msgstr "បានបន្តការជាវ"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "ការជាវបានចាប់ផ្ដើម"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -5002,6 +5119,10 @@ msgstr "កាមេរ៉ាកំពុងត្រូវបានប្រើ
 msgid "The camera request was not answered"
 msgstr "សំណើកាមេរ៉ាមិនត្រូវបានឆ្លើយតបទេ"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The dispute closes for the seller, and the order goes back to where it was."
+msgstr "វិវាទត្រូវបានបិទសម្រាប់អ្នកលក់ ហើយការបញ្ជាទិញត្រឡប់ទៅស្ថានភាពដើមវិញ។"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "The draft will be permanently deleted."
 msgstr "សេចក្តីព្រាងនឹងត្រូវលុបជាអចិន្ត្រៃយ៍។"
@@ -5085,22 +5206,14 @@ msgstr "អ្នកលក់នេះបច្ចុប្បន្នមិន
 msgid "This seller is not currently accepting new orders."
 msgstr "អ្នកលក់នេះបច្ចុប្បន្នមិនទទួលការបញ្ជាទិញថ្មីទេ។"
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "នេះនឹងបោះបង់ {1, plural, other {ការជាវ}} សកម្ម {0} នៅចុងបញ្ចប់នៃរយៈពេលវិក្កយបត្របច្ចុប្បន្ន។ អ្នកជាវនឹងត្រូវបានជូនដំណឹង។ បញ្ជីនឹងត្រូវលាក់ពីអ្នកទិញ។"
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "វានឹងបោះបង់ {cancelTitle} ឥឡូវនេះ។ ការទូទាត់បន្តរបស់វាបានបរាជ័យ ដូច្នេះការចូលប្រើនឹងបញ្ចប់ភ្លាមៗ។"
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "នេះនឹងបោះបង់ {cancelTitle}។ អ្នកនៅតែមានសិទ្ធិចូលប្រើរហូតដល់ {0} ហើយបន្ទាប់ពីនោះវានឹងមិនបន្តទៀតទេ។"
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "នេះនឹងបោះបង់ការដេញថ្លៃ ហើយជូនដំណឹងដល់ {1, plural, other {អ្នកដេញថ្លៃ}} សកម្ម {0}។ បញ្ជីនឹងត្រូវលាក់ពីអ្នកទិញ; អ្នកអាចចុះបញ្ជីវាម្តងទៀតក្រោយជាសេចក្តីព្រាងថ្មី។"
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5122,6 +5235,7 @@ msgstr "ថ្ងៃព្រហស្បតិ៍"
 msgid "Time left"
 msgstr "ពេលនៅសល់"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
@@ -5212,6 +5326,7 @@ msgstr "ថ្ងៃអង្គារ"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "ប្រភេទ"
 
@@ -5240,10 +5355,6 @@ msgstr "មិនអាចតភ្ជាប់ទៅម៉ាស៊ីនមេ
 msgid "Unable to redirect to login. Please try again."
 msgstr "មិនអាចប្តូរទិសទៅការចូល។ សូមព្យាយាមម្តងទៀត។"
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "មិនបានអនុញ្ញាត"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "មិនអាចប្រើបាន"
@@ -5251,6 +5362,10 @@ msgstr "មិនអាចប្រើបាន"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "បានដកការហាមឃាត់"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "កំពុងត្រួតពិនិត្យ"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5281,18 +5396,14 @@ msgstr "សហរដ្ឋអាមេរិក"
 msgid "Unknown"
 msgstr "មិនស្គាល់"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "បានស្នើសុំប្រវត្តិមិនស្គាល់"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "ការគិតថ្លៃមិនស្គាល់"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "គ្មានដែនកំណត់"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "ការគិតថ្លៃមិនស្គាល់"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5329,6 +5440,10 @@ msgstr "បញ្ជីគ្មានចំណងជើង"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "រហូតដល់ {dec} ខ្ទង់ទសភាគ"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "ធ្វើបច្ចុប្បន្នភាពវិធីទូទាត់"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5514,6 +5629,21 @@ msgstr "ហេតុអ្វីបានជាបញ្ជីនេះគួរ
 msgid "Winning bid"
 msgstr "ការដេញថ្លៃឈ្នះ"
 
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "ដកវិវាទវិញ"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "ដកវិវាទវិញឬ?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "អ្នកទិញបានដកវិញ"
+
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
 msgid "Won"
@@ -5593,6 +5723,11 @@ msgstr "ការដេញថ្លៃរបស់អ្នក"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "ការដេញថ្លៃរបស់អ្នក (យ៉ាងតិច {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "ការដេញថ្លៃរបស់អ្នកឈានដល់តម្លៃទិញឥឡូវ ដូច្នេះវាទិញទំនិញឥឡូវនេះក្នុងតម្លៃ {0}។ បន្ទាប់មកអ្នកមាន 96 ម៉ោងដើម្បីបង់ប្រាក់។"
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

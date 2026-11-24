@@ -40,10 +40,6 @@ msgstr "(de {0})"
 msgid "(kept by Stripe)"
 msgstr "(retingut per Stripe)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(mínim)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -78,16 +74,6 @@ msgstr "{0, plural, =1 {Advertiment del personal} other {Advertiments del person
 #: src/features/listing/listing-page.tsx
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# disponibles} other {# disponibles}}"
-
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# puja} other {# pujes}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# categoria} other {# categories}}"
 
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
@@ -125,9 +111,17 @@ msgstr "{0, plural, one {# estrella} other {# estrelles}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# imbricat} other {+# imbricats}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {Això cancel·larà # subscripció activa al final del període de facturació actual. S'avisarà els subscriptors. L'anunci s'amagarà als compradors.} other {Això cancel·larà # subscripcions actives al final del període de facturació actual. S'avisarà els subscriptors. L'anunci s'amagarà als compradors.}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {Això cancel·larà la subhasta i avisarà # licitador actiu. L'anunci s'amagarà als compradors; més endavant el podràs tornar a publicar com a esborrany nou.} other {Això cancel·larà la subhasta i avisarà # licitadors actius. L'anunci s'amagarà als compradors; més endavant el podràs tornar a publicar com a esborrany nou.}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} dies"
@@ -148,6 +142,10 @@ msgstr "{0} a l'any"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "{0} % per venda"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {# puja} other {# pujes}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -197,6 +195,10 @@ msgstr "{m} min {s} s"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, one {# estrella} other {# estrelles}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} és massa gran. Un fitxer pot ocupar com a màxim {maximum}."
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} ha ofert un empat"
@@ -208,6 +210,14 @@ msgstr "{price} al mes"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "{price} a l'any"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} dies)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -587,6 +597,11 @@ msgid "Apply"
 msgstr "Aplica"
 
 #: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "Aprovat"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
 msgstr "Aprovat pel personal"
@@ -829,10 +844,6 @@ msgstr "Color de la vora"
 msgid "Browse"
 msgstr "Explora"
 
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "Explora les categories"
-
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
 msgstr "Explora les subscripcions"
@@ -868,9 +879,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "Preu de Buy it now ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "El preu de compra immediata ha de ser superior a l'oferta inicial."
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "Vols comprar-ho ara?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "Compra ara"
@@ -953,7 +970,6 @@ msgstr "Cancel·lació programada"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Cancelled"
@@ -993,16 +1009,7 @@ msgstr "Transportista"
 msgid "Category"
 msgstr "Categoria"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "Categoria creada"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "Categoria suprimida"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "Categoria actualitzada"
 
@@ -1286,14 +1293,14 @@ msgstr "Completa el pagament per fer aquesta comanda. El venedor rebrà una noti
 msgid "Completed"
 msgstr "Completat"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "Completat automàticament"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "Estat"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "Configuració actualitzada"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1493,6 +1500,7 @@ msgid "Credit not processed"
 msgstr "Crèdit no processat"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "Moneda"
 
@@ -1541,8 +1549,8 @@ msgid "Days"
 msgstr "Dies"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "Dèbit no autoritzat"
+msgid "Debit not allowed"
+msgstr "Dèbit no permès"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1769,6 +1777,10 @@ msgstr "Descartat"
 msgid "Displays the mobile sidebar."
 msgstr "Mostra la barra lateral mòbil."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "Disputa retirada"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "Disputat"
@@ -1785,6 +1797,7 @@ msgstr "Fet"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "Descarrega"
 
@@ -1914,6 +1927,10 @@ msgstr "Acabat (venut)"
 msgid "Ended (unsold)"
 msgstr "Acabat (no venut)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "Finalitzada sense venda"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "Acaba abans de començar"
@@ -1975,7 +1992,6 @@ msgstr "Desplega-ho tot"
 msgid "Expand sidebar"
 msgstr "Expandeix la barra lateral"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2038,10 @@ msgstr "No s'ha pogut cancel·lar la compra"
 msgid "Failed to check status"
 msgstr "No s'ha pogut comprovar l'estat"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "No s'ha pogut comprovar el pagament"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "No s'ha pogut esborrar l'anunci"
@@ -2042,6 +2062,7 @@ msgid "Failed to copy"
 msgstr "No s'ha pogut copiar"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "No s'ha pogut crear l'enllaç"
@@ -2086,6 +2107,7 @@ msgstr "No s'ha pogut suprimir la foto"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "No s'ha pogut descarregar"
 
@@ -2205,6 +2227,11 @@ msgstr "No s'ha pogut marcar com a enviat"
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "No s'ha pogut moure"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "No s'ha pogut obrir la configuració de pagament"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2370,10 @@ msgstr "No s'ha pogut pujar l'adjunt"
 msgid "Failed to upload photo"
 msgstr "No s'ha pogut pujar la foto"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "No s'ha pogut retirar la disputa"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "Comissions"
@@ -2410,10 +2441,6 @@ msgstr "Del tema"
 msgid "Full name"
 msgstr "Nom complet"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "Futurs ajustaments de venedor"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "General"
@@ -2440,6 +2467,7 @@ msgstr "Agrupa per"
 msgid "Group: {0}"
 msgstr "Grup: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "En espera de revisió"
@@ -2521,6 +2549,10 @@ msgstr "Avatar amb inicials"
 msgid "Initials avatar for {name}"
 msgstr "Avatar amb inicials de {name}"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "Compra immediata"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "Fons insuficients"
@@ -2533,6 +2565,7 @@ msgstr "Interès {weight}"
 msgid "Interests"
 msgstr "Interessos"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "Interval"
@@ -2662,10 +2695,6 @@ msgstr "Anunci creat"
 msgid "Listing deleted"
 msgstr "Anunci suprimit"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "Anunci editat"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2706,7 @@ msgid "Listing published"
 msgstr "Anunci publicat"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "Anunci retirat"
@@ -2686,6 +2716,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "Anunci enviat. El personal de Mochi el revisarà abans que es publiqui."
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2881,6 +2912,7 @@ msgstr "Mín."
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "Mínim {minDisplay}"
 
@@ -2896,17 +2928,21 @@ msgstr "Preu mínim"
 msgid "Misleading description"
 msgstr "Descripció enganyosa"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "Falta: {0}"
+msgid "Missing: {missingFields}"
+msgstr "Falta: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Comissió de Mochi ({0}%): <0>{1}</0> → pagament estimat{minor}: <1>~{2}</1> abans de les comissions de processament de Stripe."
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Comissió de Mochi ({platform}%): <0>{charged}</0> → pagament estimat (mínim): <1>~{paid}</1> abans de les comissions de processament de Stripe."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Comissió de Mochi ({platform}%): <0>{charged}</0> → pagament estimat per període: <1>~{paid}</1> abans de les comissions de processament de Stripe."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Comissió de Mochi ({platform}%): <0>{charged}</0> → pagament estimat: <1>~{paid}</1> abans de les comissions de processament de Stripe."
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +2964,13 @@ msgid "Mochi web"
 msgstr "Web de Mochi"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "Model"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "Moderació"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "Llindars de moderació actualitzats"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2962,10 +2995,6 @@ msgstr "Més accions"
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "Més opcions"
-
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "Aquí apareixeran més ajustaments del compte de venedor a mesura que estiguin disponibles."
 
 #: src/config/constants.ts
 msgid "Most recent"
@@ -3053,17 +3082,6 @@ msgstr "Any següent"
 msgid "No"
 msgstr "No"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "Cap anunci de {0}"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "Cap anunci de {0} a {1}"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "No hi ha cap {parentClassNames} on afegir-ho"
@@ -3076,7 +3094,16 @@ msgstr "No s'han configurat regles d'accés. Afegeix regles per controlar qui po
 msgid "No activity yet"
 msgstr "Encara no hi ha activitat"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "Sense anuncis de subhasta"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "Sense anuncis de subhasta a {category}"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "Sense ofertes"
 
@@ -3091,6 +3118,22 @@ msgstr "Cap canvi per mostrar"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "Encara no hi ha comentaris"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "Sense anuncis digitals"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "Sense anuncis digitals a {category}"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "Sense anuncis de preu fix"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "Sense anuncis de preu fix a {category}"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3161,9 @@ msgstr "Sense anuncis"
 msgid "No listings found"
 msgstr "No s'ha trobat cap anunci"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "Cap anunci a {0}"
+msgid "No listings in {category}"
+msgstr "Sense anuncis a {category}"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3185,26 @@ msgstr "Encara no hi ha missatges"
 msgid "No options found."
 msgstr "No s'ha trobat cap opció."
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "Sense anuncis de paga el que vulguis"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "Sense anuncis de paga el que vulguis a {category}"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "No s'ha trobat ningú"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "Sense anuncis físics"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "Sense anuncis físics a {category}"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3191,6 +3249,14 @@ msgstr "Sense vendes"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "Sense subscriptors"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "Sense anuncis de subscripció"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "Sense anuncis de subscripció a {category}"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3506,9 +3572,13 @@ msgstr "Paga el que vulguis"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "No s'ha pogut iniciar el pagament: pot ser que el venedor no hagi completat la configuració del pagament"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "Ha fallat el pagament"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "Pagament no completat"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "Pagament no fet per mi"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3596,18 @@ msgstr "Pagament vençut"
 msgid "Payment pending"
 msgstr "Pagament pendent"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "Pagament en procés"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "Pagament rebut"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "Pagament sense comanda"
+msgid "Payment unavailable"
+msgstr "Pagament no disponible"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3620,6 @@ msgstr "Pendent"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "Persones"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "per període"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3709,6 +3779,7 @@ msgid "Publishing..."
 msgstr "Publicant..."
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "Compra confirmada: completa el pagament"
 
@@ -3831,12 +3902,24 @@ msgid "Refund approved"
 msgstr "Reemborsament aprovat"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "Reemborsament confirmat per Stripe"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "Reemborsament rebutjat"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "Reemborsament fallit"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "Reemborsament emès"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "Reemborsament fet a Stripe"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +3951,14 @@ msgstr "Reemborsat"
 msgid "Refunded (partial)"
 msgstr "Reemborsat (parcial)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "Reemborsat pel personal"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "Reemborsat pel venedor"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +3976,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "Zona"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -4128,9 +4220,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "Preu de reserva ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "El preu de reserva ha de ser superior a l'oferta inicial."
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "El preu de reserva no pot superar el preu de compra immediata."
@@ -4147,6 +4241,7 @@ msgstr "Vols abandonar la partida?"
 msgid "Resolved (buyer)"
 msgstr "Resolt (comprador)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "Resolt (venedor)"
@@ -4222,8 +4317,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "Ressenya de <0>{0}</0>"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "Ressenya amagada"
+msgid "Review period ended"
+msgstr "Període de ressenyes finalitzat"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4574,6 +4669,10 @@ msgstr "Estableix origen i destinació"
 msgid "Settings"
 msgstr "Configuració"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "Resolt amb un reemborsament"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4694,6 +4793,11 @@ msgstr "Brossa o estafa"
 msgid "Split"
 msgstr "Divideix"
 
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "Personal"
+
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
 msgstr "Membre del personal afegit"
@@ -4745,14 +4849,23 @@ msgstr "Deixa de seguir"
 msgid "Stripe access revoked"
 msgstr "Accés a Stripe revocat"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "Compte de Stripe vinculat a un altre compte"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "El compte de Stripe encara no està completament configurat"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "Compte de Stripe inaccessible"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe cobra la seva pròpia comissió de processament per transacció i una tarifa fixa per cada contracàrrec. Les tarifes actuals per a la teva divisa i regió es mostren al teu Stripe Dashboard."
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4905,6 +5018,10 @@ msgstr "Subscripció reactivada"
 msgid "Subscription resumed"
 msgstr "Subscripció represa"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "Subscripció iniciada"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -5002,6 +5119,10 @@ msgstr "La càmera ja està en ús"
 msgid "The camera request was not answered"
 msgstr "La sol·licitud de càmera no s'ha respost"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The dispute closes for the seller, and the order goes back to where it was."
+msgstr "La disputa es tanca a favor del venedor i la comanda torna a l'estat on era."
+
 #: src/features/selling/my-listings-page.tsx
 msgid "The draft will be permanently deleted."
 msgstr "L'esborrany s'eliminarà permanentment."
@@ -5085,22 +5206,14 @@ msgstr "Aquest venedor no accepta noves ofertes en aquest moment."
 msgid "This seller is not currently accepting new orders."
 msgstr "Aquest venedor no accepta noves comandes en aquest moment."
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "Això cancel·larà {0} {1, plural, one {subscripció activa} other {subscripcions actives}} al final del període de facturació actual. Es notificarà els subscriptors. L'anunci s'amagarà als compradors."
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "Això cancel·larà {cancelTitle} ara. El pagament de renovació ha fallat, de manera que l'accés s'acaba immediatament."
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "Això cancel·larà {cancelTitle}. Mantindreu l'accés fins al {0}, després del qual no es renovarà."
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "Això cancel·larà la subhasta i notificarà {0} {1, plural, one {licitador actiu} other {licitadors actius}}. L'anunci s'amagarà als compradors; pots tornar-lo a publicar més tard com a nou esborrany."
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5122,6 +5235,7 @@ msgstr "Dijous"
 msgid "Time left"
 msgstr "Temps restant"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
@@ -5212,6 +5326,7 @@ msgstr "Dimarts"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "Tipus"
 
@@ -5240,10 +5355,6 @@ msgstr "No s'ha pogut connectar amb el servidor remot"
 msgid "Unable to redirect to login. Please try again."
 msgstr "No s'ha pogut redirigir a l'inici de sessió. Torna-ho a provar."
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "No autoritzat"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "No disponible"
@@ -5251,6 +5362,10 @@ msgstr "No disponible"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "Desbloquejat"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "En revisió"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5281,18 +5396,14 @@ msgstr "Estats Units"
 msgid "Unknown"
 msgstr "Desconegut"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "Historial desconegut sol·licitat"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "Càrrec desconegut"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "Il·limitat"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "Càrrec no reconegut"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5329,6 +5440,10 @@ msgstr "Anunci sense títol"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "Fins a {dec} decimals"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "Actualitza el mètode de pagament"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5514,6 +5629,21 @@ msgstr "Per què s'hauria de reconsiderar aquest anunci?"
 msgid "Winning bid"
 msgstr "Oferta guanyadora"
 
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "Retira la disputa"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "Vols retirar la disputa?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "Retirada pel comprador"
+
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
 msgid "Won"
@@ -5593,6 +5723,11 @@ msgstr "La vostra oferta"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "La teva puja (mínim {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "La teva puja arriba al preu de compra immediata, així que compra l'article ara per {0}. Després tens 96 hores per pagar."
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

@@ -3,12 +3,7 @@
 // This file is part of Mochi, licensed under the GNU AGPL v3 with the
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import {
-  Link,
-  useLoaderData,
-  useNavigate,
-  useSearch,
-} from '@tanstack/react-router'
+import { useLoaderData, useNavigate, useSearch } from '@tanstack/react-router'
 import {
   useConditions,
   useCurrencies,
@@ -17,7 +12,6 @@ import {
   usePricingModels,
   useSortOptions,
 } from '@/config/constants'
-import { APP_ROUTES } from '@/config/routes'
 import type { Category, Listing } from '@/types'
 import { Plural, Trans, useLingui } from '@lingui/react/macro'
 import {
@@ -54,7 +48,6 @@ import {
   Search,
   ShoppingBag,
   Sparkles,
-  Tag,
   Truck,
   Wallet,
   X,
@@ -82,12 +75,6 @@ interface ActiveFilter {
   rawValue: string
   displayLabel: string
 }
-
-// The "Browse categories" grid is hidden for now: with few listings it takes a
-// lot of vertical space in the middle of the page for little value. Flip to
-// `true` to bring it back once listing volume grows. The compact "Category"
-// filter in the filter bar is unaffected and stays available.
-const SHOW_CATEGORY_BROWSER = false
 
 export function HomePage() {
   const { t } = useLingui()
@@ -135,9 +122,12 @@ export function HomePage() {
   // A page that could not be read stops the scroll from asking again, until
   // the reader retries.
   const [failed, setFailed] = useState(false)
-  const searchParamsRef = useRef<Record<string, unknown>>({})
   const hasMore = pagesRemain(allListings.length, listed, next)
 
+  // The filters come from the router, the same search the loader read: inside
+  // the shell the frame's own address can stay on the page it was loaded with
+  // (WebKit refuses the frame's history mirror), so window.location is not
+  // the route.
   useEffect(() => {
     if (results) {
       setAllListings(results.listings)
@@ -145,27 +135,21 @@ export function HomePage() {
       setListed(results.total)
       setNext(results.next)
       setFailed(false)
-      const params = new URLSearchParams(window.location.search)
-      const search: Record<string, unknown> = {}
-      for (const [k, v] of params.entries()) {
-        search[k] = v
-      }
-      searchParamsRef.current = search
-      setQuery((search.query as string) ?? '')
+      setQuery(routeSearch.query ?? '')
       // min/max are stored in the URL as minor units (matching the server's
       // price column); show them to the user in major units of the chosen
       // currency.
-      const cur = (search.currency as string) || 'usd'
+      const cur = routeSearch.currency || 'usd'
       setPriceCurrency(cur)
       setMinPrice(
-        search.min ? String(fromMinorUnits(Number(search.min), cur)) : ''
+        routeSearch.min ? String(fromMinorUnits(routeSearch.min, cur)) : ''
       )
       setMaxPrice(
-        search.max ? String(fromMinorUnits(Number(search.max), cur)) : ''
+        routeSearch.max ? String(fromMinorUnits(routeSearch.max, cur)) : ''
       )
       void getRecentlyViewed().then(setRecentlyViewed)
     }
-  }, [results])
+  }, [results, routeSearch])
 
   // The page after the last one read: the rows after its last row.
   const fetchMore = useCallback(async () => {
@@ -176,7 +160,7 @@ export function HomePage() {
       const request = pageRequest(page + 1, 24, next)
       const data = await listingsApi.search({
         sort: 'recent',
-        ...searchParamsRef.current,
+        ...routeSearch,
         ...request,
       })
       const merged = appendPage(allListings, data.listings, (l) => l.id)
@@ -192,7 +176,7 @@ export function HomePage() {
     } finally {
       setIsLoadingMore(false)
     }
-  }, [isLoadingMore, hasMore, page, next, allListings, t])
+  }, [isLoadingMore, hasMore, page, next, allListings, routeSearch, t])
 
   const loadMore = useCallback(() => {
     if (!failed) void fetchMore()
@@ -424,14 +408,45 @@ export function HomePage() {
     const type = activeFilters.find((f) => f.key === 'type')
     const pricing = activeFilters.find((f) => f.key === 'pricing')
     const query = activeFilters.find((f) => f.key === 'query')
-    const primary = type ?? pricing
     if (query && cat)
       return t`No results for "${query.rawValue}" in ${cat.displayLabel}`
     if (query) return t`No results for "${query.rawValue}"`
-    if (primary && cat)
-      return t`No ${primary.displayLabel} listings in ${cat.displayLabel}`
-    if (cat) return t`No listings in ${cat.displayLabel}`
-    if (primary) return t`No ${primary.displayLabel} listings`
+    // One whole sentence per kind, so a language can inflect the kind with
+    // its noun.
+    const category = cat?.displayLabel
+    const kindTitle = (kind: string | undefined): string | null => {
+      switch (kind) {
+        case 'physical':
+          return category
+            ? t`No physical listings in ${category}`
+            : t`No physical listings`
+        case 'digital':
+          return category
+            ? t`No digital listings in ${category}`
+            : t`No digital listings`
+        case 'fixed':
+          return category
+            ? t`No fixed-price listings in ${category}`
+            : t`No fixed-price listings`
+        case 'pwyw':
+          return category
+            ? t`No pay-what-you-want listings in ${category}`
+            : t`No pay-what-you-want listings`
+        case 'subscription':
+          return category
+            ? t`No subscription listings in ${category}`
+            : t`No subscription listings`
+        case 'auction':
+          return category
+            ? t`No auction listings in ${category}`
+            : t`No auction listings`
+        default:
+          return null
+      }
+    }
+    const kind = kindTitle(type?.rawValue) ?? kindTitle(pricing?.rawValue)
+    if (kind) return kind
+    if (category) return t`No listings in ${category}`
     return t`No listings found`
   }, [hasFilters, results, allListings.length, activeFilters, t])
 
@@ -705,46 +720,6 @@ export function HomePage() {
             }}
           />
         )}
-
-        {/* Categories */}
-        {SHOW_CATEGORY_BROWSER &&
-          !hasFilters &&
-          categories &&
-          categories.length > 0 && (
-            <section className='mb-8 hidden md:block'>
-              <div className='mb-3 flex items-end justify-between'>
-                <h2 className='text-base font-semibold'>
-                  <Trans>Browse categories</Trans>
-                </h2>
-                <span className='text-muted-foreground text-xs'>
-                  <Plural
-                    value={categories.length}
-                    one='# category'
-                    other='# categories'
-                  />
-                </span>
-              </div>
-              <div className='grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6'>
-                {categories.map((cat: Category) => (
-                  <Link
-                    key={cat.id}
-                    to={APP_ROUTES.HOME}
-                    search={{ category: String(cat.id) }}
-                    className='group focus-visible:outline-none'
-                  >
-                    <div className='border-border bg-card hover:border-primary/40 hover:bg-primary/5 group-focus-visible:ring-ring/40 flex h-full items-center gap-2.5 rounded-lg border px-3 py-2.5 transition-[transform,border-color,background-color] duration-200 ease-out group-focus-visible:ring-2 group-active:translate-y-0 hover:-translate-y-0.5'>
-                      <span className='bg-primary/10 text-primary group-hover:bg-primary/15 inline-flex size-8 shrink-0 items-center justify-center rounded-md transition-colors'>
-                        <Tag className='size-4' />
-                      </span>
-                      <span className='truncate text-sm font-medium'>
-                        {cat.name}
-                      </span>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </section>
-          )}
 
         {/* Listings */}
         <section>

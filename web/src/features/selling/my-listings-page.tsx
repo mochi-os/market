@@ -580,11 +580,19 @@ export function MyListingsPage() {
               ? t`It will no longer appear in your listings. Buyers already cannot see it, and its moderation history is kept.`
               : removalCheck?.has_active_auction &&
                   removalCheck.active_bidders > 0
-                ? t`This will cancel the auction and notify ${removalCheck.active_bidders} active ${plural(removalCheck.active_bidders, { one: 'bidder', other: 'bidders' })}. The listing will be hidden from buyers; you can relist it later as a new draft.`
+                ? plural(removalCheck.active_bidders, {
+                    one: 'This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.',
+                    other:
+                      'This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.',
+                  })
                 : removalCheck?.has_active_auction
                   ? t`This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft.`
                   : removalCheck && removalCheck.active_subscribers > 0
-                    ? t`This will cancel ${removalCheck.active_subscribers} active ${plural(removalCheck.active_subscribers, { one: 'subscription', other: 'subscriptions' })} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.`
+                    ? plural(removalCheck.active_subscribers, {
+                        one: 'This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.',
+                        other:
+                          'This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.',
+                      })
                     : t`The listing will be hidden from buyers. This cannot be undone, but you can relist it later as a new draft.`
         }
         handleConfirm={handleRowRemove}

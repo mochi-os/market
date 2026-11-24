@@ -40,10 +40,6 @@ msgstr "({0}-tiedostosta)"
 msgid "(kept by Stripe)"
 msgstr "(Stripen pidättämä)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(vähintään)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -78,16 +74,6 @@ msgstr "{0, plural, =1 {Varoitus henkilökunnalta} other {Varoituksia henkilöku
 #: src/features/listing/listing-page.tsx
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# saatavilla} other {# saatavilla}}"
-
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# tarjous} other {# tarjousta}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# kategoria} other {# kategoriaa}}"
 
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
@@ -125,9 +111,17 @@ msgstr "{0, plural, one {# tähti} other {# tähteä}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# sisäkkäinen} other {+# sisäkkäistä}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {Tämä peruuttaa # aktiivisen tilauksen nykyisen laskutuskauden lopussa. Tilaajille ilmoitetaan. Ilmoitus piilotetaan ostajilta.} other {Tämä peruuttaa # aktiivista tilausta nykyisen laskutuskauden lopussa. Tilaajille ilmoitetaan. Ilmoitus piilotetaan ostajilta.}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {Tämä peruuttaa huutokaupan ja ilmoittaa # aktiiviselle tarjoajalle. Ilmoitus piilotetaan ostajilta; voit julkaista sen myöhemmin uudelleen uutena luonnoksena.} other {Tämä peruuttaa huutokaupan ja ilmoittaa # aktiiviselle tarjoajalle. Ilmoitus piilotetaan ostajilta; voit julkaista sen myöhemmin uudelleen uutena luonnoksena.}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} päivää"
@@ -148,6 +142,10 @@ msgstr "{0} vuodessa"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "{0} % myyntiä kohden"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {# tarjous} other {# tarjousta}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -197,6 +195,10 @@ msgstr "{m} min {s} s"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, one {# tähti} other {# tähteä}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} on liian suuri. Tiedosto voi olla enintään {maximum}."
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} tarjosi tasapeliä"
@@ -208,6 +210,14 @@ msgstr "{price} kuukaudessa"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "{price} vuodessa"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} päivää)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -587,6 +597,11 @@ msgid "Apply"
 msgstr "Käytä"
 
 #: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "Hyväksytty"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
 msgstr "Henkilökunnan hyväksymä"
@@ -829,10 +844,6 @@ msgstr "Reunan väri"
 msgid "Browse"
 msgstr "Selaa"
 
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "Selaa kategorioita"
-
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
 msgstr "Selaa tilauksia"
@@ -868,9 +879,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "Osta heti -hinta ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "Osta heti -hinnan on oltava aloitustarjousta korkeampi."
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "Ostetaanko heti?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "Osta nyt"
@@ -953,7 +970,6 @@ msgstr "Peruutus ajastettu"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Cancelled"
@@ -993,16 +1009,7 @@ msgstr "Kuljetusliike"
 msgid "Category"
 msgstr "Kategoria"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "Kategoria luotu"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "Kategoria poistettu"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "Kategoria päivitetty"
 
@@ -1286,14 +1293,14 @@ msgstr "Viimeistele maksusi tehdäksesi tämän tilauksen. Myyjälle ilmoitetaan
 msgid "Completed"
 msgstr "Valmis"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "Valmistui automaattisesti"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "Kunto"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "Asetukset päivitetty"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1493,6 +1500,7 @@ msgid "Credit not processed"
 msgstr "Hyvitystä ei käsitelty"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "Valuutta"
 
@@ -1541,7 +1549,7 @@ msgid "Days"
 msgstr "Päivää"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
+msgid "Debit not allowed"
 msgstr "Veloitusta ei sallittu"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
@@ -1769,6 +1777,10 @@ msgstr "Hylätty"
 msgid "Displays the mobile sidebar."
 msgstr "Näyttää mobiilisivupalkin."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "Riita vedetty takaisin"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "Riitautettu"
@@ -1785,6 +1797,7 @@ msgstr "Valmis"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "Lataa"
 
@@ -1914,6 +1927,10 @@ msgstr "Päättynyt (myyty)"
 msgid "Ended (unsold)"
 msgstr "Päättynyt (myymättä)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "Päättyi ilman myyntiä"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "Päättyy ennen alkamistaan"
@@ -1975,7 +1992,6 @@ msgstr "Laajenna kaikki"
 msgid "Expand sidebar"
 msgstr "Laajenna sivupalkki"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2038,10 @@ msgstr "Kassan peruuttaminen epäonnistui"
 msgid "Failed to check status"
 msgstr "Tilan tarkistus epäonnistui"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "Maksun tarkistaminen epäonnistui"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "Ilmoituksen poistaminen epäonnistui"
@@ -2042,6 +2062,7 @@ msgid "Failed to copy"
 msgstr "Kopiointi epäonnistui"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Linkin luominen epäonnistui"
@@ -2086,6 +2107,7 @@ msgstr "Valokuvan poistaminen epäonnistui"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "Lataaminen epäonnistui"
 
@@ -2205,6 +2227,11 @@ msgstr "Lähetetyksi merkitseminen epäonnistui"
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "Siirto epäonnistui"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "Maksuasetusten avaaminen epäonnistui"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2370,10 @@ msgstr "Liitteen lähetys epäonnistui"
 msgid "Failed to upload photo"
 msgstr "Valokuvan lähetys epäonnistui"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "Riidan takaisinvetäminen epäonnistui"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "Maksut"
@@ -2410,10 +2441,6 @@ msgstr "Teemasta"
 msgid "Full name"
 msgstr "Koko nimi"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "Tulevat myyjän asetukset"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "Yleiset"
@@ -2440,6 +2467,7 @@ msgstr "Ryhmittele"
 msgid "Group: {0}"
 msgstr "Ryhmä: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "Odottaa tarkistusta"
@@ -2521,6 +2549,10 @@ msgstr "Nimikirjainavatar"
 msgid "Initials avatar for {name}"
 msgstr "Käyttäjän {name} nimikirjainavatar"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "Välitön osto"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "Varoja ei ole riittävästi"
@@ -2533,6 +2565,7 @@ msgstr "Kiinnostus {weight}"
 msgid "Interests"
 msgstr "Kiinnostuksen kohteet"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "Aikaväli"
@@ -2662,10 +2695,6 @@ msgstr "Ilmoitus luotu"
 msgid "Listing deleted"
 msgstr "Ilmoitus poistettu"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "Ilmoitusta muokattu"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2706,7 @@ msgid "Listing published"
 msgstr "Ilmoitus julkaistu"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "Ilmoitus poistettu"
@@ -2686,6 +2716,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "Ilmoitus lähetetty. Mochin henkilökunta tarkistaa sen ennen julkaisua."
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2881,6 +2912,7 @@ msgstr "Väh."
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "Vähintään {minDisplay}"
 
@@ -2896,17 +2928,21 @@ msgstr "Vähimmäishinta"
 msgid "Misleading description"
 msgstr "Harhaanjohtava kuvaus"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "Puuttuu: {0}"
+msgid "Missing: {missingFields}"
+msgstr "Puuttuu: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Mochi-maksu ({0}%): <0>{1}</0> → arvioitu maksu{minor}: <1>~{2}</1> ennen Stripen käsittelymaksuja."
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochin maksu ({platform}%): <0>{charged}</0> → arvioitu tilitys (vähintään): <1>~{paid}</1> ennen Stripen käsittelymaksuja."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochin maksu ({platform}%): <0>{charged}</0> → arvioitu tilitys kaudelta: <1>~{paid}</1> ennen Stripen käsittelymaksuja."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochin maksu ({platform}%): <0>{charged}</0> → arvioitu tilitys: <1>~{paid}</1> ennen Stripen käsittelymaksuja."
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +2964,13 @@ msgid "Mochi web"
 msgstr "Mochi-verkko"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "Malli"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "Moderointi"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "Moderointikynnykset päivitetty"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2962,10 +2995,6 @@ msgstr "Lisää toimintoja"
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "Lisää vaihtoehtoja"
-
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "Lisää myyjätilin asetuksia tulee tähän, kun niitä on saatavilla."
 
 #: src/config/constants.ts
 msgid "Most recent"
@@ -3053,17 +3082,6 @@ msgstr "Seuraava vuosi"
 msgid "No"
 msgstr "Ei"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "Ei ilmoituksia: {0}"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "Ei ilmoituksia: {0} kategoriassa {1}"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "Ei {parentClassNames}, johon lisätä"
@@ -3076,7 +3094,16 @@ msgstr "Käyttöoikeussääntöjä ei ole määritetty. Lisää sääntöjä hal
 msgid "No activity yet"
 msgstr "Ei vielä toimintaa"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "Ei huutokauppailmoituksia"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "Ei huutokauppailmoituksia kategoriassa {category}"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "Ei tarjouksia"
 
@@ -3091,6 +3118,22 @@ msgstr "Ei näytettäviä muutoksia"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "Ei vielä kommentteja"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "Ei digitaalisia ilmoituksia"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "Ei digitaalisia ilmoituksia kategoriassa {category}"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "Ei kiinteähintaisia ilmoituksia"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "Ei kiinteähintaisia ilmoituksia kategoriassa {category}"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3161,9 @@ msgstr "Ei ilmoituksia"
 msgid "No listings found"
 msgstr "Ilmoituksia ei löytynyt"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "Ei ilmoituksia kategoriassa {0}"
+msgid "No listings in {category}"
+msgstr "Ei ilmoituksia kategoriassa {category}"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3185,26 @@ msgstr "Ei vielä viestejä"
 msgid "No options found."
 msgstr "Vaihtoehtoja ei löytynyt."
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "Ei maksa mitä haluat -ilmoituksia"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "Ei maksa mitä haluat -ilmoituksia kategoriassa {category}"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "Henkilöitä ei löytynyt"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "Ei fyysisiä ilmoituksia"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "Ei fyysisiä ilmoituksia kategoriassa {category}"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3191,6 +3249,14 @@ msgstr "Ei myyntejä"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "Ei tilaajia"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "Ei tilausilmoituksia"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "Ei tilausilmoituksia kategoriassa {category}"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3506,9 +3572,13 @@ msgstr "Maksa mitä haluat"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "Maksun kassaa ei voitu käynnistää — myyjä ei ehkä ole saanut maksuasetuksia valmiiksi"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "Maksu epäonnistui"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "Maksu ei valmistunut"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "En tehnyt tätä maksua"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3596,18 @@ msgstr "Maksu erääntynyt"
 msgid "Payment pending"
 msgstr "Maksu odottaa"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "Maksu käsittelyssä"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "Maksu vastaanotettu"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "Maksu ilman tilausta"
+msgid "Payment unavailable"
+msgstr "Maksu ei käytettävissä"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3620,6 @@ msgstr "Odottaa"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "Henkilöt"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "per jakso"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3709,6 +3779,7 @@ msgid "Publishing..."
 msgstr "Julkaistaan..."
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "Osto vahvistettu — viimeistele maksu"
 
@@ -3831,12 +3902,24 @@ msgid "Refund approved"
 msgstr "Hyvitys hyväksytty"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "Stripe vahvisti hyvityksen"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "Hyvitys hylätty"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "Hyvitys epäonnistui"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "Hyvitys myönnetty"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "Hyvitys tehty Stripessä"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +3951,14 @@ msgstr "Hyvitetty"
 msgid "Refunded (partial)"
 msgstr "Palautettu (osittain)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "Henkilökunnan hyvittämä"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "Myyjän hyvittämä"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +3976,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "Alue"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -4128,9 +4220,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "Pohjahinta ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "Pohjahinnan on oltava aloitustarjousta korkeampi."
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "Pohjahinta ei saa ylittää Osta heti -hintaa."
@@ -4147,6 +4241,7 @@ msgstr "Luovutatko pelin?"
 msgid "Resolved (buyer)"
 msgstr "Ratkaistu (ostaja)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "Ratkaistu (myyjä)"
@@ -4222,8 +4317,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "Arvostelu käyttäjältä <0>{0}</0>"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "Arvostelu piilotettu"
+msgid "Review period ended"
+msgstr "Arvosteluaika päättyi"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4574,6 +4669,10 @@ msgstr "Aseta lähtöpaikka ja määränpää"
 msgid "Settings"
 msgstr "Asetukset"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "Ratkaistu hyvityksellä"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4694,6 +4793,11 @@ msgstr "Roskaposti tai huijaus"
 msgid "Split"
 msgstr "Rinnakkain"
 
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "Henkilökunta"
+
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
 msgstr "Henkilökunnan jäsen lisätty"
@@ -4745,14 +4849,23 @@ msgstr "Lopeta seuranta"
 msgid "Stripe access revoked"
 msgstr "Stripe-käyttöoikeus poistettu"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "Stripe-tili on liitetty toiseen tiliin"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "Stripe-tiliä ei ole vielä asetettu valmiiksi"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "Stripe-tiliä ei tavoiteta"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe veloittaa oman käsittelymaksunsa tapahtumaa kohden ja kiinteän maksun maksupalautusta kohden. Nykyiset hinnat valuutallesi ja alueellesi näkyvät Stripe-hallintapaneelissasi."
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4905,6 +5018,10 @@ msgstr "Tilaus uudelleenaktivoitu"
 msgid "Subscription resumed"
 msgstr "Tilausta jatkettu"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "Tilaus alkoi"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -5002,6 +5119,10 @@ msgstr "Kamera on jo käytössä"
 msgid "The camera request was not answered"
 msgstr "Kamerapyyntöön ei vastattu"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The dispute closes for the seller, and the order goes back to where it was."
+msgstr "Riita suljetaan myyjän hyväksi, ja tilaus palaa aiempaan tilaansa."
+
 #: src/features/selling/my-listings-page.tsx
 msgid "The draft will be permanently deleted."
 msgstr "Luonnos poistetaan pysyvästi."
@@ -5085,22 +5206,14 @@ msgstr "Tämä myyjä ei tällä hetkellä ota vastaan uusia tarjouksia."
 msgid "This seller is not currently accepting new orders."
 msgstr "Tämä myyjä ei tällä hetkellä ota vastaan uusia tilauksia."
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "Tämä peruuttaa {0} aktiivista {1, plural, one {tilausta} other {tilausta}} nykyisen laskutuskauden lopussa. Tilaajille ilmoitetaan. Ilmoitus piilotetaan ostajilta."
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "Tämä peruuttaa kohteen {cancelTitle} nyt. Sen uusimismaksu epäonnistui, joten käyttöoikeus päättyy heti."
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "Tämä peruuttaa tilauksen {cancelTitle}. Käyttöoikeus säilyy {0} asti, minkä jälkeen sitä ei uusita."
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "Tämä peruuttaa huutokaupan ja ilmoittaa {0} aktiiviselle {1, plural, one {tarjoajalle} other {tarjoajalle}}. Ilmoitus piilotetaan ostajilta; voit listata sen myöhemmin uutena luonnoksena."
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5122,6 +5235,7 @@ msgstr "Torstai"
 msgid "Time left"
 msgstr "Aikaa jäljellä"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
@@ -5212,6 +5326,7 @@ msgstr "Tiistai"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "Tyyppi"
 
@@ -5240,10 +5355,6 @@ msgstr "Etäpalvelimeen ei saatu yhteyttä"
 msgid "Unable to redirect to login. Please try again."
 msgstr "Kirjautumiseen ei voi siirtyä. Yritä uudelleen."
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "Ei sallittu"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "Ei saatavilla"
@@ -5251,6 +5362,10 @@ msgstr "Ei saatavilla"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "Esto poistettu"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "Tarkistettavana"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5281,18 +5396,14 @@ msgstr "Yhdysvallat"
 msgid "Unknown"
 msgstr "Tuntematon"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "Tuntematonta historiaa pyydetty"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "Tuntematon veloitus"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "Rajoittamaton"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "Tuntematon veloitus"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5329,6 +5440,10 @@ msgstr "Nimetön ilmoitus"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "Enintään {dec} desimaalia"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "Päivitä maksutapa"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5514,6 +5629,21 @@ msgstr "Miksi tämä ilmoitus tulisi käsitellä uudelleen?"
 msgid "Winning bid"
 msgstr "Voittava tarjous"
 
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "Vedä riita takaisin"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "Vedetäänkö riita takaisin?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "Ostaja veti takaisin"
+
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
 msgid "Won"
@@ -5593,6 +5723,11 @@ msgstr "Tarjouksesi"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "Tarjouksesi (vähintään {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "Tarjouksesi yltää Osta heti -hintaan, joten se ostaa tuotteen heti hintaan {0}. Sinulla on sen jälkeen 96 tuntia aikaa maksaa."
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

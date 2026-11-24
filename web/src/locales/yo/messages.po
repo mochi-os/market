@@ -40,10 +40,6 @@ msgstr "(láti {0})"
 msgid "(kept by Stripe)"
 msgstr "(Stripe pa mọ́)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(o kéré jùlọ)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -78,16 +74,6 @@ msgstr "{0, plural, =1 {Ìkìlọ̀ láti ọ̀dọ̀ òṣìṣẹ́} other {À
 #: src/features/listing/listing-page.tsx
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# wà} other {# wà}}"
-
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# ìdíyelé} other {# ìdíyelé}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# ẹ̀ka} other {# ẹ̀ka}}"
 
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
@@ -125,9 +111,17 @@ msgstr "{0, plural, one {ìràwọ̀ #} other {ìràwọ̀ #}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, other {+# nínú}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {Èyí yóò fagilé ìforúkọsílẹ̀ # tó ń ṣiṣẹ́ ní òpin àkókò ìsanwó lọ́wọ́lọ́wọ́. A ó sọ fún àwọn olùforúkọsílẹ̀. A ó fi àkójọ náà pamọ́ fún àwọn olùrà.} other {Èyí yóò fagilé ìforúkọsílẹ̀ # tó ń ṣiṣẹ́ ní òpin àkókò ìsanwó lọ́wọ́lọ́wọ́. A ó sọ fún àwọn olùforúkọsílẹ̀. A ó fi àkójọ náà pamọ́ fún àwọn olùrà.}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {Èyí yóò fagilé ìtajà-ìdíje náà, yóò sì sọ fún olùfilọ̀ # tó ń kópa. A ó fi àkójọ náà pamọ́ fún àwọn olùrà; o lè tún un tò lẹ́yìn náà gẹ́gẹ́ bí àkọsílẹ̀ tuntun.} other {Èyí yóò fagilé ìtajà-ìdíje náà, yóò sì sọ fún àwọn olùfilọ̀ # tó ń kópa. A ó fi àkójọ náà pamọ́ fún àwọn olùrà; o lè tún un tò lẹ́yìn náà gẹ́gẹ́ bí àkọsílẹ̀ tuntun.}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "ọjọ́ {0}"
@@ -148,6 +142,10 @@ msgstr "{0} ní ọdún"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "{0}% fún títà kọ̀ọ̀kan"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {bid #} other {bid #}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -197,6 +195,10 @@ msgstr "{m} ìṣ {s} ìṣj"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, one {ìràwọ̀ #} other {ìràwọ̀ #}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} ti tóbi jù. Fáìlì kan lè tó {maximum} ní pọ̀ jùlọ."
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} fún ní ìdábọ̀"
@@ -208,6 +210,14 @@ msgstr "{price} ní oṣù"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "{price} ní ọdún"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} (ọjọ́ {days})"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -587,6 +597,11 @@ msgid "Apply"
 msgstr "Lò ó"
 
 #: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "Tí a fọwọ́sí"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
 msgstr "Òṣìṣẹ́ ti fọwọ́sí"
@@ -829,10 +844,6 @@ msgstr "Àwọ̀ ààlà"
 msgid "Browse"
 msgstr "Wo kiri"
 
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "Wo àwọn ẹ̀ka"
-
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
 msgstr "Wo àwọn ìforúkọsílẹ̀"
@@ -868,9 +879,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "Ra báyìí ní iye ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "Iye ra báyìí gbọ́dọ̀ ga ju èrè ìbẹ̀rẹ̀ lọ."
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "Rà á báyìí?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "Rà báyìí"
@@ -953,7 +970,6 @@ msgstr "A ti ṣètò ìfagilé"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Cancelled"
@@ -993,16 +1009,7 @@ msgstr "Olùgbé"
 msgid "Category"
 msgstr "Ẹ̀ka"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "A ti dá ẹ̀ka"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "A ti pa ẹ̀ka rẹ́"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "A ti ṣe àtúnyẹ̀wò ẹ̀ka"
 
@@ -1286,14 +1293,14 @@ msgstr "Pari isanwo rẹ lati fi aṣẹ yii si. Olutaja yoo jẹ alaye ni kete 
 msgid "Completed"
 msgstr "Tí a parí"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "Ti parí fúnra rẹ̀"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "Ipò"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "A ti ṣe àtúnyẹ̀wò ìṣètò"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1493,6 +1500,7 @@ msgid "Credit not processed"
 msgstr "A kò ṣe credit"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "Owó"
 
@@ -1541,8 +1549,8 @@ msgid "Days"
 msgstr "Àwọn ọjọ́"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "A kò gba debit láàyè"
+msgid "Debit not allowed"
+msgstr "A kò gbà láàyè láti yọ owó"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1769,6 +1777,10 @@ msgstr "Tí a ti mú kúrò"
 msgid "Displays the mobile sidebar."
 msgstr "Ó ń fi ọ̀pá ẹ̀gbẹ́ fóònù hàn."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "A ti fa àríyànjiyàn sẹ́yìn"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "Tí a fa àríyànjiyàn"
@@ -1785,6 +1797,7 @@ msgstr "Ti parí"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "Gbà sílẹ̀"
 
@@ -1914,6 +1927,10 @@ msgstr "Parí (a tà)"
 msgid "Ended (unsold)"
 msgstr "Parí (a kò tà)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "Parí láìsí títà"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "Ó parí kí ó tó bẹ̀rẹ̀"
@@ -1975,7 +1992,6 @@ msgstr "Gbòòrò gbogbo rẹ̀"
 msgid "Expand sidebar"
 msgstr "Fẹ̀ ọ̀pá ẹ̀gbẹ́"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2038,10 @@ msgstr "Kò ṣeé fa sisanwo pẹ́yìn"
 msgid "Failed to check status"
 msgstr "Kò lè ṣàyẹ̀wò ipò"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "Kò lè ṣàyẹ̀wò ìsanwó náà"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "Kò lè pa àkójọ rẹ́"
@@ -2042,6 +2062,7 @@ msgid "Failed to copy"
 msgstr "Kò lè dà"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Kò lè dá ìjápọ̀"
@@ -2086,6 +2107,7 @@ msgstr "Kò lè pa fọ́tò rẹ́"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "Kò lè gbà sílẹ̀"
 
@@ -2205,6 +2227,11 @@ msgstr "Kò lè samì gẹ́gẹ́ bí èyí tí a ti firanṣẹ́"
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "Ìkùnà láti gbé"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "Kò lè ṣí ètò ìsanwó"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2370,10 @@ msgstr "Kò lè gbé àfikún sókè"
 msgid "Failed to upload photo"
 msgstr "Kò lè gbé fọ́tò sókè"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "Kò lè fa àríyànjiyàn sẹ́yìn"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "Owó-iṣẹ́"
@@ -2410,10 +2441,6 @@ msgstr "Lát'ọ̀dọ̀ Theme"
 msgid "Full name"
 msgstr "Orúkọ kíkún"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "Àwọn ìdarí olùtà ọjọ́ iwájú"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "Gbogbogbòò"
@@ -2440,6 +2467,7 @@ msgstr "Ṣàkójọ nípa"
 msgid "Group: {0}"
 msgstr "Ẹgbẹ́: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "A dìmú fún àtúnyẹ̀wò"
@@ -2521,6 +2549,10 @@ msgstr "Àwòrán lẹ́tà àkọ́kọ́"
 msgid "Initials avatar for {name}"
 msgstr "Àwòrán lẹ́tà àkọ́kọ́ fún {name}"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "Ìrà lẹ́sẹ̀kẹsẹ̀"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "Owó kò tó"
@@ -2533,6 +2565,7 @@ msgstr "Ìfẹ́ {weight}"
 msgid "Interests"
 msgstr "Àwọn ìfẹ́"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "Àkókò àárín"
@@ -2662,10 +2695,6 @@ msgstr "A ti dá listing"
 msgid "Listing deleted"
 msgstr "A ti pa listing rẹ́"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "A ti ṣàtúnṣe listing"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2706,7 @@ msgid "Listing published"
 msgstr "A ti tẹ listing jáde"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "A ti mú listing kúrò"
@@ -2686,6 +2716,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "A ti fi àkọsílẹ̀ ránṣẹ́. Àwọn òṣìṣẹ́ Mochi yóò ṣàyẹ̀wò rẹ̀ kí ó tó wà láàyè."
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2881,6 +2912,7 @@ msgstr "Ti kéréjù"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "Ó kéré jù {minDisplay}"
 
@@ -2896,17 +2928,21 @@ msgstr "Iye tó kéré jùlọ"
 msgid "Misleading description"
 msgstr "Àpèjúwe tí ń ṣì lọ́nà"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "Sọnù: {0}"
+msgid "Missing: {missingFields}"
+msgstr "Ó ṣẹ́kù: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Owó Mochi ({0}%): <0>{1}</0> → ìṣirò ìsan{minor}: <1>~{2}</1> ṣáájú àwọn owó ìṣiṣẹ́ Stripe."
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Owó Mochi ({platform}%): <0>{charged}</0> → owó tí a fojú díwọ̀n pé o ó gbà (ó kéré jù): <1>~{paid}</1> kí a tó yọ owó ìṣiṣẹ́ Stripe."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Owó Mochi ({platform}%): <0>{charged}</0> → owó tí a fojú díwọ̀n pé o ó gbà fún àkókò kọ̀ọ̀kan: <1>~{paid}</1> kí a tó yọ owó ìṣiṣẹ́ Stripe."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Owó Mochi ({platform}%): <0>{charged}</0> → owó tí a fojú díwọ̀n pé o ó gbà: <1>~{paid}</1> kí a tó yọ owó ìṣiṣẹ́ Stripe."
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +2964,13 @@ msgid "Mochi web"
 msgstr "Web Mochi"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "Àwòṣe"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "Ìṣàkóso"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "A ti ṣe imudojúìwọ̀n àwọn ààlà ìṣàkóso"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2962,10 +2995,6 @@ msgstr "Awọn iṣẹ síwájú síi"
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "Àwọn àṣàyàn síwájú sí i"
-
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "Àwọn ìdarí àkàùntì olùtà mìíràn yóò farahàn níbí bí wọ́n ṣe wà."
 
 #: src/config/constants.ts
 msgid "Most recent"
@@ -3053,17 +3082,6 @@ msgstr "Ọdún tó ń bọ̀"
 msgid "No"
 msgstr "Bẹ́ẹ̀ kọ́"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "Kò sí àkọsílẹ̀ {0}"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "Kò sí àkọsílẹ̀ {0} ní {1}"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "Kò sí {parentClassNames} láti fi kún"
@@ -3076,7 +3094,16 @@ msgstr "A kò ṣètò àwọn òfin àyè kankan. Fi àwọn òfin kún láti �
 msgid "No activity yet"
 msgstr "Kò sí iṣẹ́ síbẹ̀"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "Kò sí àkójọ ìtajà-ìdíje"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "Kò sí àkójọ ìtajà-ìdíje nínú {category}"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "Kò sí bid"
 
@@ -3091,6 +3118,22 @@ msgstr "Kò sí àyípadà láti fihàn"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "Kò sí àlàyé síbẹ̀"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "Kò sí àkójọ oníńọ́mbà"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "Kò sí àkójọ oníńọ́mbà nínú {category}"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "Kò sí àkójọ iye tó dúró"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "Kò sí àkójọ iye tó dúró nínú {category}"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3161,9 @@ msgstr "Kò sí ìtòlẹ́"
 msgid "No listings found"
 msgstr "A kò rí ìtòlẹ́ kankan"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "Kò sí àkọsílẹ̀ ní {0}"
+msgid "No listings in {category}"
+msgstr "Kò sí àkójọ nínú {category}"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3185,26 @@ msgstr "Kò sí ìránṣẹ́ síbẹ̀"
 msgid "No options found."
 msgstr "A kò rí àṣàyàn kankan."
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "Kò sí àkójọ sanwó iye tí o fẹ́"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "Kò sí àkójọ sanwó iye tí o fẹ́ nínú {category}"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "A kò rí ènìyàn kankan"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "Kò sí àkójọ ọjà tara"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "Kò sí àkójọ ọjà tara nínú {category}"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3191,6 +3249,14 @@ msgstr "Kò sí títà"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "Kò sí alábàápín"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "Kò sí àkójọ ìforúkọsílẹ̀"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "Kò sí àkójọ ìforúkọsílẹ̀ nínú {category}"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3506,9 +3572,13 @@ msgstr "Sanwó iye tí o fẹ́"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "A kò lè bẹ̀rẹ̀ checkout ìsanwó — olùtà lè má tíì parí ìṣètò ìsanwó"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "Ìsanwó kùnà"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "Ìsanwó kò parí"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "Kì í ṣe èmi ni mo ṣe ìsanwó náà"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3596,18 @@ msgstr "Ìsanwó ti kọjá ọjọ́"
 msgid "Payment pending"
 msgstr "Isanwo n duro"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "A ń ṣiṣẹ́ lórí ìsanwó"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "A ti gba ìsanwó"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "Ìsanwó láìsí àṣẹ"
+msgid "Payment unavailable"
+msgstr "Ìsanwó kò sí"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3620,6 @@ msgstr "Ń dúró"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "Àwọn ènìyàn"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "fún àkókò"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3709,6 +3779,7 @@ msgid "Publishing..."
 msgstr "Ń gbé jáde..."
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "A ti jẹ́rìí rírà — parí ìsanwó"
 
@@ -3831,12 +3902,24 @@ msgid "Refund approved"
 msgstr "A ti fọwọ́sí padà"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "Stripe ti fìdí ìdápadà owó múlẹ̀"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "A kọ̀ padà"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "Ìdápadà owó kùnà"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "A ti pa padà"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "A ti dá owó padà lórí Stripe"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +3951,14 @@ msgstr "Ti pa padà"
 msgid "Refunded (partial)"
 msgstr "Owó padà (díẹ̀)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "Òṣìṣẹ́ ti dá owó padà"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "Olùtà ti dá owó padà"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +3976,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "Àgbègbè"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -4128,9 +4220,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "Iye ìpamọ́ ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "Iye ìpamọ́ gbọ́dọ̀ ga ju èrè ìbẹ̀rẹ̀ lọ."
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "Iye ìpamọ́ kò gbọ́dọ̀ ga ju iye ra báyìí lọ."
@@ -4147,6 +4241,7 @@ msgstr "Fi eré sílẹ̀?"
 msgid "Resolved (buyer)"
 msgstr "Ti yanjú (olùrà)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "Ti yanjú (olùtà)"
@@ -4222,8 +4317,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "Àyẹ̀wò láti ọ̀dọ̀ <0>{0}</0>"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "Àyẹ̀wò ti pamọ́"
+msgid "Review period ended"
+msgstr "Àkókò àyẹ̀wò ti parí"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4574,6 +4669,10 @@ msgstr "Ṣètò ibi tí o ti wá àti ibi tí o ń lọ"
 msgid "Settings"
 msgstr "Àwọn ìṣètò"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "A yanjú rẹ̀ pẹ̀lú ìdápadà owó"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4694,6 +4793,11 @@ msgstr "Spam tàbí ẹ̀tàn"
 msgid "Split"
 msgstr "Pínyà"
 
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "Òṣìṣẹ́"
+
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
 msgstr "Òṣìṣẹ́ ti fikún"
@@ -4745,14 +4849,23 @@ msgstr "Dáwọ́ ìríran dúró"
 msgid "Stripe access revoked"
 msgstr "A ti gba ìwọlé Stripe padà"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "Àkọọ́lẹ̀ Stripe ti so mọ́ àkọọ́lẹ̀ mìíràn"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "Account Stripe kò tíì ṣètò ní kíkún"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "Kò ṣeé dé àkọọ́lẹ̀ Stripe"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe gba owó ìṣiṣẹ́ ti tirẹ̀ fún ìṣòwò kọ̀ọ̀kan àti owó alapin fún pípadà sí padà kọ̀ọ̀kan. Àwọn iye lọ́wọ́lọ́wọ́ fún owó rẹ àti ẹkùn rẹ wà ní àtòjọ ní Stripe Dashboard rẹ."
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4905,6 +5018,10 @@ msgstr "Ìforúkọsílẹ̀ ti múṣiṣẹ́ padà"
 msgid "Subscription resumed"
 msgstr "Ìforúkọsílẹ̀ ti tẹ̀síwájú"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "Ìforúkọsílẹ̀ ti bẹ̀rẹ̀"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -5002,6 +5119,10 @@ msgstr "Kámẹ́rà ti wà ní lílò"
 msgid "The camera request was not answered"
 msgstr "A kò dáhùn ìbéèrè kámẹ́rà náà"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The dispute closes for the seller, and the order goes back to where it was."
+msgstr "Àríyànjiyàn náà ti pa fún olùtà, ìbéèrè ọjà náà sì padà sí bí ó ti wà tẹ́lẹ̀."
+
 #: src/features/selling/my-listings-page.tsx
 msgid "The draft will be permanently deleted."
 msgstr "A yóò pa àyàwòlé rẹ́ pátápátá."
@@ -5085,22 +5206,14 @@ msgstr "Olùtà yìí kò gba àwọn bids tuntun ní báyìí."
 msgid "This seller is not currently accepting new orders."
 msgstr "Olùtà yìí kò gba àwọn ọjà tuntun ní báyìí."
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "Eyi yoo fagilee {0} {1, plural, one {alabapin ti nṣiṣẹ} other {awọn alabapin ti nṣiṣẹ}} ni opin akoko ifowoleri lọwọlọwọ. Awọn alabapin yoo gba alaye. Atokọ naa yoo farapamọ kuro lọdọ awọn olura."
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "Èyí yóò fagilé {cancelTitle} báyìí. Ìsanwó ìsọdọ̀tun rẹ̀ kùnà, nítorí náà ààyè ìwọlé yóò parí lẹ́sẹ̀kẹsẹ̀."
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "Èyí yóò fagilé {cancelTitle}. Ìwọ yóò ní ìwọlé títí di {0}, lẹ́yìn èyí kò ní túnṣe mọ́."
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "Eyi yoo fagilee titaja naa ati ki o sọ fun {0} {1, plural, one {olufowosi ti nṣiṣẹ} other {awọn olufowosi ti nṣiṣẹ}}. Atokọ naa yoo farapamọ kuro lọdọ awọn olura; o le tun ṣe atokọ rẹ nigbamii bi akọsilẹ tuntun."
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5122,6 +5235,7 @@ msgstr "Ọjọ́bọ̀"
 msgid "Time left"
 msgstr "Àkókò tó kù"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
@@ -5212,6 +5326,7 @@ msgstr "Ọjọ́ Ìṣẹ́gun"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "Irú"
 
@@ -5240,10 +5355,6 @@ msgstr "Kò lè sopọ̀ mọ́ sáfà jíjìnnà"
 msgid "Unable to redirect to login. Please try again."
 msgstr "A kò lè darí sí ojú-ìwé wíwọlé. Jọ̀wọ́ gbìyànjú lẹ́ẹ̀kan sí i."
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "Aláìláyè"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "Kò sí"
@@ -5251,6 +5362,10 @@ msgstr "Kò sí"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "A ti yọ ìfòfindè kúrò"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "Lábẹ́ àtúnyẹ̀wò"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5281,18 +5396,14 @@ msgstr "Orílẹ̀-èdè Amẹ́ríkà"
 msgid "Unknown"
 msgstr "Aláìmọ̀"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "A béèrè ìtàn tí a kò mọ̀"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "Owó tí a kò mọ̀"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "Aláìlópin"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "Owó tí kò ṣe mọ̀"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5329,6 +5440,10 @@ msgstr "Atokọ aláìlórúkọ"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "Tó {dec} ààyè ìpín"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "Ṣe àtúnṣe ọ̀nà ìsanwó"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5514,6 +5629,21 @@ msgstr "Èétiṣe tí a fi yẹ kí a tún listing yìí gbé yẹ̀wò?"
 msgid "Winning bid"
 msgstr "Bid tí ó borí"
 
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "Fa àríyànjiyàn sẹ́yìn"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "Fa àríyànjiyàn sẹ́yìn?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "Olùrà ti fà á sẹ́yìn"
+
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
 msgid "Won"
@@ -5593,6 +5723,11 @@ msgstr "Ọfà rẹ"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "Ìdíyelé rẹ (ó kéré jù {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "Bid rẹ dé iye Rà á báyìí, nítorí náà ó ra ọjà náà báyìí ní {0}. Lẹ́yìn náà o ní wákàtí 96 láti sanwó."
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."
