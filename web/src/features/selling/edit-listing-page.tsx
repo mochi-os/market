@@ -7,6 +7,7 @@ import { useLoaderData, useNavigate, useRouter } from '@tanstack/react-router'
 import {
   ASSET_SIZE_MAXIMUM,
   CURRENCIES_DATA,
+  PHOTO_SIZE_MAXIMUM,
   useAuctionDurations,
   useConditions,
   useCurrencies,
@@ -613,9 +614,22 @@ export function EditListingPage() {
     )
   }
 
+  // The files within limit bytes. A file over the Comptroller's maximum is
+  // refused here, before it is sent: the Comptroller would refuse it only
+  // after the whole upload.
+  function withinLimit(chosen: FileList, limit: number) {
+    const maximum = formatFileSize(limit)
+    return Array.from(chosen).filter((file) => {
+      if (file.size <= limit) return true
+      const name = file.name
+      toast.error(t`${name} is too large. A file can be at most ${maximum}.`)
+      return false
+    })
+  }
+
   async function handlePhotoUpload(e: React.ChangeEvent<HTMLInputElement>) {
     if (!listing || !e.target.files) return
-    const files = Array.from(e.target.files)
+    const files = withinLimit(e.target.files, PHOTO_SIZE_MAXIMUM)
     setUploading(files.length)
     for (const file of files) {
       try {
@@ -643,15 +657,7 @@ export function EditListingPage() {
 
   async function handleAssetUpload(e: React.ChangeEvent<HTMLInputElement>) {
     if (!listing || !e.target.files) return
-    // A file over the Comptroller's maximum is refused here, before it is
-    // sent: the Comptroller would refuse it only after the whole upload.
-    const maximum = formatFileSize(ASSET_SIZE_MAXIMUM)
-    const files = Array.from(e.target.files).filter((file) => {
-      if (file.size <= ASSET_SIZE_MAXIMUM) return true
-      const name = file.name
-      toast.error(t`${name} is too large. A file can be at most ${maximum}.`)
-      return false
-    })
+    const files = withinLimit(e.target.files, ASSET_SIZE_MAXIMUM)
     setUploadingAssets(files.length)
     for (const file of files) {
       try {

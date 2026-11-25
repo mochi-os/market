@@ -981,6 +981,10 @@ def _saved_listing_id(a):
 # are class-level: per-object synthetic ids are dropped so the preferences page
 # shows one row per topic. Newer Comptrollers send title_key/body_key/args
 # (resolved against this app's labels); older ones send literal title/body.
+# NOTIFY_LABELS are the arguments the Comptroller sends as label keys, and the
+# key each may hold: a listing with no title.
+NOTIFY_LABELS = {"listing": "labels.listing.untitled"}
+
 def event_message_notify(e):
     if e.header("from") != COMPTROLLER:
         return
@@ -997,10 +1001,11 @@ def event_message_notify(e):
         args = e.content("args") or {}
         if type(args) != "dict":
             args = {}
-        # An argument that is itself a label key (the Comptroller's
-        # labels.listing.untitled, for a listing with no title) is resolved in
-        # the reader's language, as the title and body are.
-        args = {k: (mochi.app.label(v) if type(v) == "string" and v.startswith("labels.") else v) for k, v in args.items()}
+        # An argument the Comptroller sends as a label key is resolved in the
+        # reader's language, as the title and body are. Any other is passed
+        # on as written, a listing's own title or a message's words however
+        # they begin.
+        args = {k: (mochi.app.label(v) if NOTIFY_LABELS.get(k) == v else v) for k, v in args.items()}
         title = mochi.app.label(title_key, **args)
         body = mochi.app.label(body_key, **args)
     else:

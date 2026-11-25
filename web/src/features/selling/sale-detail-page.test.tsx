@@ -205,6 +205,51 @@ describe('A dispute the buyer withdrew', () => {
   })
 })
 
+describe('A dispute reason with no label', () => {
+  function load(opener: string, reason: string) {
+    ;(state.loaded.data as Record<string, unknown>).dispute = {
+      id: 'd1',
+      order: 'o1',
+      opener,
+      reason,
+      description: '',
+      status: 'open',
+      response: '',
+      resolution: '',
+      resolver: '',
+      fee: 0,
+      fee_refunded: 0,
+      evidence_due: 0,
+      refund_amount: 0,
+      created: 1,
+      resolved: 0,
+    }
+  }
+
+  // THE POINT: a reason neither list knows reads as another reason, never
+  // as its stored token.
+  it('names a buyer reason it does not know as another reason', () => {
+    load('b1', 'invented_reason')
+    show()
+    expect(screen.getByText('Other reason')).toBeInTheDocument()
+    expect(document.body.textContent).not.toContain('invented')
+  })
+
+  it('names a chargeback reason it does not know as another reason', () => {
+    load('stripe', 'brand_new_reason')
+    show()
+    expect(screen.getByText('Chargeback other reason')).toBeInTheDocument()
+    expect(document.body.textContent).not.toContain('brand')
+  })
+
+  // CONTROL: Stripe's noncompliant has its own label.
+  it('labels a noncompliant chargeback', () => {
+    load('stripe', 'noncompliant')
+    show()
+    expect(screen.getByText('Chargeback non-compliant')).toBeInTheDocument()
+  })
+})
+
 describe('Buyer profile link', () => {
   const buyer = () => screen.getByRole('link', { name: 'Ada Lovelace' })
 

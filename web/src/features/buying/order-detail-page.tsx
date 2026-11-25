@@ -348,8 +348,7 @@ export function OrderDetailPage() {
               (() => {
                 const isChargeback = dispute.opener === 'stripe'
                 const chargebackReason =
-                  STRIPE_CHARGEBACK_REASONS[dispute.reason] ??
-                  dispute.reason.replace(/_/g, ' ')
+                  STRIPE_CHARGEBACK_REASONS[dispute.reason] ?? t`Other reason`
                 const chargebackLabel = isChargeback
                   ? t`Chargeback ${chargebackReason.toLowerCase()}`
                   : null
@@ -370,7 +369,7 @@ export function OrderDetailPage() {
                           <span className='text-sm'>
                             {DISPUTE_REASONS.find(
                               (r) => r.value === dispute.reason
-                            )?.label ?? dispute.reason}
+                            )?.label ?? t`Other reason`}
                           </span>
                         </div>
                       )}

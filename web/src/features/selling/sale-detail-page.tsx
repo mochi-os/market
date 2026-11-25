@@ -342,13 +342,12 @@ export function SaleDetailPage() {
             (() => {
               const isChargeback = dispute.opener === 'stripe'
               const chargebackReasonText = (
-                STRIPE_CHARGEBACK_REASONS[dispute.reason] ??
-                dispute.reason.replace(/_/g, ' ')
+                STRIPE_CHARGEBACK_REASONS[dispute.reason] ?? t`Other reason`
               ).toLowerCase()
               const reasonLabel = isChargeback
                 ? t`Chargeback ${chargebackReasonText}`
                 : (DISPUTE_REASONS.find((r) => r.value === dispute.reason)
-                    ?.label ?? dispute.reason)
+                    ?.label ?? t`Other reason`)
               return (
                 <Card className='rounded-lg'>
                   <CardContent className='space-y-3 p-4'>

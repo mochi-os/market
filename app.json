@@ -35,7 +35,10 @@
 		"-/accounts/fees":              {"function": "action_accounts_fees", "public": true, "read": true},
 		"-/accounts/stripe/onboarding": {"function": "action_accounts_stripe_onboarding"},
 		"-/accounts/stripe/oauth/complete": {"function": "action_accounts_stripe_oauth_complete"},
-		"-/accounts/stripe/status":     {"function": "action_accounts_stripe_status", "read": true},
+		// A write: the check records the seller's onboarding state and spends
+		// the allowance their Stripe connection draws on, so a GET must not run
+		// it.
+		"-/accounts/stripe/status":     {"function": "action_accounts_stripe_status"},
 		"-/redirect":                   {"function": "action_redirect", "public": true, "read": true},
 
 		"-/categories/list":            {"function": "action_categories_list", "public": true, "read": true},

@@ -70,6 +70,7 @@ const api = vi.hoisted(() => ({
   shipping: vi.fn(),
   removeAsset: vi.fn(),
   uploadAsset: vi.fn(),
+  uploadPhoto: vi.fn(),
   publish: vi.fn(),
 }))
 
@@ -136,7 +137,10 @@ vi.mock('@/api/accounts', () => ({
 }))
 // The thumbnail never arrives, so the tile keeps its placeholder.
 vi.mock('@/api/photos', () => ({
-  photosApi: { ownedBlob: () => new Promise<Blob>(() => {}) },
+  photosApi: {
+    ownedBlob: () => new Promise<Blob>(() => {}),
+    upload: api.uploadPhoto,
+  },
 }))
 vi.mock('@/api/assets', () => ({
   assetsApi: { remove: api.removeAsset, upload: api.uploadAsset },
@@ -187,6 +191,7 @@ beforeEach(() => {
   api.shipping.mockReset().mockResolvedValue({})
   api.removeAsset.mockReset().mockResolvedValue({})
   api.uploadAsset.mockReset().mockResolvedValue({ ...manual, id: 'a2' })
+  api.uploadPhoto.mockReset().mockResolvedValue({ ...cover, id: 'p2' })
   loaded.detail = null
   loaded.photos = []
   fetched.mockReset().mockImplementation(async () => answered(200))
@@ -474,6 +479,58 @@ describe('Listing editor asset upload', () => {
     await settle()
     expect(api.uploadAsset).toHaveBeenCalledTimes(1)
     expect((api.uploadAsset.mock.calls[0][1] as File).name).toBe('book.pdf')
+    expect(error).toHaveBeenCalledTimes(1)
+    error.mockRestore()
+  })
+})
+
+// The Comptroller holds a listing photo of at most 10 MB and would refuse a
+// larger one only after the whole upload.
+describe('Listing editor photo upload', () => {
+  beforeEach(() => {
+    loaded.detail = { listing: digital, assets: [], shipping: [] }
+  })
+
+  // A photo of the given size without its bytes.
+  const file = (name: string, size: number) => {
+    const value = new File(['x'], name, { type: 'image/jpeg' })
+    Object.defineProperty(value, 'size', { value: size })
+    return value
+  }
+
+  const choose = (...files: File[]) => {
+    const input = document.querySelector<HTMLInputElement>(
+      'input[type=file][accept="image/*"]'
+    )
+    if (!input) throw new Error('no photo input')
+    fireEvent.change(input, { target: { files } })
+  }
+
+  // THE POINT: a photo over 10 MB is never sent.
+  it('refuses a photo over 10 MB before sending it, naming the limit', async () => {
+    const error = vi.spyOn(toast, 'error')
+    show()
+    choose(file('poster.jpg', 10 * 1024 * 1024 + 1))
+    await settle()
+    expect(api.uploadPhoto).not.toHaveBeenCalled()
+    expect(error).toHaveBeenCalledWith(
+      expect.stringMatching(/^poster\.jpg is too large\. A file can be at most 10\b.*MB\.$/)
+    )
+    error.mockRestore()
+  })
+
+  // CONTROL: a photo of 10 MB, chosen with a larger one, is still sent.
+  it('sends a photo of 10 MB, and the others chosen with a larger one', async () => {
+    const error = vi.spyOn(toast, 'error')
+    show()
+    choose(
+      file('poster.jpg', 10 * 1024 * 1024 + 1),
+      file('front.jpg', 10 * 1024 * 1024)
+    )
+    await settle()
+    await settle()
+    expect(api.uploadPhoto).toHaveBeenCalledTimes(1)
+    expect((api.uploadPhoto.mock.calls[0][1] as File).name).toBe('front.jpg')
     expect(error).toHaveBeenCalledTimes(1)
     error.mockRestore()
   })

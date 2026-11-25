@@ -50,6 +50,10 @@ export function useDeliveryMethods() {
 // ASSET_SIZE_MAXIMUM. The editor refuses a larger file before sending it.
 export const ASSET_SIZE_MAXIMUM = 100 * 1024 * 1024
 
+// The largest listing photo, in bytes: the Comptroller's PHOTO_SIZE_MAXIMUM.
+// The editor refuses a larger file before sending it.
+export const PHOTO_SIZE_MAXIMUM = 10 * 1024 * 1024
+
 // Static currency data; only `label` needs translation, via useCurrencies().
 // `minimum` is a fallback for the Comptroller's CURRENCY_MINIMUMS (live values
 // come from accounts/fees) and sits above Stripe's published minimum, which
@@ -130,6 +134,7 @@ export function useStripeChargebackReasons(): Record<string, string> {
     general: t`General`,
     incorrect_account_details: t`Incorrect account details`,
     insufficient_funds: t`Insufficient funds`,
+    noncompliant: t`Non-compliant`,
     product_not_received: t`Product not received`,
     product_unacceptable: t`Product unacceptable`,
     subscription_canceled: t`Subscription cancelled`,

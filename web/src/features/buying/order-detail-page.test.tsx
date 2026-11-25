@@ -152,6 +152,22 @@ describe('Withdrawing a dispute', () => {
     expect(screen.getByText('Withdrawn by the buyer')).toBeInTheDocument()
   })
 
+  // THE POINT: a reason neither list knows reads as another reason, never as
+  // its stored token.
+  it('names a reason it does not know as another reason', () => {
+    load(dispute({ reason: 'invented_reason' }))
+    show()
+    expect(screen.getByText('Other reason')).toBeInTheDocument()
+    expect(document.body.textContent).not.toContain('invented')
+  })
+
+  it('names a chargeback reason it does not know as another reason', () => {
+    load(dispute({ opener: 'stripe', reason: 'brand_new_reason', description: '' }))
+    show()
+    expect(screen.getByText('Chargeback other reason')).toBeInTheDocument()
+    expect(document.body.textContent).not.toContain('brand')
+  })
+
   it('shows the refusal the Comptroller answers', async () => {
     load(dispute({}))
     state.withdraw.mockRejectedValue(new Error('Dispute is not open'))
