@@ -238,15 +238,17 @@ describe('A dispute reason with no label', () => {
   it('names a chargeback reason it does not know as another reason', () => {
     load('stripe', 'brand_new_reason')
     show()
-    expect(screen.getByText('Chargeback other reason')).toBeInTheDocument()
+    expect(screen.getByText('Chargeback: Other reason')).toBeInTheDocument()
     expect(document.body.textContent).not.toContain('brand')
   })
 
-  // CONTROL: Stripe's noncompliant has its own label.
+  // CONTROL: Stripe's noncompliant has its own label, shown as written: a
+  // translated reason is not lower-cased, which breaks languages that
+  // capitalise nouns.
   it('labels a noncompliant chargeback', () => {
     load('stripe', 'noncompliant')
     show()
-    expect(screen.getByText('Chargeback non-compliant')).toBeInTheDocument()
+    expect(screen.getByText('Chargeback: Non-compliant')).toBeInTheDocument()
   })
 })
 

@@ -977,14 +977,14 @@ def _saved_listing_id(a):
         return None
     return listing_id
 
-# Notifications from the Comptroller arrive as `message_notify` events. Topics
-# are class-level: per-object synthetic ids are dropped so the preferences page
-# shows one row per topic. Newer Comptrollers send title_key/body_key/args
-# (resolved against this app's labels); older ones send literal title/body.
 # NOTIFY_LABELS are the arguments the Comptroller sends as label keys, and the
 # key each may hold: a listing with no title.
 NOTIFY_LABELS = {"listing": "labels.listing.untitled"}
 
+# Notifications from the Comptroller arrive as `message_notify` events. Topics
+# are class-level: per-object synthetic ids are dropped so the preferences page
+# shows one row per topic. Newer Comptrollers send title_key/body_key/args
+# (resolved against this app's labels); older ones send literal title/body.
 def event_message_notify(e):
     if e.header("from") != COMPTROLLER:
         return

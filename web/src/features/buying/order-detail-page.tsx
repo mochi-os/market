@@ -347,10 +347,10 @@ export function OrderDetailPage() {
             {dispute &&
               (() => {
                 const isChargeback = dispute.opener === 'stripe'
-                const chargebackReason =
+                const label =
                   STRIPE_CHARGEBACK_REASONS[dispute.reason] ?? t`Other reason`
                 const chargebackLabel = isChargeback
-                  ? t`Chargeback ${chargebackReason.toLowerCase()}`
+                  ? t`Chargeback: ${label}`
                   : null
                 return (
                   <Card className='rounded-lg'>

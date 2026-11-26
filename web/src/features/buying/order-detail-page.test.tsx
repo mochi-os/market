@@ -164,7 +164,7 @@ describe('Withdrawing a dispute', () => {
   it('names a chargeback reason it does not know as another reason', () => {
     load(dispute({ opener: 'stripe', reason: 'brand_new_reason', description: '' }))
     show()
-    expect(screen.getByText('Chargeback other reason')).toBeInTheDocument()
+    expect(screen.getByText('Chargeback: Other reason')).toBeInTheDocument()
     expect(document.body.textContent).not.toContain('brand')
   })
 

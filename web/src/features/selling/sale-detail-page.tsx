@@ -341,11 +341,10 @@ export function SaleDetailPage() {
           {dispute &&
             (() => {
               const isChargeback = dispute.opener === 'stripe'
-              const chargebackReasonText = (
+              const label =
                 STRIPE_CHARGEBACK_REASONS[dispute.reason] ?? t`Other reason`
-              ).toLowerCase()
               const reasonLabel = isChargeback
-                ? t`Chargeback ${chargebackReasonText}`
+                ? t`Chargeback: ${label}`
                 : (DISPUTE_REASONS.find((r) => r.value === dispute.reason)
                     ?.label ?? t`Other reason`)
               return (
