@@ -65,10 +65,9 @@ msgid "[not set]"
 msgstr "[ba a saita ba]"
 
 #. placeholder {0}: assets.length
-#. placeholder {1}: assets.length
 #: src/features/buying/order-detail-page.tsx
-msgid "{0, plural, =1 {Download your file below.} other {Download your {1} files below.}}"
-msgstr "{0, plural, =1 {Sauke fayil ɗin ka a ƙasa.} other {Sauke fayilolin {1} a ƙasa.}}"
+msgid "{0, plural, =1 {Download your file below.} other {Download your # files below.}}"
+msgstr "{0, plural, =1 {Sauke fayil ɗin ka a ƙasa.} other {Sauke fayilolin # a ƙasa.}}"
 
 #. placeholder {0}: warnings.length
 #: src/features/listing/listing-page.tsx
@@ -89,11 +88,6 @@ msgstr "{0, plural, one {tayi #} other {tayoyi #}}"
 #: src/features/browse/home-page.tsx
 msgid "{0, plural, one {# category} other {# categories}}"
 msgstr "{0, plural, one {rukuni #} other {rukunoni #}}"
-
-#. placeholder {0}: data.copies[account.id]
-#: src/features/selling/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {kwafi #} other {kwafi #}}"
 
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
@@ -171,7 +165,7 @@ msgstr "{count, plural, one {#mnt} other {#mnt}}"
 msgid "{count, plural, one {#w} other {#w}}"
 msgstr "{count, plural, one {#mk} other {#mk}}"
 
-#: src/features/listing/listing-page.tsx
+#: src/components/shared/countdown.tsx
 msgid "{d}d {h}h {m}m"
 msgstr "{d} r {h} a {m} m"
 
@@ -190,11 +184,11 @@ msgstr "Sunan {entityLabel}"
 msgid "{from} to {to}"
 msgstr "{from} zuwa {to}"
 
-#: src/features/listing/listing-page.tsx
+#: src/components/shared/countdown.tsx
 msgid "{h}h {m}m {s}s"
 msgstr "{h} a {m} m {s} d"
 
-#: src/features/listing/listing-page.tsx
+#: src/components/shared/countdown.tsx
 msgid "{m}m {s}s"
 msgstr "{m} m {s} d"
 
@@ -472,6 +466,10 @@ msgstr "Layin adireshin 1"
 msgid "Address line 2"
 msgstr "Layin adireshin 2"
 
+#: src/lib/shipping.ts
+msgid "Africa"
+msgstr "Afirka"
+
 #: ../../../lib/web/src/components/ui/sort-selector.tsx
 msgid "AI"
 msgstr "AI"
@@ -502,10 +500,6 @@ msgstr "Ba da damar tsara ta"
 #: src/features/listing/listing-page.tsx
 msgid "Already reported"
 msgstr "An riga an bayar da rahoto"
-
-#: src/features/selling/publishing.tsx
-msgid "Also post to"
-msgstr "Haka kuma wallafa zuwa"
 
 #. placeholder {0}: order.currency.toUpperCase()
 #: src/features/selling/sale-detail-page.tsx
@@ -630,6 +624,14 @@ msgstr "Kana da tabbacin kana son mika wuya? {opponentName} zai lashe wasan."
 msgid "Ascending"
 msgstr "Hawa sama"
 
+#: src/lib/shipping.ts
+msgid "Asia"
+msgstr "Asiya"
+
+#: src/lib/shipping.ts
+msgid "Asia-Pacific"
+msgstr "Asiya da Pasifik"
+
 #: ../../../lib/web/src/components/timezone-select.tsx
 msgid "At sea"
 msgstr "A teku"
@@ -649,11 +651,9 @@ msgstr "Haɗa fayilolin amsa"
 msgid "Auction"
 msgstr "Gwanjo"
 
-#. placeholder {0}: bid.auction
-#: src/features/buying/my-bids-page.tsx
-#: src/features/buying/my-purchases-page.tsx
-msgid "Auction #{0}"
-msgstr "Gwanjo #{0}"
+#: src/components/shared/audit-labels.ts
+msgid "Auction cancelled"
+msgstr "An soke gwanjon"
 
 #: src/components/shared/audit-labels.ts
 msgid "Auction created"
@@ -796,6 +796,7 @@ msgstr "Tarihin rayuwa"
 msgid "Block {name}"
 msgstr "Toshe {name}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -806,6 +807,7 @@ msgstr "An toshe ta"
 msgid "Blocked navigation to untrusted link"
 msgstr "An toshe motsi zuwa ga link da ba a amince da shi ba"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "Yana toshe"
@@ -991,7 +993,16 @@ msgstr "Mai ɗauke"
 msgid "Category"
 msgstr "Rukuni"
 
+#: src/components/shared/audit-labels.ts
+msgid "Category created"
+msgstr "An ƙirƙiri rukuni"
+
+#: src/components/shared/audit-labels.ts
+msgid "Category deleted"
+msgstr "An goge rukuni"
+
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
+#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "An sabunta rukuni"
 
@@ -1007,6 +1018,10 @@ msgstr "An canza"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "An canza {field}"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "An canza aji"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -1041,10 +1056,6 @@ msgstr "An karɓi chargeback"
 msgid "Chargeback upheld"
 msgstr "An amince da chargeback"
 
-#: src/config/constants.ts
-msgid "Check returned"
-msgstr "An mayar da check"
-
 #: src/features/selling/seller-settings-page.tsx
 msgid "Check status"
 msgstr "Duba matsayi"
@@ -1071,6 +1082,10 @@ msgstr "An soke biya"
 #: src/components/shared/audit-labels.ts
 msgid "Checkout expired"
 msgstr "Checkout ya ƙare"
+
+#: src/config/constants.ts
+msgid "Cheque returned"
+msgstr "An mayar da check"
 
 #: ../../../lib/web/src/components/ui/date-picker.tsx
 msgid "Choose a date"
@@ -1276,6 +1291,10 @@ msgstr "An kammala"
 msgid "Condition"
 msgstr "Yanayi"
 
+#: src/components/shared/audit-labels.ts
+msgid "Config updated"
+msgstr "An sabunta config"
+
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
 msgstr "Saita saitunan zaɓi"
@@ -1368,14 +1387,10 @@ msgid "Copied"
 msgstr "An kwafi"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "An kwafi zuwa clipboard"
-
-#. placeholder {0}: kept.count
-#: src/features/selling/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Kwafin da aka wallafa a can: {0}. Za su kasance sai dai idan ka goge su."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1388,17 +1403,13 @@ msgstr "Kwafin da aka wallafa a can: {0}. Za su kasance sai dai idan ka goge su.
 msgid "Copy"
 msgstr "Kwafi"
 
-#: src/features/selling/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Ba a iya goge kwafin ba"
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Kwafi hanyar haɗi"
 
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Ba a iya loda wannan takarda ba. Da fatan a sake gwadawa daga baya."
-
-#: src/features/selling/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Ba a iya ajiye asusun ba"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -1591,10 +1602,6 @@ msgstr "Goge column"
 msgid "Delete comment"
 msgstr "Goge sharhi"
 
-#: src/features/selling/publishing.tsx
-msgid "Delete copies"
-msgstr "Goge kwafi"
-
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Delete draft"
@@ -1633,11 +1640,6 @@ msgstr "Goge zaɓi {0}"
 msgid "Delete photo"
 msgstr "Share hoto"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/selling/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "A goge kwafin da ke {0}?"
-
 #: src/features/selling/my-listings-page.tsx
 msgid "Delete this draft?"
 msgstr "Goge wannan daftarin?"
@@ -1653,11 +1655,6 @@ msgstr "Goge asusu ka akan tsohon uwar garken"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "An share"
-
-#. placeholder {0}: answer.deleted
-#: src/features/selling/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "An goge kwafi {0}"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1827,6 +1824,7 @@ msgstr "Ja hoto don canza tsarin da masu saye ke gani."
 msgid "Duplicate charge"
 msgstr "Cajin maimaitawa"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "Yana ninkawa"
@@ -1904,7 +1902,7 @@ msgstr "Imel"
 msgid "Email code"
 msgstr "Lambar imel"
 
-#: src/features/listing/listing-page.tsx
+#: src/components/shared/countdown.tsx
 msgid "Ended"
 msgstr "An ƙare"
 
@@ -1920,9 +1918,11 @@ msgstr "Ya ƙare (ba a sayar ba)"
 msgid "Ends before it starts"
 msgstr "Yana ƙarewa kafin ya fara"
 
+#. placeholder {0}: formatPrice(1, order.currency)
+#. placeholder {1}: formatPrice(remaining, order.currency)
 #: src/features/selling/sale-detail-page.tsx
-msgid "Enter an amount between 0.01 and the remaining total"
-msgstr "Shigar da adadi tsakanin 0.01 da sauran jimlar"
+msgid "Enter an amount between {0} and {1}"
+msgstr "Shigar da adadi tsakanin {0} da {1}"
 
 #: ../../../lib/web/src/components/banner-section.tsx
 msgid "Enter banner text (markdown supported)"
@@ -1939,6 +1939,18 @@ msgstr "Kuskure"
 #: src/config/constants.ts
 msgid "Euro"
 msgstr "Yuro"
+
+#: src/lib/shipping.ts
+msgid "Europe"
+msgstr "Turai"
+
+#: src/lib/shipping.ts
+msgid "European Economic Area"
+msgstr "Yankin Tattalin Arzikin Turai"
+
+#: src/lib/shipping.ts
+msgid "European Union"
+msgstr "Tarayyar Turai"
 
 #: ../../../lib/web/src/components/ui/time-picker.tsx
 msgid "Every minute"
@@ -2023,13 +2035,14 @@ msgid "Failed to confirm"
 msgstr "An gaza tabbatarwa"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
 msgstr "An gaza kwafewa"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "An gaza ƙirƙirar link"
 
@@ -2085,6 +2098,8 @@ msgid "Failed to issue refund"
 msgstr "An gaza ba da refund"
 
 #: ../../../lib/web/src/hooks/use-load-more.ts
+#: src/features/account/reviews-page.tsx
+#: src/features/account/reviews-page.tsx
 #: src/routes/_authenticated/index.tsx
 msgid "Failed to load"
 msgstr "An gaza loading"
@@ -2098,6 +2113,7 @@ msgstr "An gaza loading account"
 msgid "Failed to load banner"
 msgstr "An kasa loda banner"
 
+#: src/features/buying/my-bids-page.tsx
 #: src/routes/_authenticated/bids.tsx
 msgid "Failed to load bids"
 msgstr "An gaza loading bids"
@@ -2122,11 +2138,13 @@ msgstr "An gaza loading abu"
 msgid "Failed to load listing"
 msgstr "An gaza loading listing"
 
+#: src/features/selling/my-listings-page.tsx
 #: src/routes/_authenticated/listings.tsx
 msgid "Failed to load listings"
 msgstr "An gaza loading listings"
 
 #: src/features/listing/message-sheet.tsx
+#: src/features/messages/messages-page.tsx
 #: src/routes/_authenticated/messages.tsx
 msgid "Failed to load messages"
 msgstr "An gaza loading saƙonni"
@@ -2143,6 +2161,7 @@ msgstr "An gaza loading rukunan sanarwa"
 msgid "Failed to load order"
 msgstr "An gaza loading order"
 
+#: src/features/account/profile-page.tsx
 #: src/routes/_authenticated/account_.$accountId.tsx
 msgid "Failed to load profile"
 msgstr "An gaza loading profile"
@@ -2151,6 +2170,7 @@ msgstr "An gaza loading profile"
 msgid "Failed to load prompts"
 msgstr "An gaza loading prompts"
 
+#: src/features/buying/my-purchases-page.tsx
 #: src/routes/_authenticated/purchases.tsx
 msgid "Failed to load purchases"
 msgstr "An gaza loading purchases"
@@ -2159,14 +2179,17 @@ msgstr "An gaza loading purchases"
 msgid "Failed to load sale"
 msgstr "An gaza loading sayarwa"
 
+#: src/features/selling/my-sales-page.tsx
 #: src/routes/_authenticated/sales.tsx
 msgid "Failed to load sales"
 msgstr "An gaza loading sayarwa"
 
+#: src/features/selling/my-subscribers-page.tsx
 #: src/routes/_authenticated/subscribers.tsx
 msgid "Failed to load subscribers"
 msgstr "An gaza loading subscribers"
 
+#: src/features/buying/my-subscriptions-page.tsx
 #: src/routes/_authenticated/subscriptions.tsx
 msgid "Failed to load subscriptions"
 msgstr "An gaza loading subscriptions"
@@ -2555,10 +2578,6 @@ msgstr "Ya shiga {0}"
 msgid "Just now"
 msgstr "Yanzu"
 
-#: src/features/selling/publishing.tsx
-msgid "Keep"
-msgstr "Ajiye"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Shortcuts na keyboard"
@@ -2567,6 +2586,10 @@ msgstr "Shortcuts na keyboard"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Large"
 msgstr "Babba"
+
+#: src/lib/shipping.ts
+msgid "Latin America"
+msgstr "Latin Amurka"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Layout"
@@ -2581,7 +2604,7 @@ msgstr "Bar review"
 msgid "Leave a review of the buyer"
 msgstr "Bar review na mai sayen"
 
-#. placeholder {0}: formatPrice( order.total - (order.refunded ?? 0), order.currency )
+#. placeholder {0}: formatPrice(remaining, order.currency)
 #: src/features/selling/sale-detail-page.tsx
 msgid "Leave blank to refund the full remaining {0}."
 msgstr "Bar fanko don mayar da cikakken sauran {0}."
@@ -2598,14 +2621,11 @@ msgstr "Haruffa, lambobi, gurare, gajerun layuka da layukan karkata kawai"
 msgid "Light"
 msgstr "Haske"
 
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Hanyar haɗi"
-
 #: src/features/selling/seller-settings-page.tsx
 msgid "Link a Stripe account to accept payments from buyers"
 msgstr "Haɗa asusun Stripe don karɓar biyan kuɗi daga masu saye"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Hanyoyin haɗi"
@@ -2851,6 +2871,10 @@ msgstr "Tsarin metrik"
 msgid "Microphone permission denied"
 msgstr "An hana izinin makirufo"
 
+#: src/lib/shipping.ts
+msgid "Middle East"
+msgstr "Gabas ta Tsakiya"
+
 #: src/features/browse/home-page.tsx
 msgid "Min"
 msgstr "Mafi ƙanƙanta"
@@ -2912,6 +2936,10 @@ msgid "Moderation"
 msgstr "Daidaitawa"
 
 #: src/components/shared/audit-labels.ts
+msgid "Moderation thresholds updated"
+msgstr "An sabunta thresholds na moderation"
+
+#: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
 msgstr "kulawa: {moderation}"
 
@@ -2946,10 +2974,6 @@ msgstr "Mafi sabon"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Moved"
 msgstr "An matsar"
-
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "An matsar da {field}"
 
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
@@ -3024,6 +3048,10 @@ msgstr "Hoto na gaba"
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Next year"
 msgstr "Shekara mai zuwa"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "No"
+msgstr "A'a"
 
 #. placeholder {0}: primary.displayLabel
 #: src/features/browse/home-page.tsx
@@ -3110,6 +3138,10 @@ msgstr "Babu saƙonni"
 #: src/features/listing/message-sheet.tsx
 msgid "No messages yet"
 msgstr "Babu saƙonni tukuna"
+
+#: src/components/shared/region-select.tsx
+msgid "No options found."
+msgstr "Babu zaɓuɓɓuka da aka samu."
 
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -3213,6 +3245,10 @@ msgstr "Babu"
 msgid "Normal"
 msgstr "Na al'ada"
 
+#: src/lib/shipping.ts
+msgid "North America"
+msgstr "Amurka ta Arewa"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Not activated"
 msgstr "Ba a kunna ba"
@@ -3270,6 +3306,10 @@ msgstr "Lamba"
 msgctxt "item number"
 msgid "Number"
 msgstr "Lamba"
+
+#: src/lib/shipping.ts
+msgid "Oceania"
+msgstr "Osheniya"
 
 #. placeholder {0}: formatPrice(order.total, order.currency)
 #: src/features/buying/order-detail-page.tsx
@@ -3360,13 +3400,6 @@ msgstr "Zaɓuɓɓuka"
 msgid "Order"
 msgstr "Oda"
 
-#. placeholder {0}: order.id
-#: src/features/buying/my-purchases-page.tsx
-#: src/features/buying/order-detail-page.tsx
-#: src/features/selling/my-sales-page.tsx
-msgid "Order #{0}"
-msgstr "Oda #{0}"
-
 #: src/features/buying/order-detail-page.tsx
 msgid "Order complete"
 msgstr "An kammala oda"
@@ -3442,6 +3475,10 @@ msgstr "Makullan shiga"
 msgid "Passkeys are not available in this browser"
 msgstr "Makullan shiga ba sa samuwa a wannan burauzar"
 
+#: src/components/shared/status-labels.ts
+msgid "Past due"
+msgstr "Ya wuce lokaci"
+
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Pattern (regex)"
 msgstr "Tsari (regex)"
@@ -3494,6 +3531,10 @@ msgstr "Ana jiran biyan kuɗi"
 msgid "Payment received"
 msgstr "An karɓi biyan kuɗi"
 
+#: src/components/shared/audit-labels.ts
+msgid "Payment with no order"
+msgstr "Biyan kuɗi ba tare da oda ba"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
 msgstr "Biyan kuɗi"
@@ -3543,6 +3584,10 @@ msgstr "Da fatan za a sake gwadawa."
 msgid "Please wait a moment and try again."
 msgstr "Da fatan za a jira ɗan lokaci sannan a sake gwadawa."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Wallafa zuwa jerin labarai"
+
 #: src/components/shared/address-fields.tsx
 #: src/components/shared/address-fields.tsx
 msgid "Postcode"
@@ -3555,10 +3600,6 @@ msgstr "Sakonni"
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts and comments"
 msgstr "Posts da sharhi"
-
-#: src/features/account/account-page.tsx
-msgid "Pre-fills on future checkouts once checkout integration is added."
-msgstr "Yana cika kai tsaye a biyan kuɗi na gaba idan an ƙara haɗin biyan kuɗi."
 
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
@@ -3662,16 +3703,6 @@ msgstr "Buga"
 #: src/features/selling/edit-listing-page.tsx
 msgid "Publish listing"
 msgstr "Buga listing"
-
-#: src/features/selling/publishing.tsx
-#: src/features/selling/seller-settings-page.tsx
-msgid "Publish to"
-msgstr "Wallafa zuwa"
-
-#. placeholder {0}: account.identifier
-#: src/features/selling/publishing.tsx
-msgid "Publish to {0}"
-msgstr "Wallafa zuwa {0}"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Publishing..."
@@ -3868,6 +3899,7 @@ msgstr "Staff sun ƙi"
 msgid "Rejection reason: {0}"
 msgstr "Dalilin ƙi: {0}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "Yana da alaƙa"
@@ -4166,8 +4198,13 @@ msgid "Resuming..."
 msgstr "Ana ci gaba..."
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: src/features/browse/home-page.tsx
 msgid "Retry"
 msgstr "Sake gwadawa"
+
+#: src/components/shared/audit-labels.ts
+msgid "Returned to active"
+msgstr "An mayar zuwa aiki"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -4264,11 +4301,6 @@ msgstr "An kwafi URL ɗin RSS zuwa clipboard"
 msgid "Sale"
 msgstr "Sayarwa"
 
-#. placeholder {0}: order.id
-#: src/features/selling/sale-detail-page.tsx
-msgid "Sale #{0}"
-msgstr "Sayarwa #{0}"
-
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/selling/my-sales-page.tsx
 #: src/features/selling/my-sales-page.tsx
@@ -4333,6 +4365,8 @@ msgstr "An tsara"
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
 #: ../../../lib/web/src/components/search.tsx
+#: src/components/shared/region-select.tsx
+#: src/components/shared/region-select.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/browse/home-page.tsx
 msgid "Search"
@@ -4495,6 +4529,10 @@ msgstr "Aika kuma"
 msgid "Send email"
 msgstr "Aika email"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Aika a cikin chat"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: src/features/listing/message-sheet.tsx
@@ -4537,7 +4575,6 @@ msgstr "Saita tushe da makoma"
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
 #: ../../../lib/web/src/components/options-menu.tsx
 #: src/components/layout/data/sidebar-data.ts
-#: src/features/selling/seller-settings-page.tsx
 msgid "Settings"
 msgstr "Saitunan"
 
@@ -4548,6 +4585,8 @@ msgstr "Saiti bai cika ba"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Share"
 msgstr "Raba"
 
@@ -4643,6 +4682,10 @@ msgstr "Jera"
 msgid "Sources"
 msgstr "Tushe"
 
+#: src/lib/shipping.ts
+msgid "South America"
+msgstr "Amurka ta Kudu"
+
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Spacious"
 msgstr "Faffaka"
@@ -4655,10 +4698,22 @@ msgstr "Spam ko zamba"
 msgid "Split"
 msgstr "Raba"
 
+#: src/components/shared/audit-labels.ts
+msgid "Staff member added"
+msgstr "An ƙara memba na ma'aikata"
+
+#: src/components/shared/audit-labels.ts
+msgid "Staff member removed"
+msgstr "An cire memba na ma'aikata"
+
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
 msgid "Staff resolution"
 msgstr "Warwarewar ma'aikata"
+
+#: src/components/shared/audit-labels.ts
+msgid "Staff role changed"
+msgstr "An canza matsayin ma'aikaci"
 
 #: src/features/account/account-page.tsx
 msgid "Start selling on Mochi"
@@ -4824,13 +4879,6 @@ msgstr "Masu biyan kuɗi"
 #: src/config/constants.ts
 msgid "Subscription"
 msgstr "Biyan kuɗi"
-
-#. placeholder {0}: cancelSub?.id ?? ''
-#. placeholder {0}: sub.id
-#: src/features/buying/my-subscriptions-page.tsx
-#: src/features/buying/my-subscriptions-page.tsx
-msgid "Subscription #{0}"
-msgstr "Biyan kuɗi #{0}"
 
 #: src/components/shared/audit-labels.ts
 msgid "Subscription activated"
@@ -5070,11 +5118,6 @@ msgstr "Wannan zai soke biyan kuɗinka. Za ka rasa damar shiga a ƙarshen lokaci
 msgid "This will resolve the open dispute."
 msgstr "Wannan zai warware jayayyar a buɗe."
 
-#. placeholder {0}: thread.id
-#: src/features/messages/messages-page.tsx
-msgid "Thread #{0}"
-msgstr "Zaren #{0}"
-
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Thursday"
 msgstr "Alhamis"
@@ -5121,6 +5164,10 @@ msgstr "Buƙatu sun yi yawa"
 #: ../../../lib/web/src/components/ui/sort-selector.tsx
 msgid "Top"
 msgstr "Mafi kyau"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "Matakin sama"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/buying/order-detail-page.tsx
@@ -5223,13 +5270,24 @@ msgid "United States"
 msgstr "Amurka"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
+#: src/components/shared/status-badge.tsx
+#: src/features/messages/messages-page.tsx
 msgid "Unknown"
 msgstr "Ba a sani ba"
+
+#: src/components/shared/audit-labels.ts
+msgid "Unknown history requested"
+msgstr "An nemi tarihin da ba a sani ba"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -5260,7 +5318,15 @@ msgstr "An cire dakatarwa"
 msgid "Untitled"
 msgstr "Ba shi da suna"
 
+#: src/features/buying/my-bids-page.tsx
+#: src/features/buying/my-purchases-page.tsx
+#: src/features/buying/my-purchases-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/order-detail-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/my-sales-page.tsx
+#: src/features/selling/sale-detail-page.tsx
 msgid "Untitled listing"
 msgstr "Jeri ba tare da taken ba"
 
@@ -5390,6 +5456,11 @@ msgstr "Duba saitunan mai sayarwa"
 msgid "View your order"
 msgstr "Kalli oda ɗinka"
 
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
+msgid "Viewed by staff"
+msgstr "Ma'aikata sun duba"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "Ba a goyon bayan rikodin murya a wannan burauzar ba"
@@ -5457,6 +5528,10 @@ msgstr "Ya ci nasara"
 msgid "Won for {0}"
 msgstr "Ya ci nasara a kan {0}"
 
+#: src/lib/shipping.ts
+msgid "Worldwide"
+msgstr "Duk duniya"
+
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Year"
 msgstr "Shekara"
@@ -5464,6 +5539,10 @@ msgstr "Shekara"
 #: src/config/constants.ts
 msgid "Yearly"
 msgstr "Shekara-shekara"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Yes"
+msgstr "Ee"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx

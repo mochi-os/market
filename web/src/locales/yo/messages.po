@@ -65,10 +65,9 @@ msgid "[not set]"
 msgstr "[kò sí]"
 
 #. placeholder {0}: assets.length
-#. placeholder {1}: assets.length
 #: src/features/buying/order-detail-page.tsx
-msgid "{0, plural, =1 {Download your file below.} other {Download your {1} files below.}}"
-msgstr "{0, plural, =1 {Gba fáìlì rẹ ní ìsàlẹ̀.} other {Gba àwọn fáìlì {1} rẹ ní ìsàlẹ̀.}}"
+msgid "{0, plural, =1 {Download your file below.} other {Download your # files below.}}"
+msgstr "{0, plural, =1 {Gba fáìlì rẹ ní ìsàlẹ̀.} other {Gba àwọn fáìlì # rẹ ní ìsàlẹ̀.}}"
 
 #. placeholder {0}: warnings.length
 #: src/features/listing/listing-page.tsx
@@ -89,11 +88,6 @@ msgstr "{0, plural, one {# ìdíyelé} other {# ìdíyelé}}"
 #: src/features/browse/home-page.tsx
 msgid "{0, plural, one {# category} other {# categories}}"
 msgstr "{0, plural, one {# ẹ̀ka} other {# ẹ̀ka}}"
-
-#. placeholder {0}: data.copies[account.id]
-#: src/features/selling/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {ẹ̀dà #} other {ẹ̀dà #}}"
 
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
@@ -171,7 +165,7 @@ msgstr "{count, plural, one {#ìṣ} other {#ìṣ}}"
 msgid "{count, plural, one {#w} other {#w}}"
 msgstr "{count, plural, one {#ọs} other {#ọs}}"
 
-#: src/features/listing/listing-page.tsx
+#: src/components/shared/countdown.tsx
 msgid "{d}d {h}h {m}m"
 msgstr "{d} ọj {h} wk {m} ìṣ"
 
@@ -190,11 +184,11 @@ msgstr "Orúkọ {entityLabel}"
 msgid "{from} to {to}"
 msgstr "láti {from} sí {to}"
 
-#: src/features/listing/listing-page.tsx
+#: src/components/shared/countdown.tsx
 msgid "{h}h {m}m {s}s"
 msgstr "{h} wk {m} ìṣ {s} ìṣj"
 
-#: src/features/listing/listing-page.tsx
+#: src/components/shared/countdown.tsx
 msgid "{m}m {s}s"
 msgstr "{m} ìṣ {s} ìṣj"
 
@@ -472,6 +466,10 @@ msgstr "Ìlà àdírẹ́ẹ̀sì 1"
 msgid "Address line 2"
 msgstr "Ìlà àdírẹ́ẹ̀sì 2"
 
+#: src/lib/shipping.ts
+msgid "Africa"
+msgstr "Áfíríkà"
+
 #: ../../../lib/web/src/components/ui/sort-selector.tsx
 msgid "AI"
 msgstr "AI"
@@ -502,10 +500,6 @@ msgstr "Jẹ́ kí a tò nípa"
 #: src/features/listing/listing-page.tsx
 msgid "Already reported"
 msgstr "Tí a ti ròyìn"
-
-#: src/features/selling/publishing.tsx
-msgid "Also post to"
-msgstr "Tún tẹ̀jáde sí"
 
 #. placeholder {0}: order.currency.toUpperCase()
 #: src/features/selling/sale-detail-page.tsx
@@ -630,6 +624,14 @@ msgstr "Ǹjẹ́ ó dájú pé o fẹ́ jọ̀wọ́? {opponentName} yóò ṣ�
 msgid "Ascending"
 msgstr "Gòkè"
 
+#: src/lib/shipping.ts
+msgid "Asia"
+msgstr "Áṣíà"
+
+#: src/lib/shipping.ts
+msgid "Asia-Pacific"
+msgstr "Éṣíà àti Pàsífíìkì"
+
 #: ../../../lib/web/src/components/timezone-select.tsx
 msgid "At sea"
 msgstr "Lórí òkun"
@@ -649,11 +651,9 @@ msgstr "So àwọn fáìlì ìdáhùn pọ̀"
 msgid "Auction"
 msgstr "Ìpolówó-ọjà"
 
-#. placeholder {0}: bid.auction
-#: src/features/buying/my-bids-page.tsx
-#: src/features/buying/my-purchases-page.tsx
-msgid "Auction #{0}"
-msgstr "Ìpakà #{0}"
+#: src/components/shared/audit-labels.ts
+msgid "Auction cancelled"
+msgstr "A ti fagilé ìtajà-ìdíje"
 
 #: src/components/shared/audit-labels.ts
 msgid "Auction created"
@@ -796,6 +796,7 @@ msgstr "Ìtàn ìgbésí ayé"
 msgid "Block {name}"
 msgstr "Dènà {name}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -806,6 +807,7 @@ msgstr "Dídènà nípasẹ̀"
 msgid "Blocked navigation to untrusted link"
 msgstr "A dí ìrìnnà sí ọ̀nà tí a kò gbẹ́kẹ̀lé"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "Dí"
@@ -991,7 +993,16 @@ msgstr "Olùgbé"
 msgid "Category"
 msgstr "Ẹ̀ka"
 
+#: src/components/shared/audit-labels.ts
+msgid "Category created"
+msgstr "A ti dá ẹ̀ka"
+
+#: src/components/shared/audit-labels.ts
+msgid "Category deleted"
+msgstr "A ti pa ẹ̀ka rẹ́"
+
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
+#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "A ti ṣe àtúnyẹ̀wò ẹ̀ka"
 
@@ -1007,6 +1018,10 @@ msgstr "A yí padà"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "A yí {field} padà"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "A yí kilaasi padà"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -1041,10 +1056,6 @@ msgstr "A ti gba chargeback"
 msgid "Chargeback upheld"
 msgstr "A ti tẹ́wọ́gbà chargeback"
 
-#: src/config/constants.ts
-msgid "Check returned"
-msgstr "Check ti padà"
-
 #: src/features/selling/seller-settings-page.tsx
 msgid "Check status"
 msgstr "Ṣàyẹ̀wò ipò"
@@ -1071,6 +1082,10 @@ msgstr "Sisanwo ti fagilé"
 #: src/components/shared/audit-labels.ts
 msgid "Checkout expired"
 msgstr "Sísanwó ti parí"
+
+#: src/config/constants.ts
+msgid "Cheque returned"
+msgstr "Check ti padà"
 
 #: ../../../lib/web/src/components/ui/date-picker.tsx
 msgid "Choose a date"
@@ -1276,6 +1291,10 @@ msgstr "Tí a parí"
 msgid "Condition"
 msgstr "Ipò"
 
+#: src/components/shared/audit-labels.ts
+msgid "Config updated"
+msgstr "A ti ṣe àtúnyẹ̀wò ìṣètò"
+
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
 msgstr "Ṣètò ètò àṣàyàn"
@@ -1368,14 +1387,10 @@ msgid "Copied"
 msgstr "Ti dàkọ"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "A ti ṣe àdàkọ sí clipboard"
-
-#. placeholder {0}: kept.count
-#: src/features/selling/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Àwọn ẹ̀dà tí a tẹ̀jáde níbẹ̀: {0}. Wọn yóò wà níbẹ̀ àyàfi tí o bá pa wọ́n rẹ́."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1388,17 +1403,13 @@ msgstr "Àwọn ẹ̀dà tí a tẹ̀jáde níbẹ̀: {0}. Wọn yóò wà níb�
 msgid "Copy"
 msgstr "Ṣe àdàkọ"
 
-#: src/features/selling/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Kò ṣeé ṣe láti pa àwọn ẹ̀dà rẹ́"
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Ṣe àdàkọ ìjápọ̀"
 
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Kò lè kó ìwé yìí. Jọ̀wọ́ gbìyànjú lẹ́ẹ̀kan sí i."
-
-#: src/features/selling/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Kò ṣeé ṣe láti fi àwọn àkáǹtì pamọ́"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -1591,10 +1602,6 @@ msgstr "Pa ọ̀wọ́n rẹ́"
 msgid "Delete comment"
 msgstr "Pa àlàyé rẹ́"
 
-#: src/features/selling/publishing.tsx
-msgid "Delete copies"
-msgstr "Pa àwọn ẹ̀dà rẹ́"
-
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Delete draft"
@@ -1633,11 +1640,6 @@ msgstr "Pa àṣàyàn {0} rẹ́"
 msgid "Delete photo"
 msgstr "Pa fọ́tò rẹ́"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/selling/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "Ṣé kí a pa àwọn ẹ̀dà tó wà lórí {0} rẹ́?"
-
 #: src/features/selling/my-listings-page.tsx
 msgid "Delete this draft?"
 msgstr "Pa àyàwòlé yìí rẹ́?"
@@ -1653,11 +1655,6 @@ msgstr "Pa akonti rẹ rẹ lori olupin atijọ"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "A parẹ́"
-
-#. placeholder {0}: answer.deleted
-#: src/features/selling/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "A ti pa ẹ̀dà {0} rẹ́"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1827,6 +1824,7 @@ msgstr "Fa fọ́tò kan láti yí ètò tí àwọn olùrà ń rí padà."
 msgid "Duplicate charge"
 msgstr "Owó tí a gbà lẹ́ẹ̀mejì"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "Ẹ̀dà"
@@ -1904,7 +1902,7 @@ msgstr "Ímẹ́ẹ̀lì"
 msgid "Email code"
 msgstr "Kóòdù ímẹ́ẹ̀lì"
 
-#: src/features/listing/listing-page.tsx
+#: src/components/shared/countdown.tsx
 msgid "Ended"
 msgstr "Pari"
 
@@ -1920,9 +1918,11 @@ msgstr "Parí (a kò tà)"
 msgid "Ends before it starts"
 msgstr "Ó parí kí ó tó bẹ̀rẹ̀"
 
+#. placeholder {0}: formatPrice(1, order.currency)
+#. placeholder {1}: formatPrice(remaining, order.currency)
 #: src/features/selling/sale-detail-page.tsx
-msgid "Enter an amount between 0.01 and the remaining total"
-msgstr "Tẹ iye láàrín 0.01 àti àpapọ̀ tí ó ṣẹ́kù"
+msgid "Enter an amount between {0} and {1}"
+msgstr "Tẹ iye láàrín {0} àti {1}"
 
 #: ../../../lib/web/src/components/banner-section.tsx
 msgid "Enter banner text (markdown supported)"
@@ -1939,6 +1939,18 @@ msgstr "Àṣìṣe"
 #: src/config/constants.ts
 msgid "Euro"
 msgstr "Yúrò"
+
+#: src/lib/shipping.ts
+msgid "Europe"
+msgstr "Yúróòpù"
+
+#: src/lib/shipping.ts
+msgid "European Economic Area"
+msgstr "Agbègbè Ọrọ̀-Ajé Yúróòpù"
+
+#: src/lib/shipping.ts
+msgid "European Union"
+msgstr "Àpapọ̀ Yúróòpù"
 
 #: ../../../lib/web/src/components/ui/time-picker.tsx
 msgid "Every minute"
@@ -2023,13 +2035,14 @@ msgid "Failed to confirm"
 msgstr "Kò lè jẹ́rìí"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
 msgstr "Kò lè dà"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Kò lè dá ìjápọ̀"
 
@@ -2085,6 +2098,8 @@ msgid "Failed to issue refund"
 msgstr "Kò lè dá owó padà"
 
 #: ../../../lib/web/src/hooks/use-load-more.ts
+#: src/features/account/reviews-page.tsx
+#: src/features/account/reviews-page.tsx
 #: src/routes/_authenticated/index.tsx
 msgid "Failed to load"
 msgstr "Kò lè ṣílọ̀"
@@ -2098,6 +2113,7 @@ msgstr "Kò lè ṣí àkántì lọ̀"
 msgid "Failed to load banner"
 msgstr "Kò ṣeé gbé banner wọlé"
 
+#: src/features/buying/my-bids-page.tsx
 #: src/routes/_authenticated/bids.tsx
 msgid "Failed to load bids"
 msgstr "Kò lè ṣí àwọn ìnáwó lọ̀"
@@ -2122,11 +2138,13 @@ msgstr "Kò lè ṣí ohun lọ̀"
 msgid "Failed to load listing"
 msgstr "Kò lè ṣí listing lọ̀"
 
+#: src/features/selling/my-listings-page.tsx
 #: src/routes/_authenticated/listings.tsx
 msgid "Failed to load listings"
 msgstr "Kò lè ṣí àwọn listing lọ̀"
 
 #: src/features/listing/message-sheet.tsx
+#: src/features/messages/messages-page.tsx
 #: src/routes/_authenticated/messages.tsx
 msgid "Failed to load messages"
 msgstr "Kò lè ṣí àwọn ìfìránṣẹ́ lọ̀"
@@ -2143,6 +2161,7 @@ msgstr "Kò lè ṣí àwọn ẹ̀ka ìfìtọ́nisí lọ̀"
 msgid "Failed to load order"
 msgstr "Kò lè ṣí ètò-ìrà lọ̀"
 
+#: src/features/account/profile-page.tsx
 #: src/routes/_authenticated/account_.$accountId.tsx
 msgid "Failed to load profile"
 msgstr "Kò lè ṣí profile lọ̀"
@@ -2151,6 +2170,7 @@ msgstr "Kò lè ṣí profile lọ̀"
 msgid "Failed to load prompts"
 msgstr "Kò lè ṣí àwọn prompt lọ̀"
 
+#: src/features/buying/my-purchases-page.tsx
 #: src/routes/_authenticated/purchases.tsx
 msgid "Failed to load purchases"
 msgstr "Kò lè ṣí àwọn rírà lọ̀"
@@ -2159,14 +2179,17 @@ msgstr "Kò lè ṣí àwọn rírà lọ̀"
 msgid "Failed to load sale"
 msgstr "Kò lè ṣí títà lọ̀"
 
+#: src/features/selling/my-sales-page.tsx
 #: src/routes/_authenticated/sales.tsx
 msgid "Failed to load sales"
 msgstr "Kò lè ṣí àwọn títà lọ̀"
 
+#: src/features/selling/my-subscribers-page.tsx
 #: src/routes/_authenticated/subscribers.tsx
 msgid "Failed to load subscribers"
 msgstr "Kò lè ṣí àwọn alábàápín lọ̀"
 
+#: src/features/buying/my-subscriptions-page.tsx
 #: src/routes/_authenticated/subscriptions.tsx
 msgid "Failed to load subscriptions"
 msgstr "Kò lè ṣí àwọn ìforúkọsílẹ̀ lọ̀"
@@ -2555,10 +2578,6 @@ msgstr "Dara pọ̀ {0}"
 msgid "Just now"
 msgstr "Ní báyìí"
 
-#: src/features/selling/publishing.tsx
-msgid "Keep"
-msgstr "Tọ́jú"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Àwọn ọ̀nà kúkurú kọ́kọ́rọ́"
@@ -2567,6 +2586,10 @@ msgstr "Àwọn ọ̀nà kúkurú kọ́kọ́rọ́"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Large"
 msgstr "Tóbi"
+
+#: src/lib/shipping.ts
+msgid "Latin America"
+msgstr "Látín Amẹ́ríkà"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Layout"
@@ -2581,7 +2604,7 @@ msgstr "Fi àyẹ̀wò sílẹ̀"
 msgid "Leave a review of the buyer"
 msgstr "Fi àyẹ̀wò oníràn sílẹ̀"
 
-#. placeholder {0}: formatPrice( order.total - (order.refunded ?? 0), order.currency )
+#. placeholder {0}: formatPrice(remaining, order.currency)
 #: src/features/selling/sale-detail-page.tsx
 msgid "Leave blank to refund the full remaining {0}."
 msgstr "Fi sílẹ̀ ofo láti san {0} pé padà."
@@ -2598,14 +2621,11 @@ msgstr "Àwọn lẹ́tà, nọ́mbà, àyè, ìlà-àsopọ̀, àti ìlà-ìt�
 msgid "Light"
 msgstr "Ìmọ́lẹ̀"
 
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Ọna asopọ"
-
 #: src/features/selling/seller-settings-page.tsx
 msgid "Link a Stripe account to accept payments from buyers"
 msgstr "So àkáǹtì Stripe pọ̀ láti gba ìsanwó láti ọwọ́ àwọn rírà"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Àwọn ìjápọ̀"
@@ -2851,6 +2871,10 @@ msgstr "Òṣùwọ̀n"
 msgid "Microphone permission denied"
 msgstr "A kọ̀ ìyọ̀ǹda gbohùngbohùn"
 
+#: src/lib/shipping.ts
+msgid "Middle East"
+msgstr "Àárín Ìlà-Oòrùn"
+
 #: src/features/browse/home-page.tsx
 msgid "Min"
 msgstr "Ti kéréjù"
@@ -2912,6 +2936,10 @@ msgid "Moderation"
 msgstr "Ìṣàkóso"
 
 #: src/components/shared/audit-labels.ts
+msgid "Moderation thresholds updated"
+msgstr "A ti ṣe imudojúìwọ̀n àwọn ààlà ìṣàkóso"
+
+#: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
 msgstr "ìṣàkóso: {moderation}"
 
@@ -2946,10 +2974,6 @@ msgstr "Tó ṣẹ̀ṣẹ̀ jùlọ"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Moved"
 msgstr "A gbé lọ"
-
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "A gbé {field} lọ"
 
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
@@ -3024,6 +3048,10 @@ msgstr "Fọ́tò tó kàn"
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Next year"
 msgstr "Ọdún tó ń bọ̀"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "No"
+msgstr "Bẹ́ẹ̀ kọ́"
 
 #. placeholder {0}: primary.displayLabel
 #: src/features/browse/home-page.tsx
@@ -3110,6 +3138,10 @@ msgstr "Kò sí ìránṣẹ́"
 #: src/features/listing/message-sheet.tsx
 msgid "No messages yet"
 msgstr "Kò sí ìránṣẹ́ síbẹ̀"
+
+#: src/components/shared/region-select.tsx
+msgid "No options found."
+msgstr "A kò rí àṣàyàn kankan."
 
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -3213,6 +3245,10 @@ msgstr "Kòsí"
 msgid "Normal"
 msgstr "Déédéé"
 
+#: src/lib/shipping.ts
+msgid "North America"
+msgstr "Àríwá Amẹ́ríkà"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Not activated"
 msgstr "Kò tíì ṣiṣẹ́"
@@ -3270,6 +3306,10 @@ msgstr "Nọ́mbà"
 msgctxt "item number"
 msgid "Number"
 msgstr "Nọ́mbà"
+
+#: src/lib/shipping.ts
+msgid "Oceania"
+msgstr "Òsọ́ọ́níà"
 
 #. placeholder {0}: formatPrice(order.total, order.currency)
 #: src/features/buying/order-detail-page.tsx
@@ -3360,13 +3400,6 @@ msgstr "Àwọn àṣàyàn"
 msgid "Order"
 msgstr "Ìbéèrè ọjà"
 
-#. placeholder {0}: order.id
-#: src/features/buying/my-purchases-page.tsx
-#: src/features/buying/order-detail-page.tsx
-#: src/features/selling/my-sales-page.tsx
-msgid "Order #{0}"
-msgstr "Àṣẹ #{0}"
-
 #: src/features/buying/order-detail-page.tsx
 msgid "Order complete"
 msgstr "Aṣẹ ti pari"
@@ -3442,6 +3475,10 @@ msgstr "Àwọn kọ́kọ́rọ́-ìwọlé"
 msgid "Passkeys are not available in this browser"
 msgstr "Àwọn kọ́kọ́rọ́-ìwọlé kò sí ní aṣàwákiri yìí"
 
+#: src/components/shared/status-labels.ts
+msgid "Past due"
+msgstr "Ti kọjá àkókò"
+
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Pattern (regex)"
 msgstr "Àpẹẹrẹ (regex)"
@@ -3494,6 +3531,10 @@ msgstr "Isanwo n duro"
 msgid "Payment received"
 msgstr "A ti gba ìsanwó"
 
+#: src/components/shared/audit-labels.ts
+msgid "Payment with no order"
+msgstr "Ìsanwó láìsí àṣẹ"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
 msgstr "Àwọn ìsanwó"
@@ -3543,6 +3584,10 @@ msgstr "Jọ̀wọ́ gbìyànjú lẹ́ẹ̀kan sí i."
 msgid "Please wait a moment and try again."
 msgstr "Jọ̀wọ́ dúró díẹ̀ kí o sì gbìyànjú lẹ́ẹ̀kansí."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Fi ránṣẹ́ sí feed kan"
+
 #: src/components/shared/address-fields.tsx
 #: src/components/shared/address-fields.tsx
 msgid "Postcode"
@@ -3555,10 +3600,6 @@ msgstr "Àwọn ìfìránṣẹ́"
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts and comments"
 msgstr "Àwọn ìfìránṣẹ́ àti àlàyé"
-
-#: src/features/account/account-page.tsx
-msgid "Pre-fills on future checkouts once checkout integration is added."
-msgstr "Yóò kún ara rẹ̀ ní ìsanwó ọjọ́ iwájú nígbà tí a bá fi ìsopọ̀ ìsanwó kún un."
 
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
@@ -3662,16 +3703,6 @@ msgstr "Gbé jáde"
 #: src/features/selling/edit-listing-page.tsx
 msgid "Publish listing"
 msgstr "Gbé ìtòlẹ́ jáde"
-
-#: src/features/selling/publishing.tsx
-#: src/features/selling/seller-settings-page.tsx
-msgid "Publish to"
-msgstr "Tẹ̀jáde sí"
-
-#. placeholder {0}: account.identifier
-#: src/features/selling/publishing.tsx
-msgid "Publish to {0}"
-msgstr "Tẹ̀jáde sí {0}"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Publishing..."
@@ -3868,6 +3899,7 @@ msgstr "Òṣìṣẹ́ kọ̀"
 msgid "Rejection reason: {0}"
 msgstr "Ìdí ìkọ̀sílẹ̀: {0}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "Ṣe pẹ̀lú"
@@ -4166,8 +4198,13 @@ msgid "Resuming..."
 msgstr "Ń tẹ̀síwájú..."
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: src/features/browse/home-page.tsx
 msgid "Retry"
 msgstr "Gbìyànjú lẹ́ẹ̀kan sí i"
+
+#: src/components/shared/audit-labels.ts
+msgid "Returned to active"
+msgstr "Ti padà sí ìṣiṣẹ́"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -4264,11 +4301,6 @@ msgstr "A ti ṣàdàkọ URL RSS sí clipboard"
 msgid "Sale"
 msgstr "Tità"
 
-#. placeholder {0}: order.id
-#: src/features/selling/sale-detail-page.tsx
-msgid "Sale #{0}"
-msgstr "Títà #{0}"
-
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/selling/my-sales-page.tsx
 #: src/features/selling/my-sales-page.tsx
@@ -4333,6 +4365,8 @@ msgstr "A ṣètò"
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
 #: ../../../lib/web/src/components/search.tsx
+#: src/components/shared/region-select.tsx
+#: src/components/shared/region-select.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/browse/home-page.tsx
 msgid "Search"
@@ -4495,6 +4529,10 @@ msgstr "Fi ránṣẹ́ lẹ́ẹ̀kan sí i"
 msgid "Send email"
 msgstr "Fi ímeèlì ránṣẹ́"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Fi ránṣẹ́ nínú chat"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: src/features/listing/message-sheet.tsx
@@ -4537,7 +4575,6 @@ msgstr "Ṣètò ibi tí o ti wá àti ibi tí o ń lọ"
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
 #: ../../../lib/web/src/components/options-menu.tsx
 #: src/components/layout/data/sidebar-data.ts
-#: src/features/selling/seller-settings-page.tsx
 msgid "Settings"
 msgstr "Àwọn ìṣètò"
 
@@ -4548,6 +4585,8 @@ msgstr "Ìṣètò kò pé"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Share"
 msgstr "Pín"
 
@@ -4643,6 +4682,10 @@ msgstr "Ṣètò"
 msgid "Sources"
 msgstr "Àwọn orísun"
 
+#: src/lib/shipping.ts
+msgid "South America"
+msgstr "Gúúṣù Amẹ́ríkà"
+
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Spacious"
 msgstr "Àáyè"
@@ -4655,10 +4698,22 @@ msgstr "Spam tàbí ẹ̀tàn"
 msgid "Split"
 msgstr "Pínyà"
 
+#: src/components/shared/audit-labels.ts
+msgid "Staff member added"
+msgstr "Òṣìṣẹ́ ti fikún"
+
+#: src/components/shared/audit-labels.ts
+msgid "Staff member removed"
+msgstr "Òṣìṣẹ́ ti yọ kúrò"
+
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
 msgid "Staff resolution"
 msgstr "Ìyanjú òṣìṣẹ́"
+
+#: src/components/shared/audit-labels.ts
+msgid "Staff role changed"
+msgstr "Ipa òṣìṣẹ́ ti yí padà"
 
 #: src/features/account/account-page.tsx
 msgid "Start selling on Mochi"
@@ -4824,13 +4879,6 @@ msgstr "Àwọn alábàápín"
 #: src/config/constants.ts
 msgid "Subscription"
 msgstr "Ìforúkọsílẹ̀"
-
-#. placeholder {0}: cancelSub?.id ?? ''
-#. placeholder {0}: sub.id
-#: src/features/buying/my-subscriptions-page.tsx
-#: src/features/buying/my-subscriptions-page.tsx
-msgid "Subscription #{0}"
-msgstr "Ìforúkọsílẹ̀ #{0}"
 
 #: src/components/shared/audit-labels.ts
 msgid "Subscription activated"
@@ -5070,11 +5118,6 @@ msgstr "Èyí yóò pa ìforúkọsílẹ̀ rẹ. Iwọ yóò pàdánù wíwọl
 msgid "This will resolve the open dispute."
 msgstr "Èyí yóò yanjú àríyànjiyàn ṣíṣi."
 
-#. placeholder {0}: thread.id
-#: src/features/messages/messages-page.tsx
-msgid "Thread #{0}"
-msgstr "Ọ̀rọ̀ #{0}"
-
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Thursday"
 msgstr "Ọjọ́bọ̀"
@@ -5121,6 +5164,10 @@ msgstr "Àwọn ìbéèrè ti pọ̀ jù"
 #: ../../../lib/web/src/components/ui/sort-selector.tsx
 msgid "Top"
 msgstr "Tó dára jùlọ"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "Ipele òkè"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/buying/order-detail-page.tsx
@@ -5223,13 +5270,24 @@ msgid "United States"
 msgstr "Orílẹ̀-èdè Amẹ́ríkà"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
+#: src/components/shared/status-badge.tsx
+#: src/features/messages/messages-page.tsx
 msgid "Unknown"
 msgstr "Aláìmọ̀"
+
+#: src/components/shared/audit-labels.ts
+msgid "Unknown history requested"
+msgstr "A béèrè ìtàn tí a kò mọ̀"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -5260,7 +5318,15 @@ msgstr "A ti yọ ìdádúró kúrò"
 msgid "Untitled"
 msgstr "Aláìlórúkọ"
 
+#: src/features/buying/my-bids-page.tsx
+#: src/features/buying/my-purchases-page.tsx
+#: src/features/buying/my-purchases-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/order-detail-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/my-sales-page.tsx
+#: src/features/selling/sale-detail-page.tsx
 msgid "Untitled listing"
 msgstr "Atokọ aláìlórúkọ"
 
@@ -5390,6 +5456,11 @@ msgstr "Wo àwọn ètò olùtà"
 msgid "View your order"
 msgstr "Wo ọjà rẹ"
 
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
+msgid "Viewed by staff"
+msgstr "Òṣìṣẹ́ ti wò ó"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "Aṣàwákiri yìí kò ṣe àtìlẹ́yìn fún gbigbasilẹ ohùn"
@@ -5457,6 +5528,10 @@ msgstr "Borí"
 msgid "Won for {0}"
 msgstr "Borí fún {0}"
 
+#: src/lib/shipping.ts
+msgid "Worldwide"
+msgstr "Káàkiri àgbáyé"
+
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Year"
 msgstr "Ọdún"
@@ -5464,6 +5539,10 @@ msgstr "Ọdún"
 #: src/config/constants.ts
 msgid "Yearly"
 msgstr "Lọ́dọọdún"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Yes"
+msgstr "Bẹ́ẹ̀ ni"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx

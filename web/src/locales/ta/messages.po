@@ -65,10 +65,9 @@ msgid "[not set]"
 msgstr "[அமைக்கப்படவில்லை]"
 
 #. placeholder {0}: assets.length
-#. placeholder {1}: assets.length
 #: src/features/buying/order-detail-page.tsx
-msgid "{0, plural, =1 {Download your file below.} other {Download your {1} files below.}}"
-msgstr "{0, plural, =1 {உங்கள் கோப்பை கீழே பதிவிறக்கவும்.} other {உங்கள் {1} கோப்புகளை கீழே பதிவிறக்கவும்.}}"
+msgid "{0, plural, =1 {Download your file below.} other {Download your # files below.}}"
+msgstr "{0, plural, =1 {உங்கள் கோப்பை கீழே பதிவிறக்கவும்.} other {உங்கள் # கோப்புகளை கீழே பதிவிறக்கவும்.}}"
 
 #. placeholder {0}: warnings.length
 #: src/features/listing/listing-page.tsx
@@ -89,11 +88,6 @@ msgstr "{0, plural, one {# ஏலம்} other {# ஏலங்கள்}}"
 #: src/features/browse/home-page.tsx
 msgid "{0, plural, one {# category} other {# categories}}"
 msgstr "{0, plural, one {# வகை} other {# வகைகள்}}"
-
-#. placeholder {0}: data.copies[account.id]
-#: src/features/selling/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# நகல்} other {# நகல்கள்}}"
 
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
@@ -171,7 +165,7 @@ msgstr "{count, plural, one {#நி} other {#நி}}"
 msgid "{count, plural, one {#w} other {#w}}"
 msgstr "{count, plural, one {#வா} other {#வா}}"
 
-#: src/features/listing/listing-page.tsx
+#: src/components/shared/countdown.tsx
 msgid "{d}d {h}h {m}m"
 msgstr "{d} நா {h} ம {m} நி"
 
@@ -190,11 +184,11 @@ msgstr "{entityLabel} பெயர்"
 msgid "{from} to {to}"
 msgstr "{from} முதல் {to} வரை"
 
-#: src/features/listing/listing-page.tsx
+#: src/components/shared/countdown.tsx
 msgid "{h}h {m}m {s}s"
 msgstr "{h} ம {m} நி {s} வி"
 
-#: src/features/listing/listing-page.tsx
+#: src/components/shared/countdown.tsx
 msgid "{m}m {s}s"
 msgstr "{m} நி {s} வி"
 
@@ -472,6 +466,10 @@ msgstr "முகவரி வரி 1"
 msgid "Address line 2"
 msgstr "முகவரி வரி 2"
 
+#: src/lib/shipping.ts
+msgid "Africa"
+msgstr "ஆப்பிரிக்கா"
+
 #: ../../../lib/web/src/components/ui/sort-selector.tsx
 msgid "AI"
 msgstr "AI"
@@ -502,10 +500,6 @@ msgstr "வரிசைப்படுத்துதலை அனுமதி"
 #: src/features/listing/listing-page.tsx
 msgid "Already reported"
 msgstr "ஏற்கனவே புகாரளிக்கப்பட்டது"
-
-#: src/features/selling/publishing.tsx
-msgid "Also post to"
-msgstr "இங்கும் வெளியிடு"
 
 #. placeholder {0}: order.currency.toUpperCase()
 #: src/features/selling/sale-detail-page.tsx
@@ -630,6 +624,14 @@ msgstr "நீங்கள் சரணடைய விரும்புகி�
 msgid "Ascending"
 msgstr "ஏறுவரிசை"
 
+#: src/lib/shipping.ts
+msgid "Asia"
+msgstr "ஆசியா"
+
+#: src/lib/shipping.ts
+msgid "Asia-Pacific"
+msgstr "ஆசிய-பசிபிக்"
+
 #: ../../../lib/web/src/components/timezone-select.tsx
 msgid "At sea"
 msgstr "கடலில்"
@@ -649,11 +651,9 @@ msgstr "பதிலளிப்பு கோப்புகளை இணை"
 msgid "Auction"
 msgstr "ஏலம்"
 
-#. placeholder {0}: bid.auction
-#: src/features/buying/my-bids-page.tsx
-#: src/features/buying/my-purchases-page.tsx
-msgid "Auction #{0}"
-msgstr "ஏலம் #{0}"
+#: src/components/shared/audit-labels.ts
+msgid "Auction cancelled"
+msgstr "ஏலம் ரத்து செய்யப்பட்டது"
 
 #: src/components/shared/audit-labels.ts
 msgid "Auction created"
@@ -796,6 +796,7 @@ msgstr "சுயவிவரம்"
 msgid "Block {name}"
 msgstr "{name} ஐத் தடு"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -806,6 +807,7 @@ msgstr "தடுக்கப்பட்டது"
 msgid "Blocked navigation to untrusted link"
 msgstr "நம்பகமற்ற இணைப்புக்கு வழிசெலுத்தல் தடுக்கப்பட்டது"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "தடுக்கிறது"
@@ -991,7 +993,16 @@ msgstr "எடுத்துச் செல்பவர்"
 msgid "Category"
 msgstr "வகை"
 
+#: src/components/shared/audit-labels.ts
+msgid "Category created"
+msgstr "வகை உருவாக்கப்பட்டது"
+
+#: src/components/shared/audit-labels.ts
+msgid "Category deleted"
+msgstr "வகை நீக்கப்பட்டது"
+
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
+#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "வகை புதுப்பிக்கப்பட்டது"
 
@@ -1007,6 +1018,10 @@ msgstr "மாற்றப்பட்டது"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "{field} மாற்றப்பட்டது"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "வகுப்பு மாற்றப்பட்டது"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -1041,10 +1056,6 @@ msgstr "சார்ஜ்பேக் பெறப்பட்டது"
 msgid "Chargeback upheld"
 msgstr "சார்ஜ்பேக் உறுதிசெய்யப்பட்டது"
 
-#: src/config/constants.ts
-msgid "Check returned"
-msgstr "செக் திரும்பப் பெறப்பட்டது"
-
 #: src/features/selling/seller-settings-page.tsx
 msgid "Check status"
 msgstr "நிலையைச் சரிபார்"
@@ -1071,6 +1082,10 @@ msgstr "செக்அவுட் ரத்துசெய்யப்பட�
 #: src/components/shared/audit-labels.ts
 msgid "Checkout expired"
 msgstr "கட்டண முறை காலாவதியானது"
+
+#: src/config/constants.ts
+msgid "Cheque returned"
+msgstr "செக் திரும்பப் பெறப்பட்டது"
 
 #: ../../../lib/web/src/components/ui/date-picker.tsx
 msgid "Choose a date"
@@ -1276,6 +1291,10 @@ msgstr "முடிந்தது"
 msgid "Condition"
 msgstr "நிலை"
 
+#: src/components/shared/audit-labels.ts
+msgid "Config updated"
+msgstr "கட்டமைப்பு புதுப்பிக்கப்பட்டது"
+
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
 msgstr "விருப்ப அமைப்புகளை உள்ளமைக்கவும்"
@@ -1368,14 +1387,10 @@ msgid "Copied"
 msgstr "நகலெடுக்கப்பட்டது"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது"
-
-#. placeholder {0}: kept.count
-#: src/features/selling/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "அங்கு வெளியிடப்பட்ட நகல்கள்: {0}. நீங்கள் நீக்கும் வரை அவை அங்கேயே இருக்கும்."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1388,17 +1403,13 @@ msgstr "அங்கு வெளியிடப்பட்ட நகல்க�
 msgid "Copy"
 msgstr "நகலெடு"
 
-#: src/features/selling/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "நகல்களை நீக்க முடியவில்லை"
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "இணைப்பை நகலெடு"
 
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "இந்த ஆவணத்தை ஏற்ற முடியவில்லை. பிறகு மீண்டும் முயற்சிக்கவும்."
-
-#: src/features/selling/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "கணக்குகளைச் சேமிக்க முடியவில்லை"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -1591,10 +1602,6 @@ msgstr "நெடுவரிசையை நீக்கு"
 msgid "Delete comment"
 msgstr "கருத்தை நீக்கு"
 
-#: src/features/selling/publishing.tsx
-msgid "Delete copies"
-msgstr "நகல்களை நீக்கு"
-
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Delete draft"
@@ -1633,11 +1640,6 @@ msgstr "விருப்பம் {0}-ஐ நீக்கு"
 msgid "Delete photo"
 msgstr "புகைப்படத்தை நீக்கு"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/selling/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "{0} இல் உள்ள நகல்களை நீக்கவா?"
-
 #: src/features/selling/my-listings-page.tsx
 msgid "Delete this draft?"
 msgstr "இந்த வரைவை நீக்கவா?"
@@ -1653,11 +1655,6 @@ msgstr "பழைய சேவையகத்தில் உங்கள் க
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "நீக்கப்பட்டது"
-
-#. placeholder {0}: answer.deleted
-#: src/features/selling/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "{0} நகல்கள் நீக்கப்பட்டன"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1827,6 +1824,7 @@ msgstr "வாங்குபவர்கள் காணும் வரிச�
 msgid "Duplicate charge"
 msgstr "நகல் கட்டணம்"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "நகலெடுக்கிறது"
@@ -1904,7 +1902,7 @@ msgstr "மின்னஞ்சல்"
 msgid "Email code"
 msgstr "மின்னஞ்சல் குறியீடு"
 
-#: src/features/listing/listing-page.tsx
+#: src/components/shared/countdown.tsx
 msgid "Ended"
 msgstr "முடிந்தது"
 
@@ -1920,9 +1918,11 @@ msgstr "முடிந்தது (விற்கப்படவில்ல�
 msgid "Ends before it starts"
 msgstr "தொடங்குவதற்கு முன்பே முடிகிறது"
 
+#. placeholder {0}: formatPrice(1, order.currency)
+#. placeholder {1}: formatPrice(remaining, order.currency)
 #: src/features/selling/sale-detail-page.tsx
-msgid "Enter an amount between 0.01 and the remaining total"
-msgstr "0.01 மற்றும் மீதமுள்ள மொத்தத்திற்கு இடையே ஒரு தொகையை உள்ளிடவும்"
+msgid "Enter an amount between {0} and {1}"
+msgstr "{0} மற்றும் {1} இடையே ஒரு தொகையை உள்ளிடவும்"
 
 #: ../../../lib/web/src/components/banner-section.tsx
 msgid "Enter banner text (markdown supported)"
@@ -1939,6 +1939,18 @@ msgstr "பிழை"
 #: src/config/constants.ts
 msgid "Euro"
 msgstr "யூரோ"
+
+#: src/lib/shipping.ts
+msgid "Europe"
+msgstr "ஐரோப்பா"
+
+#: src/lib/shipping.ts
+msgid "European Economic Area"
+msgstr "ஐரோப்பிய பொருளாதாரப் பகுதி"
+
+#: src/lib/shipping.ts
+msgid "European Union"
+msgstr "ஐரோப்பிய யூனியன்"
 
 #: ../../../lib/web/src/components/ui/time-picker.tsx
 msgid "Every minute"
@@ -2023,13 +2035,14 @@ msgid "Failed to confirm"
 msgstr "உறுதிப்படுத்த முடியவில்லை"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
 msgstr "நகலெடுக்க முடியவில்லை"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "இணைப்பை உருவாக்க முடியவில்லை"
 
@@ -2085,6 +2098,8 @@ msgid "Failed to issue refund"
 msgstr "பணத்தைத் திருப்பி வழங்க முடியவில்லை"
 
 #: ../../../lib/web/src/hooks/use-load-more.ts
+#: src/features/account/reviews-page.tsx
+#: src/features/account/reviews-page.tsx
 #: src/routes/_authenticated/index.tsx
 msgid "Failed to load"
 msgstr "ஏற்ற முடியவில்லை"
@@ -2098,6 +2113,7 @@ msgstr "கணக்கை ஏற்ற முடியவில்லை"
 msgid "Failed to load banner"
 msgstr "பேனரை ஏற்ற முடியவில்லை"
 
+#: src/features/buying/my-bids-page.tsx
 #: src/routes/_authenticated/bids.tsx
 msgid "Failed to load bids"
 msgstr "ஏலங்களை ஏற்ற முடியவில்லை"
@@ -2122,11 +2138,13 @@ msgstr "உருப்படியை ஏற்ற முடியவில்�
 msgid "Failed to load listing"
 msgstr "பட்டியலை ஏற்ற முடியவில்லை"
 
+#: src/features/selling/my-listings-page.tsx
 #: src/routes/_authenticated/listings.tsx
 msgid "Failed to load listings"
 msgstr "பட்டியல்களை ஏற்ற முடியவில்லை"
 
 #: src/features/listing/message-sheet.tsx
+#: src/features/messages/messages-page.tsx
 #: src/routes/_authenticated/messages.tsx
 msgid "Failed to load messages"
 msgstr "செய்திகளை ஏற்ற முடியவில்லை"
@@ -2143,6 +2161,7 @@ msgstr "அறிவிப்பு வகைகளை ஏற்ற முடி
 msgid "Failed to load order"
 msgstr "ஆர்டரை ஏற்ற முடியவில்லை"
 
+#: src/features/account/profile-page.tsx
 #: src/routes/_authenticated/account_.$accountId.tsx
 msgid "Failed to load profile"
 msgstr "சுயவிவரத்தை ஏற்ற முடியவில்லை"
@@ -2151,6 +2170,7 @@ msgstr "சுயவிவரத்தை ஏற்ற முடியவில�
 msgid "Failed to load prompts"
 msgstr "ப்ராம்ப்ட்களை ஏற்ற முடியவில்லை"
 
+#: src/features/buying/my-purchases-page.tsx
 #: src/routes/_authenticated/purchases.tsx
 msgid "Failed to load purchases"
 msgstr "வாங்குதல்களை ஏற்ற முடியவில்லை"
@@ -2159,14 +2179,17 @@ msgstr "வாங்குதல்களை ஏற்ற முடியவி�
 msgid "Failed to load sale"
 msgstr "விற்பனையை ஏற்ற முடியவில்லை"
 
+#: src/features/selling/my-sales-page.tsx
 #: src/routes/_authenticated/sales.tsx
 msgid "Failed to load sales"
 msgstr "விற்பனைகளை ஏற்ற முடியவில்லை"
 
+#: src/features/selling/my-subscribers-page.tsx
 #: src/routes/_authenticated/subscribers.tsx
 msgid "Failed to load subscribers"
 msgstr "சந்தாதாரர்களை ஏற்ற முடியவில்லை"
 
+#: src/features/buying/my-subscriptions-page.tsx
 #: src/routes/_authenticated/subscriptions.tsx
 msgid "Failed to load subscriptions"
 msgstr "சந்தாக்களை ஏற்ற முடியவில்லை"
@@ -2555,10 +2578,6 @@ msgstr "சேர்ந்தது {0}"
 msgid "Just now"
 msgstr "இப்போதுதான்"
 
-#: src/features/selling/publishing.tsx
-msgid "Keep"
-msgstr "வைத்திரு"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "விசைப்பலகை குறுக்குவழிகள்"
@@ -2567,6 +2586,10 @@ msgstr "விசைப்பலகை குறுக்குவழிகள�
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Large"
 msgstr "பெரியது"
+
+#: src/lib/shipping.ts
+msgid "Latin America"
+msgstr "லத்தீன் அமெரிக்கா"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Layout"
@@ -2581,7 +2604,7 @@ msgstr "ஒரு மதிப்பாய்வை விடுங்கள்"
 msgid "Leave a review of the buyer"
 msgstr "வாங்குபவரின் மதிப்பாய்வை விடுங்கள்"
 
-#. placeholder {0}: formatPrice( order.total - (order.refunded ?? 0), order.currency )
+#. placeholder {0}: formatPrice(remaining, order.currency)
 #: src/features/selling/sale-detail-page.tsx
 msgid "Leave blank to refund the full remaining {0}."
 msgstr "முழு மீதி {0} திருப்ப காலியாக விடவும்."
@@ -2598,14 +2621,11 @@ msgstr "எழுத்துகள், எண்கள், இடைவெள�
 msgid "Light"
 msgstr "லைட்"
 
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "இணைப்பு"
-
 #: src/features/selling/seller-settings-page.tsx
 msgid "Link a Stripe account to accept payments from buyers"
 msgstr "வாங்குபவர்களிடமிருந்து கட்டணங்களை ஏற்க Stripe கணக்கை இணைக்கவும்"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "இணைப்புகள்"
@@ -2851,6 +2871,10 @@ msgstr "மெட்ரிக்"
 msgid "Microphone permission denied"
 msgstr "மைக்ரோஃபோன் அனுமதி மறுக்கப்பட்டது"
 
+#: src/lib/shipping.ts
+msgid "Middle East"
+msgstr "மத்திய கிழக்கு"
+
 #: src/features/browse/home-page.tsx
 msgid "Min"
 msgstr "குறைந்தபட்சம்"
@@ -2912,6 +2936,10 @@ msgid "Moderation"
 msgstr "மட்டுறுத்தல்"
 
 #: src/components/shared/audit-labels.ts
+msgid "Moderation thresholds updated"
+msgstr "மிதப்படுத்தல் வரம்புகள் புதுப்பிக்கப்பட்டன"
+
+#: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
 msgstr "மட்டுறுத்தல்: {moderation}"
 
@@ -2946,10 +2974,6 @@ msgstr "மிகச்சமீபத்திய"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Moved"
 msgstr "நகர்த்தப்பட்டது"
-
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "{field} நகர்த்தப்பட்டது"
 
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
@@ -3024,6 +3048,10 @@ msgstr "அடுத்த புகைப்படம்"
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Next year"
 msgstr "அடுத்த ஆண்டு"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "No"
+msgstr "இல்லை"
 
 #. placeholder {0}: primary.displayLabel
 #: src/features/browse/home-page.tsx
@@ -3110,6 +3138,10 @@ msgstr "செய்திகள் இல்லை"
 #: src/features/listing/message-sheet.tsx
 msgid "No messages yet"
 msgstr "செய்திகள் இன்னும் இல்லை"
+
+#: src/components/shared/region-select.tsx
+msgid "No options found."
+msgstr "விருப்பங்கள் எதுவும் கிடைக்கவில்லை."
 
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -3213,6 +3245,10 @@ msgstr "ஒன்றுமில்லை"
 msgid "Normal"
 msgstr "சாதாரணம்"
 
+#: src/lib/shipping.ts
+msgid "North America"
+msgstr "வட அமெரிக்கா"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Not activated"
 msgstr "செயல்படுத்தப்படவில்லை"
@@ -3270,6 +3306,10 @@ msgstr "எண்"
 msgctxt "item number"
 msgid "Number"
 msgstr "எண்"
+
+#: src/lib/shipping.ts
+msgid "Oceania"
+msgstr "ஓஷியானியா"
 
 #. placeholder {0}: formatPrice(order.total, order.currency)
 #: src/features/buying/order-detail-page.tsx
@@ -3360,13 +3400,6 @@ msgstr "விருப்பங்கள்"
 msgid "Order"
 msgstr "ஆணை"
 
-#. placeholder {0}: order.id
-#: src/features/buying/my-purchases-page.tsx
-#: src/features/buying/order-detail-page.tsx
-#: src/features/selling/my-sales-page.tsx
-msgid "Order #{0}"
-msgstr "ஆர்டர் #{0}"
-
 #: src/features/buying/order-detail-page.tsx
 msgid "Order complete"
 msgstr "ஆர்டர் நிறைவடைந்தது"
@@ -3442,6 +3475,10 @@ msgstr "கடவுக்குறிகள்"
 msgid "Passkeys are not available in this browser"
 msgstr "இந்த உலாவியில் கடவுக்குறிகள் கிடைக்கவில்லை"
 
+#: src/components/shared/status-labels.ts
+msgid "Past due"
+msgstr "தவணை தாண்டியது"
+
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Pattern (regex)"
 msgstr "வடிவம் (regex)"
@@ -3494,6 +3531,10 @@ msgstr "கட்டணம் நிலுவையில் உள்ளது"
 msgid "Payment received"
 msgstr "கட்டணம் பெறப்பட்டது"
 
+#: src/components/shared/audit-labels.ts
+msgid "Payment with no order"
+msgstr "ஆர்டர் இல்லாத கட்டணம்"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
 msgstr "கட்டணங்கள்"
@@ -3543,6 +3584,10 @@ msgstr "தயவுசெய்து மீண்டும் முயற்�
 msgid "Please wait a moment and try again."
 msgstr "சிறிது நேரம் காத்திருந்து மீண்டும் முயற்சிக்கவும்."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "ஊட்டத்தில் பதிவிடு"
+
 #: src/components/shared/address-fields.tsx
 #: src/components/shared/address-fields.tsx
 msgid "Postcode"
@@ -3555,10 +3600,6 @@ msgstr "பதிவுகள்"
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts and comments"
 msgstr "பதிவுகள் மற்றும் கருத்துகள்"
-
-#: src/features/account/account-page.tsx
-msgid "Pre-fills on future checkouts once checkout integration is added."
-msgstr "செக்அவுட் ஒருங்கிணைப்பு சேர்க்கப்பட்டவுடன் எதிர்கால செக்அவுட்களில் தானாக நிரப்பப்படும்."
 
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
@@ -3662,16 +3703,6 @@ msgstr "வெளியிடு"
 #: src/features/selling/edit-listing-page.tsx
 msgid "Publish listing"
 msgstr "பட்டியலை வெளியிடவும்"
-
-#: src/features/selling/publishing.tsx
-#: src/features/selling/seller-settings-page.tsx
-msgid "Publish to"
-msgstr "வெளியிடும் இடங்கள்"
-
-#. placeholder {0}: account.identifier
-#: src/features/selling/publishing.tsx
-msgid "Publish to {0}"
-msgstr "{0} இல் வெளியிடு"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Publishing..."
@@ -3868,6 +3899,7 @@ msgstr "ஊழியர்களால் நிராகரிக்கப்�
 msgid "Rejection reason: {0}"
 msgstr "நிராகரிப்பு காரணம்: {0}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "தொடர்புடையது"
@@ -4166,8 +4198,13 @@ msgid "Resuming..."
 msgstr "மீண்டும் தொடர்கிறது..."
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: src/features/browse/home-page.tsx
 msgid "Retry"
 msgstr "மீண்டும் முயற்சிக்கவும்"
+
+#: src/components/shared/audit-labels.ts
+msgid "Returned to active"
+msgstr "செயலில் திரும்பியது"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -4264,11 +4301,6 @@ msgstr "RSS URL கிளிப்போர்டுக்கு நகலெட
 msgid "Sale"
 msgstr "விற்பனை"
 
-#. placeholder {0}: order.id
-#: src/features/selling/sale-detail-page.tsx
-msgid "Sale #{0}"
-msgstr "விற்பனை #{0}"
-
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/selling/my-sales-page.tsx
 #: src/features/selling/my-sales-page.tsx
@@ -4333,6 +4365,8 @@ msgstr "திட்டமிடப்பட்டது"
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
 #: ../../../lib/web/src/components/search.tsx
+#: src/components/shared/region-select.tsx
+#: src/components/shared/region-select.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/browse/home-page.tsx
 msgid "Search"
@@ -4495,6 +4529,10 @@ msgstr "மீண்டும் அனுப்பு"
 msgid "Send email"
 msgstr "மின்னஞ்சல் அனுப்பு"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "அரட்டையில் அனுப்பு"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: src/features/listing/message-sheet.tsx
@@ -4537,7 +4575,6 @@ msgstr "துவக்கம் மற்றும் சேருமிடத�
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
 #: ../../../lib/web/src/components/options-menu.tsx
 #: src/components/layout/data/sidebar-data.ts
-#: src/features/selling/seller-settings-page.tsx
 msgid "Settings"
 msgstr "அமைப்புகள்"
 
@@ -4548,6 +4585,8 @@ msgstr "அமைப்பு முழுமையடையவில்லை"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Share"
 msgstr "பகிர்"
 
@@ -4643,6 +4682,10 @@ msgstr "வரிசைப்படுத்து"
 msgid "Sources"
 msgstr "மூலங்கள்"
 
+#: src/lib/shipping.ts
+msgid "South America"
+msgstr "தென் அமெரிக்கா"
+
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Spacious"
 msgstr "விரிவான"
@@ -4655,10 +4698,22 @@ msgstr "ஸ்பேம் அல்லது மோசடி"
 msgid "Split"
 msgstr "பிரி"
 
+#: src/components/shared/audit-labels.ts
+msgid "Staff member added"
+msgstr "பணியாளர் சேர்க்கப்பட்டார்"
+
+#: src/components/shared/audit-labels.ts
+msgid "Staff member removed"
+msgstr "பணியாளர் நீக்கப்பட்டார்"
+
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
 msgid "Staff resolution"
 msgstr "பணியாளர் தீர்வு"
+
+#: src/components/shared/audit-labels.ts
+msgid "Staff role changed"
+msgstr "பணியாளர் பங்கு மாற்றப்பட்டது"
 
 #: src/features/account/account-page.tsx
 msgid "Start selling on Mochi"
@@ -4824,13 +4879,6 @@ msgstr "சந்தாதாரர்கள்"
 #: src/config/constants.ts
 msgid "Subscription"
 msgstr "சந்தா"
-
-#. placeholder {0}: cancelSub?.id ?? ''
-#. placeholder {0}: sub.id
-#: src/features/buying/my-subscriptions-page.tsx
-#: src/features/buying/my-subscriptions-page.tsx
-msgid "Subscription #{0}"
-msgstr "சந்தா #{0}"
 
 #: src/components/shared/audit-labels.ts
 msgid "Subscription activated"
@@ -5070,11 +5118,6 @@ msgstr "இது உங்கள் சந்தாவை ரத்து ச�
 msgid "This will resolve the open dispute."
 msgstr "இது திறந்த சர்ச்சையை தீர்க்கும்."
 
-#. placeholder {0}: thread.id
-#: src/features/messages/messages-page.tsx
-msgid "Thread #{0}"
-msgstr "த்ரெட் #{0}"
-
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Thursday"
 msgstr "வியாழக்கிழமை"
@@ -5121,6 +5164,10 @@ msgstr "மிக அதிகமான கோரிக்கைகள்"
 #: ../../../lib/web/src/components/ui/sort-selector.tsx
 msgid "Top"
 msgstr "சிறந்தவை"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "உச்ச நிலை"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/buying/order-detail-page.tsx
@@ -5223,13 +5270,24 @@ msgid "United States"
 msgstr "ஐக்கிய அமெரிக்கா"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
+#: src/components/shared/status-badge.tsx
+#: src/features/messages/messages-page.tsx
 msgid "Unknown"
 msgstr "தெரியாதது"
+
+#: src/components/shared/audit-labels.ts
+msgid "Unknown history requested"
+msgstr "அறியப்படாத வரலாறு கோரப்பட்டது"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -5260,7 +5318,15 @@ msgstr "இடைநிறுத்தம் நீக்கப்பட்ட�
 msgid "Untitled"
 msgstr "தலைப்பிடாதது"
 
+#: src/features/buying/my-bids-page.tsx
+#: src/features/buying/my-purchases-page.tsx
+#: src/features/buying/my-purchases-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/order-detail-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/my-sales-page.tsx
+#: src/features/selling/sale-detail-page.tsx
 msgid "Untitled listing"
 msgstr "தலைப்பு இல்லாத பட்டியல்"
 
@@ -5390,6 +5456,11 @@ msgstr "விற்பனையாளர் அமைப்புகளைக�
 msgid "View your order"
 msgstr "உங்கள் ஆர்டரை காட்டு"
 
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
+msgid "Viewed by staff"
+msgstr "ஊழியர்களால் பார்க்கப்பட்டது"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "இந்த உலாவியில் குரல் பதிவு ஆதரிக்கப்படவில்லை"
@@ -5457,6 +5528,10 @@ msgstr "வென்றது"
 msgid "Won for {0}"
 msgstr "{0} க்கு வென்றது"
 
+#: src/lib/shipping.ts
+msgid "Worldwide"
+msgstr "உலகம் முழுவதும்"
+
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Year"
 msgstr "ஆண்டு"
@@ -5464,6 +5539,10 @@ msgstr "ஆண்டு"
 #: src/config/constants.ts
 msgid "Yearly"
 msgstr "ஆண்டுத்தோறும்"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Yes"
+msgstr "ஆம்"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx

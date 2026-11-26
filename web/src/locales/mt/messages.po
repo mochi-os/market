@@ -65,10 +65,9 @@ msgid "[not set]"
 msgstr "[mhux issettjat]"
 
 #. placeholder {0}: assets.length
-#. placeholder {1}: assets.length
 #: src/features/buying/order-detail-page.tsx
-msgid "{0, plural, =1 {Download your file below.} other {Download your {1} files below.}}"
-msgstr "{0, plural, =1 {Niżżel il-fajl tiegħek hawn taħt.} two {Niżżel il-{1} fajls tiegħek hawn taħt.} few {Niżżel il-{1} fajls tiegħek hawn taħt.} many {Niżżel il-{1} fajl tiegħek hawn taħt.} other {Niżżel il-{1} fajl tiegħek hawn taħt.}}"
+msgid "{0, plural, =1 {Download your file below.} other {Download your # files below.}}"
+msgstr "{0, plural, =1 {Niżżel il-fajl tiegħek hawn taħt.} two {Niżżel il-# fajls tiegħek hawn taħt.} few {Niżżel il-# fajls tiegħek hawn taħt.} many {Niżżel il-# fajl tiegħek hawn taħt.} other {Niżżel il-# fajl tiegħek hawn taħt.}}"
 
 #. placeholder {0}: warnings.length
 #: src/features/listing/listing-page.tsx
@@ -89,11 +88,6 @@ msgstr "{0, plural, one {# offerta} two {# offerti} few {# offerti} many {# offe
 #: src/features/browse/home-page.tsx
 msgid "{0, plural, one {# category} other {# categories}}"
 msgstr "{0, plural, one {# kategorija} two {# kategoriji} few {# kategoriji} many {# kategorija} other {# kategorija}}"
-
-#. placeholder {0}: data.copies[account.id]
-#: src/features/selling/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# kopja} two {# kopji} few {# kopji} many {# kopja} other {# kopja}}"
 
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
@@ -171,7 +165,7 @@ msgstr "{count, plural, one {#min} other {#min}}"
 msgid "{count, plural, one {#w} other {#w}}"
 msgstr "{count, plural, one {#ġim} other {#ġim}}"
 
-#: src/features/listing/listing-page.tsx
+#: src/components/shared/countdown.tsx
 msgid "{d}d {h}h {m}m"
 msgstr "{d} j {h} s {m} min"
 
@@ -190,11 +184,11 @@ msgstr "Isem ta' {entityLabel}"
 msgid "{from} to {to}"
 msgstr "minn {from} sa {to}"
 
-#: src/features/listing/listing-page.tsx
+#: src/components/shared/countdown.tsx
 msgid "{h}h {m}m {s}s"
 msgstr "{h} s {m} min {s} sek"
 
-#: src/features/listing/listing-page.tsx
+#: src/components/shared/countdown.tsx
 msgid "{m}m {s}s"
 msgstr "{m} min {s} sek"
 
@@ -472,6 +466,10 @@ msgstr "Linja tal-indirizz 1"
 msgid "Address line 2"
 msgstr "Linja tal-indirizz 2"
 
+#: src/lib/shipping.ts
+msgid "Africa"
+msgstr "Affrika"
+
 #: ../../../lib/web/src/components/ui/sort-selector.tsx
 msgid "AI"
 msgstr "AI"
@@ -502,10 +500,6 @@ msgstr "Ippermetti ssortjar bi"
 #: src/features/listing/listing-page.tsx
 msgid "Already reported"
 msgstr "Diġà rrappurtat"
-
-#: src/features/selling/publishing.tsx
-msgid "Also post to"
-msgstr "Ippubblika wkoll fuq"
 
 #. placeholder {0}: order.currency.toUpperCase()
 #: src/features/selling/sale-detail-page.tsx
@@ -630,6 +624,14 @@ msgstr "Żgur trid tirriżenja? {opponentName} tirbaħ il-logħba."
 msgid "Ascending"
 msgstr "Axxendenti"
 
+#: src/lib/shipping.ts
+msgid "Asia"
+msgstr "Asja"
+
+#: src/lib/shipping.ts
+msgid "Asia-Pacific"
+msgstr "L-Asja-Paċifiku"
+
 #: ../../../lib/web/src/components/timezone-select.tsx
 msgid "At sea"
 msgstr "Fuq il-baħar"
@@ -649,11 +651,9 @@ msgstr "Ehmeż files tar-risposti"
 msgid "Auction"
 msgstr "Irkant"
 
-#. placeholder {0}: bid.auction
-#: src/features/buying/my-bids-page.tsx
-#: src/features/buying/my-purchases-page.tsx
-msgid "Auction #{0}"
-msgstr "Irkant #{0}"
+#: src/components/shared/audit-labels.ts
+msgid "Auction cancelled"
+msgstr "Irkant ikkanċellat"
 
 #: src/components/shared/audit-labels.ts
 msgid "Auction created"
@@ -796,6 +796,7 @@ msgstr "Bijografija"
 msgid "Block {name}"
 msgstr "Imblokka lil {name}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -806,6 +807,7 @@ msgstr "Imblokkat minn"
 msgid "Blocked navigation to untrusted link"
 msgstr "Navigazzjoni mblokkata lejn link mhux fdat"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "Jimblokka"
@@ -991,7 +993,16 @@ msgstr "Trasportatur"
 msgid "Category"
 msgstr "Kategorija"
 
+#: src/components/shared/audit-labels.ts
+msgid "Category created"
+msgstr "Kategorija maħluqa"
+
+#: src/components/shared/audit-labels.ts
+msgid "Category deleted"
+msgstr "Kategorija mħassra"
+
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
+#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "Kategorija aġġornata"
 
@@ -1007,6 +1018,10 @@ msgstr "Inbidel"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "Inbidel {field}"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "Klassi mibdula"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -1041,10 +1056,6 @@ msgstr "Chargeback rċevut"
 msgid "Chargeback upheld"
 msgstr "Chargeback aċċettat"
 
-#: src/config/constants.ts
-msgid "Check returned"
-msgstr "Iċċekkja maħluqa"
-
 #: src/features/selling/seller-settings-page.tsx
 msgid "Check status"
 msgstr "Iċċekkja l-istatus"
@@ -1071,6 +1082,10 @@ msgstr "Il-ħlas ġie kkanċellat"
 #: src/components/shared/audit-labels.ts
 msgid "Checkout expired"
 msgstr "Checkout skadut"
+
+#: src/config/constants.ts
+msgid "Cheque returned"
+msgstr "Iċċekkja maħluqa"
 
 #: ../../../lib/web/src/components/ui/date-picker.tsx
 msgid "Choose a date"
@@ -1276,6 +1291,10 @@ msgstr "Lest"
 msgid "Condition"
 msgstr "Kundizzjoni"
 
+#: src/components/shared/audit-labels.ts
+msgid "Config updated"
+msgstr "Konfigurazzjoni aġġornata"
+
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
 msgstr "Ikkonfigura s-settings tal-għażla"
@@ -1368,14 +1387,10 @@ msgid "Copied"
 msgstr "Ikkupjat"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Ikkupjat fil-clipboard"
-
-#. placeholder {0}: kept.count
-#: src/features/selling/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Kopji ppubblikati hemmhekk: {0}. Jibqgħu sakemm ma tħassarhomx."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1388,17 +1403,13 @@ msgstr "Kopji ppubblikati hemmhekk: {0}. Jibqgħu sakemm ma tħassarhomx."
 msgid "Copy"
 msgstr "Ikkupja"
 
-#: src/features/selling/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Il-kopji ma setgħux jitħassru"
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Ikkupja l-link"
 
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Ma setax itella' dan id-dokument. Jekk jogħġbok ipprova mill-ġdid iktar tard."
-
-#: src/features/selling/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Il-kontijiet ma setgħux jiġu ssejvjati"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -1591,10 +1602,6 @@ msgstr "Ħassar kolonna"
 msgid "Delete comment"
 msgstr "Ħassar kumment"
 
-#: src/features/selling/publishing.tsx
-msgid "Delete copies"
-msgstr "Ħassar il-kopji"
-
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Delete draft"
@@ -1633,11 +1640,6 @@ msgstr "Ħassar għażla {0}"
 msgid "Delete photo"
 msgstr "Ħassar ir-ritratt"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/selling/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "Tħassar il-kopji fuq {0}?"
-
 #: src/features/selling/my-listings-page.tsx
 msgid "Delete this draft?"
 msgstr "Tħassar dan l-abbozz?"
@@ -1653,11 +1655,6 @@ msgstr "Ħassar il-kont tiegħek fuq is-server il-qadim"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "Tħassar"
-
-#. placeholder {0}: answer.deleted
-#: src/features/selling/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "Kopji mħassra: {0}"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1827,6 +1824,7 @@ msgstr "Iġbed ritratt biex tibdel l-ordni li jaraw ix-xerrejja."
 msgid "Duplicate charge"
 msgstr "Ħlas duplikat"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "Duplikati"
@@ -1904,7 +1902,7 @@ msgstr "Email"
 msgid "Email code"
 msgstr "Kodiċi tal-email"
 
-#: src/features/listing/listing-page.tsx
+#: src/components/shared/countdown.tsx
 msgid "Ended"
 msgstr "Mitmiet"
 
@@ -1920,9 +1918,11 @@ msgstr "Intemmet (mhux mibjugħ)"
 msgid "Ends before it starts"
 msgstr "Jispiċċa qabel ma jibda"
 
+#. placeholder {0}: formatPrice(1, order.currency)
+#. placeholder {1}: formatPrice(remaining, order.currency)
 #: src/features/selling/sale-detail-page.tsx
-msgid "Enter an amount between 0.01 and the remaining total"
-msgstr "Daħħal ammont bejn 0.01 u t-total li jifdal"
+msgid "Enter an amount between {0} and {1}"
+msgstr "Daħħal ammont bejn {0} u {1}"
 
 #: ../../../lib/web/src/components/banner-section.tsx
 msgid "Enter banner text (markdown supported)"
@@ -1939,6 +1939,18 @@ msgstr "Żball"
 #: src/config/constants.ts
 msgid "Euro"
 msgstr "Ewro"
+
+#: src/lib/shipping.ts
+msgid "Europe"
+msgstr "Ewropa"
+
+#: src/lib/shipping.ts
+msgid "European Economic Area"
+msgstr "Iż-Żona Ekonomika Ewropea"
+
+#: src/lib/shipping.ts
+msgid "European Union"
+msgstr "Unjoni Ewropea"
 
 #: ../../../lib/web/src/components/ui/time-picker.tsx
 msgid "Every minute"
@@ -2023,13 +2035,14 @@ msgid "Failed to confirm"
 msgstr "Ma rnexxiex tiġi kkonfermata"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
 msgstr "Ma rnexxiex jiġi kkupjat"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Ma rnexxiex jinħoloq il-link"
 
@@ -2085,6 +2098,8 @@ msgid "Failed to issue refund"
 msgstr "Ma rnexxiex jinħareġ ir-rifond"
 
 #: ../../../lib/web/src/hooks/use-load-more.ts
+#: src/features/account/reviews-page.tsx
+#: src/features/account/reviews-page.tsx
 #: src/routes/_authenticated/index.tsx
 msgid "Failed to load"
 msgstr "Ma rnexxiex jitgħabba"
@@ -2098,6 +2113,7 @@ msgstr "Ma rnexxiex jitgħabba l-kont"
 msgid "Failed to load banner"
 msgstr "Ma rnexxielux jitgħabba l-banner"
 
+#: src/features/buying/my-bids-page.tsx
 #: src/routes/_authenticated/bids.tsx
 msgid "Failed to load bids"
 msgstr "Ma rnexxiex jitgħabbew l-offerti"
@@ -2122,11 +2138,13 @@ msgstr "Ma rnexxiex jitgħabba l-oġġett"
 msgid "Failed to load listing"
 msgstr "Ma rnexxiex jitgħabba l-listing"
 
+#: src/features/selling/my-listings-page.tsx
 #: src/routes/_authenticated/listings.tsx
 msgid "Failed to load listings"
 msgstr "Ma rnexxiex jitgħabbew il-listings"
 
 #: src/features/listing/message-sheet.tsx
+#: src/features/messages/messages-page.tsx
 #: src/routes/_authenticated/messages.tsx
 msgid "Failed to load messages"
 msgstr "Ma rnexxiex jitgħabbew il-messaġġi"
@@ -2143,6 +2161,7 @@ msgstr "Ma rnexxiex jitgħabbew il-kategoriji tan-notifiki"
 msgid "Failed to load order"
 msgstr "Ma rnexxiex titgħabba l-ordni"
 
+#: src/features/account/profile-page.tsx
 #: src/routes/_authenticated/account_.$accountId.tsx
 msgid "Failed to load profile"
 msgstr "Ma rnexxiex jitgħabba l-profil"
@@ -2151,6 +2170,7 @@ msgstr "Ma rnexxiex jitgħabba l-profil"
 msgid "Failed to load prompts"
 msgstr "Ma rnexxiex jitgħabbew il-prompts"
 
+#: src/features/buying/my-purchases-page.tsx
 #: src/routes/_authenticated/purchases.tsx
 msgid "Failed to load purchases"
 msgstr "Ma rnexxiex jitgħabbew ix-xirjiet"
@@ -2159,14 +2179,17 @@ msgstr "Ma rnexxiex jitgħabbew ix-xirjiet"
 msgid "Failed to load sale"
 msgstr "Ma rnexxiex titgħabba l-bejgħa"
 
+#: src/features/selling/my-sales-page.tsx
 #: src/routes/_authenticated/sales.tsx
 msgid "Failed to load sales"
 msgstr "Ma rnexxiex jitgħabbew il-bejgħat"
 
+#: src/features/selling/my-subscribers-page.tsx
 #: src/routes/_authenticated/subscribers.tsx
 msgid "Failed to load subscribers"
 msgstr "Ma rnexxiex jitgħabbew l-abbonati"
 
+#: src/features/buying/my-subscriptions-page.tsx
 #: src/routes/_authenticated/subscriptions.tsx
 msgid "Failed to load subscriptions"
 msgstr "Ma rnexxiex jitgħabbew l-abbonamenti"
@@ -2555,10 +2578,6 @@ msgstr "Ingħaqad {0}"
 msgid "Just now"
 msgstr "Issa"
 
-#: src/features/selling/publishing.tsx
-msgid "Keep"
-msgstr "Żomm"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Shortcuts tat-tastiera"
@@ -2567,6 +2586,10 @@ msgstr "Shortcuts tat-tastiera"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Large"
 msgstr "Kbir"
+
+#: src/lib/shipping.ts
+msgid "Latin America"
+msgstr "Amerika Latina"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Layout"
@@ -2581,7 +2604,7 @@ msgstr "Ħalli review"
 msgid "Leave a review of the buyer"
 msgstr "Ħalli review tax-xerrej"
 
-#. placeholder {0}: formatPrice( order.total - (order.refunded ?? 0), order.currency )
+#. placeholder {0}: formatPrice(remaining, order.currency)
 #: src/features/selling/sale-detail-page.tsx
 msgid "Leave blank to refund the full remaining {0}."
 msgstr "Ħalli vojt biex tirrifondi l-{0} sħiħ li jifdal."
@@ -2598,14 +2621,11 @@ msgstr "Ittri, numri, spazji, sing u sing obliku biss"
 msgid "Light"
 msgstr "Ċar"
 
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Ħolqa"
-
 #: src/features/selling/seller-settings-page.tsx
 msgid "Link a Stripe account to accept payments from buyers"
 msgstr "Orbot kont ta' Stripe biex taċċetta ħlasijiet mingħand ix-xerrejja"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Ħoloq"
@@ -2851,6 +2871,10 @@ msgstr "Metriku"
 msgid "Microphone permission denied"
 msgstr "Il-permess tal-mikrofonu ġie miċħud"
 
+#: src/lib/shipping.ts
+msgid "Middle East"
+msgstr "Il-Lvant Nofsani"
+
 #: src/features/browse/home-page.tsx
 msgid "Min"
 msgstr "Minimu"
@@ -2912,6 +2936,10 @@ msgid "Moderation"
 msgstr "Moderazzjoni"
 
 #: src/components/shared/audit-labels.ts
+msgid "Moderation thresholds updated"
+msgstr "Il-limiti tal-moderazzjoni ġew aġġornati"
+
+#: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
 msgstr "moderazzjoni: {moderation}"
 
@@ -2946,10 +2974,6 @@ msgstr "L-aktar reċenti"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Moved"
 msgstr "Ġie mċaqlaq"
-
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "Ġie mċaqlaq {field}"
 
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
@@ -3024,6 +3048,10 @@ msgstr "Ritratt li jmiss"
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Next year"
 msgstr "Is-sena li ġejja"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "No"
+msgstr "Le"
 
 #. placeholder {0}: primary.displayLabel
 #: src/features/browse/home-page.tsx
@@ -3110,6 +3138,10 @@ msgstr "L-ebda messaġġi"
 #: src/features/listing/message-sheet.tsx
 msgid "No messages yet"
 msgstr "L-ebda messaġġi s'issa"
+
+#: src/components/shared/region-select.tsx
+msgid "No options found."
+msgstr "Ma nstabu l-ebda għażliet."
 
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -3213,6 +3245,10 @@ msgstr "Xejn"
 msgid "Normal"
 msgstr "Normali"
 
+#: src/lib/shipping.ts
+msgid "North America"
+msgstr "Amerika ta' Fuq"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Not activated"
 msgstr "Mhux attivat"
@@ -3270,6 +3306,10 @@ msgstr "Numru"
 msgctxt "item number"
 msgid "Number"
 msgstr "Numru"
+
+#: src/lib/shipping.ts
+msgid "Oceania"
+msgstr "Oċejanja"
 
 #. placeholder {0}: formatPrice(order.total, order.currency)
 #: src/features/buying/order-detail-page.tsx
@@ -3360,13 +3400,6 @@ msgstr "Għażliet"
 msgid "Order"
 msgstr "Ordni"
 
-#. placeholder {0}: order.id
-#: src/features/buying/my-purchases-page.tsx
-#: src/features/buying/order-detail-page.tsx
-#: src/features/selling/my-sales-page.tsx
-msgid "Order #{0}"
-msgstr "Ordni #{0}"
-
 #: src/features/buying/order-detail-page.tsx
 msgid "Order complete"
 msgstr "Ordni lesta"
@@ -3442,6 +3475,10 @@ msgstr "Ċwievet tal-aċċess"
 msgid "Passkeys are not available in this browser"
 msgstr "Iċ-ċwievet tal-aċċess mhumiex disponibbli f'dan il-browser"
 
+#: src/components/shared/status-labels.ts
+msgid "Past due"
+msgstr "Skadut"
+
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Pattern (regex)"
 msgstr "Mudell (regex)"
@@ -3494,6 +3531,10 @@ msgstr "Ħlas pendenti"
 msgid "Payment received"
 msgstr "Ħlas riċevut"
 
+#: src/components/shared/audit-labels.ts
+msgid "Payment with no order"
+msgstr "Ħlas mingħajr ordni"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
 msgstr "Ħlasijiet"
@@ -3543,6 +3584,10 @@ msgstr "Erġa' pprova."
 msgid "Please wait a moment and try again."
 msgstr "Jekk jogħġbok stenna ftit u erġa' pprova."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Ippubblika f'feed"
+
 #: src/components/shared/address-fields.tsx
 #: src/components/shared/address-fields.tsx
 msgid "Postcode"
@@ -3555,10 +3600,6 @@ msgstr "Posts"
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts and comments"
 msgstr "Posts u kummenti"
-
-#: src/features/account/account-page.tsx
-msgid "Pre-fills on future checkouts once checkout integration is added."
-msgstr "Jimtela awtomatikament fil-checkouts futuri ladarba tiżdied l-integrazzjoni tal-checkout."
 
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
@@ -3662,16 +3703,6 @@ msgstr "Ippubblika"
 #: src/features/selling/edit-listing-page.tsx
 msgid "Publish listing"
 msgstr "Ippubblika listing"
-
-#: src/features/selling/publishing.tsx
-#: src/features/selling/seller-settings-page.tsx
-msgid "Publish to"
-msgstr "Ippubblika fuq"
-
-#. placeholder {0}: account.identifier
-#: src/features/selling/publishing.tsx
-msgid "Publish to {0}"
-msgstr "Ippubblika fuq {0}"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Publishing..."
@@ -3868,6 +3899,7 @@ msgstr "Irrifjutat mill-istaff"
 msgid "Rejection reason: {0}"
 msgstr "Raġuni tar-rifjut: {0}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "Relatat"
@@ -4166,8 +4198,13 @@ msgid "Resuming..."
 msgstr "Qed jitkompla..."
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: src/features/browse/home-page.tsx
 msgid "Retry"
 msgstr "Erġa' pprova"
+
+#: src/components/shared/audit-labels.ts
+msgid "Returned to active"
+msgstr "Irritornat għal attiv"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -4264,11 +4301,6 @@ msgstr "URL ta' RSS ikkupjat fil-clipboard"
 msgid "Sale"
 msgstr "Bejgħ"
 
-#. placeholder {0}: order.id
-#: src/features/selling/sale-detail-page.tsx
-msgid "Sale #{0}"
-msgstr "Bejgħ #{0}"
-
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/selling/my-sales-page.tsx
 #: src/features/selling/my-sales-page.tsx
@@ -4333,6 +4365,8 @@ msgstr "Skedat"
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
 #: ../../../lib/web/src/components/search.tsx
+#: src/components/shared/region-select.tsx
+#: src/components/shared/region-select.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/browse/home-page.tsx
 msgid "Search"
@@ -4495,6 +4529,10 @@ msgstr "Ibgħat mill-ġdid"
 msgid "Send email"
 msgstr "Ibgħat email"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Ibgħat f'chat"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: src/features/listing/message-sheet.tsx
@@ -4537,7 +4575,6 @@ msgstr "Issettja oriġini u destinazzjoni"
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
 #: ../../../lib/web/src/components/options-menu.tsx
 #: src/components/layout/data/sidebar-data.ts
-#: src/features/selling/seller-settings-page.tsx
 msgid "Settings"
 msgstr "Issettjar"
 
@@ -4548,6 +4585,8 @@ msgstr "Il-konfigurazzjoni mhux kompluta"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Share"
 msgstr "Aqsam"
 
@@ -4643,6 +4682,10 @@ msgstr "Issortja"
 msgid "Sources"
 msgstr "Sorsi"
 
+#: src/lib/shipping.ts
+msgid "South America"
+msgstr "Amerika t’Isfel"
+
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Spacious"
 msgstr "Wiesa'"
@@ -4655,10 +4698,22 @@ msgstr "Spam jew skam"
 msgid "Split"
 msgstr "Aqsam"
 
+#: src/components/shared/audit-labels.ts
+msgid "Staff member added"
+msgstr "Membru tal-istaff miżjud"
+
+#: src/components/shared/audit-labels.ts
+msgid "Staff member removed"
+msgstr "Membru tal-istaff imneħħi"
+
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
 msgid "Staff resolution"
 msgstr "Riżoluzzjoni tal-istaff"
+
+#: src/components/shared/audit-labels.ts
+msgid "Staff role changed"
+msgstr "Rwol tal-istaff inbidel"
 
 #: src/features/account/account-page.tsx
 msgid "Start selling on Mochi"
@@ -4824,13 +4879,6 @@ msgstr "Abbonati"
 #: src/config/constants.ts
 msgid "Subscription"
 msgstr "Abbonament"
-
-#. placeholder {0}: cancelSub?.id ?? ''
-#. placeholder {0}: sub.id
-#: src/features/buying/my-subscriptions-page.tsx
-#: src/features/buying/my-subscriptions-page.tsx
-msgid "Subscription #{0}"
-msgstr "Abbonament #{0}"
 
 #: src/components/shared/audit-labels.ts
 msgid "Subscription activated"
@@ -5070,11 +5118,6 @@ msgstr "Dan se jikkanċella l-abbonament tiegħek. Se titlef l-aċċess fl-aħħ
 msgid "This will resolve the open dispute."
 msgstr "Dan se jsolvi t-tilwima miftuħa."
 
-#. placeholder {0}: thread.id
-#: src/features/messages/messages-page.tsx
-msgid "Thread #{0}"
-msgstr "Konversazzjoni #{0}"
-
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Thursday"
 msgstr "Il-Ħamis"
@@ -5121,6 +5164,10 @@ msgstr "Wisq talbiet"
 #: ../../../lib/web/src/components/ui/sort-selector.tsx
 msgid "Top"
 msgstr "L-aqwa"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "Livell ta' fuq"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/buying/order-detail-page.tsx
@@ -5223,13 +5270,24 @@ msgid "United States"
 msgstr "Stati Uniti"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
+#: src/components/shared/status-badge.tsx
+#: src/features/messages/messages-page.tsx
 msgid "Unknown"
 msgstr "Mhux magħruf"
+
+#: src/components/shared/audit-labels.ts
+msgid "Unknown history requested"
+msgstr "Intalbet storja mhux magħrufa"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -5260,7 +5318,15 @@ msgstr "Sospensjoni mneħħija"
 msgid "Untitled"
 msgstr "Bla titlu"
 
+#: src/features/buying/my-bids-page.tsx
+#: src/features/buying/my-purchases-page.tsx
+#: src/features/buying/my-purchases-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/order-detail-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/my-sales-page.tsx
+#: src/features/selling/sale-detail-page.tsx
 msgid "Untitled listing"
 msgstr "Listing bla titlu"
 
@@ -5390,6 +5456,11 @@ msgstr "Ara s-settings tal-bejjiegħ"
 msgid "View your order"
 msgstr "Ara l-ordni tiegħek"
 
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
+msgid "Viewed by staff"
+msgstr "Ara mill-istaff"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "Ir-reġistrazzjoni tal-vuċi mhijiex appoġġjata f'dan il-brawżer"
@@ -5457,6 +5528,10 @@ msgstr "Rebaħ"
 msgid "Won for {0}"
 msgstr "Rebaħ għal {0}"
 
+#: src/lib/shipping.ts
+msgid "Worldwide"
+msgstr "Mad-dinja kollha"
+
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Year"
 msgstr "Sena"
@@ -5464,6 +5539,10 @@ msgstr "Sena"
 #: src/config/constants.ts
 msgid "Yearly"
 msgstr "Kull sena"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Yes"
+msgstr "Iva"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx

@@ -28,11 +28,13 @@ export const endpoints = {
     get: '-/listings/get',
     viewerSearch: '-/listings/viewer/search',
     viewerGet: '-/listings/viewer/get',
+    viewerBatch: '-/listings/viewer/batch',
     mine: '-/listings/mine',
     appeal: '-/listings/appeal',
   },
   shipping: {
     set: '-/shipping/set',
+    regions: '-/shipping/regions',
   },
   photos: {
     upload: '-/photos/upload',
@@ -106,11 +108,5 @@ export const endpoints = {
     add: '-/saved/add',
     remove: '-/saved/remove',
     clear: '-/saved/clear',
-  },
-  // Where the seller's listings are published on other networks
-  publish: {
-    get: '-/publish',
-    set: '-/publish/set',
-    forget: '-/publish/forget',
   },
 } as const

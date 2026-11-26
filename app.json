@@ -14,7 +14,7 @@
 	"require": {"version": {"minimum": "2.0.18"}},
 
 	"database": {
-		"schema": 5,
+		"schema": 7,
 		"file": "market.db",
 		"create": {"function": "database_create"},
 		"upgrade": {"function": "database_upgrade"}
@@ -52,9 +52,11 @@
 		"-/listings/get":               {"function": "action_listings_get", "public": true},
 		"-/listings/viewer/search":     {"function": "action_listings_viewer_search", "read": true},
 		"-/listings/viewer/get":        {"function": "action_listings_viewer_get", "read": true},
+		"-/listings/viewer/batch":      {"function": "action_listings_viewer_batch", "read": true},
 		"-/listings/mine":              {"function": "action_listings_mine", "read": true},
 
 		"-/shipping/set":               {"function": "action_shipping_set"},
+		"-/shipping/regions":           {"function": "action_shipping_regions", "public": true, "read": true},
 
 		"-/photos/upload":              {"function": "action_photos_upload"},
 		"-/photos/list":                {"function": "action_photos_list", "public": true, "read": true},
@@ -124,17 +126,7 @@
 		"-/saved/list":                 {"function": "action_saved_list", "read": true},
 		"-/saved/add":                  {"function": "action_saved_add"},
 		"-/saved/remove":               {"function": "action_saved_remove"},
-		"-/saved/clear":                {"function": "action_saved_clear"},
-
-		"-/publish":                    {"function": "action_publish"},
-		"-/publish/set":                {"function": "action_publish_set"},
-		"-/publish/forget":             {"function": "action_publish_forget"}
-	},
-
-	// A listing a hosted fediverse account published, for core's engine (the
-	// federation plan, phase 30).
-	"functions": {
-		"activitypub/object": {"function": "function_activitypub_object"}
+		"-/saved/clear":                {"function": "action_saved_clear"}
 	},
 
 	"events": {

@@ -65,10 +65,9 @@ msgid "[not set]"
 msgstr "[nije postavljeno]"
 
 #. placeholder {0}: assets.length
-#. placeholder {1}: assets.length
 #: src/features/buying/order-detail-page.tsx
-msgid "{0, plural, =1 {Download your file below.} other {Download your {1} files below.}}"
-msgstr "{0, plural, =1 {Preuzmite svoju datoteku ispod.} one {Preuzmite svoju {1} datoteku ispod.} few {Preuzmite svoje {1} datoteke ispod.} other {Preuzmite svojih {1} datoteka ispod.}}"
+msgid "{0, plural, =1 {Download your file below.} other {Download your # files below.}}"
+msgstr "{0, plural, =1 {Preuzmite svoju datoteku ispod.} one {Preuzmite svoju # datoteku ispod.} few {Preuzmite svoje # datoteke ispod.} other {Preuzmite svojih # datoteka ispod.}}"
 
 #. placeholder {0}: warnings.length
 #: src/features/listing/listing-page.tsx
@@ -89,11 +88,6 @@ msgstr "{0, plural, one {# ponuda} few {# ponude} other {# ponuda}}"
 #: src/features/browse/home-page.tsx
 msgid "{0, plural, one {# category} other {# categories}}"
 msgstr "{0, plural, one {# kategorija} few {# kategorije} other {# kategorija}}"
-
-#. placeholder {0}: data.copies[account.id]
-#: src/features/selling/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# kopija} few {# kopije} other {# kopija}}"
 
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
@@ -171,7 +165,7 @@ msgstr "{count, plural, one {#min} other {#min}}"
 msgid "{count, plural, one {#w} other {#w}}"
 msgstr "{count, plural, one {#tj} other {#tj}}"
 
-#: src/features/listing/listing-page.tsx
+#: src/components/shared/countdown.tsx
 msgid "{d}d {h}h {m}m"
 msgstr "{d} d {h} h {m} min"
 
@@ -190,11 +184,11 @@ msgstr "Naziv {entityLabel}"
 msgid "{from} to {to}"
 msgstr "od {from} do {to}"
 
-#: src/features/listing/listing-page.tsx
+#: src/components/shared/countdown.tsx
 msgid "{h}h {m}m {s}s"
 msgstr "{h} h {m} min {s} s"
 
-#: src/features/listing/listing-page.tsx
+#: src/components/shared/countdown.tsx
 msgid "{m}m {s}s"
 msgstr "{m} min {s} s"
 
@@ -472,6 +466,10 @@ msgstr "Adresa, redak 1"
 msgid "Address line 2"
 msgstr "Adresa, redak 2"
 
+#: src/lib/shipping.ts
+msgid "Africa"
+msgstr "Afrika"
+
 #: ../../../lib/web/src/components/ui/sort-selector.tsx
 msgid "AI"
 msgstr "AI"
@@ -502,10 +500,6 @@ msgstr "Dopusti sortiranje po"
 #: src/features/listing/listing-page.tsx
 msgid "Already reported"
 msgstr "Već prijavljeno"
-
-#: src/features/selling/publishing.tsx
-msgid "Also post to"
-msgstr "Objavi i na"
 
 #. placeholder {0}: order.currency.toUpperCase()
 #: src/features/selling/sale-detail-page.tsx
@@ -630,6 +624,14 @@ msgstr "Jeste li sigurni da želite predati partiju? {opponentName} će dobiti i
 msgid "Ascending"
 msgstr "Uzlazno"
 
+#: src/lib/shipping.ts
+msgid "Asia"
+msgstr "Azija"
+
+#: src/lib/shipping.ts
+msgid "Asia-Pacific"
+msgstr "Azija i Pacifik"
+
 #: ../../../lib/web/src/components/timezone-select.tsx
 msgid "At sea"
 msgstr "Na moru"
@@ -649,11 +651,9 @@ msgstr "Priloži datoteke odgovora"
 msgid "Auction"
 msgstr "Aukcija"
 
-#. placeholder {0}: bid.auction
-#: src/features/buying/my-bids-page.tsx
-#: src/features/buying/my-purchases-page.tsx
-msgid "Auction #{0}"
-msgstr "Aukcija #{0}"
+#: src/components/shared/audit-labels.ts
+msgid "Auction cancelled"
+msgstr "Aukcija otkazana"
 
 #: src/components/shared/audit-labels.ts
 msgid "Auction created"
@@ -796,6 +796,7 @@ msgstr "Biografija"
 msgid "Block {name}"
 msgstr "Blokiraj {name}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -806,6 +807,7 @@ msgstr "Blokirao"
 msgid "Blocked navigation to untrusted link"
 msgstr "Blokirana navigacija na nepouzdanu poveznicu"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "Blokovi"
@@ -991,7 +993,16 @@ msgstr "Prijevoznik"
 msgid "Category"
 msgstr "Kategorija"
 
+#: src/components/shared/audit-labels.ts
+msgid "Category created"
+msgstr "Kategorija stvorena"
+
+#: src/components/shared/audit-labels.ts
+msgid "Category deleted"
+msgstr "Kategorija obrisana"
+
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
+#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "Kategorija ažurirana"
 
@@ -1007,6 +1018,10 @@ msgstr "Promijenjeno"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "Promijenjeno {field}"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "Klasa promijenjena"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -1041,10 +1056,6 @@ msgstr "Chargeback primljen"
 msgid "Chargeback upheld"
 msgstr "Chargeback prihvaćen"
 
-#: src/config/constants.ts
-msgid "Check returned"
-msgstr "Ček vraćen"
-
 #: src/features/selling/seller-settings-page.tsx
 msgid "Check status"
 msgstr "Provjeri status"
@@ -1071,6 +1082,10 @@ msgstr "Plaćanje otkazano"
 #: src/components/shared/audit-labels.ts
 msgid "Checkout expired"
 msgstr "Plaćanje isteklo"
+
+#: src/config/constants.ts
+msgid "Cheque returned"
+msgstr "Ček vraćen"
 
 #: ../../../lib/web/src/components/ui/date-picker.tsx
 msgid "Choose a date"
@@ -1276,6 +1291,10 @@ msgstr "Završeno"
 msgid "Condition"
 msgstr "Stanje"
 
+#: src/components/shared/audit-labels.ts
+msgid "Config updated"
+msgstr "Konfiguracija ažurirana"
+
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
 msgstr "Konfigurirajte postavke opcije"
@@ -1368,14 +1387,10 @@ msgid "Copied"
 msgstr "Kopirano"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Kopirano u međuspremnik"
-
-#. placeholder {0}: kept.count
-#: src/features/selling/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Kopije objavljene ondje: {0}. Ostaju dok ih ne obrišete."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1388,17 +1403,13 @@ msgstr "Kopije objavljene ondje: {0}. Ostaju dok ih ne obrišete."
 msgid "Copy"
 msgstr "Kopiraj"
 
-#: src/features/selling/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Nije moguće obrisati kopije"
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Kopiraj poveznicu"
 
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Nije moguće učitati ovaj dokument. Pokušajte ponovno kasnije."
-
-#: src/features/selling/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Nije moguće spremiti račune"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -1591,10 +1602,6 @@ msgstr "Obriši stupac"
 msgid "Delete comment"
 msgstr "Obriši komentar"
 
-#: src/features/selling/publishing.tsx
-msgid "Delete copies"
-msgstr "Obriši kopije"
-
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Delete draft"
@@ -1633,11 +1640,6 @@ msgstr "Obriši opciju {0}"
 msgid "Delete photo"
 msgstr "Obriši fotografiju"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/selling/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "Obrisati kopije na {0}?"
-
 #: src/features/selling/my-listings-page.tsx
 msgid "Delete this draft?"
 msgstr "Obrisati ovaj nacrt?"
@@ -1653,11 +1655,6 @@ msgstr "Izbrišite svoj račun na starom poslužitelju"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "Izbrisano"
-
-#. placeholder {0}: answer.deleted
-#: src/features/selling/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "Obrisano kopija: {0}"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1827,6 +1824,7 @@ msgstr "Povucite fotografiju da biste promijenili redoslijed koji kupci vide."
 msgid "Duplicate charge"
 msgstr "Dvostruko naplaćeno"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "Duplikati"
@@ -1904,7 +1902,7 @@ msgstr "E-pošta"
 msgid "Email code"
 msgstr "Kod e-pošte"
 
-#: src/features/listing/listing-page.tsx
+#: src/components/shared/countdown.tsx
 msgid "Ended"
 msgstr "Završeno"
 
@@ -1920,9 +1918,11 @@ msgstr "Završeno (neprodano)"
 msgid "Ends before it starts"
 msgstr "Završava prije nego što počne"
 
+#. placeholder {0}: formatPrice(1, order.currency)
+#. placeholder {1}: formatPrice(remaining, order.currency)
 #: src/features/selling/sale-detail-page.tsx
-msgid "Enter an amount between 0.01 and the remaining total"
-msgstr "Unesite iznos između 0,01 i preostalog ukupnog iznosa"
+msgid "Enter an amount between {0} and {1}"
+msgstr "Unesite iznos između {0} i {1}"
 
 #: ../../../lib/web/src/components/banner-section.tsx
 msgid "Enter banner text (markdown supported)"
@@ -1939,6 +1939,18 @@ msgstr "Greška"
 #: src/config/constants.ts
 msgid "Euro"
 msgstr "Euro"
+
+#: src/lib/shipping.ts
+msgid "Europe"
+msgstr "Europa"
+
+#: src/lib/shipping.ts
+msgid "European Economic Area"
+msgstr "Europski gospodarski prostor"
+
+#: src/lib/shipping.ts
+msgid "European Union"
+msgstr "Europska unija"
 
 #: ../../../lib/web/src/components/ui/time-picker.tsx
 msgid "Every minute"
@@ -2023,13 +2035,14 @@ msgid "Failed to confirm"
 msgstr "Potvrda nije uspjela"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
 msgstr "Kopiranje nije uspjelo"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Stvaranje veze nije uspjelo"
 
@@ -2085,6 +2098,8 @@ msgid "Failed to issue refund"
 msgstr "Izdavanje povrata nije uspjelo"
 
 #: ../../../lib/web/src/hooks/use-load-more.ts
+#: src/features/account/reviews-page.tsx
+#: src/features/account/reviews-page.tsx
 #: src/routes/_authenticated/index.tsx
 msgid "Failed to load"
 msgstr "Učitavanje nije uspjelo"
@@ -2098,6 +2113,7 @@ msgstr "Učitavanje računa nije uspjelo"
 msgid "Failed to load banner"
 msgstr "Natpis se nije mogao učitati"
 
+#: src/features/buying/my-bids-page.tsx
 #: src/routes/_authenticated/bids.tsx
 msgid "Failed to load bids"
 msgstr "Učitavanje ponuda nije uspjelo"
@@ -2122,11 +2138,13 @@ msgstr "Učitavanje stavke nije uspjelo"
 msgid "Failed to load listing"
 msgstr "Učitavanje oglasa nije uspjelo"
 
+#: src/features/selling/my-listings-page.tsx
 #: src/routes/_authenticated/listings.tsx
 msgid "Failed to load listings"
 msgstr "Učitavanje oglasa nije uspjelo"
 
 #: src/features/listing/message-sheet.tsx
+#: src/features/messages/messages-page.tsx
 #: src/routes/_authenticated/messages.tsx
 msgid "Failed to load messages"
 msgstr "Učitavanje poruka nije uspjelo"
@@ -2143,6 +2161,7 @@ msgstr "Učitavanje kategorija obavijesti nije uspjelo"
 msgid "Failed to load order"
 msgstr "Učitavanje narudžbe nije uspjelo"
 
+#: src/features/account/profile-page.tsx
 #: src/routes/_authenticated/account_.$accountId.tsx
 msgid "Failed to load profile"
 msgstr "Učitavanje profila nije uspjelo"
@@ -2151,6 +2170,7 @@ msgstr "Učitavanje profila nije uspjelo"
 msgid "Failed to load prompts"
 msgstr "Učitavanje upita nije uspjelo"
 
+#: src/features/buying/my-purchases-page.tsx
 #: src/routes/_authenticated/purchases.tsx
 msgid "Failed to load purchases"
 msgstr "Učitavanje kupnji nije uspjelo"
@@ -2159,14 +2179,17 @@ msgstr "Učitavanje kupnji nije uspjelo"
 msgid "Failed to load sale"
 msgstr "Učitavanje prodaje nije uspjelo"
 
+#: src/features/selling/my-sales-page.tsx
 #: src/routes/_authenticated/sales.tsx
 msgid "Failed to load sales"
 msgstr "Učitavanje prodaja nije uspjelo"
 
+#: src/features/selling/my-subscribers-page.tsx
 #: src/routes/_authenticated/subscribers.tsx
 msgid "Failed to load subscribers"
 msgstr "Učitavanje pretplatnika nije uspjelo"
 
+#: src/features/buying/my-subscriptions-page.tsx
 #: src/routes/_authenticated/subscriptions.tsx
 msgid "Failed to load subscriptions"
 msgstr "Učitavanje pretplata nije uspjelo"
@@ -2555,10 +2578,6 @@ msgstr "Pridružio se {0}"
 msgid "Just now"
 msgstr "Upravo sada"
 
-#: src/features/selling/publishing.tsx
-msgid "Keep"
-msgstr "Zadrži"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Tipkovnički prečaci"
@@ -2567,6 +2586,10 @@ msgstr "Tipkovnički prečaci"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Large"
 msgstr "Veliko"
+
+#: src/lib/shipping.ts
+msgid "Latin America"
+msgstr "Latinska Amerika"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Layout"
@@ -2581,7 +2604,7 @@ msgstr "Ostavite recenziju"
 msgid "Leave a review of the buyer"
 msgstr "Ostavite recenziju kupca"
 
-#. placeholder {0}: formatPrice( order.total - (order.refunded ?? 0), order.currency )
+#. placeholder {0}: formatPrice(remaining, order.currency)
 #: src/features/selling/sale-detail-page.tsx
 msgid "Leave blank to refund the full remaining {0}."
 msgstr "Ostavite prazno za povrat punog preostalog iznosa od {0}."
@@ -2598,14 +2621,11 @@ msgstr "Samo slova, brojevi, razmaci, crtice i kose crte"
 msgid "Light"
 msgstr "Svijetlo"
 
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Poveznica"
-
 #: src/features/selling/seller-settings-page.tsx
 msgid "Link a Stripe account to accept payments from buyers"
 msgstr "Poveži Stripe račun za primanje uplata od kupaca"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Veze"
@@ -2851,6 +2871,10 @@ msgstr "Metrički"
 msgid "Microphone permission denied"
 msgstr "Dozvola za mikrofon odbijena"
 
+#: src/lib/shipping.ts
+msgid "Middle East"
+msgstr "Bliski istok"
+
 #: src/features/browse/home-page.tsx
 msgid "Min"
 msgstr "Min"
@@ -2912,6 +2936,10 @@ msgid "Moderation"
 msgstr "Moderiranje"
 
 #: src/components/shared/audit-labels.ts
+msgid "Moderation thresholds updated"
+msgstr "Pragovi moderacije ažurirani"
+
+#: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
 msgstr "moderiranje: {moderation}"
 
@@ -2946,10 +2974,6 @@ msgstr "Najnovije"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Moved"
 msgstr "Premješteno"
-
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "Premješteno {field}"
 
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
@@ -3024,6 +3048,10 @@ msgstr "Sljedeća fotografija"
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Next year"
 msgstr "Sljedeća godina"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "No"
+msgstr "Ne"
 
 #. placeholder {0}: primary.displayLabel
 #: src/features/browse/home-page.tsx
@@ -3110,6 +3138,10 @@ msgstr "Nema poruka"
 #: src/features/listing/message-sheet.tsx
 msgid "No messages yet"
 msgstr "Još nema poruka"
+
+#: src/components/shared/region-select.tsx
+msgid "No options found."
+msgstr "Nije pronađena nijedna opcija."
 
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -3213,6 +3245,10 @@ msgstr "Ništa"
 msgid "Normal"
 msgstr "Normalno"
 
+#: src/lib/shipping.ts
+msgid "North America"
+msgstr "Sjevernoamerički kontinent"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Not activated"
 msgstr "Nije aktivirano"
@@ -3270,6 +3306,10 @@ msgstr "Broj"
 msgctxt "item number"
 msgid "Number"
 msgstr "Broj"
+
+#: src/lib/shipping.ts
+msgid "Oceania"
+msgstr "Oceanija"
 
 #. placeholder {0}: formatPrice(order.total, order.currency)
 #: src/features/buying/order-detail-page.tsx
@@ -3360,13 +3400,6 @@ msgstr "Opcije"
 msgid "Order"
 msgstr "Narudžba"
 
-#. placeholder {0}: order.id
-#: src/features/buying/my-purchases-page.tsx
-#: src/features/buying/order-detail-page.tsx
-#: src/features/selling/my-sales-page.tsx
-msgid "Order #{0}"
-msgstr "Narudžba #{0}"
-
 #: src/features/buying/order-detail-page.tsx
 msgid "Order complete"
 msgstr "Narudžba dovršena"
@@ -3442,6 +3475,10 @@ msgstr "Pristupni ključevi"
 msgid "Passkeys are not available in this browser"
 msgstr "Pristupni ključevi nisu dostupni u ovom pregledniku"
 
+#: src/components/shared/status-labels.ts
+msgid "Past due"
+msgstr "Dospjelo"
+
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Pattern (regex)"
 msgstr "Uzorak (regex)"
@@ -3494,6 +3531,10 @@ msgstr "Plaćanje na čekanju"
 msgid "Payment received"
 msgstr "Plaćanje primljeno"
 
+#: src/components/shared/audit-labels.ts
+msgid "Payment with no order"
+msgstr "Plaćanje bez narudžbe"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
 msgstr "Plaćanja"
@@ -3543,6 +3584,10 @@ msgstr "Pokušajte ponovno."
 msgid "Please wait a moment and try again."
 msgstr "Pričekajte trenutak i pokušajte ponovno."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Objavi u feed"
+
 #: src/components/shared/address-fields.tsx
 #: src/components/shared/address-fields.tsx
 msgid "Postcode"
@@ -3555,10 +3600,6 @@ msgstr "Objave"
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts and comments"
 msgstr "Objave i komentari"
-
-#: src/features/account/account-page.tsx
-msgid "Pre-fills on future checkouts once checkout integration is added."
-msgstr "Automatski će se popuniti pri budućim narudžbama nakon dodavanja integracije naplate."
 
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
@@ -3662,16 +3703,6 @@ msgstr "Objavi"
 #: src/features/selling/edit-listing-page.tsx
 msgid "Publish listing"
 msgstr "Objavi oglas"
-
-#: src/features/selling/publishing.tsx
-#: src/features/selling/seller-settings-page.tsx
-msgid "Publish to"
-msgstr "Objavljuj na"
-
-#. placeholder {0}: account.identifier
-#: src/features/selling/publishing.tsx
-msgid "Publish to {0}"
-msgstr "Objavljuj na {0}"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Publishing..."
@@ -3868,6 +3899,7 @@ msgstr "Odbijeno od strane osoblja"
 msgid "Rejection reason: {0}"
 msgstr "Razlog odbijanja: {0}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "Povezuje se"
@@ -4166,8 +4198,13 @@ msgid "Resuming..."
 msgstr "Nastavljanje..."
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: src/features/browse/home-page.tsx
 msgid "Retry"
 msgstr "Pokušaj ponovno"
+
+#: src/components/shared/audit-labels.ts
+msgid "Returned to active"
+msgstr "Vraćeno na aktivno"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -4264,11 +4301,6 @@ msgstr "RSS URL kopiran u međuspremnik"
 msgid "Sale"
 msgstr "Prodaja"
 
-#. placeholder {0}: order.id
-#: src/features/selling/sale-detail-page.tsx
-msgid "Sale #{0}"
-msgstr "Prodaja #{0}"
-
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/selling/my-sales-page.tsx
 #: src/features/selling/my-sales-page.tsx
@@ -4333,6 +4365,8 @@ msgstr "Zakazano"
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
 #: ../../../lib/web/src/components/search.tsx
+#: src/components/shared/region-select.tsx
+#: src/components/shared/region-select.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/browse/home-page.tsx
 msgid "Search"
@@ -4495,6 +4529,10 @@ msgstr "Pošalji ponovno"
 msgid "Send email"
 msgstr "Pošalji e-poštu"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Pošalji u razgovoru"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: src/features/listing/message-sheet.tsx
@@ -4537,7 +4575,6 @@ msgstr "Postavi polazište i odredište"
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
 #: ../../../lib/web/src/components/options-menu.tsx
 #: src/components/layout/data/sidebar-data.ts
-#: src/features/selling/seller-settings-page.tsx
 msgid "Settings"
 msgstr "Postavke"
 
@@ -4548,6 +4585,8 @@ msgstr "Postavljanje nije dovršeno"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Share"
 msgstr "Podijeli"
 
@@ -4643,6 +4682,10 @@ msgstr "Sortiraj"
 msgid "Sources"
 msgstr "Izvori"
 
+#: src/lib/shipping.ts
+msgid "South America"
+msgstr "Južna Amerika"
+
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Spacious"
 msgstr "Prostrano"
@@ -4655,10 +4698,22 @@ msgstr "Spam ili prijevara"
 msgid "Split"
 msgstr "Podijeli"
 
+#: src/components/shared/audit-labels.ts
+msgid "Staff member added"
+msgstr "Član osoblja dodan"
+
+#: src/components/shared/audit-labels.ts
+msgid "Staff member removed"
+msgstr "Član osoblja uklonjen"
+
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
 msgid "Staff resolution"
 msgstr "Rješenje osoblja"
+
+#: src/components/shared/audit-labels.ts
+msgid "Staff role changed"
+msgstr "Uloga člana osoblja izmijenjena"
 
 #: src/features/account/account-page.tsx
 msgid "Start selling on Mochi"
@@ -4824,13 +4879,6 @@ msgstr "Pretplatnici"
 #: src/config/constants.ts
 msgid "Subscription"
 msgstr "Pretplata"
-
-#. placeholder {0}: cancelSub?.id ?? ''
-#. placeholder {0}: sub.id
-#: src/features/buying/my-subscriptions-page.tsx
-#: src/features/buying/my-subscriptions-page.tsx
-msgid "Subscription #{0}"
-msgstr "Pretplata #{0}"
 
 #: src/components/shared/audit-labels.ts
 msgid "Subscription activated"
@@ -5070,11 +5118,6 @@ msgstr "Ovo će otkazati vašu pretplatu. Pristup ćete izgubiti na kraju trenut
 msgid "This will resolve the open dispute."
 msgstr "Ovo će riješiti otvoreni spor."
 
-#. placeholder {0}: thread.id
-#: src/features/messages/messages-page.tsx
-msgid "Thread #{0}"
-msgstr "Tema #{0}"
-
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Thursday"
 msgstr "Četvrtak"
@@ -5121,6 +5164,10 @@ msgstr "Previše zahtjeva"
 #: ../../../lib/web/src/components/ui/sort-selector.tsx
 msgid "Top"
 msgstr "Najbolje"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "Najviša razina"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/buying/order-detail-page.tsx
@@ -5223,13 +5270,24 @@ msgid "United States"
 msgstr "Sjedinjene Američke Države"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
+#: src/components/shared/status-badge.tsx
+#: src/features/messages/messages-page.tsx
 msgid "Unknown"
 msgstr "Nepoznato"
+
+#: src/components/shared/audit-labels.ts
+msgid "Unknown history requested"
+msgstr "Zatražena nepoznata povijest"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -5260,7 +5318,15 @@ msgstr "Suspenzija uklonjena"
 msgid "Untitled"
 msgstr "Bez naslova"
 
+#: src/features/buying/my-bids-page.tsx
+#: src/features/buying/my-purchases-page.tsx
+#: src/features/buying/my-purchases-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/order-detail-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/my-sales-page.tsx
+#: src/features/selling/sale-detail-page.tsx
 msgid "Untitled listing"
 msgstr "Oglas bez naslova"
 
@@ -5390,6 +5456,11 @@ msgstr "Prikaži postavke prodavatelja"
 msgid "View your order"
 msgstr "Prikaži svoju narudžbu"
 
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
+msgid "Viewed by staff"
+msgstr "Pregledalo osoblje"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "Snimanje glasa nije podržano u ovom pregledniku"
@@ -5457,6 +5528,10 @@ msgstr "Pobijedio"
 msgid "Won for {0}"
 msgstr "Pobijedio za {0}"
 
+#: src/lib/shipping.ts
+msgid "Worldwide"
+msgstr "Diljem svijeta"
+
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Year"
 msgstr "Godina"
@@ -5464,6 +5539,10 @@ msgstr "Godina"
 #: src/config/constants.ts
 msgid "Yearly"
 msgstr "Godišnje"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Yes"
+msgstr "Da"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx

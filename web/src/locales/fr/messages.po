@@ -65,10 +65,9 @@ msgid "[not set]"
 msgstr "[non défini]"
 
 #. placeholder {0}: assets.length
-#. placeholder {1}: assets.length
 #: src/features/buying/order-detail-page.tsx
-msgid "{0, plural, =1 {Download your file below.} other {Download your {1} files below.}}"
-msgstr "{0, plural, =1 {Téléchargez votre fichier ci-dessous.} other {Téléchargez vos {1} fichiers ci-dessous.}}"
+msgid "{0, plural, =1 {Download your file below.} other {Download your # files below.}}"
+msgstr "{0, plural, =1 {Téléchargez votre fichier ci-dessous.} other {Téléchargez vos # fichiers ci-dessous.}}"
 
 #. placeholder {0}: warnings.length
 #: src/features/listing/listing-page.tsx
@@ -89,11 +88,6 @@ msgstr "{0, plural, one {# enchère} other {# enchères}}"
 #: src/features/browse/home-page.tsx
 msgid "{0, plural, one {# category} other {# categories}}"
 msgstr "{0, plural, one {# catégorie} other {# catégories}}"
-
-#. placeholder {0}: data.copies[account.id]
-#: src/features/selling/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# copie} many {# de copies} other {# copies}}"
 
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
@@ -171,7 +165,7 @@ msgstr "{count, plural, one {#min} other {#min}}"
 msgid "{count, plural, one {#w} other {#w}}"
 msgstr "{count, plural, one {#sem} other {#sem}}"
 
-#: src/features/listing/listing-page.tsx
+#: src/components/shared/countdown.tsx
 msgid "{d}d {h}h {m}m"
 msgstr "{d} j {h} h {m} min"
 
@@ -190,11 +184,11 @@ msgstr "Nom du {entityLabel}"
 msgid "{from} to {to}"
 msgstr "de {from} à {to}"
 
-#: src/features/listing/listing-page.tsx
+#: src/components/shared/countdown.tsx
 msgid "{h}h {m}m {s}s"
 msgstr "{h} h {m} min {s} s"
 
-#: src/features/listing/listing-page.tsx
+#: src/components/shared/countdown.tsx
 msgid "{m}m {s}s"
 msgstr "{m} min {s} s"
 
@@ -472,6 +466,10 @@ msgstr "Adresse ligne 1"
 msgid "Address line 2"
 msgstr "Adresse ligne 2"
 
+#: src/lib/shipping.ts
+msgid "Africa"
+msgstr "Afrique"
+
 #: ../../../lib/web/src/components/ui/sort-selector.tsx
 msgid "AI"
 msgstr "IA"
@@ -502,10 +500,6 @@ msgstr "Autoriser le tri"
 #: src/features/listing/listing-page.tsx
 msgid "Already reported"
 msgstr "Déjà signalé"
-
-#: src/features/selling/publishing.tsx
-msgid "Also post to"
-msgstr "Publier aussi sur"
 
 #. placeholder {0}: order.currency.toUpperCase()
 #: src/features/selling/sale-detail-page.tsx
@@ -630,6 +624,14 @@ msgstr "Êtes-vous sûr de vouloir abandonner ? {opponentName} gagnera la partie
 msgid "Ascending"
 msgstr "Croissant"
 
+#: src/lib/shipping.ts
+msgid "Asia"
+msgstr "Asie"
+
+#: src/lib/shipping.ts
+msgid "Asia-Pacific"
+msgstr "Asie-Pacifique"
+
 #: ../../../lib/web/src/components/timezone-select.tsx
 msgid "At sea"
 msgstr "En mer"
@@ -649,11 +651,9 @@ msgstr "Joindre des fichiers à la réponse"
 msgid "Auction"
 msgstr "Enchère"
 
-#. placeholder {0}: bid.auction
-#: src/features/buying/my-bids-page.tsx
-#: src/features/buying/my-purchases-page.tsx
-msgid "Auction #{0}"
-msgstr "Enchère #{0}"
+#: src/components/shared/audit-labels.ts
+msgid "Auction cancelled"
+msgstr "Enchère annulée"
 
 #: src/components/shared/audit-labels.ts
 msgid "Auction created"
@@ -796,6 +796,7 @@ msgstr "Biographie"
 msgid "Block {name}"
 msgstr "Bloquer {name}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -806,6 +807,7 @@ msgstr "Bloqué par"
 msgid "Blocked navigation to untrusted link"
 msgstr "Navigation vers un lien non fiable bloquée"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "Bloque"
@@ -991,7 +993,16 @@ msgstr "Transporteur"
 msgid "Category"
 msgstr "Catégorie"
 
+#: src/components/shared/audit-labels.ts
+msgid "Category created"
+msgstr "Catégorie créée"
+
+#: src/components/shared/audit-labels.ts
+msgid "Category deleted"
+msgstr "Catégorie supprimée"
+
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
+#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "Catégorie mise à jour"
 
@@ -1007,6 +1018,10 @@ msgstr "Modifié"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "{field} modifié"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "Classe modifiée"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -1041,10 +1056,6 @@ msgstr "Rétrofacturation reçue"
 msgid "Chargeback upheld"
 msgstr "Rétrofacturation confirmée"
 
-#: src/config/constants.ts
-msgid "Check returned"
-msgstr "Chèque retourné"
-
 #: src/features/selling/seller-settings-page.tsx
 msgid "Check status"
 msgstr "Vérifier le statut"
@@ -1071,6 +1082,10 @@ msgstr "Paiement annulé"
 #: src/components/shared/audit-labels.ts
 msgid "Checkout expired"
 msgstr "Paiement expiré"
+
+#: src/config/constants.ts
+msgid "Cheque returned"
+msgstr "Chèque retourné"
 
 #: ../../../lib/web/src/components/ui/date-picker.tsx
 msgid "Choose a date"
@@ -1276,6 +1291,10 @@ msgstr "Terminé"
 msgid "Condition"
 msgstr "État"
 
+#: src/components/shared/audit-labels.ts
+msgid "Config updated"
+msgstr "Configuration mise à jour"
+
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
 msgstr "Configurer les paramètres de l'option"
@@ -1368,14 +1387,10 @@ msgid "Copied"
 msgstr "Copié"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Copié dans le presse-papiers"
-
-#. placeholder {0}: kept.count
-#: src/features/selling/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Copies publiées là-bas : {0}. Elles restent en place, sauf si vous les supprimez."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1388,17 +1403,13 @@ msgstr "Copies publiées là-bas : {0}. Elles restent en place, sauf si vous les
 msgid "Copy"
 msgstr "Copier"
 
-#: src/features/selling/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Impossible de supprimer les copies"
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Copier le lien"
 
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Impossible de charger ce document. Veuillez réessayer plus tard."
-
-#: src/features/selling/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Impossible d'enregistrer les comptes"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -1591,10 +1602,6 @@ msgstr "Supprimer la colonne"
 msgid "Delete comment"
 msgstr "Supprimer le commentaire"
 
-#: src/features/selling/publishing.tsx
-msgid "Delete copies"
-msgstr "Supprimer les copies"
-
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Delete draft"
@@ -1633,11 +1640,6 @@ msgstr "Supprimer l'option {0}"
 msgid "Delete photo"
 msgstr "Supprimer la photo"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/selling/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "Supprimer les copies sur {0} ?"
-
 #: src/features/selling/my-listings-page.tsx
 msgid "Delete this draft?"
 msgstr "Supprimer ce brouillon ?"
@@ -1653,11 +1655,6 @@ msgstr "Supprimez votre compte sur l'ancien serveur"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "Supprimé"
-
-#. placeholder {0}: answer.deleted
-#: src/features/selling/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "{0} copies supprimées"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1827,6 +1824,7 @@ msgstr "Faites glisser une photo pour changer l'ordre que voient les acheteurs."
 msgid "Duplicate charge"
 msgstr "Frais en double"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "Duplique"
@@ -1904,7 +1902,7 @@ msgstr "E-mail"
 msgid "Email code"
 msgstr "Code par e-mail"
 
-#: src/features/listing/listing-page.tsx
+#: src/components/shared/countdown.tsx
 msgid "Ended"
 msgstr "Terminée"
 
@@ -1920,9 +1918,11 @@ msgstr "Terminé (invendu)"
 msgid "Ends before it starts"
 msgstr "Se termine avant de commencer"
 
+#. placeholder {0}: formatPrice(1, order.currency)
+#. placeholder {1}: formatPrice(remaining, order.currency)
 #: src/features/selling/sale-detail-page.tsx
-msgid "Enter an amount between 0.01 and the remaining total"
-msgstr "Saisissez un montant entre 0,01 et le total restant"
+msgid "Enter an amount between {0} and {1}"
+msgstr "Saisissez un montant entre {0} et {1}"
 
 #: ../../../lib/web/src/components/banner-section.tsx
 msgid "Enter banner text (markdown supported)"
@@ -1939,6 +1939,18 @@ msgstr "Erreur"
 #: src/config/constants.ts
 msgid "Euro"
 msgstr "Euro"
+
+#: src/lib/shipping.ts
+msgid "Europe"
+msgstr "Europe"
+
+#: src/lib/shipping.ts
+msgid "European Economic Area"
+msgstr "Espace économique européen"
+
+#: src/lib/shipping.ts
+msgid "European Union"
+msgstr "Union européenne"
 
 #: ../../../lib/web/src/components/ui/time-picker.tsx
 msgid "Every minute"
@@ -2023,13 +2035,14 @@ msgid "Failed to confirm"
 msgstr "Échec de la confirmation"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
 msgstr "Échec de la copie"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Échec de la création du lien"
 
@@ -2085,6 +2098,8 @@ msgid "Failed to issue refund"
 msgstr "Échec du remboursement"
 
 #: ../../../lib/web/src/hooks/use-load-more.ts
+#: src/features/account/reviews-page.tsx
+#: src/features/account/reviews-page.tsx
 #: src/routes/_authenticated/index.tsx
 msgid "Failed to load"
 msgstr "Échec du chargement"
@@ -2098,6 +2113,7 @@ msgstr "Échec du chargement du compte"
 msgid "Failed to load banner"
 msgstr "Échec du chargement de la bannière"
 
+#: src/features/buying/my-bids-page.tsx
 #: src/routes/_authenticated/bids.tsx
 msgid "Failed to load bids"
 msgstr "Échec du chargement des enchères"
@@ -2122,11 +2138,13 @@ msgstr "Échec du chargement de l'élément"
 msgid "Failed to load listing"
 msgstr "Échec du chargement de l'annonce"
 
+#: src/features/selling/my-listings-page.tsx
 #: src/routes/_authenticated/listings.tsx
 msgid "Failed to load listings"
 msgstr "Échec du chargement des annonces"
 
 #: src/features/listing/message-sheet.tsx
+#: src/features/messages/messages-page.tsx
 #: src/routes/_authenticated/messages.tsx
 msgid "Failed to load messages"
 msgstr "Échec du chargement des messages"
@@ -2143,6 +2161,7 @@ msgstr "Échec du chargement des catégories de notifications"
 msgid "Failed to load order"
 msgstr "Échec du chargement de la commande"
 
+#: src/features/account/profile-page.tsx
 #: src/routes/_authenticated/account_.$accountId.tsx
 msgid "Failed to load profile"
 msgstr "Échec du chargement du profil"
@@ -2151,6 +2170,7 @@ msgstr "Échec du chargement du profil"
 msgid "Failed to load prompts"
 msgstr "Échec du chargement des invites"
 
+#: src/features/buying/my-purchases-page.tsx
 #: src/routes/_authenticated/purchases.tsx
 msgid "Failed to load purchases"
 msgstr "Échec du chargement des achats"
@@ -2159,14 +2179,17 @@ msgstr "Échec du chargement des achats"
 msgid "Failed to load sale"
 msgstr "Échec du chargement de la vente"
 
+#: src/features/selling/my-sales-page.tsx
 #: src/routes/_authenticated/sales.tsx
 msgid "Failed to load sales"
 msgstr "Échec du chargement des ventes"
 
+#: src/features/selling/my-subscribers-page.tsx
 #: src/routes/_authenticated/subscribers.tsx
 msgid "Failed to load subscribers"
 msgstr "Échec du chargement des abonnés"
 
+#: src/features/buying/my-subscriptions-page.tsx
 #: src/routes/_authenticated/subscriptions.tsx
 msgid "Failed to load subscriptions"
 msgstr "Échec du chargement des abonnements"
@@ -2555,10 +2578,6 @@ msgstr "Inscrit le {0}"
 msgid "Just now"
 msgstr "À l'instant"
 
-#: src/features/selling/publishing.tsx
-msgid "Keep"
-msgstr "Conserver"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Raccourcis clavier"
@@ -2567,6 +2586,10 @@ msgstr "Raccourcis clavier"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Large"
 msgstr "Grand"
+
+#: src/lib/shipping.ts
+msgid "Latin America"
+msgstr "Amérique latine"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Layout"
@@ -2581,7 +2604,7 @@ msgstr "Laisser un avis"
 msgid "Leave a review of the buyer"
 msgstr "Laisser un avis sur l'acheteur"
 
-#. placeholder {0}: formatPrice( order.total - (order.refunded ?? 0), order.currency )
+#. placeholder {0}: formatPrice(remaining, order.currency)
 #: src/features/selling/sale-detail-page.tsx
 msgid "Leave blank to refund the full remaining {0}."
 msgstr "Laissez vide pour rembourser la totalité du solde de {0}."
@@ -2598,14 +2621,11 @@ msgstr "Lettres, chiffres, espaces, traits d'union et barres obliques uniquement
 msgid "Light"
 msgstr "Clair"
 
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Lien"
-
 #: src/features/selling/seller-settings-page.tsx
 msgid "Link a Stripe account to accept payments from buyers"
 msgstr "Associez un compte Stripe pour accepter les paiements des acheteurs"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Liens"
@@ -2851,6 +2871,10 @@ msgstr "Métrique"
 msgid "Microphone permission denied"
 msgstr "Autorisation du microphone refusée"
 
+#: src/lib/shipping.ts
+msgid "Middle East"
+msgstr "Moyen-Orient"
+
 #: src/features/browse/home-page.tsx
 msgid "Min"
 msgstr "Min"
@@ -2912,6 +2936,10 @@ msgid "Moderation"
 msgstr "Modération"
 
 #: src/components/shared/audit-labels.ts
+msgid "Moderation thresholds updated"
+msgstr "Seuils de modération mis à jour"
+
+#: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
 msgstr "modération : {moderation}"
 
@@ -2946,10 +2974,6 @@ msgstr "Plus récents"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Moved"
 msgstr "Déplacé"
-
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "{field} déplacé"
 
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
@@ -3024,6 +3048,10 @@ msgstr "Photo suivante"
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Next year"
 msgstr "Année suivante"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "No"
+msgstr "Non"
 
 #. placeholder {0}: primary.displayLabel
 #: src/features/browse/home-page.tsx
@@ -3110,6 +3138,10 @@ msgstr "Aucun message"
 #: src/features/listing/message-sheet.tsx
 msgid "No messages yet"
 msgstr "Aucun message pour le moment"
+
+#: src/components/shared/region-select.tsx
+msgid "No options found."
+msgstr "Aucune option trouvée."
 
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -3213,6 +3245,10 @@ msgstr "Aucun"
 msgid "Normal"
 msgstr "Normal"
 
+#: src/lib/shipping.ts
+msgid "North America"
+msgstr "Amérique du Nord"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Not activated"
 msgstr "Non activé"
@@ -3270,6 +3306,10 @@ msgstr "Nombre"
 msgctxt "item number"
 msgid "Number"
 msgstr "Numéro"
+
+#: src/lib/shipping.ts
+msgid "Oceania"
+msgstr "Océanie"
 
 #. placeholder {0}: formatPrice(order.total, order.currency)
 #: src/features/buying/order-detail-page.tsx
@@ -3360,13 +3400,6 @@ msgstr "Options"
 msgid "Order"
 msgstr "Commande"
 
-#. placeholder {0}: order.id
-#: src/features/buying/my-purchases-page.tsx
-#: src/features/buying/order-detail-page.tsx
-#: src/features/selling/my-sales-page.tsx
-msgid "Order #{0}"
-msgstr "Commande #{0}"
-
 #: src/features/buying/order-detail-page.tsx
 msgid "Order complete"
 msgstr "Commande terminée"
@@ -3442,6 +3475,10 @@ msgstr "Clés d'accès"
 msgid "Passkeys are not available in this browser"
 msgstr "Les clés d'accès ne sont pas disponibles dans ce navigateur"
 
+#: src/components/shared/status-labels.ts
+msgid "Past due"
+msgstr "En retard"
+
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Pattern (regex)"
 msgstr "Motif (regex)"
@@ -3494,6 +3531,10 @@ msgstr "Paiement en attente"
 msgid "Payment received"
 msgstr "Paiement reçu"
 
+#: src/components/shared/audit-labels.ts
+msgid "Payment with no order"
+msgstr "Paiement sans commande"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
 msgstr "Paiements"
@@ -3543,6 +3584,10 @@ msgstr "Veuillez réessayer."
 msgid "Please wait a moment and try again."
 msgstr "Veuillez patienter un instant, puis réessayer."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Publier dans un flux"
+
 #: src/components/shared/address-fields.tsx
 #: src/components/shared/address-fields.tsx
 msgid "Postcode"
@@ -3555,10 +3600,6 @@ msgstr "Publications"
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts and comments"
 msgstr "Publications et commentaires"
-
-#: src/features/account/account-page.tsx
-msgid "Pre-fills on future checkouts once checkout integration is added."
-msgstr "Se remplit automatiquement lors des prochains paiements une fois l'intégration de paiement ajoutée."
 
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
@@ -3662,16 +3703,6 @@ msgstr "Publier"
 #: src/features/selling/edit-listing-page.tsx
 msgid "Publish listing"
 msgstr "Publier l'annonce"
-
-#: src/features/selling/publishing.tsx
-#: src/features/selling/seller-settings-page.tsx
-msgid "Publish to"
-msgstr "Publier sur"
-
-#. placeholder {0}: account.identifier
-#: src/features/selling/publishing.tsx
-msgid "Publish to {0}"
-msgstr "Publier sur {0}"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Publishing..."
@@ -3868,6 +3899,7 @@ msgstr "Rejeté par le personnel"
 msgid "Rejection reason: {0}"
 msgstr "Motif du rejet : {0}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "Se rapporte à"
@@ -4166,8 +4198,13 @@ msgid "Resuming..."
 msgstr "Reprise..."
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: src/features/browse/home-page.tsx
 msgid "Retry"
 msgstr "Réessayer"
+
+#: src/components/shared/audit-labels.ts
+msgid "Returned to active"
+msgstr "Retour à l'actif"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -4264,11 +4301,6 @@ msgstr "URL RSS copiée dans le presse-papiers"
 msgid "Sale"
 msgstr "Vente"
 
-#. placeholder {0}: order.id
-#: src/features/selling/sale-detail-page.tsx
-msgid "Sale #{0}"
-msgstr "Vente #{0}"
-
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/selling/my-sales-page.tsx
 #: src/features/selling/my-sales-page.tsx
@@ -4333,6 +4365,8 @@ msgstr "Programmé"
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
 #: ../../../lib/web/src/components/search.tsx
+#: src/components/shared/region-select.tsx
+#: src/components/shared/region-select.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/browse/home-page.tsx
 msgid "Search"
@@ -4495,6 +4529,10 @@ msgstr "Renvoyer"
 msgid "Send email"
 msgstr "Envoyer l'e-mail"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Envoyer dans un chat"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: src/features/listing/message-sheet.tsx
@@ -4537,7 +4575,6 @@ msgstr "Définir l'origine et la destination"
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
 #: ../../../lib/web/src/components/options-menu.tsx
 #: src/components/layout/data/sidebar-data.ts
-#: src/features/selling/seller-settings-page.tsx
 msgid "Settings"
 msgstr "Paramètres"
 
@@ -4548,6 +4585,8 @@ msgstr "Configuration incomplète"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Share"
 msgstr "Partager"
 
@@ -4643,6 +4682,10 @@ msgstr "Trier"
 msgid "Sources"
 msgstr "Sources"
 
+#: src/lib/shipping.ts
+msgid "South America"
+msgstr "Amérique du Sud"
+
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Spacious"
 msgstr "Spacieux"
@@ -4655,10 +4698,22 @@ msgstr "Spam ou arnaque"
 msgid "Split"
 msgstr "Séparé"
 
+#: src/components/shared/audit-labels.ts
+msgid "Staff member added"
+msgstr "Membre du personnel ajouté"
+
+#: src/components/shared/audit-labels.ts
+msgid "Staff member removed"
+msgstr "Membre du personnel supprimé"
+
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
 msgid "Staff resolution"
 msgstr "Résolution du personnel"
+
+#: src/components/shared/audit-labels.ts
+msgid "Staff role changed"
+msgstr "Rôle du membre du personnel modifié"
 
 #: src/features/account/account-page.tsx
 msgid "Start selling on Mochi"
@@ -4824,13 +4879,6 @@ msgstr "Abonnés"
 #: src/config/constants.ts
 msgid "Subscription"
 msgstr "Abonnement"
-
-#. placeholder {0}: cancelSub?.id ?? ''
-#. placeholder {0}: sub.id
-#: src/features/buying/my-subscriptions-page.tsx
-#: src/features/buying/my-subscriptions-page.tsx
-msgid "Subscription #{0}"
-msgstr "Abonnement #{0}"
 
 #: src/components/shared/audit-labels.ts
 msgid "Subscription activated"
@@ -5070,11 +5118,6 @@ msgstr "Cela annulera votre abonnement. Vous perdrez l'accès à la fin de votre
 msgid "This will resolve the open dispute."
 msgstr "Cela résoudra le litige en cours."
 
-#. placeholder {0}: thread.id
-#: src/features/messages/messages-page.tsx
-msgid "Thread #{0}"
-msgstr "Discussion #{0}"
-
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Thursday"
 msgstr "Jeudi"
@@ -5121,6 +5164,10 @@ msgstr "Trop de requêtes"
 #: ../../../lib/web/src/components/ui/sort-selector.tsx
 msgid "Top"
 msgstr "Meilleur"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "Niveau supérieur"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/buying/order-detail-page.tsx
@@ -5223,13 +5270,24 @@ msgid "United States"
 msgstr "États-Unis"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
+#: src/components/shared/status-badge.tsx
+#: src/features/messages/messages-page.tsx
 msgid "Unknown"
 msgstr "Inconnu"
+
+#: src/components/shared/audit-labels.ts
+msgid "Unknown history requested"
+msgstr "Historique inconnu demandé"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -5260,7 +5318,15 @@ msgstr "Réactivé"
 msgid "Untitled"
 msgstr "Sans titre"
 
+#: src/features/buying/my-bids-page.tsx
+#: src/features/buying/my-purchases-page.tsx
+#: src/features/buying/my-purchases-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/order-detail-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/my-sales-page.tsx
+#: src/features/selling/sale-detail-page.tsx
 msgid "Untitled listing"
 msgstr "Annonce sans titre"
 
@@ -5390,6 +5456,11 @@ msgstr "Voir les paramètres vendeur"
 msgid "View your order"
 msgstr "Voir votre commande"
 
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
+msgid "Viewed by staff"
+msgstr "Consulté par le personnel"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "L'enregistrement vocal n'est pas pris en charge par ce navigateur"
@@ -5457,6 +5528,10 @@ msgstr "Remporté"
 msgid "Won for {0}"
 msgstr "Remporté pour {0}"
 
+#: src/lib/shipping.ts
+msgid "Worldwide"
+msgstr "Monde entier"
+
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Year"
 msgstr "Année"
@@ -5464,6 +5539,10 @@ msgstr "Année"
 #: src/config/constants.ts
 msgid "Yearly"
 msgstr "Annuel"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Yes"
+msgstr "Oui"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx

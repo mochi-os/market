@@ -4,7 +4,7 @@
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
 import type { Photo } from '@/types'
 import { path, type TransferProgress } from '@mochi/web'
-import { client, sayUnsent } from './client'
+import { client } from './client'
 import { endpoints } from './endpoints'
 
 export const photosApi = {
@@ -17,15 +17,11 @@ export const photosApi = {
     formData.append('listing', String(listingId))
     formData.append('file', file)
     return client
-      .post<{ data: Photo; unsent?: string[] }>(
-        endpoints.photos.upload,
-        formData,
-        {
-          timeout: 0,
-          onUploadProgress: onProgress,
-        }
-      )
-      .then((r) => sayUnsent(r).data)
+      .post<{ data: Photo }>(endpoints.photos.upload, formData, {
+        timeout: 0,
+        onUploadProgress: onProgress,
+      })
+      .then((r) => r.data)
   },
 
   list: (listing: string) =>
@@ -55,17 +51,11 @@ export const photosApi = {
       { responseType: 'blob' }
     ),
 
-  // The listing is named so its copies on other networks follow the change.
-  delete: (id: string, listing: string) =>
-    client
-      .post<unknown>(endpoints.photos.delete, { id, listing })
-      .then(sayUnsent),
+  delete: (id: string) => client.post<unknown>(endpoints.photos.delete, { id }),
 
   reorder: (listing: string, ids: string[]) =>
-    client
-      .post<unknown>(endpoints.photos.reorder, {
-        listing,
-        ids: JSON.stringify(ids),
-      })
-      .then(sayUnsent),
+    client.post<unknown>(endpoints.photos.reorder, {
+      listing,
+      ids: JSON.stringify(ids),
+    }),
 }

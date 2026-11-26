@@ -65,10 +65,9 @@ msgid "[not set]"
 msgstr "[таъин нашудааст]"
 
 #. placeholder {0}: assets.length
-#. placeholder {1}: assets.length
 #: src/features/buying/order-detail-page.tsx
-msgid "{0, plural, =1 {Download your file below.} other {Download your {1} files below.}}"
-msgstr "{0, plural, =1 {Файли худро дар поён зеркашӣ кунед.} other {{1} файлҳои худро дар поён зеркашӣ кунед.}}"
+msgid "{0, plural, =1 {Download your file below.} other {Download your # files below.}}"
+msgstr "{0, plural, =1 {Файли худро дар поён зеркашӣ кунед.} other {# файлҳои худро дар поён зеркашӣ кунед.}}"
 
 #. placeholder {0}: warnings.length
 #: src/features/listing/listing-page.tsx
@@ -89,11 +88,6 @@ msgstr "{0, plural, one {# пешниҳод} other {# пешниҳод}}"
 #: src/features/browse/home-page.tsx
 msgid "{0, plural, one {# category} other {# categories}}"
 msgstr "{0, plural, one {# категория} other {# категория}}"
-
-#. placeholder {0}: data.copies[account.id]
-#: src/features/selling/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# нусха} other {# нусха}}"
 
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
@@ -171,7 +165,7 @@ msgstr "{count, plural, one {#дақ} other {#дақ}}"
 msgid "{count, plural, one {#w} other {#w}}"
 msgstr "{count, plural, one {#ҳаф} other {#ҳаф}}"
 
-#: src/features/listing/listing-page.tsx
+#: src/components/shared/countdown.tsx
 msgid "{d}d {h}h {m}m"
 msgstr "{d} р {h} с {m} дақ"
 
@@ -190,11 +184,11 @@ msgstr "Номи {entityLabel}"
 msgid "{from} to {to}"
 msgstr "аз {from} то {to}"
 
-#: src/features/listing/listing-page.tsx
+#: src/components/shared/countdown.tsx
 msgid "{h}h {m}m {s}s"
 msgstr "{h} с {m} дақ {s} сон"
 
-#: src/features/listing/listing-page.tsx
+#: src/components/shared/countdown.tsx
 msgid "{m}m {s}s"
 msgstr "{m} дақ {s} сон"
 
@@ -472,6 +466,10 @@ msgstr "Сатри суроға 1"
 msgid "Address line 2"
 msgstr "Сатри суроға 2"
 
+#: src/lib/shipping.ts
+msgid "Africa"
+msgstr "Африқо"
+
 #: ../../../lib/web/src/components/ui/sort-selector.tsx
 msgid "AI"
 msgstr "AI"
@@ -502,10 +500,6 @@ msgstr "Иҷозати ҷобаҷогузорӣ аз рӯи"
 #: src/features/listing/listing-page.tsx
 msgid "Already reported"
 msgstr "Аллакай гузориш дода шудааст"
-
-#: src/features/selling/publishing.tsx
-msgid "Also post to"
-msgstr "Инчунин нашр дар"
 
 #. placeholder {0}: order.currency.toUpperCase()
 #: src/features/selling/sale-detail-page.tsx
@@ -630,6 +624,14 @@ msgstr "Шумо мутмаин ҳастед, ки мехоҳед таслим �
 msgid "Ascending"
 msgstr "Афзоишёбанда"
 
+#: src/lib/shipping.ts
+msgid "Asia"
+msgstr "Осиё"
+
+#: src/lib/shipping.ts
+msgid "Asia-Pacific"
+msgstr "Осиё ва уқёнуси Ором"
+
 #: ../../../lib/web/src/components/timezone-select.tsx
 msgid "At sea"
 msgstr "Дар баҳр"
@@ -649,11 +651,9 @@ msgstr "Замимаи файлҳои ҷавоб"
 msgid "Auction"
 msgstr "Музояда"
 
-#. placeholder {0}: bid.auction
-#: src/features/buying/my-bids-page.tsx
-#: src/features/buying/my-purchases-page.tsx
-msgid "Auction #{0}"
-msgstr "Музояда #{0}"
+#: src/components/shared/audit-labels.ts
+msgid "Auction cancelled"
+msgstr "Музояда бекор карда шуд"
 
 #: src/components/shared/audit-labels.ts
 msgid "Auction created"
@@ -796,6 +796,7 @@ msgstr "Тарҷумаи ҳол"
 msgid "Block {name}"
 msgstr "{name}-ро манъ кардан"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -806,6 +807,7 @@ msgstr "Манъ карда шуд аз ҷониби"
 msgid "Blocked navigation to untrusted link"
 msgstr "Гузариш ба пайванди беэътимод манъ шуд"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "Блокҳо"
@@ -991,7 +993,16 @@ msgstr "Интиқолдиҳанда"
 msgid "Category"
 msgstr "Категория"
 
+#: src/components/shared/audit-labels.ts
+msgid "Category created"
+msgstr "Категория эҷод шуд"
+
+#: src/components/shared/audit-labels.ts
+msgid "Category deleted"
+msgstr "Категория нест карда шуд"
+
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
+#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "Категория навсозӣ шуд"
 
@@ -1007,6 +1018,10 @@ msgstr "Тағйир дода шуд"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "{field} тағйир дода шуд"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "Синф иваз шуд"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -1041,10 +1056,6 @@ msgstr "Бозгашти пардохт қабул шуд"
 msgid "Chargeback upheld"
 msgstr "Бозгашти пардохт қабул карда шуд"
 
-#: src/config/constants.ts
-msgid "Check returned"
-msgstr "Чек баргардонида шуд"
-
 #: src/features/selling/seller-settings-page.tsx
 msgid "Check status"
 msgstr "Санҷиши ҳолат"
@@ -1071,6 +1082,10 @@ msgstr "Пардохт бекор карда шуд"
 #: src/components/shared/audit-labels.ts
 msgid "Checkout expired"
 msgstr "Мӯҳлати хариди ниҳоӣ гузашт"
+
+#: src/config/constants.ts
+msgid "Cheque returned"
+msgstr "Чек баргардонида шуд"
 
 #: ../../../lib/web/src/components/ui/date-picker.tsx
 msgid "Choose a date"
@@ -1276,6 +1291,10 @@ msgstr "Анҷомшуда"
 msgid "Condition"
 msgstr "Ҳолат"
 
+#: src/components/shared/audit-labels.ts
+msgid "Config updated"
+msgstr "Танзимот навсозӣ шуд"
+
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
 msgstr "Танзимоти имкон"
@@ -1368,14 +1387,10 @@ msgid "Copied"
 msgstr "Нусхабардорӣ шуд"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Ба буфер нусхабардорӣ шуд"
-
-#. placeholder {0}: kept.count
-#: src/features/selling/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Нусхаҳои дар он ҷо нашршуда: {0}. Онҳо то он даме ки нест накунед, боқӣ мемонанд."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1388,17 +1403,13 @@ msgstr "Нусхаҳои дар он ҷо нашршуда: {0}. Онҳо то �
 msgid "Copy"
 msgstr "Нусхабардорӣ"
 
-#: src/features/selling/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Нусхаҳоро нест кардан нашуд"
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Нусхабардории пайванд"
 
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Ин ҳуҷҷатро бор карда натавонист. Лутфан баъдтар такрор кунед."
-
-#: src/features/selling/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Ҳисобҳоро нигоҳ доштан нашуд"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -1591,10 +1602,6 @@ msgstr "Нест кардани сутун"
 msgid "Delete comment"
 msgstr "Нест кардани шарҳ"
 
-#: src/features/selling/publishing.tsx
-msgid "Delete copies"
-msgstr "Нест кардани нусхаҳо"
-
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Delete draft"
@@ -1633,11 +1640,6 @@ msgstr "Нест кардани имкони {0}"
 msgid "Delete photo"
 msgstr "Аксро нест кардан"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/selling/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "Нусхаҳо дар {0} нест карда шаванд?"
-
 #: src/features/selling/my-listings-page.tsx
 msgid "Delete this draft?"
 msgstr "Ин лоиҳаро нест кунем?"
@@ -1653,11 +1655,6 @@ msgstr "Ҳисоби худро дар сервери кӯҳна нест кун
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "Нест карда шуд"
-
-#. placeholder {0}: answer.deleted
-#: src/features/selling/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "{0} нусха нест карда шуд"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1827,6 +1824,7 @@ msgstr "Суратро кашед, то тартиберо, ки харидор�
 msgid "Duplicate charge"
 msgstr "Пардохти такрорӣ"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "Такрорҳо"
@@ -1904,7 +1902,7 @@ msgstr "Имейл"
 msgid "Email code"
 msgstr "Рамзи email"
 
-#: src/features/listing/listing-page.tsx
+#: src/components/shared/countdown.tsx
 msgid "Ended"
 msgstr "Анҷом ёфт"
 
@@ -1920,9 +1918,11 @@ msgstr "Ба охир расид (фурӯхта нашуд)"
 msgid "Ends before it starts"
 msgstr "Пеш аз оғоз ба анҷом мерасад"
 
+#. placeholder {0}: formatPrice(1, order.currency)
+#. placeholder {1}: formatPrice(remaining, order.currency)
 #: src/features/selling/sale-detail-page.tsx
-msgid "Enter an amount between 0.01 and the remaining total"
-msgstr "Маблағро байни 0,01 ва ҷамъи боқимонда ворид кунед"
+msgid "Enter an amount between {0} and {1}"
+msgstr "Маблағро байни {0} ва {1} ворид кунед"
 
 #: ../../../lib/web/src/components/banner-section.tsx
 msgid "Enter banner text (markdown supported)"
@@ -1939,6 +1939,18 @@ msgstr "Хатогӣ"
 #: src/config/constants.ts
 msgid "Euro"
 msgstr "Евро"
+
+#: src/lib/shipping.ts
+msgid "Europe"
+msgstr "Аврупо"
+
+#: src/lib/shipping.ts
+msgid "European Economic Area"
+msgstr "Минтақаи иқтисодии Аврупо"
+
+#: src/lib/shipping.ts
+msgid "European Union"
+msgstr "Иттиҳоди Аврупо"
 
 #: ../../../lib/web/src/components/ui/time-picker.tsx
 msgid "Every minute"
@@ -2023,13 +2035,14 @@ msgid "Failed to confirm"
 msgstr "Тасдиқ ба анҷом нарасид"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
 msgstr "Нусхабардорӣ ба анҷом нарасид"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Эҷоди пайванд ба анҷом нарасид"
 
@@ -2085,6 +2098,8 @@ msgid "Failed to issue refund"
 msgstr "Бозгардонии маблағ ба анҷом нарасид"
 
 #: ../../../lib/web/src/hooks/use-load-more.ts
+#: src/features/account/reviews-page.tsx
+#: src/features/account/reviews-page.tsx
 #: src/routes/_authenticated/index.tsx
 msgid "Failed to load"
 msgstr "Боркунӣ ба анҷом нарасид"
@@ -2098,6 +2113,7 @@ msgstr "Боркунии ҳисоб ба анҷом нарасид"
 msgid "Failed to load banner"
 msgstr "Баннер бор карда нашуд"
 
+#: src/features/buying/my-bids-page.tsx
 #: src/routes/_authenticated/bids.tsx
 msgid "Failed to load bids"
 msgstr "Боркунии пешниҳодҳо ба анҷом нарасид"
@@ -2122,11 +2138,13 @@ msgstr "Боркунии ашё ба анҷом нарасид"
 msgid "Failed to load listing"
 msgstr "Боркунии эълон ба анҷом нарасид"
 
+#: src/features/selling/my-listings-page.tsx
 #: src/routes/_authenticated/listings.tsx
 msgid "Failed to load listings"
 msgstr "Боркунии эълонҳо ба анҷом нарасид"
 
 #: src/features/listing/message-sheet.tsx
+#: src/features/messages/messages-page.tsx
 #: src/routes/_authenticated/messages.tsx
 msgid "Failed to load messages"
 msgstr "Боркунии паёмҳо ба анҷом нарасид"
@@ -2143,6 +2161,7 @@ msgstr "Боркунии категорияҳои огоҳиномаҳо ба а
 msgid "Failed to load order"
 msgstr "Боркунии фармоиш ба анҷом нарасид"
 
+#: src/features/account/profile-page.tsx
 #: src/routes/_authenticated/account_.$accountId.tsx
 msgid "Failed to load profile"
 msgstr "Боркунии профил ба анҷом нарасид"
@@ -2151,6 +2170,7 @@ msgstr "Боркунии профил ба анҷом нарасид"
 msgid "Failed to load prompts"
 msgstr "Боркунии дархостҳо ба анҷом нарасид"
 
+#: src/features/buying/my-purchases-page.tsx
 #: src/routes/_authenticated/purchases.tsx
 msgid "Failed to load purchases"
 msgstr "Боркунии харидҳо ба анҷом нарасид"
@@ -2159,14 +2179,17 @@ msgstr "Боркунии харидҳо ба анҷом нарасид"
 msgid "Failed to load sale"
 msgstr "Боркунии фурӯш ба анҷом нарасид"
 
+#: src/features/selling/my-sales-page.tsx
 #: src/routes/_authenticated/sales.tsx
 msgid "Failed to load sales"
 msgstr "Боркунии фурӯшҳо ба анҷом нарасид"
 
+#: src/features/selling/my-subscribers-page.tsx
 #: src/routes/_authenticated/subscribers.tsx
 msgid "Failed to load subscribers"
 msgstr "Боркунии муштариён ба анҷом нарасид"
 
+#: src/features/buying/my-subscriptions-page.tsx
 #: src/routes/_authenticated/subscriptions.tsx
 msgid "Failed to load subscriptions"
 msgstr "Боркунии обунаҳо ба анҷом нарасид"
@@ -2555,10 +2578,6 @@ msgstr "Ҳамроҳ шуд {0}"
 msgid "Just now"
 msgstr "Ҳозир"
 
-#: src/features/selling/publishing.tsx
-msgid "Keep"
-msgstr "Нигоҳ доштан"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Миёнбурҳои клавиатура"
@@ -2567,6 +2586,10 @@ msgstr "Миёнбурҳои клавиатура"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Large"
 msgstr "Калон"
+
+#: src/lib/shipping.ts
+msgid "Latin America"
+msgstr "Америкаи Лотинӣ"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Layout"
@@ -2581,7 +2604,7 @@ msgstr "Тақриз гузоред"
 msgid "Leave a review of the buyer"
 msgstr "Тақризи харидорро гузоред"
 
-#. placeholder {0}: formatPrice( order.total - (order.refunded ?? 0), order.currency )
+#. placeholder {0}: formatPrice(remaining, order.currency)
 #: src/features/selling/sale-detail-page.tsx
 msgid "Leave blank to refund the full remaining {0}."
 msgstr "Барои бозгардонии пурраи {0} боқимонда холӣ гузоред."
@@ -2598,14 +2621,11 @@ msgstr "Танҳо ҳарфҳо, рақамҳо, фосилаҳо, дефисҳ�
 msgid "Light"
 msgstr "Равшан"
 
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Пайванд"
-
 #: src/features/selling/seller-settings-page.tsx
 msgid "Link a Stripe account to accept payments from buyers"
 msgstr "Барои қабули пардохтҳо аз харидорон ҳисоби Stripe-ро пайваст кунед"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Пайвандҳо"
@@ -2851,6 +2871,10 @@ msgstr "Метрӣ"
 msgid "Microphone permission denied"
 msgstr "Иҷозати микрофон рад шуд"
 
+#: src/lib/shipping.ts
+msgid "Middle East"
+msgstr "Шарқи Наздик"
+
 #: src/features/browse/home-page.tsx
 msgid "Min"
 msgstr "Мин"
@@ -2912,6 +2936,10 @@ msgid "Moderation"
 msgstr "Модератсия"
 
 #: src/components/shared/audit-labels.ts
+msgid "Moderation thresholds updated"
+msgstr "Остонаҳои модератсия навсозӣ шуданд"
+
+#: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
 msgstr "модератсия: {moderation}"
 
@@ -2946,10 +2974,6 @@ msgstr "Охирин"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Moved"
 msgstr "Кӯчонида шуд"
-
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "{field} кӯчонида шуд"
 
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
@@ -3024,6 +3048,10 @@ msgstr "Сурати навбатӣ"
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Next year"
 msgstr "Соли оянда"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "No"
+msgstr "Не"
 
 #. placeholder {0}: primary.displayLabel
 #: src/features/browse/home-page.tsx
@@ -3110,6 +3138,10 @@ msgstr "Ягон паём нест"
 #: src/features/listing/message-sheet.tsx
 msgid "No messages yet"
 msgstr "То ҳол ягон паём нест"
+
+#: src/components/shared/region-select.tsx
+msgid "No options found."
+msgstr "Ягон вариант ёфт нашуд."
 
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -3213,6 +3245,10 @@ msgstr "Ҳеҷ кадом"
 msgid "Normal"
 msgstr "Муқаррарӣ"
 
+#: src/lib/shipping.ts
+msgid "North America"
+msgstr "Америкаи Шимолӣ"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Not activated"
 msgstr "Фаъол нашудааст"
@@ -3270,6 +3306,10 @@ msgstr "Рақам"
 msgctxt "item number"
 msgid "Number"
 msgstr "Рақам"
+
+#: src/lib/shipping.ts
+msgid "Oceania"
+msgstr "Уқёнус"
 
 #. placeholder {0}: formatPrice(order.total, order.currency)
 #: src/features/buying/order-detail-page.tsx
@@ -3360,13 +3400,6 @@ msgstr "Вариантҳо"
 msgid "Order"
 msgstr "Фармоиш"
 
-#. placeholder {0}: order.id
-#: src/features/buying/my-purchases-page.tsx
-#: src/features/buying/order-detail-page.tsx
-#: src/features/selling/my-sales-page.tsx
-msgid "Order #{0}"
-msgstr "Фармоиш #{0}"
-
 #: src/features/buying/order-detail-page.tsx
 msgid "Order complete"
 msgstr "Фармоиш иҷро шуд"
@@ -3442,6 +3475,10 @@ msgstr "Калидҳои дастрасӣ"
 msgid "Passkeys are not available in this browser"
 msgstr "Калидҳои дастрасӣ дар ин браузер дастрас нестанд"
 
+#: src/components/shared/status-labels.ts
+msgid "Past due"
+msgstr "Мӯҳлат гузаштааст"
+
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Pattern (regex)"
 msgstr "Намуна (regex)"
@@ -3494,6 +3531,10 @@ msgstr "Пардохт дар интизор аст"
 msgid "Payment received"
 msgstr "Пардохт қабул шуд"
 
+#: src/components/shared/audit-labels.ts
+msgid "Payment with no order"
+msgstr "Пардохт бе фармоиш"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
 msgstr "Пардохтҳо"
@@ -3543,6 +3584,10 @@ msgstr "Лутфан, бори дигар кӯшиш кунед."
 msgid "Please wait a moment and try again."
 msgstr "Лутфан каме интизор шавед ва аз нав кӯшиш кунед."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Дар фид нашр кардан"
+
 #: src/components/shared/address-fields.tsx
 #: src/components/shared/address-fields.tsx
 msgid "Postcode"
@@ -3555,10 +3600,6 @@ msgstr "Постҳо"
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts and comments"
 msgstr "Постҳо ва шарҳҳо"
-
-#: src/features/account/account-page.tsx
-msgid "Pre-fills on future checkouts once checkout integration is added."
-msgstr "Пас аз илова шудани ҳамгироии пардохт дар пардохтҳои оянда худкор пур мешавад."
 
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
@@ -3662,16 +3703,6 @@ msgstr "Нашр"
 #: src/features/selling/edit-listing-page.tsx
 msgid "Publish listing"
 msgstr "Нашри эълон"
-
-#: src/features/selling/publishing.tsx
-#: src/features/selling/seller-settings-page.tsx
-msgid "Publish to"
-msgstr "Нашр дар"
-
-#. placeholder {0}: account.identifier
-#: src/features/selling/publishing.tsx
-msgid "Publish to {0}"
-msgstr "Нашр дар {0}"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Publishing..."
@@ -3868,6 +3899,7 @@ msgstr "Аз ҷониби кормандон рад карда шуд"
 msgid "Rejection reason: {0}"
 msgstr "Сабаби радкунӣ: {0}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "Алоқа дорад"
@@ -4166,8 +4198,13 @@ msgid "Resuming..."
 msgstr "Идома додан..."
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: src/features/browse/home-page.tsx
 msgid "Retry"
 msgstr "Аз нав кӯшиш кунед"
+
+#: src/components/shared/audit-labels.ts
+msgid "Returned to active"
+msgstr "Ба фаъол баргашт"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -4264,11 +4301,6 @@ msgstr "URL-и RSS ба буфер нусха карда шуд"
 msgid "Sale"
 msgstr "Фурӯш"
 
-#. placeholder {0}: order.id
-#: src/features/selling/sale-detail-page.tsx
-msgid "Sale #{0}"
-msgstr "Фурӯш #{0}"
-
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/selling/my-sales-page.tsx
 #: src/features/selling/my-sales-page.tsx
@@ -4333,6 +4365,8 @@ msgstr "Ҷадвалбандӣ шуд"
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
 #: ../../../lib/web/src/components/search.tsx
+#: src/components/shared/region-select.tsx
+#: src/components/shared/region-select.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/browse/home-page.tsx
 msgid "Search"
@@ -4495,6 +4529,10 @@ msgstr "Бори дигар фиристодан"
 msgid "Send email"
 msgstr "Имейл фиристодан"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Дар чат фиристодан"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: src/features/listing/message-sheet.tsx
@@ -4537,7 +4575,6 @@ msgstr "Сарчашма ва таъиноти манзилро таъин ку�
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
 #: ../../../lib/web/src/components/options-menu.tsx
 #: src/components/layout/data/sidebar-data.ts
-#: src/features/selling/seller-settings-page.tsx
 msgid "Settings"
 msgstr "Танзимот"
 
@@ -4548,6 +4585,8 @@ msgstr "Танзим нопурра"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Share"
 msgstr "Мубодила"
 
@@ -4643,6 +4682,10 @@ msgstr "Мураттаб кардан"
 msgid "Sources"
 msgstr "Манбаъҳо"
 
+#: src/lib/shipping.ts
+msgid "South America"
+msgstr "Америкаи Ҷанубӣ"
+
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Spacious"
 msgstr "Васеъ"
@@ -4655,10 +4698,22 @@ msgstr "Спам ё қаллобӣ"
 msgid "Split"
 msgstr "Тақсим"
 
+#: src/components/shared/audit-labels.ts
+msgid "Staff member added"
+msgstr "Корманди штат илова карда шуд"
+
+#: src/components/shared/audit-labels.ts
+msgid "Staff member removed"
+msgstr "Корманди штат хориҷ карда шуд"
+
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
 msgid "Staff resolution"
 msgstr "Резолютсияи штат"
+
+#: src/components/shared/audit-labels.ts
+msgid "Staff role changed"
+msgstr "Нақши кормандон тағйир ёфт"
 
 #: src/features/account/account-page.tsx
 msgid "Start selling on Mochi"
@@ -4824,13 +4879,6 @@ msgstr "Обуначиён"
 #: src/config/constants.ts
 msgid "Subscription"
 msgstr "Обуна"
-
-#. placeholder {0}: cancelSub?.id ?? ''
-#. placeholder {0}: sub.id
-#: src/features/buying/my-subscriptions-page.tsx
-#: src/features/buying/my-subscriptions-page.tsx
-msgid "Subscription #{0}"
-msgstr "Обуна #{0}"
 
 #: src/components/shared/audit-labels.ts
 msgid "Subscription activated"
@@ -5070,11 +5118,6 @@ msgstr "Ин обунаи шуморо бекор мекунад. Шумо да�
 msgid "This will resolve the open dispute."
 msgstr "Ин баҳси кушодаро ҳал мекунад."
 
-#. placeholder {0}: thread.id
-#: src/features/messages/messages-page.tsx
-msgid "Thread #{0}"
-msgstr "Сӯҳбат #{0}"
-
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Thursday"
 msgstr "Панҷшанбе"
@@ -5121,6 +5164,10 @@ msgstr "Дархостҳои аз ҳад зиёд"
 #: ../../../lib/web/src/components/ui/sort-selector.tsx
 msgid "Top"
 msgstr "Беҳтарин"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "Сатҳи болоӣ"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/buying/order-detail-page.tsx
@@ -5223,13 +5270,24 @@ msgid "United States"
 msgstr "Иёлоти Муттаҳида"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
+#: src/components/shared/status-badge.tsx
+#: src/features/messages/messages-page.tsx
 msgid "Unknown"
 msgstr "Номаълум"
+
+#: src/components/shared/audit-labels.ts
+msgid "Unknown history requested"
+msgstr "Таърихи номаълум дархост шуд"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -5260,7 +5318,15 @@ msgstr "Аз боздошт хориҷ карда шуд"
 msgid "Untitled"
 msgstr "Беном"
 
+#: src/features/buying/my-bids-page.tsx
+#: src/features/buying/my-purchases-page.tsx
+#: src/features/buying/my-purchases-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/order-detail-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/my-sales-page.tsx
+#: src/features/selling/sale-detail-page.tsx
 msgid "Untitled listing"
 msgstr "Рӯйхати беном"
 
@@ -5390,6 +5456,11 @@ msgstr "Дидани танзимоти фурӯшанда"
 msgid "View your order"
 msgstr "Фармоиши худро дидан"
 
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
+msgid "Viewed by staff"
+msgstr "Аз ҷониби кормандон дида шуд"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "Сабти овоз дар ин браузер дастгирӣ намешавад"
@@ -5457,6 +5528,10 @@ msgstr "Бурд"
 msgid "Won for {0}"
 msgstr "Барои {0} бурд"
 
+#: src/lib/shipping.ts
+msgid "Worldwide"
+msgstr "Дар саросари ҷаҳон"
+
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Year"
 msgstr "Сол"
@@ -5464,6 +5539,10 @@ msgstr "Сол"
 #: src/config/constants.ts
 msgid "Yearly"
 msgstr "Солона"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Yes"
+msgstr "Бале"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx

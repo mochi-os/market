@@ -4,14 +4,7 @@
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
 import { createFileRoute } from '@tanstack/react-router'
 import { useAccountStore } from '@/stores/account-store'
-import {
-  SellerSettingsPage,
-  type SellerTab,
-} from '@/features/selling/seller-settings-page'
-
-type SellerSearch = {
-  tab?: SellerTab
-}
+import { SellerSettingsPage } from '@/features/selling/seller-settings-page'
 
 export const Route = createFileRoute('/_authenticated/account_/seller')({
   beforeLoad: async () => {
@@ -20,22 +13,5 @@ export const Route = createFileRoute('/_authenticated/account_/seller')({
       await store.refresh()
     }
   },
-  validateSearch: (search: Record<string, unknown>): SellerSearch => ({
-    tab:
-      search.tab === 'settings' || search.tab === 'publish'
-        ? search.tab
-        : undefined,
-  }),
-  component: SellerSettingsRoute,
+  component: SellerSettingsPage,
 })
-
-function SellerSettingsRoute() {
-  const { tab } = Route.useSearch()
-  const navigate = Route.useNavigate()
-  return (
-    <SellerSettingsPage
-      tab={tab}
-      onTab={(next) => void navigate({ search: { tab: next }, replace: true })}
-    />
-  )
-}
