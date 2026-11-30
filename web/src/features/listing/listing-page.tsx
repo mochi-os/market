@@ -510,19 +510,11 @@ export function ListingPage() {
                             : 'hover:border-border-strong border-transparent opacity-70 hover:opacity-100'
                         }`}
                       >
-                        {photoRoute === 'owned' ? (
-                          <AssetImage
-                            src={getThumbnailUrl(photo, photoRoute)}
-                            alt=''
-                            className='size-full object-cover'
-                          />
-                        ) : (
-                          <img
-                            src={getThumbnailUrl(photo)}
-                            alt=''
-                            className='size-full object-cover'
-                          />
-                        )}
+                        <AssetImage
+                          src={getThumbnailUrl(photo, photoRoute)}
+                          alt=''
+                          className='size-full object-cover'
+                        />
                       </button>
                     ))}
                   </div>

@@ -5,7 +5,7 @@
 //
 // The listing page: its photos for the seller, the auction panel, and a
 // subscriber's files.
-import type { ReactNode } from 'react'
+import type { ImgHTMLAttributes, ReactNode } from 'react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import type { Asset, Auction, Listing } from '@/types'
 import { i18n } from '@lingui/core'
@@ -65,6 +65,14 @@ vi.mock('@tanstack/react-router', () => ({
 vi.mock('@mochi/web', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@mochi/web')>()),
   toast: { success: state.success, error: state.error, info: vi.fn() },
+  // Marks what AssetImage draws: inside the shell it is fetched with the asset
+  // token, where a plain <img> goes out with no credential at all.
+  AssetImage: ({
+    src,
+    ...rest
+  }: Omit<ImgHTMLAttributes<HTMLImageElement>, 'src'> & {
+    src?: string | null
+  }) => <img data-asset='' src={src ?? undefined} {...rest} />,
 }))
 vi.mock('@/stores/account-store', () => ({
   useAccountStore: () => ({ account: state.account }),
@@ -195,6 +203,22 @@ describe("The seller's own listing's photos", () => {
     await show()
     expect(state.list).toHaveBeenCalledWith('l1')
     expect(state.owned).not.toHaveBeenCalled()
+  })
+})
+
+// A plain <img> in the shell's sandboxed frame reaches the server as an
+// anonymous visitor's request, charged to the pool every visitor shares.
+describe("A buyer's thumbnail strip", () => {
+  it('draws each thumbnail through AssetImage', async () => {
+    await show()
+    const thumbnails = screen
+      .getAllByRole('button', { name: /^View photo \d$/ })
+      .map((button) => button.querySelector('img'))
+    expect(thumbnails).toHaveLength(2)
+    for (const image of thumbnails) {
+      expect(image?.hasAttribute('data-asset')).toBe(true)
+      expect(image?.getAttribute('src')).toMatch(/\/-\/photo\/p\d\/thumbnail$/)
+    }
   })
 })
 

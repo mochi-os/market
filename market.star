@@ -570,32 +570,80 @@ def action_photo_owned_preview(a):
 def action_photos_owned_list(a):
     return proxy(a, "photos/owned/list", forward(a, ["listing"]))
 
-def _proxy_photo(a, variant, event="photos/get", cache="public, max-age=86400"):
+# How long a public photo is answered from cache space, in seconds, and the
+# longest a browser or shared cache is told to keep it. The Comptroller tells
+# market nothing when a listing leaves the market - removed, held by
+# moderation, its seller suspended - so a photo it has stopped answering is
+# shown for at most this long after it last answered.
+PHOTO_LIFETIME = 300
+
+def _proxy_photo(a, variant, event="photos/get", cache=None):
     photo_id = a.input("id")
     if not photo_id:
         a.error.label(400, "errors.photo_id_required")
         return
+    if cache == None:
+        cache = "public, max-age=" + str(PHOTO_LIFETIME)
+    # A public photo is the same whoever asks, so it is kept in cache space
+    # under its id and the variant asked for, and only a miss asks the
+    # Comptroller: in the caller's storage, or for an anonymous caller in the
+    # app's anonymous folder, which every anonymous request shares. An owned
+    # photo is answered for its seller and staff alone, and is never kept.
+    name = "photos/" + photo_id + "/" + (variant or "original")
+    record = name + ".json"
+    cached = event == "photos/get" and mochi.text.valid(record, "filepath")
+    if cached:
+        kept = json.decode(str(mochi.cache.read(record) or ""), None)
+        age = mochi.cache.age(record)
+        # The size guards against bytes a concurrent relay replaced.
+        if type(kept) == "dict" and type(kept.get("type")) == "string" and age != None and age < PHOTO_LIFETIME and mochi.cache.size(name) == kept.get("size"):
+            # What is left of the copy's lifetime, so a browser's copy expires
+            # when this one does rather than a whole lifetime after it.
+            a.header("Cache-Control", "public, max-age=" + str(PHOTO_LIFETIME - age))
+            a.header("Content-Type", kept["type"])
+            if a.write.cache(name, kept["type"]):
+                return
     # The thumbnail flag mirrors the variant for Comptroller versions that
     # predate the variant field.
     s = comptroller_stream(a, event, {"id": photo_id, "variant": variant, "thumbnail": variant == "thumbnail"})
     if not s:
+        _photo_release(cached, name, record)
         return
     metadata = s.read() or {}
     # A Comptroller that cannot render a medium answers the original under its
     # name, a megabyte where a card wants kilobytes; one that names what it
     # served says so, and one before that names nothing. Either way the card
-    # takes the preview instead.
+    # takes the preview instead, and the preview is what is kept for it.
     if variant == "medium" and metadata.get("variant") not in ("medium", "preview"):
         s.close()
         s = comptroller_stream(a, event, {"id": photo_id, "variant": "preview", "thumbnail": False})
         if not s:
+            _photo_release(cached, name, record)
             return
         metadata = s.read() or {}
+    content = metadata.get("content_type", "application/octet-stream")
     a.header("Cache-Control", cache)
-    a.header("Content-Type", metadata.get("content_type", "application/octet-stream"))
+    a.header("Content-Type", content)
     # Public route: bound the stream so a peer cannot send indefinitely. 10MB
     # matches asset_serve's largest slot and is far above any listing photo.
-    a.write.stream(s, maximum=10 * 1024 * 1024)
+    if not cached or type(content) != "string":
+        a.write.stream(s, maximum=10 * 1024 * 1024)
+        return
+    # Kept on the way through: core moves the copy into place only once the
+    # body has arrived whole, so a relay cut short is never a hit. The record
+    # follows, and its age is the photo's: what the lifetime is measured from.
+    a.write.stream(s, maximum=10 * 1024 * 1024, cache=name)
+    size = mochi.cache.size(name)
+    if size != None:
+        mochi.cache.write(record, json.encode({"type": content, "size": size}))
+
+# A photo the Comptroller no longer answers is let go from cache space rather
+# than left for eviction: past its lifetime it is never served again, so there
+# is nothing to hold it for.
+def _photo_release(cached, name, record):
+    if cached:
+        mochi.cache.delete(record)
+        mochi.cache.delete(name)
 
 # ---- Assets ----
 
