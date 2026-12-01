@@ -112,7 +112,7 @@ export function MySubscribersPage() {
                         </Trans>
                       )}
                     </span>
-                    <StatusBadge status={sub.status} />
+                    <StatusBadge status={sub.status} subject='subscription' />
                   </div>
                 </div>
               ))}

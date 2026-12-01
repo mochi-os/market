@@ -945,7 +945,10 @@ function useHeroConfig(status: string, delivery: string, hasAssets: boolean) {
   if (status === 'refunded' || status === 'cancelled') {
     return {
       icon: Package,
-      title: status === 'refunded' ? t`Refunded` : t`Cancelled`,
+      title:
+        status === 'refunded'
+          ? t`Refunded`
+          : t({ message: 'Cancelled', context: 'order status' }),
       description:
         status === 'refunded'
           ? t`This order has been refunded.`

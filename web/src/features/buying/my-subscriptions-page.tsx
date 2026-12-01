@@ -245,7 +245,7 @@ export function MySubscriptionsPage() {
                       )}
                   </div>
                   <div className='flex items-center gap-2'>
-                    <StatusBadge status={sub.status} />
+                    <StatusBadge status={sub.status} subject='subscription' />
                     {(sub.status === 'active' ||
                       sub.status === 'paused' ||
                       sub.status === 'past_due' ||

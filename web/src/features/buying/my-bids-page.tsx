@@ -135,6 +135,7 @@ export function MyBidsPage() {
                           ? 'cancelled'
                           : bid.status
                       }
+                      subject='auction'
                     />
                   </div>
                 </div>

@@ -22,7 +22,7 @@ export function useStatusLabels(): Record<string, string> {
     completed: t`Completed`,
     disputed: t`Disputed`,
     refunded: t`Refunded`,
-    cancelled: t`Cancelled`,
+    cancelled: t({ message: 'Cancelled', context: 'order status' }),
     scheduled: t`Scheduled`,
     ended_sold: t`Ended (sold)`,
     ended_unsold: t`Ended (unsold)`,
@@ -38,5 +38,16 @@ export function useStatusLabels(): Record<string, string> {
     responded: t`Responded`,
     resolved_buyer: t`Resolved (buyer)`,
     resolved_seller: t`Resolved (seller)`,
+  }
+}
+
+// A cancelled subscription or auction has a word of its own in languages that
+// agree the word with the thing cancelled or name the act differently (de
+// Gekündigt, Abgebrochen against an order's Storniert).
+export function useCancelledLabels() {
+  const { t } = useLingui()
+  return {
+    subscription: t({ message: 'Cancelled', context: 'subscription status' }),
+    auction: t({ message: 'Cancelled', context: 'auction status' }),
   }
 }

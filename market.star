@@ -712,11 +712,19 @@ def _proxy_photo(a, variant, event="photos/get", cache=None):
     written = mochi.cache.size(name)
     if written == None:
         return
-    # A relay that outlived the lifetime - the client took that long over the
-    # body - keeps nothing, and nor does one whose body was not kept, leaving
-    # an earlier copy of another size in place.
-    if _photo_left(asked) == 0 or (size >= 0 and written != size):
+    # A relay whose body was not kept, leaving an earlier copy of another size
+    # in place, keeps nothing.
+    if size >= 0 and written != size:
         _photo_release(cached, name, record)
+        return
+    # A relay that outlived the lifetime - the client took that long over the
+    # body - writes no record, and lets its bytes go only where no record still
+    # fresh stands: a quicker relay, asked for since, keeps the same photo under
+    # the same name, and readers judge its record by when it was asked.
+    if _photo_left(asked) == 0:
+        current = json.decode(str(mochi.cache.read(record) or ""), None)
+        if type(current) != "dict" or _photo_left(current.get("asked")) == 0:
+            _photo_release(cached, name, record)
         return
     kept = {"type": content, "size": written, "asked": asked}
     if tag:

@@ -52,7 +52,10 @@ export function useActionLabels(): Record<string, string> {
     'subscription.activated': t`Subscription activated`,
     'subscription.active': t`Returned to active`,
     'subscription.cancel_scheduled': t`Cancellation scheduled`,
-    'subscription.cancelled': t`Cancelled`,
+    'subscription.cancelled': t({
+      message: 'Cancelled',
+      context: 'subscription status',
+    }),
     'subscription.paused': t`Paused`,
     'subscription.resumed': t`Resumed`,
     'subscription.reactivated': t`Reactivated`,
