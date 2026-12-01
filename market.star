@@ -574,16 +574,69 @@ def action_photos_owned_list(a):
 # longest a browser or shared cache is told to keep it. The Comptroller tells
 # market nothing when a listing leaves the market - removed, held by
 # moderation, its seller suspended - so a photo it has stopped answering is
-# shown for at most this long after it last answered.
+# shown for at most this long after it was last asked and answered.
 PHOTO_LIFETIME = 300
+
+# The largest photo relayed, which bounds what a peer can send through a public
+# route. The same as asset_serve's largest slot and the Comptroller's own limit
+# on a photo.
+PHOTO_MAXIMUM = 10 * 1024 * 1024
+
+# The variants a Comptroller names as served, "" being the original.
+PHOTO_VARIANTS = ("", "thumbnail", "medium", "preview")
+
+# How many seconds are left of the lifetime of a photo the Comptroller was asked
+# for at asked. It runs from the asking, not from when the photo had been
+# relayed and kept: a client that takes its time over the body does not put off
+# when the Comptroller is asked again. 0 for anything but a time - a record kept
+# before records were stamped holds none - and for one still to come, as a
+# clock put back leaves.
+def _photo_left(asked):
+    if type(asked) != "int":
+        return 0
+    age = mochi.time.now() - asked
+    if age < 0 or age >= PHOTO_LIFETIME:
+        return 0
+    return PHOTO_LIFETIME - age
+
+# The validator a photo's bytes are sent with, or None: its id, the variant
+# served and its size. The bytes of an id and variant do not change, so it stays
+# the same however often the copy here is refilled, and a browser's copy is
+# revalidated rather than downloaded again; the size changes it should a variant
+# come to be rendered differently. A Comptroller that declares no size gets
+# none: a body cut short would pass for whole, and a browser would revalidate to
+# it for as long as it held it.
+def _photo_tag(photo, variant, size):
+    if size < 0 or variant not in PHOTO_VARIANTS:
+        return None
+    return '"' + photo + "-" + (variant or "original") + "-" + str(size) + '"'
+
+# What the Comptroller says of a file - a photo, a digital asset - ahead of its
+# bytes: {} when it says nothing this can read.
+def _file_metadata(s):
+    metadata = s.read()
+    return metadata if type(metadata) == "dict" else {}
+
+# The size the Comptroller declares a file to be, which core then holds its
+# relay to: one that ends short or runs on fails the transfer. -1 for an older
+# Comptroller, which declares none.
+def _file_size(metadata):
+    size = metadata.get("size")
+    return size if type(size) == "int" and size >= 0 else -1
+
+# Answer a file the Comptroller did not send as a failed request. A status frame
+# that says 200 can be followed by core's own error segment, or by nothing, when
+# the Comptroller fails after it.
+def _file_refuse(a, s, event, metadata):
+    s.close()
+    mochi.log.info("Comptroller %s answered no file: %s", event, metadata.get("error", ""))
+    a.error.label(502, "errors.comptroller_request_failed", event=event)
 
 def _proxy_photo(a, variant, event="photos/get", cache=None):
     photo_id = a.input("id")
     if not photo_id:
         a.error.label(400, "errors.photo_id_required")
         return
-    if cache == None:
-        cache = "public, max-age=" + str(PHOTO_LIFETIME)
     # A public photo is the same whoever asks, so it is kept in cache space
     # under its id and the variant asked for, and only a miss asks the
     # Comptroller: in the caller's storage, or for an anonymous caller in the
@@ -594,22 +647,33 @@ def _proxy_photo(a, variant, event="photos/get", cache=None):
     cached = event == "photos/get" and mochi.text.valid(record, "filepath")
     if cached:
         kept = json.decode(str(mochi.cache.read(record) or ""), None)
-        age = mochi.cache.age(record)
+        left = _photo_left(kept.get("asked")) if type(kept) == "dict" else 0
         # The size guards against bytes a concurrent relay replaced.
-        if type(kept) == "dict" and type(kept.get("type")) == "string" and age != None and age < PHOTO_LIFETIME and mochi.cache.size(name) == kept.get("size"):
+        if left > 0 and type(kept.get("type")) == "string" and mochi.cache.size(name) == kept.get("size"):
             # What is left of the copy's lifetime, so a browser's copy expires
             # when this one does rather than a whole lifetime after it.
-            a.header("Cache-Control", "public, max-age=" + str(PHOTO_LIFETIME - age))
+            a.header("Cache-Control", "public, max-age=" + str(left))
             a.header("Content-Type", kept["type"])
+            # The validator it was relayed with, so a browser's copy from the
+            # relay is answered 304 here and one from here by a later relay.
+            if type(kept.get("tag")) == "string":
+                a.header("ETag", kept["tag"])
             if a.write.cache(name, kept["type"]):
                 return
+            # Gone since it was measured: the headers are taken back for
+            # whatever answers instead.
+            for header in ("Cache-Control", "Content-Type", "ETag"):
+                a.header(header, "")
+    # Taken before the Comptroller is asked: it vouches for the photo as of
+    # then, however long the answer takes to come and to be relayed.
+    asked = mochi.time.now()
     # The thumbnail flag mirrors the variant for Comptroller versions that
     # predate the variant field.
     s = comptroller_stream(a, event, {"id": photo_id, "variant": variant, "thumbnail": variant == "thumbnail"})
     if not s:
         _photo_release(cached, name, record)
         return
-    metadata = s.read() or {}
+    metadata = _file_metadata(s)
     # A Comptroller that cannot render a medium answers the original under its
     # name, a megabyte where a card wants kilobytes; one that names what it
     # served says so, and one before that names nothing. Either way the card
@@ -620,22 +684,44 @@ def _proxy_photo(a, variant, event="photos/get", cache=None):
         if not s:
             _photo_release(cached, name, record)
             return
-        metadata = s.read() or {}
-    content = metadata.get("content_type", "application/octet-stream")
-    a.header("Cache-Control", cache)
-    a.header("Content-Type", content)
-    # Public route: bound the stream so a peer cannot send indefinitely. 10MB
-    # matches asset_serve's largest slot and is far above any listing photo.
-    if not cached or type(content) != "string":
-        a.write.stream(s, maximum=10 * 1024 * 1024)
+        metadata = _file_metadata(s)
+    content = metadata.get("content_type")
+    size = _file_size(metadata)
+    # An answer naming no content type is no photo to relay and keep. A body
+    # declared past the cap is refused here too, before anything is written,
+    # rather than cut off part way.
+    if type(content) != "string" or size > PHOTO_MAXIMUM:
+        _photo_release(cached, name, record)
+        _file_refuse(a, s, event, metadata)
         return
+    a.header("Cache-Control", cache or "public, max-age=" + str(_photo_left(asked)))
+    a.header("Content-Type", content)
+    if not cached:
+        a.write.stream(s, maximum=PHOTO_MAXIMUM, size=size)
+        return
+    # Set only now that the Comptroller has answered for this caller: core
+    # answers a browser that holds these bytes 304, and keeps the body all the
+    # same.
+    tag = _photo_tag(photo_id, metadata.get("variant"), size)
+    if tag:
+        a.header("ETag", tag)
     # Kept on the way through: core moves the copy into place only once the
     # body has arrived whole, so a relay cut short is never a hit. The record
-    # follows, and its age is the photo's: what the lifetime is measured from.
-    a.write.stream(s, maximum=10 * 1024 * 1024, cache=name)
-    size = mochi.cache.size(name)
-    if size != None:
-        mochi.cache.write(record, json.encode({"type": content, "size": size}))
+    # follows.
+    a.write.stream(s, maximum=PHOTO_MAXIMUM, cache=name, size=size)
+    written = mochi.cache.size(name)
+    if written == None:
+        return
+    # A relay that outlived the lifetime - the client took that long over the
+    # body - keeps nothing, and nor does one whose body was not kept, leaving
+    # an earlier copy of another size in place.
+    if _photo_left(asked) == 0 or (size >= 0 and written != size):
+        _photo_release(cached, name, record)
+        return
+    kept = {"type": content, "size": written, "asked": asked}
+    if tag:
+        kept["tag"] = tag
+    mochi.cache.write(record, json.encode(kept))
 
 # A photo the Comptroller no longer answers is let go from cache space rather
 # than left for eviction: past its lifetime it is never served again, so there
@@ -693,27 +779,38 @@ def action_assets_reorder(a):
         params["ids"] = decoded
     return proxy(a, "assets/reorder", params)
 
+# The largest digital asset relayed: the Comptroller's own limit on one. An
+# uncapped relay lets a hostile or broken peer stream without end into a buyer's
+# request.
+ASSET_MAXIMUM = 100 * 1024 * 1024
+
 # Download a digital asset (streams file from Comptroller to browser)
 def action_assets_download(a):
-    s = comptroller_stream(a, "assets/download", forward(a, ["id"]))
+    event = "assets/download"
+    s = comptroller_stream(a, event, forward(a, ["id"]))
     if not s:
         return
-    metadata = s.read() or {}
+    metadata = _file_metadata(s)
     if metadata.get("hosting") == "external":
         return {"data": metadata}
-    # Mochi-hosted: set headers and pipe file bytes to browser
-    asset = metadata.get("asset", {})
-    if asset.get("mime"):
+    # Mochi-hosted: set headers and pipe file bytes to browser. An answer with
+    # no asset naming its type is no file: relayed, what follows it - nothing,
+    # or core's own error - would be saved as the purchase. An asset uploaded
+    # with no type names an empty one.
+    asset = metadata.get("asset")
+    size = _file_size(metadata)
+    if type(asset) != "dict" or type(asset.get("mime")) != "string" or size > ASSET_MAXIMUM:
+        _file_refuse(a, s, event, metadata)
+        return
+    if asset["mime"]:
         a.header("Content-Type", asset["mime"])
     if asset.get("filename"):
         disposition = _content_disposition(asset["filename"])
         if disposition:
             a.header("Content-Disposition", disposition)
-    # A purchased digital asset is larger than a photo but still bounded: it
-    # was uploaded through the multipart path, so 100MB is generous headroom
-    # rather than a limit anyone reaches. The point is that an uncapped relay
-    # lets a hostile or broken peer stream without end into a buyer's request.
-    a.write.stream(s, maximum=100 * 1024 * 1024)
+    # Held to the size declared, so a download cut short fails rather than
+    # being saved as the whole file.
+    a.write.stream(s, maximum=ASSET_MAXIMUM, size=size)
 
 # ---- Bids ----
 
