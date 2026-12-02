@@ -1170,8 +1170,14 @@ def event_message_notify(e):
         return
     # Stable event id so the same notification delivered twice coalesces;
     # `object` (e.g. "auction-123") keeps two auctions sharing a topic and url
-    # apart.
+    # apart, and `id`, the uid the Comptroller gives the one event told of (a
+    # thread's message, an order's or a dispute's step), keeps each event on
+    # the object its own, so the next message in a thread is news. A
+    # Comptroller that sends none is keyed as before, by the object alone.
     event_id = topic + ":" + object + ":" + (str(thread) if thread else "") + ":" + url
+    occurrence = e.content("id", "")
+    if type(occurrence) == "string" and mochi.text.valid(occurrence, "id"):
+        event_id += ":" + occurrence
     notify(topic, "", title, body, url, event_id=event_id)
     if thread:
         mochi.websocket.write("market-thread-" + str(thread), {"event": "message"})
