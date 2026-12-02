@@ -795,7 +795,7 @@ export function OrderDetailPage() {
           open={withdrawOpen}
           onOpenChange={setWithdrawOpen}
           title={t`Withdraw dispute?`}
-          desc={t`The dispute is resolved in the seller's favour, and the order goes back to where it was.`}
+          desc={t`The seller wins the dispute, and the order goes back to where it was.`}
           handleConfirm={handleWithdraw}
           confirmText={t`Withdraw dispute`}
           icon={<Undo2 className='size-4' />}
