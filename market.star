@@ -6,7 +6,24 @@
 
 # Comptroller entity ID. A self-hosted instance that runs its own marketplace
 # edits this.
+# private-entity-ok: the address the market reaches the marketplace at
 COMPTROLLER = "1sfEACmTnQhBVgquGhaCs8Jw4SXKF9XY2apnUwJ63duq2QSxh5"
+
+# comptroller() -> entity: the Comptroller the market talks to: COMPTROLLER,
+# or on a development server the one a test sets ("comptroller", read through
+# mochi.development.value), so a flow stands one in without rewriting this
+# file. A core from before the API answers COMPTROLLER.
+def comptroller():
+    return mochi.development.value("comptroller", COMPTROLLER) if hasattr(mochi, "development") else COMPTROLLER
+
+# development(name, default) -> value: what a test sets for name on a
+# development server (mochi.development.value), default everywhere else and on
+# a core from before it: "photos/slow" (the seconds a photo's relay is taken to
+# have asked the Comptroller before it did, as one whose client took that long
+# over the body) and "photos/missed" (a relay finds no copy though one is kept,
+# as one that looked before the copy was).
+def development(name, default):
+    return mochi.development.value(name, default) if hasattr(mochi, "development") else default
 
 # Send a notification through the user's notifications app (mirrors forums/wikis
 # notify()). Callers pass a stable `event_id` so retried deliveries of the same
@@ -60,7 +77,7 @@ def _check_status(a, s, event):
 
 # Open a P2P stream to the Comptroller, read the status message, and return the stream on success
 def comptroller_stream(a, event, params):
-    s = mochi.remote.stream(COMPTROLLER, "market", event, params)
+    s = mochi.remote.stream(comptroller(), "market", event, params)
     if not s:
         a.error.label(502, "errors.comptroller_is_not_available")
         return None
@@ -72,7 +89,7 @@ def comptroller_stream(a, event, params):
 # refuses: for a caller with a fallback of its own, so a failure is logged
 # rather than answered to the browser as comptroller_stream does.
 def comptroller_ask(event, params):
-    s = mochi.remote.stream(COMPTROLLER, "market", event, params)
+    s = mochi.remote.stream(comptroller(), "market", event, params)
     if not s:
         return None
     r = s.read()
@@ -94,7 +111,7 @@ def comptroller_ask(event, params):
 # Comptroller may refuse before reading the file, and the write then answers
 # False: the status is read either way, so the seller sees why.
 def comptroller_upload(a, event, params, field):
-    s = mochi.remote.stream(COMPTROLLER, "market", event, params)
+    s = mochi.remote.stream(comptroller(), "market", event, params)
     if not s:
         a.error.label(502, "errors.comptroller_is_not_available")
         return None
@@ -574,7 +591,8 @@ def action_photos_owned_list(a):
 # longest a browser or shared cache is told to keep it. The Comptroller tells
 # market nothing when a listing leaves the market - removed, held by
 # moderation, its seller suspended - so a photo it has stopped answering is
-# shown for at most this long after it was last asked and answered.
+# shown for at most this long after it was last asked and answered. A test on a
+# development server sets another as "photos/lifetime" (mochi.development.value).
 PHOTO_LIFETIME = 300
 
 # The largest photo relayed, which bounds what a peer can send through a public
@@ -594,10 +612,11 @@ PHOTO_VARIANTS = ("", "thumbnail", "medium", "preview")
 def _photo_left(asked):
     if type(asked) != "int":
         return 0
+    lifetime = mochi.development.value("photos/lifetime", PHOTO_LIFETIME) if hasattr(mochi, "development") else PHOTO_LIFETIME
     age = mochi.time.now() - asked
-    if age < 0 or age >= PHOTO_LIFETIME:
+    if age < 0 or age >= lifetime:
         return 0
-    return PHOTO_LIFETIME - age
+    return lifetime - age
 
 # The validator a photo's bytes are sent with, or None: its id, the variant
 # served and its size. The bytes of an id and variant do not change, so it stays
@@ -649,7 +668,7 @@ def _proxy_photo(a, variant, event="photos/get", cache=None):
         kept = json.decode(str(mochi.cache.read(record) or ""), None)
         left = _photo_left(kept.get("asked")) if type(kept) == "dict" else 0
         # The size guards against bytes a concurrent relay replaced.
-        if left > 0 and type(kept.get("type")) == "string" and mochi.cache.size(name) == kept.get("size"):
+        if left > 0 and not development("photos/missed", False) and type(kept.get("type")) == "string" and mochi.cache.size(name) == kept.get("size"):
             # What is left of the copy's lifetime, so a browser's copy expires
             # when this one does rather than a whole lifetime after it.
             a.header("Cache-Control", "public, max-age=" + str(left))
@@ -666,7 +685,7 @@ def _proxy_photo(a, variant, event="photos/get", cache=None):
                 a.header(header, "")
     # Taken before the Comptroller is asked: it vouches for the photo as of
     # then, however long the answer takes to come and to be relayed.
-    asked = mochi.time.now()
+    asked = mochi.time.now() - development("photos/slow", 0)
     # The thumbnail flag mirrors the variant for Comptroller versions that
     # predate the variant field.
     s = comptroller_stream(a, event, {"id": photo_id, "variant": variant, "thumbnail": variant == "thumbnail"})
@@ -1139,7 +1158,7 @@ NOTIFY_LABELS = {"listing": "labels.listing.untitled"}
 # shows one row per topic. Newer Comptrollers send title_key/body_key/args
 # (resolved against this app's labels); older ones send literal title/body.
 def event_message_notify(e):
-    if e.header("from") != COMPTROLLER:
+    if e.header("from") != comptroller():
         return
     topic = e.content("topic")
     url = e.content("url")

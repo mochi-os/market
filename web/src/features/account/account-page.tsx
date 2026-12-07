@@ -242,6 +242,7 @@ function SellerStatusCard({
           className='shrink-0'
         >
           <Link to={APP_ROUTES.SELLER_SETTINGS}>
+            <Settings className='size-4' />
             {isSellerReady ? (
               <Trans>View seller settings</Trans>
             ) : (
