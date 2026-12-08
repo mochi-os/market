@@ -133,19 +133,31 @@ def forward(a, fields):
             params[field] = value
     return params
 
+# comptroller_answer(a, s, event) -> any: The body that follows a 200 status on
+# s, or None once the request has failed, its error written to a. A success
+# always carries a body - the Comptroller sends {"ok": True} when it has nothing
+# to say - so a stream that ends after its status is a failed request, which
+# reached the page as a 200 with no data. core answers a handler that failed
+# after its status with an error segment in place of the body: a failed request
+# too, not data for the browser.
+def comptroller_answer(a, s, event):
+    answer = s.read()
+    if answer == None:
+        a.error.label(502, "errors.no_response_from_comptroller", event=event)
+        return None
+    if type(answer) == "dict" and answer.get("transport"):
+        mochi.log.info("Comptroller %s failed after its status frame: %s", event, answer.get("error", ""))
+        a.error.label(_status_code(answer.get("code", "500")), "errors.comptroller_request_failed", event=event)
+        return None
+    return answer
+
 # Wrap a Comptroller event as a JSON-style HTTP action: returns {"data": ...} or None on error
 def proxy(a, event, params):
     s = comptroller_stream(a, event, params)
     if not s:
         return
-    payload = s.read()
-    # core answers a handler that failed mid-stream with an error segment
-    # AFTER whatever the handler already wrote, so a 200 status frame can be
-    # followed by the error rather than the payload. That is a failed request,
-    # not data for the browser.
-    if type(payload) == "dict" and payload.get("transport"):
-        mochi.log.info("Comptroller %s failed after its status frame: %s", event, payload.get("error", ""))
-        a.error.label(_status_code(payload.get("code", "500")), "errors.comptroller_request_failed", event=event)
+    payload = comptroller_answer(a, s, event)
+    if payload == None:
         return
     return {"data": disputes_resolve(payload)}
 
@@ -214,7 +226,9 @@ def action_accounts_profile(a):
     s = comptroller_stream(a, "accounts/get", {"id": id})
     if not s:
         return
-    account = s.read() or {}
+    account = comptroller_answer(a, s, "accounts/get")
+    if account == None:
+        return
     return {"data": {
         "id": account.get("id"),
         "fingerprint": account.get("fingerprint"),
@@ -530,7 +544,10 @@ def action_photos_upload(a):
     }, "file")
     if not s:
         return
-    return {"data": s.read()}
+    answer = comptroller_answer(a, s, "photos/upload")
+    if answer == None:
+        return
+    return {"data": answer}
 
 # List photos for a listing
 def action_photos_list(a):
@@ -782,7 +799,10 @@ def action_assets_upload(a):
     }, "file")
     if not s:
         return
-    return {"data": s.read()}
+    answer = comptroller_answer(a, s, "assets/upload")
+    if answer == None:
+        return
+    return {"data": answer}
 
 # Add an external URL asset
 def action_assets_external(a):
