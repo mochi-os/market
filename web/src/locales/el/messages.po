@@ -40,10 +40,6 @@ msgstr "(από {0})"
 msgid "(kept by Stripe)"
 msgstr "(κρατήθηκε από τη Stripe)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(ελάχιστο)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -57,6 +53,7 @@ msgstr "(επιστράφηκε)"
 msgid "(you)"
 msgstr "(εσείς)"
 
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
@@ -79,16 +76,6 @@ msgstr "{0, plural, =1 {Προειδοποίηση από το προσωπικ�
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# διαθέσιμα} other {# διαθέσιμα}}"
 
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# προσφορά} other {# προσφορές}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# κατηγορία} other {# κατηγορίες}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -106,7 +93,7 @@ msgstr "{0, plural, one {# αποτέλεσμα} other {# αποτελέσματ
 msgid "{0, plural, one {# sale} other {# sales}}"
 msgstr "{0, plural, one {# πώληση} other {# πωλήσεις}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -125,9 +112,17 @@ msgstr "{0, plural, one {# αστέρι} other {# αστέρια}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# ένθετο} other {+# ένθετα}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {Αυτό θα ακυρώσει # ενεργή συνδρομή στο τέλος της τρέχουσας περιόδου χρέωσης. Οι συνδρομητές θα ειδοποιηθούν. Η καταχώριση θα αποκρυφτεί από τους αγοραστές.} other {Αυτό θα ακυρώσει # ενεργές συνδρομές στο τέλος της τρέχουσας περιόδου χρέωσης. Οι συνδρομητές θα ειδοποιηθούν. Η καταχώριση θα αποκρυφτεί από τους αγοραστές.}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {Αυτό θα ακυρώσει τη δημοπρασία και θα ειδοποιήσει # ενεργό πλειοδότη. Η καταχώριση θα αποκρυφτεί από τους αγοραστές· μπορείτε να την καταχωρίσετε ξανά αργότερα ως νέο πρόχειρο.} other {Αυτό θα ακυρώσει τη δημοπρασία και θα ειδοποιήσει # ενεργούς πλειοδότες. Η καταχώριση θα αποκρυφτεί από τους αγοραστές· μπορείτε να την καταχωρίσετε ξανά αργότερα ως νέο πρόχειρο.}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} ημέρες"
@@ -148,6 +143,10 @@ msgstr "{0} τον χρόνο"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "{0}% ανά πώληση"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {# προσφορά} other {# προσφορές}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -174,10 +173,6 @@ msgstr "{d} ημ {h} ω {m} λ"
 msgid "{day}, {from} to {to}"
 msgstr "{day}, {from} έως {to}"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "Όνομα {entityLabel}"
-
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
@@ -197,6 +192,10 @@ msgstr "{m} λ {s} δ"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, one {# αστέρι} other {# αστέρια}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "Το {name} είναι πολύ μεγάλο. Ένα αρχείο μπορεί να είναι έως {maximum}."
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "Ο/Η {opponentName} πρότεινε ισοπαλία"
@@ -208,6 +207,14 @@ msgstr "{price} τον μήνα"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "{price} τον χρόνο"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} ημέρες)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -488,10 +495,6 @@ msgstr "Όλα τα σχόλια"
 msgid "All day"
 msgstr "Ολοήμερο"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "Να επιτρέπεται σε οποιονδήποτε η αναζήτηση για {entityLabel}"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "Να επιτρέπεται η ταξινόμηση κατά"
@@ -500,6 +503,11 @@ msgstr "Να επιτρέπεται η ταξινόμηση κατά"
 #: src/features/listing/listing-page.tsx
 msgid "Already reported"
 msgstr "Έχει ήδη αναφερθεί"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "Κεχριμπαρένιο"
 
 #. placeholder {0}: order.currency.toUpperCase()
 #: src/features/selling/sale-detail-page.tsx
@@ -586,6 +594,11 @@ msgstr "Η προσφυγή έγινε δεκτή"
 msgid "Apply"
 msgstr "Εφαρμογή"
 
+#: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "Εγκρίθηκε"
+
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
@@ -791,10 +804,18 @@ msgstr "Το δυαδικό αρχείο δεν εμφανίζεται"
 msgid "Biography"
 msgstr "Βιογραφία"
 
-#: ../../../lib/web/src/components/member-list.tsx
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "Μαύρο"
+
 #: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "Αποκλεισμός {name}"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "Αποκλεισμός μέλους"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -812,6 +833,11 @@ msgstr "Αποκλείστηκε η πλοήγηση σε μη αξιόπιστ�
 msgid "Blocks"
 msgstr "Αποκλείει"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "Μπλε"
+
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
 msgstr "Πίνακας"
@@ -828,10 +854,6 @@ msgstr "Χρώμα περιγράμματος"
 #: src/components/layout/data/sidebar-data.ts
 msgid "Browse"
 msgstr "Περιήγηση"
-
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "Περιήγηση κατηγοριών"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
@@ -868,9 +890,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "Τιμή Αγόρασέ το Τώρα ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "Η τιμή Αγόρασέ το Τώρα πρέπει να είναι υψηλότερη από την αρχική προσφορά."
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "Αγορά τώρα;"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "Αγορά τώρα"
@@ -952,15 +980,28 @@ msgstr "Προγραμματισμένη ακύρωση"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
-#: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
+msgid "Cancelled"
+msgstr "Ακυρώθηκε"
+
 #: src/components/shared/status-labels.ts
-#: src/features/buying/order-detail-page.tsx
+msgctxt "auction status"
 msgid "Cancelled"
 msgstr "Ακυρώθηκε"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
+msgid "Cancelled"
+msgstr "Ακυρώθηκε"
+
+#: src/components/shared/status-labels.ts
+#: src/features/buying/order-detail-page.tsx
+msgctxt "order status"
+msgid "Cancelled"
+msgstr "Ακυρώθηκε"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/status-labels.ts
+msgctxt "subscription status"
 msgid "Cancelled"
 msgstr "Ακυρώθηκε"
 
@@ -993,16 +1034,7 @@ msgstr "Μεταφορέας"
 msgid "Category"
 msgstr "Κατηγορία"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "Η κατηγορία δημιουργήθηκε"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "Η κατηγορία διαγράφηκε"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "Η κατηγορία ενημερώθηκε"
 
@@ -1028,15 +1060,6 @@ msgstr "Η κλάση άλλαξε"
 msgid "Changed occurrence"
 msgstr "Τροποποιημένη επανάληψη"
 
-#. placeholder {0}: chargebackReason.toLowerCase()
-#: src/features/buying/order-detail-page.tsx
-msgid "Chargeback {0}"
-msgstr "Αντιστροφή χρέωσης {0}"
-
-#: src/features/selling/sale-detail-page.tsx
-msgid "Chargeback {chargebackReasonText}"
-msgstr "Αντιστροφή χρέωσης {chargebackReasonText}"
-
 #: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback dismissed"
@@ -1055,6 +1078,11 @@ msgstr "Λήφθηκε αντιστροφή χρέωσης"
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback upheld"
 msgstr "Η αντιστροφή χρέωσης έγινε δεκτή"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Chargeback: {label}"
+msgstr "Αντιστροφή χρέωσης: {label}"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Check status"
@@ -1109,9 +1137,15 @@ msgstr "Επιλογή γλώσσας"
 msgid "City"
 msgstr "Πόλη"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "Κλάση"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1124,7 +1158,6 @@ msgstr "Πόλη"
 msgid "Clear"
 msgstr "Εκκαθάριση"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/buying/saved-page.tsx
 msgid "Clear all"
@@ -1183,13 +1216,9 @@ msgstr "Κλείσιμο"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "Κλείσιμο πλοήγησης"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "Κλείσιμο πίνακα"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1286,14 +1315,14 @@ msgstr "Ολοκληρώστε την πληρωμή σας για να υποβ
 msgid "Completed"
 msgstr "Ολοκληρώθηκε"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "Ολοκληρώθηκε αυτόματα"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "Κατάσταση"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "Η διαμόρφωση ενημερώθηκε"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1349,10 +1378,6 @@ msgstr "Το περιεχόμενο δεν βρέθηκε."
 #: ../../../lib/web/src/lib/query-client.ts
 msgid "Content not modified"
 msgstr "Το περιεχόμενο δεν τροποποιήθηκε"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "Πληροφορίες και λεπτομέρειες πλαισίου."
 
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 msgid "Continue"
@@ -1445,10 +1470,6 @@ msgstr "Χώρα"
 msgid "Create"
 msgstr "Δημιουργία"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "Δημιουργία {entityLabel}"
-
 #: src/features/account/account-page.tsx
 msgid "Create a seller account to list items and reach buyers."
 msgstr "Δημιουργήστε έναν λογαριασμό πωλητή για να καταχωρίσετε αντικείμενα και να προσεγγίσετε αγοραστές."
@@ -1493,16 +1514,13 @@ msgid "Credit not processed"
 msgstr "Η πίστωση δεν επεξεργάστηκε"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "Νόμισμα"
 
 #: src/features/listing/listing-page.tsx
 msgid "Current bid"
 msgstr "Τρέχουσα προσφορά"
-
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "Τρέχουσα τοποθεσία"
 
 #. placeholder {0}: formatPrice(bid.current_bid, bid.currency ?? 'gbp')
 #: src/features/buying/my-bids-page.tsx
@@ -1517,6 +1535,11 @@ msgstr "Προσαρμοσμένο"
 #: src/config/constants.ts
 msgid "Customer initiated"
 msgstr "Από πελάτη"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "Κυανό"
 
 #: src/config/constants.ts
 msgid "Damaged"
@@ -1541,8 +1564,8 @@ msgid "Days"
 msgstr "Ημέρες"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "Η χρέωση δεν εγκρίθηκε"
+msgid "Debit not allowed"
+msgstr "Η χρέωση δεν επιτρέπεται"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1706,10 +1729,6 @@ msgstr "Περιγραφή"
 msgid "Details"
 msgstr "Λεπτομέρειες"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "Πίνακας λεπτομερειών"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1769,6 +1788,10 @@ msgstr "Απορρίφθηκε"
 msgid "Displays the mobile sidebar."
 msgstr "Εμφανίζει την πλευρική μπάρα κινητού."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "Η αμφισβήτηση αποσύρθηκε"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "Αμφισβητήθηκε"
@@ -1785,6 +1808,7 @@ msgstr "Ολοκληρώθηκε"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "Λήψη"
 
@@ -1823,6 +1847,10 @@ msgstr "Σύρετε μια φωτογραφία για να αλλάξετε τ
 #: src/config/constants.ts
 msgid "Duplicate charge"
 msgstr "Διπλή χρέωση"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "Διπλότυπο από"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1914,6 +1942,10 @@ msgstr "Έληξε (πωλήθηκε)"
 msgid "Ended (unsold)"
 msgstr "Έληξε (απώλητο)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "Έληξε χωρίς πώληση"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "Λήγει πριν αρχίσει"
@@ -1975,7 +2007,6 @@ msgstr "Ανάπτυξη όλων"
 msgid "Expand sidebar"
 msgstr "Επέκταση πλευρικής μπάρας"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2053,10 @@ msgstr "Αποτυχία ακύρωσης της ολοκλήρωσης αγορ
 msgid "Failed to check status"
 msgstr "Αποτυχία ελέγχου κατάστασης"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "Αποτυχία ελέγχου της πληρωμής"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "Η εκκαθάριση της αγγελίας απέτυχε"
@@ -2041,7 +2076,12 @@ msgstr "Αποτυχία επιβεβαίωσης"
 msgid "Failed to copy"
 msgstr "Αποτυχία αντιγραφής"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "Αποτυχία δημιουργίας στοιχείου"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Αποτυχία δημιουργίας συνδέσμου"
@@ -2086,6 +2126,7 @@ msgstr "Αποτυχία διαγραφής φωτογραφίας"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "Αποτυχία λήψης"
 
@@ -2205,6 +2246,11 @@ msgstr "Αποτυχία επισήμανσης ως απεσταλμένο"
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "Αποτυχία μετακίνησης"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "Αποτυχία ανοίγματος ρυθμίσεων πληρωμής"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2389,10 @@ msgstr "Αποτυχία μεταφόρτωσης συνημμένου"
 msgid "Failed to upload photo"
 msgstr "Αποτυχία μεταφόρτωσης φωτογραφίας"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "Αποτυχία απόσυρσης αμφισβήτησης"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "Χρεώσεις"
@@ -2410,10 +2460,6 @@ msgstr "Από το θέμα"
 msgid "Full name"
 msgstr "Πλήρες όνομα"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "Μελλοντικά στοιχεία ελέγχου πωλητή"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "Γενικά"
@@ -2426,6 +2472,11 @@ msgstr "Αποκτήστε το δωρεάν"
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Go back"
 msgstr "Πίσω"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "Πράσινο"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
@@ -2440,6 +2491,7 @@ msgstr "Ομαδοποίηση κατά"
 msgid "Group: {0}"
 msgstr "Ομάδα: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "Σε αναμονή ελέγχου"
@@ -2447,6 +2499,10 @@ msgstr "Σε αναμονή ελέγχου"
 #: src/features/buying/order-detail-page.tsx
 msgid "Help future buyers — share how this order went."
 msgstr "Βοηθήστε τους μελλοντικούς αγοραστές — μοιραστείτε την εμπειρία σας από αυτή την παραγγελία."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "Δεκαεξαδικός κωδικός"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Hidden until the buyer reviews you, or after 14 days."
@@ -2485,6 +2541,8 @@ msgid "I sell as a business"
 msgstr "Πουλάω ως επιχείρηση"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "Αναγνωριστικό"
 
@@ -2521,6 +2579,10 @@ msgstr "Άβαταρ αρχικών"
 msgid "Initials avatar for {name}"
 msgstr "Άβαταρ αρχικών για {name}"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "Άμεση αγορά"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "Ανεπαρκή κεφάλαια"
@@ -2533,6 +2595,7 @@ msgstr "Ενδιαφέρον {weight}"
 msgid "Interests"
 msgstr "Ενδιαφέροντα"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "Διάστημα"
@@ -2613,6 +2676,10 @@ msgstr "Αφήστε κενό για να επιστρέψετε ολόκληρ�
 msgid "Leave blank to start on publish."
 msgstr "Αφήστε κενό για έναρξη κατά τη δημοσίευση."
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "Μόνο γράμματα, αριθμοί, παύλες και κάτω παύλες"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "Μόνο γράμματα, αριθμοί, κενά, παύλες και κάθετοι"
@@ -2626,6 +2693,8 @@ msgid "Link a Stripe account to accept payments from buyers"
 msgstr "Συνδέστε έναν λογαριασμό Stripe για να δέχεστε πληρωμές από αγοραστές"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Σύνδεσμοι"
@@ -2662,10 +2731,6 @@ msgstr "Η καταχώριση δημιουργήθηκε"
 msgid "Listing deleted"
 msgstr "Η καταχώριση διαγράφηκε"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "Η καταχώριση επεξεργάστηκε"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2742,7 @@ msgid "Listing published"
 msgstr "Η καταχώριση δημοσιεύτηκε"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "Η καταχώριση αφαιρέθηκε"
@@ -2686,6 +2752,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "Η καταχώριση υποβλήθηκε. Το προσωπικό της Mochi θα την ελέγξει πριν δημοσιευτεί."
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2828,6 +2895,7 @@ msgid "Members"
 msgstr "Μέλη"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "Μενού"
 
@@ -2881,6 +2949,7 @@ msgstr "Ελάχ."
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "Ελάχιστο {minDisplay}"
 
@@ -2896,17 +2965,21 @@ msgstr "Ελάχιστη τιμή"
 msgid "Misleading description"
 msgstr "Παραπλανητική περιγραφή"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "Λείπει: {0}"
+msgid "Missing: {missingFields}"
+msgstr "Λείπουν: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Χρέωση Mochi ({0}%): <0>{1}</0> → εκτιμώμενη πληρωμή{minor}: <1>~{2}</1> πριν από τις χρεώσεις επεξεργασίας Stripe."
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Χρέωση Mochi ({platform}%): <0>{charged}</0> → εκτιμώμενη εκταμίευση (ελάχιστη): <1>~{paid}</1> πριν από τις χρεώσεις επεξεργασίας της Stripe."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Χρέωση Mochi ({platform}%): <0>{charged}</0> → εκτιμώμενη εκταμίευση ανά περίοδο: <1>~{paid}</1> πριν από τις χρεώσεις επεξεργασίας της Stripe."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Χρέωση Mochi ({platform}%): <0>{charged}</0> → εκτιμώμενη εκταμίευση: <1>~{paid}</1> πριν από τις χρεώσεις επεξεργασίας της Stripe."
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +3001,13 @@ msgid "Mochi web"
 msgstr "Mochi στον ιστό"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "Μοντέλο"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "Συντονισμός"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "Τα όρια συντονισμού ενημερώθηκαν"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2955,6 +3025,8 @@ msgstr "Μήνας"
 msgid "Monthly"
 msgstr "Μηνιαία"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "More actions"
 msgstr "Περισσότερες ενέργειες"
@@ -2963,13 +3035,14 @@ msgstr "Περισσότερες ενέργειες"
 msgid "More options"
 msgstr "Περισσότερες επιλογές"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "Περισσότερα στοιχεία ελέγχου λογαριασμού πωλητή θα εμφανιστούν εδώ μόλις γίνουν διαθέσιμα."
-
 #: src/config/constants.ts
 msgid "Most recent"
 msgstr "Πιο πρόσφατα"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "Μετακίνηση σε"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Moved"
@@ -2991,6 +3064,7 @@ msgstr "Οι αγγελίες μου"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 msgid "Name"
 msgstr "Όνομα"
 
@@ -3053,17 +3127,6 @@ msgstr "Επόμενο έτος"
 msgid "No"
 msgstr "Όχι"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "Δεν υπάρχουν αγγελίες {0}"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "Δεν υπάρχουν αγγελίες {0} σε {1}"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "Δεν υπάρχουν {parentClassNames} για προσθήκη"
@@ -3076,7 +3139,16 @@ msgstr "Δεν έχουν διαμορφωθεί κανόνες πρόσβαση
 msgid "No activity yet"
 msgstr "Δεν υπάρχει ακόμη δραστηριότητα"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "Καμία καταχώριση δημοπρασίας"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "Καμία καταχώριση δημοπρασίας στην κατηγορία {category}"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "Καμία προσφορά"
 
@@ -3091,6 +3163,22 @@ msgstr "Δεν υπάρχουν αλλαγές προς εμφάνιση"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "Δεν υπάρχουν ακόμη σχόλια"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "Καμία ψηφιακή καταχώριση"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "Καμία ψηφιακή καταχώριση στην κατηγορία {category}"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "Καμία καταχώριση σταθερής τιμής"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "Καμία καταχώριση σταθερής τιμής στην κατηγορία {category}"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3206,9 @@ msgstr "Καμία αγγελία"
 msgid "No listings found"
 msgstr "Δεν βρέθηκαν αγγελίες"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "Δεν υπάρχουν αγγελίες σε {0}"
+msgid "No listings in {category}"
+msgstr "Καμία καταχώριση στην κατηγορία {category}"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3230,26 @@ msgstr "Δεν υπάρχουν ακόμη μηνύματα"
 msgid "No options found."
 msgstr "Δεν βρέθηκαν επιλογές."
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "Καμία καταχώριση «πληρώστε όσο θέλετε»"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "Καμία καταχώριση «πληρώστε όσο θέλετε» στην κατηγορία {category}"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "Δεν βρέθηκαν άτομα"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "Καμία φυσική καταχώριση"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "Καμία φυσική καταχώριση στην κατηγορία {category}"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3172,10 +3275,6 @@ msgstr "Κανένα αποτέλεσμα για \"{0}\" σε {1}"
 msgid "No results found"
 msgstr "Δεν βρέθηκαν αποτελέσματα"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "Δεν βρέθηκαν αποτελέσματα."
-
 #: src/features/account/reviews-page.tsx
 msgid "No reviews sent"
 msgstr "Δεν έχουν σταλεί κριτικές"
@@ -3191,6 +3290,14 @@ msgstr "Καμία πώληση"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "Χωρίς συνδρομητές"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "Καμία καταχώριση συνδρομής"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "Καμία καταχώριση συνδρομής στην κατηγορία {category}"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3220,10 +3327,15 @@ msgstr "Χωρίς προβολές"
 msgid "No winning bid"
 msgstr "Καμία νικητήρια προσφορά"
 
+#: src/config/constants.ts
+msgid "Non-compliant"
+msgstr "Μη συμμόρφωση"
+
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3322,10 +3434,6 @@ msgstr "από {0}"
 msgid "of {totalStr}"
 msgstr "από {totalStr}"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "Ενεργό"
-
 #: src/features/buying/order-detail-page.tsx
 msgid "On the way"
 msgstr "Στη διαδρομή"
@@ -3347,7 +3455,6 @@ msgstr "Άνοιγμα ενεργειών"
 msgid "Open menu"
 msgstr "Άνοιγμα μενού"
 
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 #: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "Άνοιγμα πλοήγησης"
@@ -3393,6 +3500,11 @@ msgstr "Προαιρετικό"
 msgid "Options"
 msgstr "Επιλογές"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "Πορτοκαλί"
+
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
@@ -3428,6 +3540,13 @@ msgstr "Σύνοψη παραγγελίας"
 #: src/config/constants.ts
 msgid "Other"
 msgstr "Άλλο"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Other reason"
+msgstr "Άλλος λόγος"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -3506,9 +3625,13 @@ msgstr "Πληρώστε όσο θέλετε"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "Δεν ήταν δυνατή η εκκίνηση της πληρωμής — ο πωλητής ενδέχεται να μην έχει ολοκληρώσει τη ρύθμιση πληρωμών"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "Η πληρωμή απέτυχε"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "Η πληρωμή δεν ολοκληρώθηκε"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "Η πληρωμή δεν έγινε από εμένα"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3649,18 @@ msgstr "Πληρωμή σε υπερημερία"
 msgid "Payment pending"
 msgstr "Εκκρεμής πληρωμή"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "Η πληρωμή βρίσκεται σε επεξεργασία"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "Η πληρωμή παραλήφθηκε"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "Πληρωμή χωρίς παραγγελία"
+msgid "Payment unavailable"
+msgstr "Η πληρωμή δεν είναι διαθέσιμη"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3673,6 @@ msgstr "Σε εκκρεμότητα"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "Άτομα"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "ανά περίοδο"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3564,6 +3687,11 @@ msgstr "Φυσικό"
 #: src/features/selling/edit-listing-page.tsx
 msgid "Pickup"
 msgstr "Παραλαβή"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "Ροζ"
 
 #: src/features/listing/listing-page.tsx
 msgid "Place bid"
@@ -3684,6 +3812,10 @@ msgid "Prohibited or illegal item"
 msgstr "Απαγορευμένο ή παράνομο αντικείμενο"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "Η προτροπή επανήλθε στην προεπιλογή"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
 msgstr "Η προτροπή αποθηκεύτηκε"
 
@@ -3708,6 +3840,7 @@ msgstr "Δημοσίευση αγγελίας"
 msgid "Publishing..."
 msgstr "Δημοσίευση..."
 
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "Η αγορά επιβεβαιώθηκε — ολοκληρώστε την πληρωμή"
@@ -3802,6 +3935,11 @@ msgstr "Η εγγραφή απέτυχε. Δοκιμάστε ξανά."
 msgid "Recording produced no audio"
 msgstr "Η εγγραφή δεν περιέχει ήχο"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "Κόκκινο"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Redirecting to login."
 msgstr "Ανακατεύθυνση στη σύνδεση."
@@ -3831,12 +3969,24 @@ msgid "Refund approved"
 msgstr "Η επιστροφή χρημάτων εγκρίθηκε"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "Η επιστροφή χρημάτων επιβεβαιώθηκε από τη Stripe"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "Η επιστροφή χρημάτων απορρίφθηκε"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "Η επιστροφή χρημάτων απέτυχε"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "Εκδόθηκε επιστροφή χρημάτων"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "Επιστροφή χρημάτων μέσω Stripe"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +4018,14 @@ msgstr "Επιστράφηκαν χρήματα"
 msgid "Refunded (partial)"
 msgstr "Μερική επιστροφή"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "Επιστράφηκαν χρήματα από το προσωπικό"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "Επιστράφηκαν χρήματα από τον πωλητή"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +4043,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "Ζώνη"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -3945,6 +4104,7 @@ msgstr "Υπενθύμιση"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/selling/my-listings-page.tsx
@@ -3952,16 +4112,12 @@ msgid "Remove"
 msgstr "Αφαίρεση"
 
 #. placeholder {0}: f.displayLabel
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/browse/home-page.tsx
 msgid "Remove {0} filter"
 msgstr "Αφαίρεση φίλτρου {0}"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -3999,6 +4155,10 @@ msgstr "Αφαίρεση συνδέσμου"
 #: src/features/selling/my-listings-page.tsx
 msgid "Remove listing"
 msgstr "Αφαίρεση αγγελίας"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "Αφαίρεση μέλους"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -4053,10 +4213,11 @@ msgstr "Επαναλαμβάνεται"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "Απάντηση"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "Απάντηση σε {0}"
@@ -4128,9 +4289,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "Ελάχιστη τιμή ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "Η ελάχιστη τιμή πρέπει να είναι υψηλότερη από την αρχική προσφορά."
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "Η ελάχιστη τιμή δεν πρέπει να υπερβαίνει την τιμή Αγόρασέ το Τώρα."
@@ -4151,6 +4314,7 @@ msgstr ""
 msgid "Resolved (buyer)"
 msgstr "Επιλύθηκε (αγοραστής)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "Επιλύθηκε (πωλητής)"
@@ -4226,8 +4390,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "Κριτική από <0>{0}</0>"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "Η κριτική αποκρύφθηκε"
+msgid "Review period ended"
+msgstr "Η περίοδος κριτικών έληξε"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4288,12 +4452,9 @@ msgid "RSS access revoked"
 msgstr "Η πρόσβαση RSS ανακλήθηκε"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "Ροή RSS"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "Το URL του RSS αντιγράφηκε στο πρόχειρο"
 
 #: src/features/selling/sale-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -4359,12 +4520,10 @@ msgstr "Προγραμματισμένη"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/shared/region-select.tsx
 #: src/components/shared/region-select.tsx
 #: src/features/browse/home-page.tsx
@@ -4578,6 +4737,10 @@ msgstr "Ορίστε αφετηρία και προορισμό"
 msgid "Settings"
 msgstr "Ρυθμίσεις"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "Διευθετήθηκε με επιστροφή χρημάτων"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4659,6 +4822,11 @@ msgstr "Αποσύνδεση..."
 msgid "Single line of text only"
 msgstr "Μόνο μία γραμμή κειμένου"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "Γκρι σχιστόλιθου"
+
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Small"
@@ -4697,6 +4865,11 @@ msgstr "Ανεπιθύμητο ή απάτη"
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "Split"
 msgstr "Διαχωρισμός"
+
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "Προσωπικό"
 
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
@@ -4749,14 +4922,23 @@ msgstr "Διακοπή παρακολούθησης"
 msgid "Stripe access revoked"
 msgstr "Η πρόσβαση Stripe ανακλήθηκε"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "Ο λογαριασμός Stripe είναι συνδεδεμένος με άλλο λογαριασμό"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "Ο λογαριασμός Stripe δεν έχει ρυθμιστεί πλήρως ακόμα"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "Ο λογαριασμός Stripe δεν είναι προσβάσιμος"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Η Stripe χρεώνει τη δική της χρέωση επεξεργασίας ανά συναλλαγή και μια σταθερή χρέωση ανά αντιστροφή χρέωσης. Οι τρέχουσες χρεώσεις για το νόμισμα και την περιοχή σας αναφέρονται στον πίνακα ελέγχου Stripe."
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4909,6 +5091,10 @@ msgstr "Η συνδρομή επανενεργοποιήθηκε"
 msgid "Subscription resumed"
 msgstr "Η συνδρομή συνεχίστηκε"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "Η συνδρομή ξεκίνησε"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -4966,6 +5152,11 @@ msgstr "Ετικέτες"
 #: src/features/buying/saved-page.tsx
 msgid "Tap the bookmark on any listing to save it here."
 msgstr "Πατήστε τον σελιδοδείκτη σε οποιαδήποτε καταχώριση για να την αποθηκεύσετε εδώ."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "Γαλαζοπράσινο"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
@@ -5030,6 +5221,10 @@ msgstr "Το περιεχόμενο που ζητήσατε δεν βρέθηκ�
 msgid "The seller has been notified and will fulfil your order."
 msgstr "Ο πωλητής έχει ειδοποιηθεί και θα εκτελέσει την παραγγελία σας."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The seller wins the dispute, and the order goes back to where it was."
+msgstr "Η αμφισβήτηση κλείνει υπέρ του πωλητή και η παραγγελία επιστρέφει στην προηγούμενη κατάστασή της."
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "The server returned a web page instead of data."
 msgstr "Ο διακομιστής επέστρεψε ιστοσελίδα αντί για δεδομένα."
@@ -5089,22 +5284,14 @@ msgstr "Αυτός ο πωλητής δεν δέχεται προς το παρ�
 msgid "This seller is not currently accepting new orders."
 msgstr "Αυτός ο πωλητής δεν δέχεται προς το παρόν νέες παραγγελίες."
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "Αυτό θα ακυρώσει {0} ενεργές {1, plural, one {συνδρομή} other {συνδρομές}} στο τέλος της τρέχουσας περιόδου χρέωσης. Οι συνδρομητές θα ειδοποιηθούν. Η καταχώριση θα κρυφτεί από τους αγοραστές."
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "Αυτό θα ακυρώσει το {cancelTitle} τώρα. Η πληρωμή ανανέωσης απέτυχε, οπότε η πρόσβαση λήγει αμέσως."
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "Αυτό θα ακυρώσει το {cancelTitle}. Θα διατηρήσετε την πρόσβαση έως τις {0}, μετά την οποία δεν θα ανανεωθεί."
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "Αυτό θα ακυρώσει τη δημοπρασία και θα ειδοποιήσει {0} ενεργούς {1, plural, one {πλειοδότη} other {πλειοδότες}}. Η καταχώριση θα κρυφτεί από τους αγοραστές· μπορείτε να την επανακαταχωρίσετε αργότερα ως νέο πρόχειρο."
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5127,6 +5314,7 @@ msgid "Time left"
 msgstr "Χρόνος που απομένει"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
 msgstr "Τίτλος"
@@ -5141,13 +5329,6 @@ msgstr "Προς"
 #: ../../../lib/web/src/components/layout/nav-group.tsx
 msgid "Toggle section"
 msgstr "Εναλλαγή ενότητας"
-
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "Εναλλαγή πλαϊνής μπάρας"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
@@ -5216,12 +5397,9 @@ msgstr "Τρίτη"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "Τύπος"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "Πληκτρολογήστε μια εντολή ή αναζητήστε"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5244,10 +5422,6 @@ msgstr "Δεν είναι δυνατή η σύνδεση με τον απομα�
 msgid "Unable to redirect to login. Please try again."
 msgstr "Δεν ήταν δυνατή η ανακατεύθυνση στη σύνδεση. Δοκιμάστε ξανά."
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "Μη εξουσιοδοτημένο"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "Μη διαθέσιμο"
@@ -5255,6 +5429,10 @@ msgstr "Μη διαθέσιμο"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "Αποκλεισμός άρθηκε"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "Υπό έλεγχο"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5274,9 +5452,10 @@ msgstr "Ηνωμένες Πολιτείες"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5285,18 +5464,14 @@ msgstr "Ηνωμένες Πολιτείες"
 msgid "Unknown"
 msgstr "Άγνωστο"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "Ζητήθηκε άγνωστο ιστορικό"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "Άγνωστη χρέωση"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "Απεριόριστο"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "Μη αναγνωρισμένη χρέωση"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5333,6 +5508,10 @@ msgstr "Αγγελία χωρίς τίτλο"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "Έως και {dec} δεκαδικά ψηφία"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "Ενημέρωση τρόπου πληρωμής"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5461,6 +5640,11 @@ msgstr "Προβολή της παραγγελίας σας"
 msgid "Viewed by staff"
 msgstr "Προβλήθηκε από το προσωπικό"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "Βιολετί"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "Η φωνητική εγγραφή δεν υποστηρίζεται σε αυτό το πρόγραμμα περιήγησης"
@@ -5479,7 +5663,6 @@ msgid "Watch"
 msgstr "Παρακολούθηση"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "Σε παρακολούθηση"
 
@@ -5504,6 +5687,11 @@ msgstr "Τετάρτη"
 msgid "When you publish, your listing goes through an automated check. Most listings go live immediately; some are held for Mochi staff to review before they become visible."
 msgstr "Όταν δημοσιεύετε, η καταχώρισή σας περνά από αυτόματο έλεγχο. Οι περισσότερες καταχωρίσεις δημοσιεύονται αμέσως· ορισμένες κρατούνται για έλεγχο από το προσωπικό της Mochi προτού γίνουν ορατές."
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "Λευκό"
+
 #: src/features/listing/listing-page.tsx
 msgid "Whole numbers only"
 msgstr "Μόνο ακέραιοι αριθμοί"
@@ -5517,6 +5705,21 @@ msgstr "Γιατί θα πρέπει να επανεξεταστεί αυτή η
 #: src/features/buying/checkout-page.tsx
 msgid "Winning bid"
 msgstr "Νικήτρια προσφορά"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "Απόσυρση αμφισβήτησης"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "Απόσυρση αμφισβήτησης;"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "Αποσύρθηκε από τον αγοραστή"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -5597,6 +5800,11 @@ msgstr "Η προσφορά σας"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "Η προσφορά σας (ελάχιστο {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "Η προσφορά σας φτάνει την τιμή άμεσης αγοράς, οπότε αγοράζει το αντικείμενο τώρα για {0}. Στη συνέχεια έχετε 96 ώρες για να πληρώσετε."
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

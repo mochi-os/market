@@ -40,10 +40,6 @@ msgstr "(van {0})"
 msgid "(kept by Stripe)"
 msgstr "(deur Stripe gehou)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(minimum)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -57,6 +53,7 @@ msgstr "(terugbetaal)"
 msgid "(you)"
 msgstr "(jy)"
 
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
@@ -79,16 +76,6 @@ msgstr "{0, plural, =1 {Waarskuwing van personeel} other {Waarskuwings van perso
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# beskikbaar} other {# beskikbaar}}"
 
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# bod} other {# bod}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# kategorie} other {# kategorieë}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -106,7 +93,7 @@ msgstr "{0, plural, one {# resultaat} other {# resultate}}"
 msgid "{0, plural, one {# sale} other {# sales}}"
 msgstr "{0, plural, one {# verkoop} other {# verkope}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -125,9 +112,17 @@ msgstr "{0, plural, one {# ster} other {# sterre}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# geneste} other {+# geneste}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {Dit sal # aktiewe intekening aan die einde van die huidige faktureringstydperk kanselleer. Intekenaars sal in kennis gestel word. Die lys sal vir kopers versteek word.} other {Dit sal # aktiewe intekeninge aan die einde van die huidige faktureringstydperk kanselleer. Intekenaars sal in kennis gestel word. Die lys sal vir kopers versteek word.}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {Dit sal die veiling kanselleer en # aktiewe bieër in kennis stel. Die lys sal vir kopers versteek word; jy kan dit later as 'n nuwe konsep weer lys.} other {Dit sal die veiling kanselleer en # aktiewe bieërs in kennis stel. Die lys sal vir kopers versteek word; jy kan dit later as 'n nuwe konsep weer lys.}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} dae"
@@ -148,6 +143,10 @@ msgstr "{0} per jaar"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "{0}% per verkoop"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {# bod} other {# biedinge}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -174,10 +173,6 @@ msgstr "{d} d {h} u {m} min"
 msgid "{day}, {from} to {to}"
 msgstr "{day}, {from} tot {to}"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "{entityLabel}-naam"
-
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
@@ -197,6 +192,10 @@ msgstr "{m} min {s} s"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, one {# ster} other {# sterre}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} is te groot. 'n Lêer kan hoogstens {maximum} wees."
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} het gelykop aangebied"
@@ -208,6 +207,14 @@ msgstr "{price} per maand"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "{price} per jaar"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} dae)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -488,10 +495,6 @@ msgstr "Alle kommentare"
 msgid "All day"
 msgstr "Heeldag"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "Laat enigiemand toe om na {entityLabel} te soek"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "Laat sortering toe volgens"
@@ -500,6 +503,11 @@ msgstr "Laat sortering toe volgens"
 #: src/features/listing/listing-page.tsx
 msgid "Already reported"
 msgstr "Reeds gerapporteer"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "Amber"
 
 #. placeholder {0}: order.currency.toUpperCase()
 #: src/features/selling/sale-detail-page.tsx
@@ -586,6 +594,11 @@ msgstr "Appèl gehandhaaf"
 msgid "Apply"
 msgstr "Pas toe"
 
+#: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "Goedgekeur"
+
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
@@ -791,10 +804,18 @@ msgstr "Binêre lêer word nie gewys nie"
 msgid "Biography"
 msgstr "Biografie"
 
-#: ../../../lib/web/src/components/member-list.tsx
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "Swart"
+
 #: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "Blokkeer {name}"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "Blokkeer lid"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -812,6 +833,11 @@ msgstr "Navigasie na onvertroude skakel geblokkeer"
 msgid "Blocks"
 msgstr "Blokkeer"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "Blou"
+
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
 msgstr "Bord"
@@ -828,10 +854,6 @@ msgstr "Randkleur"
 #: src/components/layout/data/sidebar-data.ts
 msgid "Browse"
 msgstr "Blaai"
-
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "Blaai deur kategorieë"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
@@ -868,9 +890,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "Koop nou prys ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "Koop nou prys moet hoër wees as die beginbod."
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "Koop dit nou?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "Koop nou"
@@ -952,15 +980,28 @@ msgstr "Kansellasie geskeduleer"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
-#: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
+msgid "Cancelled"
+msgstr "Gekanselleer"
+
 #: src/components/shared/status-labels.ts
-#: src/features/buying/order-detail-page.tsx
+msgctxt "auction status"
 msgid "Cancelled"
 msgstr "Gekanselleer"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
+msgid "Cancelled"
+msgstr "Gekanselleer"
+
+#: src/components/shared/status-labels.ts
+#: src/features/buying/order-detail-page.tsx
+msgctxt "order status"
+msgid "Cancelled"
+msgstr "Gekanselleer"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/status-labels.ts
+msgctxt "subscription status"
 msgid "Cancelled"
 msgstr "Gekanselleer"
 
@@ -993,16 +1034,7 @@ msgstr "Vervoerder"
 msgid "Category"
 msgstr "Kategorie"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "Kategorie geskep"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "Kategorie verwyder"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "Kategorie opgedateer"
 
@@ -1028,15 +1060,6 @@ msgstr "Klas verander"
 msgid "Changed occurrence"
 msgstr "Veranderde herhaling"
 
-#. placeholder {0}: chargebackReason.toLowerCase()
-#: src/features/buying/order-detail-page.tsx
-msgid "Chargeback {0}"
-msgstr "Terugheffing {0}"
-
-#: src/features/selling/sale-detail-page.tsx
-msgid "Chargeback {chargebackReasonText}"
-msgstr "Terugboeking {chargebackReasonText}"
-
 #: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback dismissed"
@@ -1055,6 +1078,11 @@ msgstr "Terugbetaling ontvang"
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback upheld"
 msgstr "Terugbetaling gehandhaaf"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Chargeback: {label}"
+msgstr "Terugheffing: {label}"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Check status"
@@ -1109,9 +1137,15 @@ msgstr "Kies taal"
 msgid "City"
 msgstr "Stad"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "Klas"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1124,7 +1158,6 @@ msgstr "Stad"
 msgid "Clear"
 msgstr "Maak skoon"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/buying/saved-page.tsx
 msgid "Clear all"
@@ -1183,13 +1216,9 @@ msgstr "Sluit"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "Sluit navigasie"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "Sluit paneel"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1286,14 +1315,14 @@ msgstr "Voltooi jou betaling om hierdie bestelling te plaas. Die verkoper sal in
 msgid "Completed"
 msgstr "Voltooi"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "Outomaties voltooi"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "Toestand"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "Konfigurasie opgedateer"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1349,10 +1378,6 @@ msgstr "Inhoud nie gevind nie."
 #: ../../../lib/web/src/lib/query-client.ts
 msgid "Content not modified"
 msgstr "Inhoud nie gewysig nie"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "Kontekstuele inligting en besonderhede."
 
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 msgid "Continue"
@@ -1445,10 +1470,6 @@ msgstr "Land"
 msgid "Create"
 msgstr "Skep"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "Skep {entityLabel}"
-
 #: src/features/account/account-page.tsx
 msgid "Create a seller account to list items and reach buyers."
 msgstr "Skep 'n verkopersrekening om items te lys en kopers te bereik."
@@ -1493,16 +1514,13 @@ msgid "Credit not processed"
 msgstr "Krediet nie verwerk nie"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "Geldeenheid"
 
 #: src/features/listing/listing-page.tsx
 msgid "Current bid"
 msgstr "Huidige bod"
-
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "Huidige ligging"
 
 #. placeholder {0}: formatPrice(bid.current_bid, bid.currency ?? 'gbp')
 #: src/features/buying/my-bids-page.tsx
@@ -1517,6 +1535,11 @@ msgstr "Pasgemaak"
 #: src/config/constants.ts
 msgid "Customer initiated"
 msgstr "Klant-geïnisieer"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "Siaan"
 
 #: src/config/constants.ts
 msgid "Damaged"
@@ -1541,8 +1564,8 @@ msgid "Days"
 msgstr "Dae"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "Debiet nie gemagtig nie"
+msgid "Debit not allowed"
+msgstr "Debiet nie toegelaat nie"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1706,10 +1729,6 @@ msgstr "Beskrywing"
 msgid "Details"
 msgstr "Besonderhede"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "Besonderhede-paneel"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1769,6 +1788,10 @@ msgstr "Gesluit"
 msgid "Displays the mobile sidebar."
 msgstr "Vertoon die mobiele sybalk."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "Dispuut teruggetrek"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "Betwis"
@@ -1785,6 +1808,7 @@ msgstr "Klaar"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "Laai af"
 
@@ -1823,6 +1847,10 @@ msgstr "Sleep 'n foto om die volgorde te verander wat kopers sien."
 #: src/config/constants.ts
 msgid "Duplicate charge"
 msgstr "Duplikaat heffing"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "Gedupliseer deur"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1914,6 +1942,10 @@ msgstr "Beëindig (verkoop)"
 msgid "Ended (unsold)"
 msgstr "Beëindig (onverkoop)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "Geëindig sonder 'n verkoping"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "Eindig voor dit begin"
@@ -1975,7 +2007,6 @@ msgstr "Vou alles uit"
 msgid "Expand sidebar"
 msgstr "Brei sybalk uit"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2053,10 @@ msgstr "Kon nie afhandeling kanselleer nie"
 msgid "Failed to check status"
 msgstr "Kon nie status nagaan nie"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "Kon nie die betaling nagaan nie"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "Kon nie lys skoonmaak nie"
@@ -2041,7 +2076,12 @@ msgstr "Kon nie bevestig nie"
 msgid "Failed to copy"
 msgstr "Kon nie kopieer nie"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "Kon nie item skep nie"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Kon nie skakel skep nie"
@@ -2086,6 +2126,7 @@ msgstr "Kon nie foto verwyder nie"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "Kon nie aflaai nie"
 
@@ -2205,6 +2246,11 @@ msgstr "Kon nie as gestuur merk nie"
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "Kon nie skuif nie"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "Kon nie betalingsinstellings oopmaak nie"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2389,10 @@ msgstr "Kon nie aanhangsel oplaai nie"
 msgid "Failed to upload photo"
 msgstr "Kon nie foto oplaai nie"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "Kon nie dispuut terugtrek nie"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "Fooie"
@@ -2410,10 +2460,6 @@ msgstr "Vanaf tema"
 msgid "Full name"
 msgstr "Volle naam"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "Toekomstige verkoperskontroles"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "Algemeen"
@@ -2426,6 +2472,11 @@ msgstr "Kry dit gratis"
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Go back"
 msgstr "Terug"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "Groen"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
@@ -2440,6 +2491,7 @@ msgstr "Groepeer volgens"
 msgid "Group: {0}"
 msgstr "Groep: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "Gehou vir hersiening"
@@ -2447,6 +2499,10 @@ msgstr "Gehou vir hersiening"
 #: src/features/buying/order-detail-page.tsx
 msgid "Help future buyers — share how this order went."
 msgstr "Help toekomstige kopers — deel hoe hierdie bestelling verloop het."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "Hekskode"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Hidden until the buyer reviews you, or after 14 days."
@@ -2485,6 +2541,8 @@ msgid "I sell as a business"
 msgstr "Ek verkoop as 'n besigheid"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "ID"
 
@@ -2521,6 +2579,10 @@ msgstr "Voorletter-avatar"
 msgid "Initials avatar for {name}"
 msgstr "Voorletter-avatar vir {name}"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "Onmiddellike aankoop"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "Onvoldoende fondse"
@@ -2533,6 +2595,7 @@ msgstr "Belangstelling {weight}"
 msgid "Interests"
 msgstr "Belange"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "Tussenpose"
@@ -2613,6 +2676,10 @@ msgstr "Laat leeg om die volle oorblywende {0} terug te betaal."
 msgid "Leave blank to start on publish."
 msgstr "Laat leeg om met publikasie te begin."
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "Slegs letters, syfers, koppeltekens en onderstrepe"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "Slegs letters, syfers, spasies, koppeltekens en skuinsstrepe"
@@ -2626,6 +2693,8 @@ msgid "Link a Stripe account to accept payments from buyers"
 msgstr "Koppel 'n Stripe-rekening om betalings van kopers te aanvaar"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Skakels"
@@ -2662,10 +2731,6 @@ msgstr "Lys geskep"
 msgid "Listing deleted"
 msgstr "Lys verwyder"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "Lys gewysig"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2742,7 @@ msgid "Listing published"
 msgstr "Lys gepubliseer"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "Lys verwyder"
@@ -2686,6 +2752,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "Advertensie ingedien. Mochi-personeel sal dit hersien voordat dit regstreeks gaan."
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2828,6 +2895,7 @@ msgid "Members"
 msgstr "Lede"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "Kieslys"
 
@@ -2881,6 +2949,7 @@ msgstr "Min"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "Minimum {minDisplay}"
 
@@ -2896,17 +2965,21 @@ msgstr "Minimumprys"
 msgid "Misleading description"
 msgstr "Misleidende beskrywing"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "Ontbreek: {0}"
+msgid "Missing: {missingFields}"
+msgstr "Ontbreek: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Mochi fooi ({0}%): <0>{1}</0> → geskatte uitbetaling{minor}: <1>~{2}</1> voor Stripe verwerkingsfooie."
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi-fooi ({platform}%): <0>{charged}</0> → beraamde uitbetaling (minimum): <1>~{paid}</1> voor Stripe se verwerkingsfooie."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi-fooi ({platform}%): <0>{charged}</0> → beraamde uitbetaling per tydperk: <1>~{paid}</1> voor Stripe se verwerkingsfooie."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi-fooi ({platform}%): <0>{charged}</0> → beraamde uitbetaling: <1>~{paid}</1> voor Stripe se verwerkingsfooie."
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +3001,13 @@ msgid "Mochi web"
 msgstr "Mochi-web"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "Model"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "Moderering"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "Moderasiedrempels opgedateer"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2955,6 +3025,8 @@ msgstr "Maand"
 msgid "Monthly"
 msgstr "Maandeliks"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "More actions"
 msgstr "Meer aksies"
@@ -2963,13 +3035,14 @@ msgstr "Meer aksies"
 msgid "More options"
 msgstr "Meer opsies"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "Meer verkopersrekening-kontroles sal hier verskyn soos hulle beskikbaar word."
-
 #: src/config/constants.ts
 msgid "Most recent"
 msgstr "Mees onlangs"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "Skuif na"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Moved"
@@ -2991,6 +3064,7 @@ msgstr "My lyste"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 msgid "Name"
 msgstr "Naam"
 
@@ -3053,17 +3127,6 @@ msgstr "Volgende jaar"
 msgid "No"
 msgstr "Nee"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "Geen {0} lyste"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "Geen {0} lyste in {1}"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "Geen {parentClassNames} om by te voeg nie"
@@ -3076,7 +3139,16 @@ msgstr "Geen toegangsreëls gekonfigureer nie. Voeg reëls by om te beheer wie t
 msgid "No activity yet"
 msgstr "Nog geen aktiwiteit nie"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "Geen veilinglyste"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "Geen veilinglyste in {category}"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "Geen biedinge nie"
 
@@ -3091,6 +3163,22 @@ msgstr "Geen veranderinge om te vertoon nie"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "Nog geen kommentaar nie"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "Geen digitale lyste"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "Geen digitale lyste in {category}"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "Geen vasteprys-lyste"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "Geen vasteprys-lyste in {category}"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3206,9 @@ msgstr "Geen lyste"
 msgid "No listings found"
 msgstr "Geen lyste gevind nie"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "Geen lyste in {0}"
+msgid "No listings in {category}"
+msgstr "Geen lyste in {category}"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3230,26 @@ msgstr "Nog geen boodskappe nie"
 msgid "No options found."
 msgstr "Geen opsies gevind nie."
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "Geen betaal-wat-jy-wil-lyste"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "Geen betaal-wat-jy-wil-lyste in {category}"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "Geen mense gevind nie"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "Geen fisiese lyste"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "Geen fisiese lyste in {category}"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3172,10 +3275,6 @@ msgstr "Geen resultate vir \"{0}\" in {1}"
 msgid "No results found"
 msgstr "Geen resultate gevind nie"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "Geen resultate gevind nie."
-
 #: src/features/account/reviews-page.tsx
 msgid "No reviews sent"
 msgstr "Geen resensies gestuur nie"
@@ -3191,6 +3290,14 @@ msgstr "Geen verkope"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "Geen intekenare"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "Geen intekeninglyste"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "Geen intekeninglyste in {category}"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3220,10 +3327,15 @@ msgstr "Geen aansigte"
 msgid "No winning bid"
 msgstr "Geen wenbod nie"
 
+#: src/config/constants.ts
+msgid "Non-compliant"
+msgstr "Nie reëlkonform nie"
+
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3322,10 +3434,6 @@ msgstr "van {0}"
 msgid "of {totalStr}"
 msgstr "van {totalStr}"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "Aan"
-
 #: src/features/buying/order-detail-page.tsx
 msgid "On the way"
 msgstr "Onderweg"
@@ -3347,7 +3455,6 @@ msgstr "Maak aksies oop"
 msgid "Open menu"
 msgstr "Maak kieslys oop"
 
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 #: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "Maak navigasie oop"
@@ -3393,6 +3500,11 @@ msgstr "Opsioneel"
 msgid "Options"
 msgstr "Opsies"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "Oranje"
+
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
@@ -3428,6 +3540,13 @@ msgstr "Bestellingsopsomming"
 #: src/config/constants.ts
 msgid "Other"
 msgstr "Ander"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Other reason"
+msgstr "Ander rede"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -3506,9 +3625,13 @@ msgstr "Betaal wat jy wil"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "Betalingsuitklok kon nie begin word nie — die verkoper het moontlik nie betalingsopstelling voltooi nie"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "Betaling het misluk"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "Betaling nie voltooi nie"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "Betaling nie deur my gemaak nie"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3649,18 @@ msgstr "Betaling is agterstallig"
 msgid "Payment pending"
 msgstr "Betaling hangende"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "Betaling word verwerk"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "Betaling ontvang"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "Betaling sonder bestelling"
+msgid "Payment unavailable"
+msgstr "Betaling nie beskikbaar nie"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3673,6 @@ msgstr "Hangend"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "Mense"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "per tydperk"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3564,6 +3687,11 @@ msgstr "Fisies"
 #: src/features/selling/edit-listing-page.tsx
 msgid "Pickup"
 msgstr "Afhaal"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "Pienk"
 
 #: src/features/listing/listing-page.tsx
 msgid "Place bid"
@@ -3684,6 +3812,10 @@ msgid "Prohibited or illegal item"
 msgstr "Verbode of onwettige item"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "Aanwysing teruggestel na verstek"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
 msgstr "Aanwysing gestoor"
 
@@ -3708,6 +3840,7 @@ msgstr "Publiseer lys"
 msgid "Publishing..."
 msgstr "Besig om te publiseer..."
 
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "Aankoop bevestig — voltooi betaling"
@@ -3802,6 +3935,11 @@ msgstr "Opname het misluk. Probeer asseblief weer."
 msgid "Recording produced no audio"
 msgstr "Die opname bevat geen klank nie"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "Rooi"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Redirecting to login."
 msgstr "Besig om na aanmelding te herlei."
@@ -3831,12 +3969,24 @@ msgid "Refund approved"
 msgstr "Terugbetaling goedgekeur"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "Terugbetaling deur Stripe bevestig"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "Terugbetaling geweier"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "Terugbetaling het misluk"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "Terugbetaling uitgereik"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "Terugbetaling op Stripe gedoen"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +4018,14 @@ msgstr "Terugbetaal"
 msgid "Refunded (partial)"
 msgstr "Terugbetaal (gedeeltelik)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "Deur personeel terugbetaal"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "Deur die verkoper terugbetaal"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +4043,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "Streek"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -3945,6 +4104,7 @@ msgstr "Herinnering"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/selling/my-listings-page.tsx
@@ -3952,16 +4112,12 @@ msgid "Remove"
 msgstr "Verwyder"
 
 #. placeholder {0}: f.displayLabel
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/browse/home-page.tsx
 msgid "Remove {0} filter"
 msgstr "Verwyder {0}-filter"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -3999,6 +4155,10 @@ msgstr "Verwyder skakel"
 #: src/features/selling/my-listings-page.tsx
 msgid "Remove listing"
 msgstr "Verwyder lys"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "Verwyder lid"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -4053,10 +4213,11 @@ msgstr "Herhaal"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "Antwoord"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "Antwoord aan {0}"
@@ -4128,9 +4289,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "Reserweprys ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "Reserweprys moet hoër wees as die beginbod."
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "Reserweprys mag nie die koop nou prys oorskry nie."
@@ -4151,6 +4314,7 @@ msgstr ""
 msgid "Resolved (buyer)"
 msgstr "Opgelos (koper)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "Opgelos (verkoper)"
@@ -4226,8 +4390,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "Resensie van <0>{0}</0>"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "Resensie versteek"
+msgid "Review period ended"
+msgstr "Resensietydperk geëindig"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4288,12 +4452,9 @@ msgid "RSS access revoked"
 msgstr "RSS-toegang herroep"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "RSS-feed"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "RSS-URL na knipbord gekopieer"
 
 #: src/features/selling/sale-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -4359,12 +4520,10 @@ msgstr "Geskeduleer"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/shared/region-select.tsx
 #: src/components/shared/region-select.tsx
 #: src/features/browse/home-page.tsx
@@ -4578,6 +4737,10 @@ msgstr "Stel oorsprong en bestemming"
 msgid "Settings"
 msgstr "Instellings"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "Deur 'n terugbetaling geskik"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4659,6 +4822,11 @@ msgstr "Besig om af te meld..."
 msgid "Single line of text only"
 msgstr "Slegs enkelreël teks"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "Leiklip"
+
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Small"
@@ -4697,6 +4865,11 @@ msgstr "Strooipos of bedrogspul"
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "Split"
 msgstr "Verdeel"
+
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "Personeel"
 
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
@@ -4749,14 +4922,23 @@ msgstr "Hou op kyk"
 msgid "Stripe access revoked"
 msgstr "Stripe-toegang herroep"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "Stripe-rekening aan 'n ander rekening gekoppel"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "Stripe-rekening nog nie volledig opgestel nie"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "Stripe-rekening onbereikbaar"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe hef sy eie verwerkingsfooi per transaksie en 'n vaste fooi per terugboeking. Huidige tariewe vir jou geldeenheid en streek is gelys in jou Stripe Paneelbord."
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4909,6 +5091,10 @@ msgstr "Intekening her-geaktiveer"
 msgid "Subscription resumed"
 msgstr "Intekening hervat"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "Intekening begin"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -4966,6 +5152,11 @@ msgstr "Etikette"
 #: src/features/buying/saved-page.tsx
 msgid "Tap the bookmark on any listing to save it here."
 msgstr "Tik die boekmerk op enige lys om dit hier te stoor."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "Blougroen"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
@@ -5030,6 +5221,10 @@ msgstr "Die aangevraagde inhoud kon nie gevind word nie."
 msgid "The seller has been notified and will fulfil your order."
 msgstr "Die verkoper is in kennis gestel en sal jou bestelling uitvoer."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The seller wins the dispute, and the order goes back to where it was."
+msgstr "Die dispuut word ten gunste van die verkoper beslis, en die bestelling keer terug na waar dit was."
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "The server returned a web page instead of data."
 msgstr "Die bediener het 'n webblad in plaas van data teruggestuur."
@@ -5089,22 +5284,14 @@ msgstr "Hierdie verkoper aanvaar tans nie nuwe bod nie."
 msgid "This seller is not currently accepting new orders."
 msgstr "Hierdie verkoper aanvaar tans nie nuwe bestellings nie."
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "Hierdie sal {0} aktiewe {1, plural, one {intekening} other {intekeninge}} aan die einde van die huidige faktureringstydperk kanselleer. Intekenaars sal in kennis gestel word. Die lys sal versteek word vir kopers."
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "Dit sal {cancelTitle} nou kanselleer. Die hernuwingsbetaling het misluk, dus eindig toegang dadelik."
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "Dit sal {cancelTitle} kanselleer. Jy behou toegang tot {0}, waarna dit nie sal hernu nie."
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "Hierdie sal die veiling kanselleer en {0} aktiewe {1, plural, one {bieer} other {bieers}} in kennis stel. Die lys sal versteek word vir kopers; jy kan dit later as 'n nuwe konsep her-lys."
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5127,6 +5314,7 @@ msgid "Time left"
 msgstr "Tyd oor"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
 msgstr "Titel"
@@ -5141,13 +5329,6 @@ msgstr "Na"
 #: ../../../lib/web/src/components/layout/nav-group.tsx
 msgid "Toggle section"
 msgstr "Wissel afdeling"
-
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "Wissel sybalk"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
@@ -5216,12 +5397,9 @@ msgstr "Dinsdag"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "Tipe"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "Tik 'n opdrag of soek"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5244,10 +5422,6 @@ msgstr "Kan nie aan afgeleë bediener koppel nie"
 msgid "Unable to redirect to login. Please try again."
 msgstr "Kan nie na aanmelding herlei nie. Probeer asseblief weer."
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "Nie toegelaat nie"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "Nie beskikbaar nie"
@@ -5255,6 +5429,10 @@ msgstr "Nie beskikbaar nie"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "Verbod opgehef"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "Onder hersiening"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5274,9 +5452,10 @@ msgstr "Verenigde State"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5285,18 +5464,14 @@ msgstr "Verenigde State"
 msgid "Unknown"
 msgstr "Onbekend"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "Onbekende geskiedenis aangevra"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "Onbekende heffing"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "Onbeperk"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "Onbekende heffing"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5333,6 +5508,10 @@ msgstr "Naamlose lys"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "Tot {dec} desimale plekke"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "Werk betaalmetode by"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5461,6 +5640,11 @@ msgstr "Bekyk jou bestelling"
 msgid "Viewed by staff"
 msgstr "Deur personeel bekyk"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "Violet"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "Stemopname word nie in hierdie blaaier ondersteun nie"
@@ -5479,7 +5663,6 @@ msgid "Watch"
 msgstr "Kyk"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "Dopgehou"
 
@@ -5504,6 +5687,11 @@ msgstr "Woensdag"
 msgid "When you publish, your listing goes through an automated check. Most listings go live immediately; some are held for Mochi staff to review before they become visible."
 msgstr "Wanneer jy publiseer, gaan jou advertensie deur 'n outomatiese kontrole. Die meeste advertensies gaan onmiddellik regstreeks; sommige word teruggehou sodat Mochi-personeel dit kan hersien voordat dit sigbaar word."
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "Wit"
+
 #: src/features/listing/listing-page.tsx
 msgid "Whole numbers only"
 msgstr "Slegs heelgetalle"
@@ -5517,6 +5705,21 @@ msgstr "Hoekom moet hierdie lysie heroorweeg word?"
 #: src/features/buying/checkout-page.tsx
 msgid "Winning bid"
 msgstr "Wenbod"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "Trek dispuut terug"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "Trek dispuut terug?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "Deur die koper teruggetrek"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -5597,6 +5800,11 @@ msgstr "Jou bod"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "Jou bod (minimum {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "Jou bod bereik die koop-nou-prys, dus koop dit die item nou vir {0}. Jy het dan 96 uur om te betaal."
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

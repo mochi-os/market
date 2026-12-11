@@ -40,10 +40,6 @@ msgstr "({0}에서)"
 msgid "(kept by Stripe)"
 msgstr "(Stripe 보유)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(최소)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -57,6 +53,7 @@ msgstr "(환불됨)"
 msgid "(you)"
 msgstr "(나)"
 
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
@@ -79,16 +76,6 @@ msgstr "{0, plural, =1 {운영진의 경고} other {운영진의 경고}}"
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# 개 재고 있음} other {# 개 재고 있음}}"
 
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# 개 입찰} other {# 개 입찰}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {#개 카테고리} other {#개 카테고리}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -106,7 +93,7 @@ msgstr "{0, plural, one {결과 #개} other {결과 #개}}"
 msgid "{0, plural, one {# sale} other {# sales}}"
 msgstr "{0, plural, one {# 건 판매} other {# 건 판매}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -125,9 +112,17 @@ msgstr "{0, plural, other {별 #개}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, other {+# 중첩}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {현재 결제 기간이 끝나면 활성 구독 #건이 취소돼요. 구독자에게 알림이 전송돼요. 구매자에게 상품이 표시되지 않아요.} other {현재 결제 기간이 끝나면 활성 구독 #건이 취소돼요. 구독자에게 알림이 전송돼요. 구매자에게 상품이 표시되지 않아요.}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {경매가 취소되고 활성 입찰자 #명에게 알림이 전송돼요. 구매자에게 상품이 표시되지 않으며, 나중에 새 초안으로 다시 등록할 수 있어요.} other {경매가 취소되고 활성 입찰자 #명에게 알림이 전송돼요. 구매자에게 상품이 표시되지 않으며, 나중에 새 초안으로 다시 등록할 수 있어요.}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0}일"
@@ -148,6 +143,10 @@ msgstr "연 {0}"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "판매당 {0}%"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {입찰 #건} other {입찰 #건}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -174,10 +173,6 @@ msgstr "{d}일 {h}시간 {m}분"
 msgid "{day}, {from} to {to}"
 msgstr "{day} {from}~{to}"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "{entityLabel} 이름"
-
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
@@ -197,6 +192,10 @@ msgstr "{m}분 {s}초"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, other {별 #개}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name}의 크기가 너무 커요. 파일은 최대 {maximum}까지 가능해요."
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName}이(가) 무승부를 제안했습니다"
@@ -208,6 +207,14 @@ msgstr "월 {price}"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "연 {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days}일)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -488,10 +495,6 @@ msgstr "모든 댓글"
 msgid "All day"
 msgstr "종일"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "누구나 {entityLabel} 검색을 허용"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "정렬 허용"
@@ -500,6 +503,11 @@ msgstr "정렬 허용"
 #: src/features/listing/listing-page.tsx
 msgid "Already reported"
 msgstr "이미 신고됨"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "호박색"
 
 #. placeholder {0}: order.currency.toUpperCase()
 #: src/features/selling/sale-detail-page.tsx
@@ -586,6 +594,11 @@ msgstr "이의 제기가 인정되었어요"
 msgid "Apply"
 msgstr "적용"
 
+#: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "승인됨"
+
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
@@ -791,10 +804,18 @@ msgstr "바이너리 파일은 표시되지 않습니다"
 msgid "Biography"
 msgstr "약력"
 
-#: ../../../lib/web/src/components/member-list.tsx
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "검은색"
+
 #: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "{name}님 차단"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "멤버 차단"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -812,6 +833,11 @@ msgstr "신뢰할 수 없는 링크로의 이동이 차단되었어요"
 msgid "Blocks"
 msgstr "차단"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "파란색"
+
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
 msgstr "보드"
@@ -828,10 +854,6 @@ msgstr "테두리 색상"
 #: src/components/layout/data/sidebar-data.ts
 msgid "Browse"
 msgstr "둘러보기"
-
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "카테고리 둘러보기"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
@@ -868,9 +890,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "즉시 구매가 ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "즉시 구매가는 시작 입찰가보다 높아야 합니다."
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "즉시 구매할까요?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "지금 구매"
@@ -952,10 +980,11 @@ msgstr "취소가 예약되었어요"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
-#: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
+msgid "Cancelled"
+msgstr "취소됨"
+
 #: src/components/shared/status-labels.ts
-#: src/features/buying/order-detail-page.tsx
+msgctxt "auction status"
 msgid "Cancelled"
 msgstr "취소됨"
 
@@ -963,6 +992,18 @@ msgstr "취소됨"
 msgctxt "event status"
 msgid "Cancelled"
 msgstr "취소됨"
+
+#: src/components/shared/status-labels.ts
+#: src/features/buying/order-detail-page.tsx
+msgctxt "order status"
+msgid "Cancelled"
+msgstr "취소됨"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/status-labels.ts
+msgctxt "subscription status"
+msgid "Cancelled"
+msgstr "해지됨"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Cancelling subscription..."
@@ -993,16 +1034,7 @@ msgstr "운송사"
 msgid "Category"
 msgstr "카테고리"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "카테고리가 생성되었어요"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "카테고리가 삭제되었어요"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "카테고리가 업데이트되었어요"
 
@@ -1028,15 +1060,6 @@ msgstr "클래스 변경됨"
 msgid "Changed occurrence"
 msgstr "변경된 일정"
 
-#. placeholder {0}: chargebackReason.toLowerCase()
-#: src/features/buying/order-detail-page.tsx
-msgid "Chargeback {0}"
-msgstr "지불 거절 {0}"
-
-#: src/features/selling/sale-detail-page.tsx
-msgid "Chargeback {chargebackReasonText}"
-msgstr "지불 거절 {chargebackReasonText}"
-
 #: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback dismissed"
@@ -1055,6 +1078,11 @@ msgstr "차지백을 받았어요"
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback upheld"
 msgstr "차지백이 인정되었어요"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Chargeback: {label}"
+msgstr "지불 거절: {label}"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Check status"
@@ -1109,9 +1137,15 @@ msgstr "언어 선택"
 msgid "City"
 msgstr "도시"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "클래스"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1124,7 +1158,6 @@ msgstr "도시"
 msgid "Clear"
 msgstr "지우기"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/buying/saved-page.tsx
 msgid "Clear all"
@@ -1183,13 +1216,9 @@ msgstr "닫기"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "내비게이션 닫기"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "패널 닫기"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1286,14 +1315,14 @@ msgstr "이 주문을 완료하려면 결제를 완료하세요. 결제 후 판�
 msgid "Completed"
 msgstr "완료됨"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "자동 완료됨"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "상태"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "구성이 업데이트되었어요"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1349,10 +1378,6 @@ msgstr "콘텐츠를 찾을 수 없어요."
 #: ../../../lib/web/src/lib/query-client.ts
 msgid "Content not modified"
 msgstr "콘텐츠가 수정되지 않았어요"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "맥락 정보 및 세부 사항."
 
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 msgid "Continue"
@@ -1445,10 +1470,6 @@ msgstr "국가"
 msgid "Create"
 msgstr "생성"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "{entityLabel} 만들기"
-
 #: src/features/account/account-page.tsx
 msgid "Create a seller account to list items and reach buyers."
 msgstr "판매자 계정을 만들어 상품을 등록하고 구매자에게 다가가세요."
@@ -1493,16 +1514,13 @@ msgid "Credit not processed"
 msgstr "크레딧이 처리되지 않음"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "통화"
 
 #: src/features/listing/listing-page.tsx
 msgid "Current bid"
 msgstr "현재 입찰가"
-
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "현재 위치"
 
 #. placeholder {0}: formatPrice(bid.current_bid, bid.currency ?? 'gbp')
 #: src/features/buying/my-bids-page.tsx
@@ -1517,6 +1535,11 @@ msgstr "사용자 지정"
 #: src/config/constants.ts
 msgid "Customer initiated"
 msgstr "고객 요청"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "시안"
 
 #: src/config/constants.ts
 msgid "Damaged"
@@ -1541,8 +1564,8 @@ msgid "Days"
 msgstr "일"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "출금이 승인되지 않음"
+msgid "Debit not allowed"
+msgstr "출금이 허용되지 않음"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1706,10 +1729,6 @@ msgstr "설명"
 msgid "Details"
 msgstr "세부 정보"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "세부 정보 패널"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1769,6 +1788,10 @@ msgstr "닫힘"
 msgid "Displays the mobile sidebar."
 msgstr "모바일 사이드바를 표시해요."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "분쟁 철회됨"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "분쟁 중"
@@ -1785,6 +1808,7 @@ msgstr "완료"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "다운로드"
 
@@ -1823,6 +1847,10 @@ msgstr "사진을 드래그하여 구매자에게 표시되는 순서를 변경�
 #: src/config/constants.ts
 msgid "Duplicate charge"
 msgstr "중복 청구"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "중복됨"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1914,6 +1942,10 @@ msgstr "종료됨 (판매)"
 msgid "Ended (unsold)"
 msgstr "종료됨 (미판매)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "판매 없이 종료됨"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "시작하기 전에 종료됨"
@@ -1975,7 +2007,6 @@ msgstr "모두 펼치기"
 msgid "Expand sidebar"
 msgstr "사이드바 펼치기"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2053,10 @@ msgstr "결제를 취소하지 못했습니다"
 msgid "Failed to check status"
 msgstr "상태 확인에 실패했어요"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "결제를 확인하지 못했어요"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "상품을 지우지 못했습니다"
@@ -2041,7 +2076,12 @@ msgstr "확인에 실패했어요"
 msgid "Failed to copy"
 msgstr "복사에 실패했어요"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "항목 생성에 실패했어요"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "링크 생성에 실패했어요"
@@ -2086,6 +2126,7 @@ msgstr "사진 삭제에 실패했어요"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "다운로드에 실패했어요"
 
@@ -2205,6 +2246,11 @@ msgstr "배송됨 표시에 실패했어요"
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "이동 실패"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "결제 설정을 열지 못했어요"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2389,10 @@ msgstr "첨부 파일 업로드에 실패했어요"
 msgid "Failed to upload photo"
 msgstr "사진 업로드에 실패했어요"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "분쟁을 철회하지 못했어요"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "수수료"
@@ -2410,10 +2460,6 @@ msgstr "테마에서"
 msgid "Full name"
 msgstr "이름"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "향후 판매자 설정"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "일반"
@@ -2426,6 +2472,11 @@ msgstr "무료로 시작하기"
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Go back"
 msgstr "뒤로"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "초록색"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
@@ -2440,6 +2491,7 @@ msgstr "그룹화 기준"
 msgid "Group: {0}"
 msgstr "그룹: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "검토를 위해 보류됨"
@@ -2447,6 +2499,10 @@ msgstr "검토를 위해 보류됨"
 #: src/features/buying/order-detail-page.tsx
 msgid "Help future buyers — share how this order went."
 msgstr "다른 구매자에게 도움을 주세요 — 이번 주문이 어땠는지 공유해 주세요."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "16진수 코드"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Hidden until the buyer reviews you, or after 14 days."
@@ -2485,6 +2541,8 @@ msgid "I sell as a business"
 msgstr "사업자로 판매합니다"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "ID"
 
@@ -2521,6 +2579,10 @@ msgstr "이니셜 아바타"
 msgid "Initials avatar for {name}"
 msgstr "{name}의 이니셜 아바타"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "즉시 구매"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "잔액 부족"
@@ -2533,6 +2595,7 @@ msgstr "관심도 {weight}"
 msgid "Interests"
 msgstr "관심사"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "간격"
@@ -2613,6 +2676,10 @@ msgstr "남은 전체 {0}을 환불하려면 비워 두세요."
 msgid "Leave blank to start on publish."
 msgstr "게시 시 시작하려면 비워 두세요."
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "문자, 숫자, 하이픈, 밑줄만 쓸 수 있어요"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "문자, 숫자, 공백, 하이픈, 슬래시만 사용할 수 있습니다"
@@ -2626,6 +2693,8 @@ msgid "Link a Stripe account to accept payments from buyers"
 msgstr "구매자로부터 결제를 받으려면 Stripe 계정을 연결하세요"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "링크"
@@ -2662,10 +2731,6 @@ msgstr "상품이 생성되었어요"
 msgid "Listing deleted"
 msgstr "상품이 삭제되었어요"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "상품이 편집되었어요"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2742,7 @@ msgid "Listing published"
 msgstr "상품이 게시되었어요"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "상품이 제거되었어요"
@@ -2686,6 +2752,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "상품이 제출되었습니다. 게시되기 전에 Mochi 스태프가 검토합니다."
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2828,6 +2895,7 @@ msgid "Members"
 msgstr "멤버"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "메뉴"
 
@@ -2881,6 +2949,7 @@ msgstr "최소"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "최소 {minDisplay}"
 
@@ -2896,17 +2965,21 @@ msgstr "최소 가격"
 msgid "Misleading description"
 msgstr "오해의 소지가 있는 설명"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "누락: {0}"
+msgid "Missing: {missingFields}"
+msgstr "누락됨: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Mochi 수수료 ({0}%): <0>{1}</0> → 예상 지급액{minor}: <1>~{2}</1> (Stripe 처리 수수료 차감 전)"
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi 수수료({platform}%): <0>{charged}</0> → 예상 정산액(최소): <1>~{paid}</1> (Stripe 처리 수수료 차감 전)."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi 수수료({platform}%): <0>{charged}</0> → 기간별 예상 정산액: <1>~{paid}</1> (Stripe 처리 수수료 차감 전)."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi 수수료({platform}%): <0>{charged}</0> → 예상 정산액: <1>~{paid}</1> (Stripe 처리 수수료 차감 전)."
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +3001,13 @@ msgid "Mochi web"
 msgstr "Mochi 웹"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "모델"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "모더레이션"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "모더레이션 임계값이 업데이트되었어요"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2955,6 +3025,8 @@ msgstr "월"
 msgid "Monthly"
 msgstr "월간"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "More actions"
 msgstr "더 많은 작업"
@@ -2963,13 +3035,14 @@ msgstr "더 많은 작업"
 msgid "More options"
 msgstr "추가 옵션"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "사용 가능해지면 더 많은 판매자 계정 설정이 여기에 표시됩니다."
-
 #: src/config/constants.ts
 msgid "Most recent"
 msgstr "최신순"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "이동"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Moved"
@@ -2991,6 +3064,7 @@ msgstr "내 상품"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 msgid "Name"
 msgstr "이름"
 
@@ -3053,17 +3127,6 @@ msgstr "다음 연도"
 msgid "No"
 msgstr "아니요"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "{0} 상품이 없습니다"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "{1}에 {0} 상품이 없습니다"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "추가할 {parentClassNames}이(가) 없음"
@@ -3076,7 +3139,16 @@ msgstr "설정된 접근 규칙이 없어요. 이 리소스에 접근할 수 있
 msgid "No activity yet"
 msgstr "아직 활동이 없어요"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "경매 상품이 없어요"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "{category}에 경매 상품이 없어요"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "입찰이 없어요"
 
@@ -3091,6 +3163,22 @@ msgstr "표시할 변경 사항이 없어요"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "아직 댓글이 없어요"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "디지털 상품이 없어요"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "{category}에 디지털 상품이 없어요"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "고정 가격 상품이 없어요"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "{category}에 고정 가격 상품이 없어요"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3206,9 @@ msgstr "상품이 없어요"
 msgid "No listings found"
 msgstr "상품을 찾을 수 없어요"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "{0}에 상품이 없습니다"
+msgid "No listings in {category}"
+msgstr "{category}에 상품이 없어요"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3230,26 @@ msgstr "아직 메시지가 없어요"
 msgid "No options found."
 msgstr "옵션을 찾을 수 없어요."
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "원하는 금액 지불 상품이 없어요"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "{category}에 원하는 금액 지불 상품이 없어요"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "사람을 찾을 수 없어요"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "실물 상품이 없어요"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "{category}에 실물 상품이 없어요"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3172,10 +3275,6 @@ msgstr "{1}에서 \"{0}\"에 대한 결과가 없습니다"
 msgid "No results found"
 msgstr "결과가 없어요"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "결과를 찾을 수 없어요."
-
 #: src/features/account/reviews-page.tsx
 msgid "No reviews sent"
 msgstr "보낸 리뷰가 없어요"
@@ -3191,6 +3290,14 @@ msgstr "판매가 없어요"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "구독자가 없어요"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "구독 상품이 없어요"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "{category}에 구독 상품이 없어요"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3220,10 +3327,15 @@ msgstr "조회수가 없어요"
 msgid "No winning bid"
 msgstr "낙찰된 입찰이 없어요"
 
+#: src/config/constants.ts
+msgid "Non-compliant"
+msgstr "규정 미준수"
+
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3322,10 +3434,6 @@ msgstr "/ {0}"
 msgid "of {totalStr}"
 msgstr "/ {totalStr}"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "켜짐"
-
 #: src/features/buying/order-detail-page.tsx
 msgid "On the way"
 msgstr "배송 중"
@@ -3347,7 +3455,6 @@ msgstr "작업 열기"
 msgid "Open menu"
 msgstr "메뉴 열기"
 
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 #: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "내비게이션 열기"
@@ -3393,6 +3500,11 @@ msgstr "선택"
 msgid "Options"
 msgstr "옵션"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "주황색"
+
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
@@ -3428,6 +3540,13 @@ msgstr "주문 요약"
 #: src/config/constants.ts
 msgid "Other"
 msgstr "기타"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Other reason"
+msgstr "기타 사유"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -3506,9 +3625,13 @@ msgstr "원하는 금액 지불"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "결제를 시작할 수 없어요 — 판매자가 결제 설정을 완료하지 않았을 수 있어요"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "결제에 실패했어요"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "결제가 완료되지 않음"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "본인이 하지 않은 결제"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3649,18 @@ msgstr "결제 기한이 지났어요"
 msgid "Payment pending"
 msgstr "결제 대기 중"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "결제 처리 중"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "결제가 접수되었어요"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "주문 없는 결제"
+msgid "Payment unavailable"
+msgstr "결제를 사용할 수 없음"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3673,6 @@ msgstr "대기 중"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "사람"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "기간당"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3564,6 +3687,11 @@ msgstr "실물"
 #: src/features/selling/edit-listing-page.tsx
 msgid "Pickup"
 msgstr "픽업"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "분홍색"
 
 #: src/features/listing/listing-page.tsx
 msgid "Place bid"
@@ -3684,6 +3812,10 @@ msgid "Prohibited or illegal item"
 msgstr "금지되거나 불법인 항목"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "프롬프트를 기본값으로 재설정했어요"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
 msgstr "프롬프트가 저장되었어요"
 
@@ -3708,6 +3840,7 @@ msgstr "상품 게시"
 msgid "Publishing..."
 msgstr "게시 중..."
 
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "구매 확인됨 — 결제를 완료하세요"
@@ -3802,6 +3935,11 @@ msgstr "녹음에 실패했습니다. 다시 시도하세요."
 msgid "Recording produced no audio"
 msgstr "녹음에 소리가 없습니다"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "빨간색"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Redirecting to login."
 msgstr "로그인으로 리디렉션 중이에요."
@@ -3831,12 +3969,24 @@ msgid "Refund approved"
 msgstr "환불이 승인되었어요"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "Stripe에서 환불을 확인함"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "환불이 거부되었어요"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "환불 실패"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "환불이 처리되었어요"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "Stripe에서 환불함"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +4018,14 @@ msgstr "환불됨"
 msgid "Refunded (partial)"
 msgstr "환불됨 (부분)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "스태프가 환불함"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "판매자가 환불함"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +4043,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "지역"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -3945,6 +4104,7 @@ msgstr "알림"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/selling/my-listings-page.tsx
@@ -3952,16 +4112,12 @@ msgid "Remove"
 msgstr "제거"
 
 #. placeholder {0}: f.displayLabel
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/browse/home-page.tsx
 msgid "Remove {0} filter"
 msgstr "{0} 필터 제거"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -3999,6 +4155,10 @@ msgstr "링크 제거"
 #: src/features/selling/my-listings-page.tsx
 msgid "Remove listing"
 msgstr "상품 제거"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "멤버 제거"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -4053,10 +4213,11 @@ msgstr "반복됨"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "답글"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "{0}에게 답글"
@@ -4128,9 +4289,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "최저 낙찰가 ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "최저 낙찰가는 시작 입찰가보다 높아야 합니다."
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "최저 낙찰가는 즉시 구매가를 초과할 수 없습니다."
@@ -4151,6 +4314,7 @@ msgstr ""
 msgid "Resolved (buyer)"
 msgstr "해결됨 (구매자)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "해결됨 (판매자)"
@@ -4226,8 +4390,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "<0>{0}</0>의 후기"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "리뷰가 숨겨졌어요"
+msgid "Review period ended"
+msgstr "리뷰 기간 종료됨"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4288,12 +4452,9 @@ msgid "RSS access revoked"
 msgstr "RSS 액세스가 철회되었습니다"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "RSS 피드"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "RSS URL이 클립보드에 복사되었어요"
 
 #: src/features/selling/sale-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -4359,12 +4520,10 @@ msgstr "예정됨"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/shared/region-select.tsx
 #: src/components/shared/region-select.tsx
 #: src/features/browse/home-page.tsx
@@ -4578,6 +4737,10 @@ msgstr "출발지와 도착지 설정"
 msgid "Settings"
 msgstr "설정"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "환불로 해결됨"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4659,6 +4822,11 @@ msgstr "로그아웃 중..."
 msgid "Single line of text only"
 msgstr "한 줄 텍스트만"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "슬레이트"
+
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Small"
@@ -4697,6 +4865,11 @@ msgstr "스팸 또는 사기"
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "Split"
 msgstr "분할"
+
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "스태프"
 
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
@@ -4749,14 +4922,23 @@ msgstr "관찰 중지"
 msgid "Stripe access revoked"
 msgstr "Stripe 접근이 철회되었어요"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "Stripe 계정이 다른 계정에 연결되어 있음"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "Stripe 계정이 아직 완전히 설정되지 않았어요"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "Stripe 계정에 연결할 수 없음"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe는 거래당 자체 처리 수수료와 지불 거절당 정액 수수료를 부과합니다. 통화 및 지역에 대한 현재 요율은 Stripe 대시보드에 나와 있습니다."
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4909,6 +5091,10 @@ msgstr "구독이 다시 활성화되었어요"
 msgid "Subscription resumed"
 msgstr "구독이 재개되었어요"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "구독 시작됨"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -4966,6 +5152,11 @@ msgstr "태그"
 #: src/features/buying/saved-page.tsx
 msgid "Tap the bookmark on any listing to save it here."
 msgstr "여기에 저장하려면 상품의 북마크를 누르세요."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "청록색"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
@@ -5030,6 +5221,10 @@ msgstr "요청한 콘텐츠를 찾을 수 없습니다."
 msgid "The seller has been notified and will fulfil your order."
 msgstr "판매자에게 알림이 전송되었으며 주문을 처리할 예정입니다."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The seller wins the dispute, and the order goes back to where it was."
+msgstr "분쟁이 판매자에게 유리하게 해결되고 주문은 이전 상태로 돌아가요."
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "The server returned a web page instead of data."
 msgstr "서버가 데이터 대신 웹 페이지를 반환했습니다."
@@ -5089,22 +5284,14 @@ msgstr "이 판매자는 현재 새 입찰을 받지 않아요."
 msgid "This seller is not currently accepting new orders."
 msgstr "이 판매자는 현재 새 주문을 받지 않아요."
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "이 작업을 수행하면 현재 결제 기간이 끝나면 활성 구독 {0}{1, plural, one {건} other {건}}이 취소됩니다. 구독자에게 알림이 전송됩니다. 상품은 구매자에게 숨겨집니다."
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "지금 {cancelTitle}이(가) 취소돼요. 갱신 결제에 실패해서 이용이 즉시 종료돼요."
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "{cancelTitle} 구독이 취소됩니다. {0}까지는 계속 이용할 수 있으며, 이후에는 갱신되지 않습니다."
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "이 작업을 수행하면 경매가 취소되고 활성 입찰자 {0}{1, plural, one {명} other {명}}에게 알림이 전송됩니다. 상품은 구매자에게 숨겨지며, 나중에 새 초안으로 다시 등록할 수 있습니다."
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5127,6 +5314,7 @@ msgid "Time left"
 msgstr "남은 시간"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
 msgstr "제목"
@@ -5141,13 +5329,6 @@ msgstr "도착지"
 #: ../../../lib/web/src/components/layout/nav-group.tsx
 msgid "Toggle section"
 msgstr "섹션 전환"
-
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "사이드바 토글"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
@@ -5216,12 +5397,9 @@ msgstr "화요일"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "유형"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "명령어를 입력하거나 검색"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5244,10 +5422,6 @@ msgstr "원격 서버에 연결할 수 없습니다"
 msgid "Unable to redirect to login. Please try again."
 msgstr "로그인으로 리디렉션할 수 없어요. 다시 시도해 주세요."
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "권한 없음"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "사용할 수 없음"
@@ -5255,6 +5429,10 @@ msgstr "사용할 수 없음"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "차단 해제됨"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "검토 중"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5274,9 +5452,10 @@ msgstr "미국"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5285,18 +5464,14 @@ msgstr "미국"
 msgid "Unknown"
 msgstr "알 수 없음"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "알 수 없는 기록 요청"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "알 수 없는 청구"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "무제한"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "인식할 수 없는 청구"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5333,6 +5508,10 @@ msgstr "제목 없는 상품"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "소수점 {dec}자리까지"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "결제 수단 업데이트"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5461,6 +5640,11 @@ msgstr "주문 보기"
 msgid "Viewed by staff"
 msgstr "스태프가 열람함"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "보라색"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "이 브라우저에서는 음성 녹음이 지원되지 않습니다"
@@ -5479,7 +5663,6 @@ msgid "Watch"
 msgstr "관찰"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "관찰 중"
 
@@ -5504,6 +5687,11 @@ msgstr "수요일"
 msgid "When you publish, your listing goes through an automated check. Most listings go live immediately; some are held for Mochi staff to review before they become visible."
 msgstr "게시하면 상품이 자동 검사를 거칩니다. 대부분의 상품은 즉시 게시되지만, 일부는 공개되기 전에 Mochi 스태프의 검토를 위해 보류됩니다."
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "흰색"
+
 #: src/features/listing/listing-page.tsx
 msgid "Whole numbers only"
 msgstr "정수만"
@@ -5517,6 +5705,21 @@ msgstr "이 상품을 재고해야 하는 이유는 무엇인가요?"
 #: src/features/buying/checkout-page.tsx
 msgid "Winning bid"
 msgstr "낙찰가"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "분쟁 철회"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "분쟁을 철회할까요?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "구매자가 철회함"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -5597,6 +5800,11 @@ msgstr "내 입찰"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "입찰가(최소 {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "입찰가가 즉시 구매가에 도달해서 지금 {0}에 상품을 구매해요. 이후 96시간 안에 결제해야 해요."
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

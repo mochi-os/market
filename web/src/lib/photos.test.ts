@@ -45,4 +45,16 @@ describe('galleryAddresses', () => {
     expect(tail(galleryAddresses(photos(3), 9)!.main)).toBe('p0/preview')
     expect(galleryAddresses([], 0)).toBeNull()
   })
+
+  // The seller's own listing is drawn from the owned routes, which answer a
+  // listing the public ones refuse (held, rejected, removed, suspended seller).
+  it("draws the seller's own listing from the owned routes", () => {
+    const gallery = galleryAddresses(photos(3), 1, 'owned')!
+    expect(tail(gallery.main)).toBe('owned/p1/preview')
+    expect(tail(gallery.underlay)).toBe('owned/p1/thumbnail')
+    expect(gallery.ahead.map(tail)).toEqual([
+      'owned/p0/preview',
+      'owned/p2/preview',
+    ])
+  })
 })

@@ -40,10 +40,6 @@ msgstr "(mula sa {0})"
 msgid "(kept by Stripe)"
 msgstr "(itinago ng Stripe)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(minimum)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -57,6 +53,7 @@ msgstr "(na-refund)"
 msgid "(you)"
 msgstr "(ikaw)"
 
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
@@ -79,16 +76,6 @@ msgstr "{0, plural, =1 {Babala mula sa staff} one {Mga babala mula sa staff} oth
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# available} other {# available}}"
 
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# alok} other {# na alok}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# kategorya} other {# kategorya}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -106,7 +93,7 @@ msgstr "{0, plural, one {# resulta} other {# resulta}}"
 msgid "{0, plural, one {# sale} other {# sales}}"
 msgstr "{0, plural, one {# benta} other {# na benta}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -125,9 +112,17 @@ msgstr "{0, plural, one {# bituin} other {# bituin}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# naka-nest} other {+# naka-nest}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {Kakanselahin nito ang # aktibong subscription sa katapusan ng kasalukuyang billing period. Aabisuhan ang mga subscriber. Itatago ang listing mula sa mga mamimili.} other {Kakanselahin nito ang # aktibong subscription sa katapusan ng kasalukuyang billing period. Aabisuhan ang mga subscriber. Itatago ang listing mula sa mga mamimili.}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {Kakanselahin nito ang auction at aabisuhan ang # aktibong bidder. Itatago ang listing mula sa mga mamimili; maaari mo itong i-relist mamaya bilang bagong draft.} other {Kakanselahin nito ang auction at aabisuhan ang # aktibong bidder. Itatago ang listing mula sa mga mamimili; maaari mo itong i-relist mamaya bilang bagong draft.}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} araw"
@@ -148,6 +143,10 @@ msgstr "{0} kada taon"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "{0}% kada benta"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {# bid} other {# bid}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -174,10 +173,6 @@ msgstr "{d} a {h} o {m} min"
 msgid "{day}, {from} to {to}"
 msgstr "{day}, {from} hanggang {to}"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "Pangalan ng {entityLabel}"
-
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
@@ -197,6 +192,10 @@ msgstr "{m} min {s} s"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, one {# bituin} other {# bituin}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "Masyadong malaki ang {name}. Ang isang file ay maaaring hanggang {maximum} lamang."
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "Nag-alok ng draw si {opponentName}"
@@ -208,6 +207,14 @@ msgstr "{price} kada buwan"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "{price} kada taon"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} araw)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -488,10 +495,6 @@ msgstr "Lahat ng komento"
 msgid "All day"
 msgstr "Buong araw"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "Payagan ang sinuman na maghanap ng {entityLabel}"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "Payagan ang pag-sort ayon sa"
@@ -500,6 +503,11 @@ msgstr "Payagan ang pag-sort ayon sa"
 #: src/features/listing/listing-page.tsx
 msgid "Already reported"
 msgstr "Nairepor na"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "Ambar"
 
 #. placeholder {0}: order.currency.toUpperCase()
 #: src/features/selling/sale-detail-page.tsx
@@ -586,6 +594,11 @@ msgstr "Pinanindigan ang apela"
 msgid "Apply"
 msgstr "I-apply"
 
+#: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "Inaprubahan"
+
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
@@ -791,10 +804,18 @@ msgstr "Hindi ipinapakita ang binary na file"
 msgid "Biography"
 msgstr "Talambuhay"
 
-#: ../../../lib/web/src/components/member-list.tsx
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "Itim"
+
 #: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "I-block si {name}"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "I-block ang miyembro"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -812,6 +833,11 @@ msgstr "Hinarang ang pag-navigate sa di-pinagkakatiwalaang link"
 msgid "Blocks"
 msgstr "Hinaharangan"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "Asul"
+
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
 msgstr "Board"
@@ -828,10 +854,6 @@ msgstr "Kulay ng border"
 #: src/components/layout/data/sidebar-data.ts
 msgid "Browse"
 msgstr "Mag-browse"
-
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "Mag-browse ng mga kategorya"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
@@ -868,9 +890,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "Presyo ng Bilhin Ngayon ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "Ang Presyo ng Bilhin Ngayon ay dapat mas mataas kaysa sa panimulang bid."
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "Bilhin ngayon?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "Bilhin ngayon"
@@ -952,15 +980,28 @@ msgstr "Nakaiskedyul ang pagkansela"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
-#: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
+msgid "Cancelled"
+msgstr "Kinansela"
+
 #: src/components/shared/status-labels.ts
-#: src/features/buying/order-detail-page.tsx
+msgctxt "auction status"
 msgid "Cancelled"
 msgstr "Kinansela"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
+msgid "Cancelled"
+msgstr "Kinansela"
+
+#: src/components/shared/status-labels.ts
+#: src/features/buying/order-detail-page.tsx
+msgctxt "order status"
+msgid "Cancelled"
+msgstr "Kinansela"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/status-labels.ts
+msgctxt "subscription status"
 msgid "Cancelled"
 msgstr "Kinansela"
 
@@ -993,16 +1034,7 @@ msgstr "Carrier"
 msgid "Category"
 msgstr "Kategorya"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "Nagawa ang category"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "Na-delete ang category"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "Na-update ang category"
 
@@ -1028,15 +1060,6 @@ msgstr "Binago ang klase"
 msgid "Changed occurrence"
 msgstr "Binagong pag-ulit"
 
-#. placeholder {0}: chargebackReason.toLowerCase()
-#: src/features/buying/order-detail-page.tsx
-msgid "Chargeback {0}"
-msgstr "Chargeback {0}"
-
-#: src/features/selling/sale-detail-page.tsx
-msgid "Chargeback {chargebackReasonText}"
-msgstr "Chargeback {chargebackReasonText}"
-
 #: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback dismissed"
@@ -1055,6 +1078,11 @@ msgstr "Natanggap ang chargeback"
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback upheld"
 msgstr "Pinanindigan ang chargeback"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Chargeback: {label}"
+msgstr "Chargeback: {label}"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Check status"
@@ -1109,9 +1137,15 @@ msgstr "Pumili ng wika"
 msgid "City"
 msgstr "Lungsod"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "Klase"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1124,7 +1158,6 @@ msgstr "Lungsod"
 msgid "Clear"
 msgstr "Burahin"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/buying/saved-page.tsx
 msgid "Clear all"
@@ -1183,13 +1216,9 @@ msgstr "Isara"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "Isara ang navigation"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "Isara ang panel"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1286,14 +1315,14 @@ msgstr "Kumpletuhin ang iyong bayad para mailagay ang order na ito. Aabisuhan an
 msgid "Completed"
 msgstr "Natapos"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "Awtomatikong natapos"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "Kondisyon"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "Na-update ang config"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1349,10 +1378,6 @@ msgstr "Hindi nahanap ang nilalaman."
 #: ../../../lib/web/src/lib/query-client.ts
 msgid "Content not modified"
 msgstr "Hindi nabago ang nilalaman"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "Contextual na impormasyon at detalye."
 
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 msgid "Continue"
@@ -1445,10 +1470,6 @@ msgstr "Bansa"
 msgid "Create"
 msgstr "Gumawa"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "Gumawa ng {entityLabel}"
-
 #: src/features/account/account-page.tsx
 msgid "Create a seller account to list items and reach buyers."
 msgstr "Gumawa ng seller account para makapag-list ng mga item at maabot ang mga buyer."
@@ -1493,16 +1514,13 @@ msgid "Credit not processed"
 msgstr "Hindi naproseso ang credit"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "Pera"
 
 #: src/features/listing/listing-page.tsx
 msgid "Current bid"
 msgstr "Kasalukuyang bid"
-
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "Kasalukuyang lokasyon"
 
 #. placeholder {0}: formatPrice(bid.current_bid, bid.currency ?? 'gbp')
 #: src/features/buying/my-bids-page.tsx
@@ -1517,6 +1535,11 @@ msgstr "Pasadya"
 #: src/config/constants.ts
 msgid "Customer initiated"
 msgstr "Sinimulan ng customer"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "Siyan"
 
 #: src/config/constants.ts
 msgid "Damaged"
@@ -1541,7 +1564,7 @@ msgid "Days"
 msgstr "Araw"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
+msgid "Debit not allowed"
 msgstr "Hindi pinapayagan ang debit"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
@@ -1706,10 +1729,6 @@ msgstr "Paglalarawan"
 msgid "Details"
 msgstr "Mga detalye"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "Panel ng mga detalye"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1769,6 +1788,10 @@ msgstr "Na-dismiss"
 msgid "Displays the mobile sidebar."
 msgstr "Ipinapakita ang mobile sidebar."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "Binawi ang dispute"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "Na-dispute"
@@ -1785,6 +1808,7 @@ msgstr "Tapos na"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "I-download"
 
@@ -1823,6 +1847,10 @@ msgstr "I-drag ang isang larawan para baguhin ang pagkakasunod-sunod na nakikita
 #: src/config/constants.ts
 msgid "Duplicate charge"
 msgstr "Duplicate na charge"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "Dinoble ng"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1914,6 +1942,10 @@ msgstr "Tapos na (naibenta)"
 msgid "Ended (unsold)"
 msgstr "Tapos na (hindi naibenta)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "Natapos nang walang benta"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "Nagtatapos bago magsimula"
@@ -1975,7 +2007,6 @@ msgstr "Palawakin lahat"
 msgid "Expand sidebar"
 msgstr "I-expand ang sidebar"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2053,10 @@ msgstr "Hindi makansela ang checkout"
 msgid "Failed to check status"
 msgstr "Nabigong i-check ang status"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "Nabigong suriin ang bayad"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "Hindi naalis ang listing"
@@ -2041,7 +2076,12 @@ msgstr "Nabigong i-confirm"
 msgid "Failed to copy"
 msgstr "Nabigong kumopya"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "Nabigong gumawa ng item"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Nabigong gumawa ng link"
@@ -2086,6 +2126,7 @@ msgstr "Nabigong magdelete ng photo"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "Nabigong mag-download"
 
@@ -2205,6 +2246,11 @@ msgstr "Nabigong i-mark bilang shipped"
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "Nabigong ilipat"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "Nabigong buksan ang mga setting ng pagbabayad"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2389,10 @@ msgstr "Nabigong mag-upload ng attachment"
 msgid "Failed to upload photo"
 msgstr "Nabigong mag-upload ng photo"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "Nabigong bawiin ang dispute"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "Mga bayarin"
@@ -2410,10 +2460,6 @@ msgstr "Mula sa tema"
 msgid "Full name"
 msgstr "Buong pangalan"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "Mga kontrol para sa seller sa hinaharap"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "Pangkalahatan"
@@ -2426,6 +2472,11 @@ msgstr "Kunin ito nang libre"
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Go back"
 msgstr "Bumalik"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "Berde"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
@@ -2440,13 +2491,18 @@ msgstr "Pangkatin ayon sa"
 msgid "Group: {0}"
 msgstr "Grupo: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
-msgstr "Hinahawakan para sa pagsusuri"
+msgstr "Naka-hold para sa pagsusuri"
 
 #: src/features/buying/order-detail-page.tsx
 msgid "Help future buyers — share how this order went."
 msgstr "Tulungan ang mga susunod na buyer — ibahagi kung kumusta ang order na ito."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "Kodigong hex"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Hidden until the buyer reviews you, or after 14 days."
@@ -2485,6 +2541,8 @@ msgid "I sell as a business"
 msgstr "Nagbebenta ako bilang negosyo"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "ID"
 
@@ -2521,6 +2579,10 @@ msgstr "Avatar na inisyal"
 msgid "Initials avatar for {name}"
 msgstr "Initials avatar para kay {name}"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "Agarang pagbili"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "Kulang ang pondo"
@@ -2533,6 +2595,7 @@ msgstr "Interes {weight}"
 msgid "Interests"
 msgstr "Mga interest"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "Agwat"
@@ -2613,6 +2676,10 @@ msgstr "Iwanan blangko para isauli ang kabuuang natitirang {0}."
 msgid "Leave blank to start on publish."
 msgstr "Iwanang blangko para magsimula sa publish."
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "Mga titik, numero, gitling, at underscore lamang"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "Mga titik, numero, espasyo, gitling, at slash lamang"
@@ -2626,6 +2693,8 @@ msgid "Link a Stripe account to accept payments from buyers"
 msgstr "Mag-link ng Stripe account para tumanggap ng bayad mula sa mga mamimili"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Mga link"
@@ -2662,10 +2731,6 @@ msgstr "Nagawa ang listing"
 msgid "Listing deleted"
 msgstr "Nadelete ang listing"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "Na-edit ang listing"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2742,7 @@ msgid "Listing published"
 msgstr "Na-publish ang listing"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "Natanggal ang listing"
@@ -2686,6 +2752,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "Naisumite na ang listing. Susuriin ito ng mga staff ng Mochi bago ito mag-live."
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2828,6 +2895,7 @@ msgid "Members"
 msgstr "Mga Miyembro"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "Menu"
 
@@ -2881,6 +2949,7 @@ msgstr "Min"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "Minimum na {minDisplay}"
 
@@ -2896,17 +2965,21 @@ msgstr "Pinakamababang presyo"
 msgid "Misleading description"
 msgstr "Nakaliligaw na paglalarawan"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "Nawawala: {0}"
+msgid "Missing: {missingFields}"
+msgstr "Kulang: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Bayad sa Mochi ({0}%): <0>{1}</0> → tinatayang bayad{minor}: <1>~{2}</1> bago ang mga bayad sa pagproseso ng Stripe."
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Bayarin ng Mochi ({platform}%): <0>{charged}</0> → tinatayang payout (minimum): <1>~{paid}</1> bago ang mga bayarin sa pagproseso ng Stripe."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Bayarin ng Mochi ({platform}%): <0>{charged}</0> → tinatayang payout bawat panahon: <1>~{paid}</1> bago ang mga bayarin sa pagproseso ng Stripe."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Bayarin ng Mochi ({platform}%): <0>{charged}</0> → tinatayang payout: <1>~{paid}</1> bago ang mga bayarin sa pagproseso ng Stripe."
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +3001,13 @@ msgid "Mochi web"
 msgstr "Mochi web"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "Model"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "Moderasyon"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "Na-update ang mga moderation threshold"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2955,6 +3025,8 @@ msgstr "Buwan"
 msgid "Monthly"
 msgstr "Buwanang"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "More actions"
 msgstr "Higit pang aksyon"
@@ -2963,13 +3035,14 @@ msgstr "Higit pang aksyon"
 msgid "More options"
 msgstr "Iba pang opsyon"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "Lalabas dito ang iba pang kontrol ng seller account kapag naging available na."
-
 #: src/config/constants.ts
 msgid "Most recent"
 msgstr "Pinakabago"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "Ilipat sa"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Moved"
@@ -2991,6 +3064,7 @@ msgstr "Aking mga listing"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 msgid "Name"
 msgstr "Pangalan"
 
@@ -3053,17 +3127,6 @@ msgstr "Susunod na taon"
 msgid "No"
 msgstr "Hindi"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "Walang listing na {0}"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "Walang listing na {0} sa {1}"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "Walang {parentClassNames} na maaaring idagdag"
@@ -3076,7 +3139,16 @@ msgstr "Walang naka-configure na access rule. Magdagdag ng mga rule upang kontro
 msgid "No activity yet"
 msgstr "Wala pang aktibidad"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "Walang listing ng auction"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "Walang listing ng auction sa {category}"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "Walang bid"
 
@@ -3091,6 +3163,22 @@ msgstr "Walang pagbabagong ipapakita"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "Wala pang komento"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "Walang digital na listing"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "Walang digital na listing sa {category}"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "Walang listing na may tiyak na presyo"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "Walang listing na may tiyak na presyo sa {category}"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3206,9 @@ msgstr "Walang listing"
 msgid "No listings found"
 msgstr "Walang nakitang listing"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "Walang listing sa {0}"
+msgid "No listings in {category}"
+msgstr "Walang listing sa {category}"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3230,26 @@ msgstr "Wala pang mensahe"
 msgid "No options found."
 msgstr "Walang nakitang opsyon."
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "Walang listing na magbayad ng gusto mo"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "Walang listing na magbayad ng gusto mo sa {category}"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "Walang nakitang tao"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "Walang pisikal na listing"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "Walang pisikal na listing sa {category}"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3172,10 +3275,6 @@ msgstr "Walang resulta para sa \"{0}\" sa {1}"
 msgid "No results found"
 msgstr "Walang nahanap na resulta"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "Walang nakitang resulta."
-
 #: src/features/account/reviews-page.tsx
 msgid "No reviews sent"
 msgstr "Walang naipadalang review"
@@ -3191,6 +3290,14 @@ msgstr "Walang benta"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "Walang subscriber"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "Walang listing ng subscription"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "Walang listing ng subscription sa {category}"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3220,10 +3327,15 @@ msgstr "Walang view"
 msgid "No winning bid"
 msgstr "Walang nanalong bid"
 
+#: src/config/constants.ts
+msgid "Non-compliant"
+msgstr "Hindi sumusunod sa patakaran"
+
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3322,10 +3434,6 @@ msgstr "ng {0}"
 msgid "of {totalStr}"
 msgstr "mula sa {totalStr}"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "Naka-on"
-
 #: src/features/buying/order-detail-page.tsx
 msgid "On the way"
 msgstr "Nasa daan na"
@@ -3347,7 +3455,6 @@ msgstr "Buksan ang mga aksyon"
 msgid "Open menu"
 msgstr "Buksan ang menu"
 
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 #: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "Buksan ang navigation"
@@ -3393,6 +3500,11 @@ msgstr "Opsyonal"
 msgid "Options"
 msgstr "Mga Opsyon"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "Kahel"
+
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
@@ -3428,6 +3540,13 @@ msgstr "Buod ng order"
 #: src/config/constants.ts
 msgid "Other"
 msgstr "Iba pa"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Other reason"
+msgstr "Ibang dahilan"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -3506,9 +3625,13 @@ msgstr "Magbayad ng gusto mo"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "Hindi masimulan ang payment checkout — maaaring hindi pa nakumpleto ng seller ang payment setup"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "Nabigo ang pagbabayad"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "Hindi nakumpleto ang bayad"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "Hindi ako ang nagbayad"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3649,18 @@ msgstr "Lampas na sa takdang petsa ang pagbabayad"
 msgid "Payment pending"
 msgstr "Naghihintay ang bayad"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "Pinoproseso ang bayad"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "Natanggap ang pagbabayad"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "Bayad na walang order"
+msgid "Payment unavailable"
+msgstr "Hindi available ang bayad"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3673,6 @@ msgstr "Nakabinbin"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "Mga Tao"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "kada panahon"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3564,6 +3687,11 @@ msgstr "Pisikal"
 #: src/features/selling/edit-listing-page.tsx
 msgid "Pickup"
 msgstr "Pickup"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "Rosas"
 
 #: src/features/listing/listing-page.tsx
 msgid "Place bid"
@@ -3684,6 +3812,10 @@ msgid "Prohibited or illegal item"
 msgstr "Ipinagbabawal o iligal na item"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "Na-reset sa default ang prompt"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
 msgstr "Na-save ang prompt"
 
@@ -3708,6 +3840,7 @@ msgstr "I-publish ang listing"
 msgid "Publishing..."
 msgstr "Nagpa-publish..."
 
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "Nakumpirma ang pagbili — kumpletuhin ang pagbabayad"
@@ -3802,6 +3935,11 @@ msgstr "Nabigo ang pagre-record. Subukang muli."
 msgid "Recording produced no audio"
 msgstr "Walang tunog ang recording"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "Pula"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Redirecting to login."
 msgstr "Nire-redirect sa login."
@@ -3831,12 +3969,24 @@ msgid "Refund approved"
 msgstr "Naaprubahan ang refund"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "Kinumpirma ng Stripe ang refund"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "Tinanggihan ang refund"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "Nabigo ang refund"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "Naibigay ang refund"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "Ginawa ang refund sa Stripe"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +4018,14 @@ msgstr "Na-refund"
 msgid "Refunded (partial)"
 msgstr "Na-refund (bahagi)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "Na-refund ng kawani"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "Na-refund ng nagbebenta"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +4043,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "Rehiyon"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -3945,6 +4104,7 @@ msgstr "Paalala"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/selling/my-listings-page.tsx
@@ -3952,16 +4112,12 @@ msgid "Remove"
 msgstr "Alisin"
 
 #. placeholder {0}: f.displayLabel
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/browse/home-page.tsx
 msgid "Remove {0} filter"
 msgstr "Alisin ang filter na {0}"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -3999,6 +4155,10 @@ msgstr "Alisin ang link"
 #: src/features/selling/my-listings-page.tsx
 msgid "Remove listing"
 msgstr "Alisin ang listing"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "Alisin ang miyembro"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -4053,10 +4213,11 @@ msgstr "Paulit-ulit"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "Tumugon"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "Sagutin si {0}"
@@ -4128,9 +4289,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "Reserve na presyo ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "Ang reserve na presyo ay dapat mas mataas kaysa sa panimulang bid."
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "Ang reserve na presyo ay hindi dapat lumampas sa Presyo ng Bilhin Ngayon."
@@ -4151,6 +4314,7 @@ msgstr ""
 msgid "Resolved (buyer)"
 msgstr "Naayos (mamimili)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "Naayos (nagbebenta)"
@@ -4226,8 +4390,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "Pagsusuri mula kay <0>{0}</0>"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "Itinago ang review"
+msgid "Review period ended"
+msgstr "Tapos na ang panahon ng review"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4288,12 +4452,9 @@ msgid "RSS access revoked"
 msgstr "Nabawi ang RSS access"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "Feed ng RSS"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "Nakopya ang RSS URL sa clipboard"
 
 #: src/features/selling/sale-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -4359,12 +4520,10 @@ msgstr "Nakatakda"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/shared/region-select.tsx
 #: src/components/shared/region-select.tsx
 #: src/features/browse/home-page.tsx
@@ -4578,6 +4737,10 @@ msgstr "Itakda ang origin at destination"
 msgid "Settings"
 msgstr "Mga setting"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "Naayos sa pamamagitan ng refund"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4659,6 +4822,11 @@ msgstr "Nag-si-sign out..."
 msgid "Single line of text only"
 msgstr "Isang linya ng teksto lamang"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "Abuhing slate"
+
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Small"
@@ -4697,6 +4865,11 @@ msgstr "Spam o scam"
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "Split"
 msgstr "Hatiin"
+
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "Staff"
 
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
@@ -4749,14 +4922,23 @@ msgstr "Itigil ang pagmamasid"
 msgid "Stripe access revoked"
 msgstr "Binawi ang Stripe access"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "Naka-link ang Stripe account sa ibang account"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "Hindi pa lubusang na-set up ang Stripe account"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "Hindi maabot ang Stripe account"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Sinisingil ng Stripe ang sariling bayad sa pagproseso bawat transaksyon at isang pirmihang bayad bawat chargeback. Ang kasalukuyang mga rate para sa iyong currency at rehiyon ay nakalista sa iyong Stripe Dashboard."
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4909,6 +5091,10 @@ msgstr "Muling pinagana ang subscription"
 msgid "Subscription resumed"
 msgstr "Ipinagpatuloy ang subscription"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "Nagsimula ang subscription"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -4966,6 +5152,11 @@ msgstr "Mga tag"
 #: src/features/buying/saved-page.tsx
 msgid "Tap the bookmark on any listing to save it here."
 msgstr "I-tap ang bookmark sa anumang listahan upang i-save dito."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "Asul-berde"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
@@ -5030,6 +5221,10 @@ msgstr "Hindi mahanap ang hiniling na content."
 msgid "The seller has been notified and will fulfil your order."
 msgstr "Naaabisuhan na ang nagbebenta at tutuparin ang iyong order."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The seller wins the dispute, and the order goes back to where it was."
+msgstr "Malulutas ang dispute pabor sa nagbebenta, at babalik ang order sa dati nitong kalagayan."
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "The server returned a web page instead of data."
 msgstr "Nagbalik ang server ng web page sa halip na data."
@@ -5089,22 +5284,14 @@ msgstr "Hindi tumatanggap ng bagong bid ang nagbebenta sa kasalukuyan."
 msgid "This seller is not currently accepting new orders."
 msgstr "Hindi tumatanggap ng bagong order ang nagbebenta sa kasalukuyan."
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "Kakanselahin nito ang {0} aktibong {1, plural, one {subscription} other {subscription}} sa pagtatapos ng kasalukuyang panahon ng pagsingil. Aabisuhan ang mga subscriber. Ang listahan ay itatago mula sa mga mamimili."
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "Kakanselahin nito ngayon ang {cancelTitle}. Nabigo ang bayad sa pag-renew nito, kaya agad na matatapos ang access."
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "Kakanselahin nito ang {cancelTitle}. Mananatili ang iyong access hanggang {0}, pagkatapos noon ay hindi na ito magre-renew."
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "Kakanselahin nito ang auction at aabisuhan ang {0} aktibong {1, plural, one {bidder} other {bidder}}. Ang listahan ay itatago mula sa mga mamimili; maaari mo itong i-relist mamaya bilang bagong draft."
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5127,6 +5314,7 @@ msgid "Time left"
 msgstr "Natitirang oras"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
 msgstr "Pamagat"
@@ -5141,13 +5329,6 @@ msgstr "Papunta"
 #: ../../../lib/web/src/components/layout/nav-group.tsx
 msgid "Toggle section"
 msgstr "I-toggle ang seksyon"
-
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "I-toggle ang sidebar"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
@@ -5216,12 +5397,9 @@ msgstr "Martes"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "Uri"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "Mag-type ng command o maghanap"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5244,10 +5422,6 @@ msgstr "Hindi makakonekta sa malayong server"
 msgid "Unable to redirect to login. Please try again."
 msgstr "Hindi maka-redirect sa login. Pakisubukang muli."
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "Hindi pinahihintulutan"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "Hindi available"
@@ -5255,6 +5429,10 @@ msgstr "Hindi available"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "Na-unban"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "Sinusuri"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5274,9 +5452,10 @@ msgstr "Estados Unidos"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5285,18 +5464,14 @@ msgstr "Estados Unidos"
 msgid "Unknown"
 msgstr "Hindi alam"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "Hiniling ang hindi kilalang kasaysayan"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "Hindi kilalang charge"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "Walang limitasyon"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "Hindi nakikilalang charge"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5333,6 +5508,10 @@ msgstr "Listing na walang pamagat"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "Hanggang {dec} decimal places"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "I-update ang paraan ng pagbabayad"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5461,6 +5640,11 @@ msgstr "Tingnan ang iyong order"
 msgid "Viewed by staff"
 msgstr "Tiningnan ng staff"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "Lila"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "Hindi suportado ang voice recording sa browser na ito"
@@ -5479,7 +5663,6 @@ msgid "Watch"
 msgstr "Manood"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "Binabantayan"
 
@@ -5502,7 +5685,12 @@ msgstr "Miyerkules"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "When you publish, your listing goes through an automated check. Most listings go live immediately; some are held for Mochi staff to review before they become visible."
-msgstr "Kapag nag-publish ka, dumaraan ang iyong listing sa awtomatikong pagsusuri. Karamihan sa mga listing ay agad na nagiging live; ang ilan ay hinahawakan para suriin ng mga staff ng Mochi bago maging nakikita."
+msgstr "Kapag nag-publish ka, dumaraan ang iyong listing sa awtomatikong pagsusuri. Karamihan sa mga listing ay agad na nagiging live; ang ilan ay hino-hold para suriin ng mga staff ng Mochi bago maging nakikita."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "Puti"
 
 #: src/features/listing/listing-page.tsx
 msgid "Whole numbers only"
@@ -5517,6 +5705,21 @@ msgstr "Bakit dapat muling pag-isipan ang listing na ito?"
 #: src/features/buying/checkout-page.tsx
 msgid "Winning bid"
 msgstr "Nanalong bid"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "Bawiin ang dispute"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "Bawiin ang dispute?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "Binawi ng mamimili"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -5597,6 +5800,11 @@ msgstr "Ang iyong bid"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "Ang alok mo (minimum {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "Naabot ng iyong bid ang presyong bilhin ngayon, kaya bibilhin nito ang item ngayon sa halagang {0}. Pagkatapos ay mayroon kang 96 na oras para magbayad."
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

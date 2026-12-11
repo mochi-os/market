@@ -40,10 +40,6 @@ msgstr "（{0} から）"
 msgid "(kept by Stripe)"
 msgstr "(Stripeが保持)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(最低)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -57,6 +53,7 @@ msgstr "(返金済み)"
 msgid "(you)"
 msgstr "(あなた)"
 
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
@@ -79,16 +76,6 @@ msgstr "{0, plural, =1 {運営からの警告} other {運営からの警告}}"
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# 個在庫あり} other {# 個在庫あり}}"
 
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# 件の入札} other {# 件の入札}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {#件のカテゴリー} other {#件のカテゴリー}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -106,7 +93,7 @@ msgstr "{0, plural, one {#件の結果} other {#件の結果}}"
 msgid "{0, plural, one {# sale} other {# sales}}"
 msgstr "{0, plural, one {# 件の販売} other {# 件の販売}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -125,9 +112,17 @@ msgstr "{0, plural, other {# つ星}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, other {+# ネスト}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {現在の請求期間の終了時に、#件の有効なサブスクリプションがキャンセルされます。購読者に通知されます。リスティングは購入者に表示されなくなります。} other {現在の請求期間の終了時に、#件の有効なサブスクリプションがキャンセルされます。購読者に通知されます。リスティングは購入者に表示されなくなります。}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {オークションをキャンセルし、#人の有効な入札者に通知します。リスティングは購入者に表示されなくなります。後で新しい下書きとして再出品できます。} other {オークションをキャンセルし、#人の有効な入札者に通知します。リスティングは購入者に表示されなくなります。後で新しい下書きとして再出品できます。}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} 日"
@@ -148,6 +143,10 @@ msgstr "{0} / 年"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "1販売につき{0}%"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {#件の入札} other {#件の入札}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -174,10 +173,6 @@ msgstr "{d}日 {h}時間 {m}分"
 msgid "{day}, {from} to {to}"
 msgstr "{day} {from}～{to}"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "{entityLabel} の名前"
-
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
@@ -197,6 +192,10 @@ msgstr "{m}分 {s}秒"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, other {# つ星}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} は大きすぎます。ファイルの上限は {maximum} です。"
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName}が引き分けを提案しました"
@@ -208,6 +207,14 @@ msgstr "{price} / 月"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "{price} / 年"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price}（{days} 日）"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -488,10 +495,6 @@ msgstr "すべてのコメント"
 msgid "All day"
 msgstr "終日"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "誰でも{entityLabel}を検索できるようにする"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "並べ替えを許可"
@@ -500,6 +503,11 @@ msgstr "並べ替えを許可"
 #: src/features/listing/listing-page.tsx
 msgid "Already reported"
 msgstr "報告済み"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "アンバー"
 
 #. placeholder {0}: order.currency.toUpperCase()
 #: src/features/selling/sale-detail-page.tsx
@@ -586,6 +594,11 @@ msgstr "異議申立を承認しました"
 msgid "Apply"
 msgstr "適用"
 
+#: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "承認済み"
+
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
@@ -791,10 +804,18 @@ msgstr "バイナリファイルは表示されません"
 msgid "Biography"
 msgstr "プロフィール"
 
-#: ../../../lib/web/src/components/member-list.tsx
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "黒"
+
 #: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "{name}をブロック"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "メンバーをブロック"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -812,6 +833,11 @@ msgstr "信頼できないリンクへの遷移をブロックしました"
 msgid "Blocks"
 msgstr "ブロック"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "青"
+
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
 msgstr "ボード"
@@ -828,10 +854,6 @@ msgstr "枠線の色"
 #: src/components/layout/data/sidebar-data.ts
 msgid "Browse"
 msgstr "ブラウズ"
-
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "カテゴリーを見る"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
@@ -868,9 +890,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "即決価格 ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "即決価格は開始価格より高くなければなりません。"
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "今すぐ購入しますか？"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "今すぐ購入"
@@ -952,10 +980,11 @@ msgstr "キャンセル予定"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
-#: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
+msgid "Cancelled"
+msgstr "キャンセル済み"
+
 #: src/components/shared/status-labels.ts
-#: src/features/buying/order-detail-page.tsx
+msgctxt "auction status"
 msgid "Cancelled"
 msgstr "キャンセル済み"
 
@@ -963,6 +992,18 @@ msgstr "キャンセル済み"
 msgctxt "event status"
 msgid "Cancelled"
 msgstr "キャンセル済み"
+
+#: src/components/shared/status-labels.ts
+#: src/features/buying/order-detail-page.tsx
+msgctxt "order status"
+msgid "Cancelled"
+msgstr "キャンセル済み"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/status-labels.ts
+msgctxt "subscription status"
+msgid "Cancelled"
+msgstr "解約済み"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Cancelling subscription..."
@@ -993,16 +1034,7 @@ msgstr "運送業者"
 msgid "Category"
 msgstr "カテゴリ"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "カテゴリを作成しました"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "カテゴリを削除しました"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "カテゴリを更新しました"
 
@@ -1028,15 +1060,6 @@ msgstr "クラスを変更しました"
 msgid "Changed occurrence"
 msgstr "変更された予定"
 
-#. placeholder {0}: chargebackReason.toLowerCase()
-#: src/features/buying/order-detail-page.tsx
-msgid "Chargeback {0}"
-msgstr "チャージバック {0}"
-
-#: src/features/selling/sale-detail-page.tsx
-msgid "Chargeback {chargebackReasonText}"
-msgstr "チャージバック {chargebackReasonText}"
-
 #: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback dismissed"
@@ -1055,6 +1078,11 @@ msgstr "チャージバック受領"
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback upheld"
 msgstr "チャージバック支持"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Chargeback: {label}"
+msgstr "チャージバック: {label}"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Check status"
@@ -1109,9 +1137,15 @@ msgstr "言語を選択"
 msgid "City"
 msgstr "市区町村"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "クラス"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1124,7 +1158,6 @@ msgstr "市区町村"
 msgid "Clear"
 msgstr "クリア"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/buying/saved-page.tsx
 msgid "Clear all"
@@ -1183,13 +1216,9 @@ msgstr "閉じる"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "ナビゲーションを閉じる"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "パネルを閉じる"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1286,14 +1315,14 @@ msgstr "注文を確定するには支払いを完了してください。支払
 msgid "Completed"
 msgstr "完了"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "自動的に完了"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "コンディション"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "設定を更新しました"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1349,10 +1378,6 @@ msgstr "コンテンツが見つかりません。"
 #: ../../../lib/web/src/lib/query-client.ts
 msgid "Content not modified"
 msgstr "コンテンツは変更されていません"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "コンテキスト情報と詳細。"
 
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 msgid "Continue"
@@ -1445,10 +1470,6 @@ msgstr "国"
 msgid "Create"
 msgstr "作成"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "{entityLabel}を作成"
-
 #: src/features/account/account-page.tsx
 msgid "Create a seller account to list items and reach buyers."
 msgstr "販売者アカウントを作成すると、出品して購入者に届けられます。"
@@ -1493,16 +1514,13 @@ msgid "Credit not processed"
 msgstr "クレジット未処理"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "通貨"
 
 #: src/features/listing/listing-page.tsx
 msgid "Current bid"
 msgstr "現在の入札"
-
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "現在地"
 
 #. placeholder {0}: formatPrice(bid.current_bid, bid.currency ?? 'gbp')
 #: src/features/buying/my-bids-page.tsx
@@ -1517,6 +1535,11 @@ msgstr "カスタム"
 #: src/config/constants.ts
 msgid "Customer initiated"
 msgstr "顧客発信"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "シアン"
 
 #: src/config/constants.ts
 msgid "Damaged"
@@ -1541,8 +1564,8 @@ msgid "Days"
 msgstr "日"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "引き落とし未承認"
+msgid "Debit not allowed"
+msgstr "引き落としが許可されていません"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1706,10 +1729,6 @@ msgstr "説明"
 msgid "Details"
 msgstr "詳細"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "詳細パネル"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1769,6 +1788,10 @@ msgstr "却下"
 msgid "Displays the mobile sidebar."
 msgstr "モバイルサイドバーを表示します。"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "異議申し立て取り下げ"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "係争中"
@@ -1785,6 +1808,7 @@ msgstr "完了"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "ダウンロード"
 
@@ -1823,6 +1847,10 @@ msgstr "写真をドラッグして、購入者に表示される順序を変更
 #: src/config/constants.ts
 msgid "Duplicate charge"
 msgstr "重複請求"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "重複元"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1914,6 +1942,10 @@ msgstr "終了 (落札)"
 msgid "Ended (unsold)"
 msgstr "終了 (未落札)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "売却なしで終了"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "開始より前に終了"
@@ -1975,7 +2007,6 @@ msgstr "すべて展開"
 msgid "Expand sidebar"
 msgstr "サイドバーを展開"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2053,10 @@ msgstr "購入手続きのキャンセルに失敗しました"
 msgid "Failed to check status"
 msgstr "ステータスの確認に失敗しました"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "支払いの確認に失敗しました"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "リスティングの消去に失敗しました"
@@ -2041,7 +2076,12 @@ msgstr "確認に失敗しました"
 msgid "Failed to copy"
 msgstr "コピーに失敗しました"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "項目の作成に失敗しました"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "リンクの作成に失敗しました"
@@ -2086,6 +2126,7 @@ msgstr "写真の削除に失敗しました"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "ダウンロードに失敗しました"
 
@@ -2207,6 +2248,11 @@ msgid "Failed to move"
 msgstr "移動に失敗しました"
 
 #: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "支払い設定を開けませんでした"
+
+#: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
 msgstr "一時停止に失敗しました"
 
@@ -2224,7 +2270,7 @@ msgstr "公開に失敗しました"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to reactivate"
-msgstr "再開に失敗しました"
+msgstr "再有効化に失敗しました"
 
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
@@ -2343,6 +2389,10 @@ msgstr "添付ファイルのアップロードに失敗しました"
 msgid "Failed to upload photo"
 msgstr "写真のアップロードに失敗しました"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "異議申し立ての取り下げに失敗しました"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "手数料"
@@ -2410,10 +2460,6 @@ msgstr "テーマから"
 msgid "Full name"
 msgstr "氏名"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "今後の販売者向け設定"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "一般"
@@ -2426,6 +2472,11 @@ msgstr "無料"
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Go back"
 msgstr "戻る"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "緑"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
@@ -2440,6 +2491,7 @@ msgstr "グループ化"
 msgid "Group: {0}"
 msgstr "グループ: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "審査のため保留"
@@ -2447,6 +2499,10 @@ msgstr "審査のため保留"
 #: src/features/buying/order-detail-page.tsx
 msgid "Help future buyers — share how this order went."
 msgstr "今後の購入者のために — この注文の感想を共有してください。"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "16進コード"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Hidden until the buyer reviews you, or after 14 days."
@@ -2485,6 +2541,8 @@ msgid "I sell as a business"
 msgstr "事業者として販売します"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "ID"
 
@@ -2521,6 +2579,10 @@ msgstr "イニシャルのアバター"
 msgid "Initials avatar for {name}"
 msgstr "{name} のイニシャルのアバター"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "即時購入"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "残高不足"
@@ -2533,6 +2595,7 @@ msgstr "関心度 {weight}"
 msgid "Interests"
 msgstr "興味"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "間隔"
@@ -2613,6 +2676,10 @@ msgstr "残額{0}全額を返金するには空欄のままにしてください
 msgid "Leave blank to start on publish."
 msgstr "公開時に開始する場合は空のままにします。"
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "文字、数字、ハイフン、アンダースコアのみ"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "使用できるのは文字、数字、スペース、ハイフン、スラッシュのみです"
@@ -2626,6 +2693,8 @@ msgid "Link a Stripe account to accept payments from buyers"
 msgstr "Stripe アカウントを連携して、購入者からの支払いを受け取りましょう"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "リンク"
@@ -2662,10 +2731,6 @@ msgstr "出品作成"
 msgid "Listing deleted"
 msgstr "出品削除"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "出品編集"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2742,7 @@ msgid "Listing published"
 msgstr "リスティングを公開しました"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "リスティングを削除しました"
@@ -2686,6 +2752,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "出品を送信しました。公開前にMochiのスタッフが確認します。"
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2828,6 +2895,7 @@ msgid "Members"
 msgstr "メンバー"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "メニュー"
 
@@ -2881,6 +2949,7 @@ msgstr "最小"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "最小 {minDisplay}"
 
@@ -2896,17 +2965,21 @@ msgstr "最低価格"
 msgid "Misleading description"
 msgstr "誤解を招く説明"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "不足: {0}"
+msgid "Missing: {missingFields}"
+msgstr "未入力: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Mochi手数料 ({0}%): <0>{1}</0> → 推定受取額{minor}: <1>~{2}</1> (Stripe決済手数料前)"
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi手数料（{platform}%）: <0>{charged}</0> → 推定入金額（最低）: <1>~{paid}</1>（Stripe処理手数料差し引き前）。"
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi手数料（{platform}%）: <0>{charged}</0> → 期間ごとの推定入金額: <1>~{paid}</1>（Stripe処理手数料差し引き前）。"
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi手数料（{platform}%）: <0>{charged}</0> → 推定入金額: <1>~{paid}</1>（Stripe処理手数料差し引き前）。"
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +3001,13 @@ msgid "Mochi web"
 msgstr "Mochiウェブ"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "モデル"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "モデレーション"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "モデレーション閾値を更新しました"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2955,6 +3025,8 @@ msgstr "月"
 msgid "Monthly"
 msgstr "月額"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "More actions"
 msgstr "その他の操作"
@@ -2963,13 +3035,14 @@ msgstr "その他の操作"
 msgid "More options"
 msgstr "その他のオプション"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "利用可能になり次第、販売者アカウントの設定がここに追加されます。"
-
 #: src/config/constants.ts
 msgid "Most recent"
 msgstr "最新"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "移動先"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Moved"
@@ -2991,6 +3064,7 @@ msgstr "マイリスティング"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 msgid "Name"
 msgstr "名前"
 
@@ -3053,17 +3127,6 @@ msgstr "翌年"
 msgid "No"
 msgstr "いいえ"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "{0}の出品はありません"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "{1}内の{0}の出品はありません"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "追加先となる {parentClassNames} がありません"
@@ -3076,7 +3139,16 @@ msgstr "アクセスルールが設定されていません。このリソース
 msgid "No activity yet"
 msgstr "まだアクティビティがありません"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "オークションのリスティングがありません"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "{category}にオークションのリスティングがありません"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "入札はありません"
 
@@ -3091,6 +3163,22 @@ msgstr "表示する変更がありません"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "まだコメントがありません"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "デジタルのリスティングがありません"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "{category}にデジタルのリスティングがありません"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "定額のリスティングがありません"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "{category}に定額のリスティングがありません"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3206,9 @@ msgstr "リスティングがありません"
 msgid "No listings found"
 msgstr "リスティングが見つかりません"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "{0}に出品はありません"
+msgid "No listings in {category}"
+msgstr "{category}にリスティングがありません"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3230,26 @@ msgstr "まだメッセージがありません"
 msgid "No options found."
 msgstr "オプションが見つかりません。"
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "価格自由のリスティングがありません"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "{category}に価格自由のリスティングがありません"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "人が見つかりません"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "物理的なリスティングがありません"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "{category}に物理的なリスティングがありません"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3172,10 +3275,6 @@ msgstr "{1}内の「{0}」の結果はありません"
 msgid "No results found"
 msgstr "結果が見つかりません"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "結果が見つかりません。"
-
 #: src/features/account/reviews-page.tsx
 msgid "No reviews sent"
 msgstr "送信したレビューはありません"
@@ -3191,6 +3290,14 @@ msgstr "販売はありません"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "購読者はいません"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "サブスクリプションのリスティングがありません"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "{category}にサブスクリプションのリスティングがありません"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3220,10 +3327,15 @@ msgstr "ビューがありません"
 msgid "No winning bid"
 msgstr "落札なし"
 
+#: src/config/constants.ts
+msgid "Non-compliant"
+msgstr "規則に準拠していない"
+
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3322,10 +3434,6 @@ msgstr "/ {0}"
 msgid "of {totalStr}"
 msgstr "/ {totalStr}"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "オン"
-
 #: src/features/buying/order-detail-page.tsx
 msgid "On the way"
 msgstr "配送中"
@@ -3347,7 +3455,6 @@ msgstr "操作メニューを開く"
 msgid "Open menu"
 msgstr "メニューを開く"
 
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 #: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "ナビゲーションを開く"
@@ -3393,6 +3500,11 @@ msgstr "任意"
 msgid "Options"
 msgstr "オプション"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "オレンジ"
+
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
@@ -3428,6 +3540,13 @@ msgstr "注文内容"
 #: src/config/constants.ts
 msgid "Other"
 msgstr "その他"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Other reason"
+msgstr "その他の理由"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -3506,9 +3625,13 @@ msgstr "好きな金額を支払う"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "決済を開始できませんでした — 販売者の支払い設定が完了していない可能性があります"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "支払い失敗"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "支払いが完了していません"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "自分が行っていない支払い"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3649,18 @@ msgstr "支払い期限超過"
 msgid "Payment pending"
 msgstr "支払い待ち"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "支払い処理中"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "支払い受領"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "注文のない支払い"
+msgid "Payment unavailable"
+msgstr "支払いを利用できません"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3673,6 @@ msgstr "保留中"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "ピープル"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "期間ごと"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3564,6 +3687,11 @@ msgstr "物理的"
 #: src/features/selling/edit-listing-page.tsx
 msgid "Pickup"
 msgstr "受け取り"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "ピンク"
 
 #: src/features/listing/listing-page.tsx
 msgid "Place bid"
@@ -3684,6 +3812,10 @@ msgid "Prohibited or illegal item"
 msgstr "禁止または違法なアイテム"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "プロンプトをデフォルトに戻しました"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
 msgstr "プロンプトを保存しました"
 
@@ -3708,6 +3840,7 @@ msgstr "リスティングを公開"
 msgid "Publishing..."
 msgstr "公開中..."
 
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "購入が確認されました — 支払いを完了してください"
@@ -3752,11 +3885,11 @@ msgstr "再購読"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Reactivate"
-msgstr "再開"
+msgstr "再有効化"
 
 #: src/components/shared/audit-labels.ts
 msgid "Reactivated"
-msgstr "再アクティブ化"
+msgstr "再有効化"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Reactivating..."
@@ -3802,6 +3935,11 @@ msgstr "録音に失敗しました。もう一度お試しください。"
 msgid "Recording produced no audio"
 msgstr "録音に音声がありません"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "赤"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Redirecting to login."
 msgstr "ログイン画面にリダイレクトしています。"
@@ -3831,12 +3969,24 @@ msgid "Refund approved"
 msgstr "返金承認"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "Stripeが返金を確認"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "返金却下"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "返金に失敗しました"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "返金を実施しました"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "Stripeで返金済み"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +4018,14 @@ msgstr "返金済み"
 msgid "Refunded (partial)"
 msgstr "返金済み(一部)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "スタッフが返金"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "販売者が返金"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +4043,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "地域"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -3945,6 +4104,7 @@ msgstr "リマインダー"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/selling/my-listings-page.tsx
@@ -3952,16 +4112,12 @@ msgid "Remove"
 msgstr "削除"
 
 #. placeholder {0}: f.displayLabel
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/browse/home-page.tsx
 msgid "Remove {0} filter"
 msgstr "{0}フィルターを削除"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -3999,6 +4155,10 @@ msgstr "リンクを削除"
 #: src/features/selling/my-listings-page.tsx
 msgid "Remove listing"
 msgstr "リスティングを削除"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "メンバーを削除"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -4053,10 +4213,11 @@ msgstr "繰り返しあり"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "返信"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "{0}に返信"
@@ -4128,9 +4289,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "最低落札価格 ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "最低落札価格は開始価格より高くなければなりません。"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "最低落札価格は即決価格を超えてはなりません。"
@@ -4151,6 +4314,7 @@ msgstr ""
 msgid "Resolved (buyer)"
 msgstr "解決済み（買い手）"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "解決済み（売り手）"
@@ -4226,8 +4390,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "<0>{0}</0>からのレビュー"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "レビュー非表示"
+msgid "Review period ended"
+msgstr "レビュー期間終了"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4288,12 +4452,9 @@ msgid "RSS access revoked"
 msgstr "RSSアクセスを取り消しました"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "RSS フィード"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "RSS URL をクリップボードにコピーしました"
 
 #: src/features/selling/sale-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -4359,12 +4520,10 @@ msgstr "予約済み"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/shared/region-select.tsx
 #: src/components/shared/region-select.tsx
 #: src/features/browse/home-page.tsx
@@ -4578,6 +4737,10 @@ msgstr "出発地と目的地を設定"
 msgid "Settings"
 msgstr "設定"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "返金により解決"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4659,6 +4822,11 @@ msgstr "サインアウト中..."
 msgid "Single line of text only"
 msgstr "1 行のテキストのみ"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "スレート"
+
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Small"
@@ -4697,6 +4865,11 @@ msgstr "スパムまたは詐欺"
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "Split"
 msgstr "分割"
+
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "スタッフ"
 
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
@@ -4749,14 +4922,23 @@ msgstr "ウォッチを停止"
 msgid "Stripe access revoked"
 msgstr "Stripeアクセス取り消し"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "Stripeアカウントは別のアカウントにリンクされています"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "Stripe アカウントの設定がまだ完了していません"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "Stripeアカウントに接続できません"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripeは取引ごとに独自の決済手数料を、チャージバックごとに定額手数料を請求します。お使いの通貨と地域の現在のレートは、Stripeダッシュボードに記載されています。"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4903,11 +5085,15 @@ msgstr "サブスクリプション期間終了"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Subscription reactivated"
-msgstr "サブスクリプションを再開しました"
+msgstr "サブスクリプションを再有効化しました"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Subscription resumed"
 msgstr "サブスクリプションを再開しました"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "サブスクリプション開始"
 
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
@@ -4966,6 +5152,11 @@ msgstr "タグ"
 #: src/features/buying/saved-page.tsx
 msgid "Tap the bookmark on any listing to save it here."
 msgstr "ここに保存するには、任意のリストのブックマークをタップしてください。"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "ティール"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
@@ -5030,6 +5221,10 @@ msgstr "リクエストされたコンテンツが見つかりませんでした
 msgid "The seller has been notified and will fulfil your order."
 msgstr "出品者に通知が送られ、注文を処理します。"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The seller wins the dispute, and the order goes back to where it was."
+msgstr "異議申し立ては販売者に有利な形で解決され、注文は元の状態に戻ります。"
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "The server returned a web page instead of data."
 msgstr "サーバーがデータではなくウェブページを返しました。"
@@ -5089,22 +5284,14 @@ msgstr "この販売者は現在、新しい入札を受け付けていません
 msgid "This seller is not currently accepting new orders."
 msgstr "この販売者は現在、新しい注文を受け付けていません。"
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "現在の請求期間の終了時に、アクティブな{0}{1, plural, one {件のサブスクリプション} other {件のサブスクリプション}}がキャンセルされます。購読者に通知されます。出品は購入者から非表示になります。"
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "{cancelTitle}を今すぐキャンセルします。更新の支払いに失敗したため、アクセスは直ちに終了します。"
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "{cancelTitle} を解約します。{0} までは引き続き利用でき、それ以降は更新されません。"
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "オークションがキャンセルされ、アクティブな{0}{1, plural, one {名の入札者} other {名の入札者}}に通知されます。出品は購入者から非表示になりますが、後で新しい下書きとして再出品できます。"
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5127,6 +5314,7 @@ msgid "Time left"
 msgstr "残り時間"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
 msgstr "タイトル"
@@ -5141,13 +5329,6 @@ msgstr "到着地"
 #: ../../../lib/web/src/components/layout/nav-group.tsx
 msgid "Toggle section"
 msgstr "セクションを切り替え"
-
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "サイドバーを切り替え"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
@@ -5216,12 +5397,9 @@ msgstr "火曜日"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "タイプ"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "コマンドを入力または検索"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5244,10 +5422,6 @@ msgstr "リモートサーバーに接続できません"
 msgid "Unable to redirect to login. Please try again."
 msgstr "ログインページにリダイレクトできません。再試行してください。"
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "未承認"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "利用不可"
@@ -5255,6 +5429,10 @@ msgstr "利用不可"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "BAN解除"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "審査中"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5274,9 +5452,10 @@ msgstr "アメリカ合衆国"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5285,18 +5464,14 @@ msgstr "アメリカ合衆国"
 msgid "Unknown"
 msgstr "不明"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "不明な履歴の要求"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "不明な請求"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "無制限"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "認識できない請求"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5333,6 +5508,10 @@ msgstr "無題の出品"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "小数点以下{dec}桁まで"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "支払い方法を更新"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5461,6 +5640,11 @@ msgstr "注文を表示"
 msgid "Viewed by staff"
 msgstr "スタッフが閲覧"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "紫"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "このブラウザでは音声録音がサポートされていません"
@@ -5479,7 +5663,6 @@ msgid "Watch"
 msgstr "ウォッチ"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "ウォッチ中"
 
@@ -5504,6 +5687,11 @@ msgstr "水曜日"
 msgid "When you publish, your listing goes through an automated check. Most listings go live immediately; some are held for Mochi staff to review before they become visible."
 msgstr "公開すると、出品は自動チェックを通過します。ほとんどの出品はすぐに公開されますが、一部は公開前にMochiのスタッフによる確認のために保留されます。"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "白"
+
 #: src/features/listing/listing-page.tsx
 msgid "Whole numbers only"
 msgstr "整数のみ"
@@ -5517,6 +5705,21 @@ msgstr "このリスティングを再検討すべき理由は何ですか?"
 #: src/features/buying/checkout-page.tsx
 msgid "Winning bid"
 msgstr "落札"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "異議申し立てを取り下げる"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "異議申し立てを取り下げますか？"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "購入者が取り下げ"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -5597,6 +5800,11 @@ msgstr "あなたの入札"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "入札額（最低 {0}）"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "入札額が即決価格に達したため、{0}で今すぐ商品を購入します。その後、96時間以内に支払う必要があります。"
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

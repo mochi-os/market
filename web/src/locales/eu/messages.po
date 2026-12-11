@@ -40,10 +40,6 @@ msgstr "({0}(e)tik)"
 msgid "(kept by Stripe)"
 msgstr "(Stripe-k atxikia)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(gutxienekoa)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -57,6 +53,7 @@ msgstr "(itzulia)"
 msgid "(you)"
 msgstr "(zu)"
 
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
@@ -79,16 +76,6 @@ msgstr "{0, plural, =1 {Langileen abisua} other {Langileen abisuak}}"
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# eskuragarri} other {# eskuragarri}}"
 
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {eskaintza #} other {# eskaintza}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# kategoria} other {# kategoria}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -106,7 +93,7 @@ msgstr "{0, plural, one {# emaitza} other {# emaitza}}"
 msgid "{0, plural, one {# sale} other {# sales}}"
 msgstr "{0, plural, one {salmenta #} other {# salmenta}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -125,9 +112,17 @@ msgstr "{0, plural, one {# izar} other {# izar}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# habiaratu} other {+# habiaratu}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {Honek # harpidetza aktibo bertan behera utziko du uneko fakturazio-aldiaren amaieran. Harpidedunei jakinaraziko zaie. Zerrendapena erostaileei ezkutatuko zaie.} other {Honek # harpidetza aktibo bertan behera utziko ditu uneko fakturazio-aldiaren amaieran. Harpidedunei jakinaraziko zaie. Zerrendapena erostaileei ezkutatuko zaie.}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {Honek enkantea bertan behera utziko du eta # eskaintzaile aktiboari jakinaraziko dio. Zerrendapena erostaileei ezkutatuko zaie; geroago zirriborro berri gisa berriro argitara dezakezu.} other {Honek enkantea bertan behera utziko du eta # eskaintzaile aktibori jakinaraziko die. Zerrendapena erostaileei ezkutatuko zaie; geroago zirriborro berri gisa berriro argitara dezakezu.}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} egun"
@@ -148,6 +143,10 @@ msgstr "{0} urtean"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "%{0} salmenta bakoitzeko"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {# eskaintza} other {# eskaintza}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -174,10 +173,6 @@ msgstr "{d} e {h} o {m} min"
 msgid "{day}, {from} to {to}"
 msgstr "{day}, {from} - {to}"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "{entityLabel} izena"
-
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
@@ -197,6 +192,10 @@ msgstr "{m} min {s} s"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, one {# izar} other {# izar}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} handiegia da. Fitxategi batek gehienez {maximum} izan ditzake."
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName}-(e)k berdinketa eskaini du"
@@ -208,6 +207,14 @@ msgstr "{price} hilabetean"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "{price} urtean"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} egun)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -488,10 +495,6 @@ msgstr "Iruzkin guztiak"
 msgid "All day"
 msgstr "Egun osoa"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "Baimendu edonork {entityLabel} bilatzea"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "Baimendu honela ordenatzea"
@@ -500,6 +503,11 @@ msgstr "Baimendu honela ordenatzea"
 #: src/features/listing/listing-page.tsx
 msgid "Already reported"
 msgstr "Salaketa eginda"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "Anbarra"
 
 #. placeholder {0}: order.currency.toUpperCase()
 #: src/features/selling/sale-detail-page.tsx
@@ -586,6 +594,11 @@ msgstr "Helegitea berretsia"
 msgid "Apply"
 msgstr "Aplikatu"
 
+#: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "Onartua"
+
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
@@ -791,10 +804,18 @@ msgstr "Fitxategi bitarra ez da erakusten"
 msgid "Biography"
 msgstr "Biografia"
 
-#: ../../../lib/web/src/components/member-list.tsx
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "Beltza"
+
 #: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "Blokeatu {name}"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "Blokeatu kidea"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -812,6 +833,11 @@ msgstr "Konfiantzazkoa ez den estekarako nabigazioa blokeatu da"
 msgid "Blocks"
 msgstr "Blokeak"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "Urdina"
+
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
 msgstr "Taula"
@@ -828,10 +854,6 @@ msgstr "Ertzaren kolorea"
 #: src/components/layout/data/sidebar-data.ts
 msgid "Browse"
 msgstr "Arakatu"
-
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "Arakatu kategoriak"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
@@ -868,9 +890,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "Orain erosteko prezioa ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "Orain erosteko prezioak hasierako eskaintza baino handiagoa izan behar du."
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "Erosi orain?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "Erosi orain"
@@ -952,10 +980,11 @@ msgstr "Bertan behera uztea programatuta"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
-#: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
+msgid "Cancelled"
+msgstr "Bertan behera utzia"
+
 #: src/components/shared/status-labels.ts
-#: src/features/buying/order-detail-page.tsx
+msgctxt "auction status"
 msgid "Cancelled"
 msgstr "Bertan behera utzia"
 
@@ -963,6 +992,18 @@ msgstr "Bertan behera utzia"
 msgctxt "event status"
 msgid "Cancelled"
 msgstr "Bertan behera"
+
+#: src/components/shared/status-labels.ts
+#: src/features/buying/order-detail-page.tsx
+msgctxt "order status"
+msgid "Cancelled"
+msgstr "Bertan behera utzia"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/status-labels.ts
+msgctxt "subscription status"
+msgid "Cancelled"
+msgstr "Bertan behera utzia"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Cancelling subscription..."
@@ -993,16 +1034,7 @@ msgstr "Garraiolaria"
 msgid "Category"
 msgstr "Kategoria"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "Kategoria sortu da"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "Kategoria ezabatu da"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "Kategoria eguneratu da"
 
@@ -1028,15 +1060,6 @@ msgstr "Klasea aldatuta"
 msgid "Changed occurrence"
 msgstr "Aldatutako agerraldia"
 
-#. placeholder {0}: chargebackReason.toLowerCase()
-#: src/features/buying/order-detail-page.tsx
-msgid "Chargeback {0}"
-msgstr "Atzera-kargua {0}"
-
-#: src/features/selling/sale-detail-page.tsx
-msgid "Chargeback {chargebackReasonText}"
-msgstr "Atzera-kargua {chargebackReasonText}"
-
 #: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback dismissed"
@@ -1055,6 +1078,11 @@ msgstr "Atzera-kargua jaso da"
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback upheld"
 msgstr "Atzera-kargua berretsia"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Chargeback: {label}"
+msgstr "Atzera-kargua: {label}"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Check status"
@@ -1109,9 +1137,15 @@ msgstr "Aukeratu hizkuntza"
 msgid "City"
 msgstr "Hiria"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "Klasea"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1124,7 +1158,6 @@ msgstr "Hiria"
 msgid "Clear"
 msgstr "Garbitu"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/buying/saved-page.tsx
 msgid "Clear all"
@@ -1183,13 +1216,9 @@ msgstr "Itxi"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "Itxi nabigazioa"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "Itxi panela"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1286,14 +1315,14 @@ msgstr "Osatu ordainketa eskaera egiteko. Saltzailea jakinaraziko da ordainketa 
 msgid "Completed"
 msgstr "Osatua"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "Automatikoki osatua"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "Egoera"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "Konfigurazioa eguneratu da"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1349,10 +1378,6 @@ msgstr "Ez da edukia aurkitu."
 #: ../../../lib/web/src/lib/query-client.ts
 msgid "Content not modified"
 msgstr "Edukia ez da aldatu"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "Testuinguruko informazioa eta xehetasunak."
 
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 msgid "Continue"
@@ -1445,10 +1470,6 @@ msgstr "Herrialdea"
 msgid "Create"
 msgstr "Sortu"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "Sortu {entityLabel}"
-
 #: src/features/account/account-page.tsx
 msgid "Create a seller account to list items and reach buyers."
 msgstr "Sortu saltzaile-kontu bat artikuluak zerrendatzeko eta erosleengana iristeko."
@@ -1493,16 +1514,13 @@ msgid "Credit not processed"
 msgstr "Kreditua ez da prozesatu"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "Moneta"
 
 #: src/features/listing/listing-page.tsx
 msgid "Current bid"
 msgstr "Uneko eskaintza"
-
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "Uneko kokapena"
 
 #. placeholder {0}: formatPrice(bid.current_bid, bid.currency ?? 'gbp')
 #: src/features/buying/my-bids-page.tsx
@@ -1517,6 +1535,11 @@ msgstr "Pertsonalizatua"
 #: src/config/constants.ts
 msgid "Customer initiated"
 msgstr "Bezeroak hasitakoa"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "Ziana"
 
 #: src/config/constants.ts
 msgid "Damaged"
@@ -1541,8 +1564,8 @@ msgid "Days"
 msgstr "Egunak"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "Zorduntzea ez da baimendu"
+msgid "Debit not allowed"
+msgstr "Zordunketa ez dago baimenduta"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1706,10 +1729,6 @@ msgstr "Deskribapena"
 msgid "Details"
 msgstr "Xehetasunak"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "Xehetasun panela"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1769,6 +1788,10 @@ msgstr "Baztertua"
 msgid "Displays the mobile sidebar."
 msgstr "Mugikorraren alboko barra erakusten du."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "Eztabaida erretiratu da"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "Eztabaidatua"
@@ -1785,6 +1808,7 @@ msgstr "Eginda"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "Deskargatu"
 
@@ -1823,6 +1847,10 @@ msgstr "Arrastatu argazki bat erosleek ikusten duten ordena aldatzeko."
 #: src/config/constants.ts
 msgid "Duplicate charge"
 msgstr "Kobrantza bikoiztua"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "Bikoizten duena"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1914,6 +1942,10 @@ msgstr "Amaituta (salduta)"
 msgid "Ended (unsold)"
 msgstr "Amaituta (saldu gabe)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "Salmentarik gabe amaitu da"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "Hasi baino lehen amaitzen da"
@@ -1975,7 +2007,6 @@ msgstr "Zabaldu guztiak"
 msgid "Expand sidebar"
 msgstr "Zabaldu alboko barra"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2053,10 @@ msgstr "Ezin izan da ordainketa bertan behera utzi"
 msgid "Failed to check status"
 msgstr "Ezin izan da egoera egiaztatu"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "Ezin izan da ordainketa egiaztatu"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "Ezin izan da zerrendapena kendu"
@@ -2041,7 +2076,12 @@ msgstr "Ezin izan da berretsi"
 msgid "Failed to copy"
 msgstr "Ezin izan da kopiatu"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "Ezin izan da elementua sortu"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Ezin izan da esteka sortu"
@@ -2086,6 +2126,7 @@ msgstr "Ezin izan da argazkia ezabatu"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "Ezin izan da deskargatu"
 
@@ -2205,6 +2246,11 @@ msgstr "Ezin izan da bidalitzat markatu"
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "Ezin izan da mugitu"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "Ezin izan dira ordainketa-ezarpenak ireki"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2389,10 @@ msgstr "Ezin izan da eranskina igo"
 msgid "Failed to upload photo"
 msgstr "Ezin izan da argazkia igo"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "Ezin izan da eztabaida erretiratu"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "Tasak"
@@ -2410,10 +2460,6 @@ msgstr "Gaiatik"
 msgid "Full name"
 msgstr "Izen-abizenak"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "Etorkizuneko saltzaile-aukerak"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "Orokorra"
@@ -2426,6 +2472,11 @@ msgstr "Lortu doan"
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Go back"
 msgstr "Atzera"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "Berdea"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
@@ -2440,6 +2491,7 @@ msgstr "Taldekatu honen arabera"
 msgid "Group: {0}"
 msgstr "Taldea: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "Berrikusteko atxikita"
@@ -2447,6 +2499,10 @@ msgstr "Berrikusteko atxikita"
 #: src/features/buying/order-detail-page.tsx
 msgid "Help future buyers — share how this order went."
 msgstr "Lagundu etorkizuneko erosleei — partekatu nola joan zen eskaera hau."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "Kode hamaseitarra"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Hidden until the buyer reviews you, or after 14 days."
@@ -2485,6 +2541,8 @@ msgid "I sell as a business"
 msgstr "Enpresa gisa saltzen dut"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "IDa"
 
@@ -2521,6 +2579,10 @@ msgstr "Inizialen avatarra"
 msgid "Initials avatar for {name}"
 msgstr "{name}(r)en inizialen avatarra"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "Berehalako erosketa"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "Funts nahikorik ez"
@@ -2533,6 +2595,7 @@ msgstr "Interesa {weight}"
 msgid "Interests"
 msgstr "Interesak"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "Tartea"
@@ -2613,6 +2676,10 @@ msgstr "Utzi hutsik gainerako {0} osoa itzultzeko."
 msgid "Leave blank to start on publish."
 msgstr "Utzi hutsik argitaratzean hasteko."
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "Letrak, zenbakiak, marratxoak eta azpimarrak soilik"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "Letrak, zenbakiak, zuriuneak, marratxoak eta barrak soilik"
@@ -2626,6 +2693,8 @@ msgid "Link a Stripe account to accept payments from buyers"
 msgstr "Lotu Stripe kontu bat erosleen ordainketak onartzeko"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Estekak"
@@ -2662,10 +2731,6 @@ msgstr "Zerrendapena sortuta"
 msgid "Listing deleted"
 msgstr "Zerrendapena ezabatuta"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "Zerrendapena editatuta"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2742,7 @@ msgid "Listing published"
 msgstr "Zerrendapena argitaratuta"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "Zerrendapena kenduta"
@@ -2686,6 +2752,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "Iragarkia bidali da. Mochiko langileek berrikusiko dute argitaratu baino lehen."
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2828,6 +2895,7 @@ msgid "Members"
 msgstr "Kideak"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "Menua"
 
@@ -2881,6 +2949,7 @@ msgstr "Gut."
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "Gutxienez {minDisplay}"
 
@@ -2896,17 +2965,21 @@ msgstr "Gutxieneko prezioa"
 msgid "Misleading description"
 msgstr "Deskribapen engainagarria"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "Falta da: {0}"
+msgid "Missing: {missingFields}"
+msgstr "Falta da: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Mochi tasa ({0}%): <0>{1}</0> → ordainketa kalkulatua{minor}: <1>~{2}</1> Stripe-ren prozesatze-tasen aurretik."
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi-ren komisioa ({platform}%): <0>{charged}</0> → kalkulatutako ordainketa (gutxienez): <1>~{paid}</1> Stripe-en prozesatze-komisioen aurretik."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi-ren komisioa ({platform}%): <0>{charged}</0> → aldi bakoitzeko kalkulatutako ordainketa: <1>~{paid}</1> Stripe-en prozesatze-komisioen aurretik."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi-ren komisioa ({platform}%): <0>{charged}</0> → kalkulatutako ordainketa: <1>~{paid}</1> Stripe-en prozesatze-komisioen aurretik."
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +3001,13 @@ msgid "Mochi web"
 msgstr "Mochi weba"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "Eredua"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "Moderazioa"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "Moderazio-atalaseak eguneratuta"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2955,6 +3025,8 @@ msgstr "Hilabetea"
 msgid "Monthly"
 msgstr "Hilekoa"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "More actions"
 msgstr "Ekintza gehiago"
@@ -2963,13 +3035,14 @@ msgstr "Ekintza gehiago"
 msgid "More options"
 msgstr "Aukera gehiago"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "Saltzaile-kontuaren aukera gehiago agertuko dira hemen erabilgarri egon ahala."
-
 #: src/config/constants.ts
 msgid "Most recent"
 msgstr "Berrienak"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "Eraman hona"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Moved"
@@ -2991,6 +3064,7 @@ msgstr "Nire zerrendak"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 msgid "Name"
 msgstr "Izena"
 
@@ -3053,17 +3127,6 @@ msgstr "Hurrengo urtea"
 msgid "No"
 msgstr "Ez"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "{0} zerrendarik ez"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "{0} zerrendarik ez {1}-(e)n"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "Ez dago {parentClassNames} gehitzeko"
@@ -3076,7 +3139,16 @@ msgstr "Ez da sarbide-araurik konfiguratu. Gehitu arauak baliabide honetara nork
 msgid "No activity yet"
 msgstr "Oraindik jardueririk ez"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "Ez dago enkante-zerrendapenik"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "Ez dago enkante-zerrendapenik {category} kategorian"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "Eskaintzarik ez"
 
@@ -3091,6 +3163,22 @@ msgstr "Ez dago aldaketarik erakusteko"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "Oraindik iruzkinik ez"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "Ez dago zerrendapen digitalik"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "Ez dago zerrendapen digitalik {category} kategorian"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "Ez dago prezio finkoko zerrendapenik"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "Ez dago prezio finkoko zerrendapenik {category} kategorian"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3206,9 @@ msgstr "Zerrendarik ez"
 msgid "No listings found"
 msgstr "Ez da zerrendarik aurkitu"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "{0} kategorian zerrendarik ez"
+msgid "No listings in {category}"
+msgstr "Ez dago zerrendapenik {category} kategorian"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3230,26 @@ msgstr "Oraindik mezurik ez"
 msgid "No options found."
 msgstr "Ez da aukerarik aurkitu."
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "Ez dago ordaindu-nahi-duzuna zerrendapenik"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "Ez dago ordaindu-nahi-duzuna zerrendapenik {category} kategorian"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "Ez da pertsonarik aurkitu"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "Ez dago zerrendapen fisikorik"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "Ez dago zerrendapen fisikorik {category} kategorian"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3172,10 +3275,6 @@ msgstr "Ez dago emaitzarik \"{0}\"-rentzat {1}-(e)n"
 msgid "No results found"
 msgstr "Ez da emaitzarik aurkitu"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "Ez da emaitzarik aurkitu."
-
 #: src/features/account/reviews-page.tsx
 msgid "No reviews sent"
 msgstr "Ez da iritzirik bidali"
@@ -3191,6 +3290,14 @@ msgstr "Salmentarik ez"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "Harpidedunik ez"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "Ez dago harpidetza-zerrendapenik"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "Ez dago harpidetza-zerrendapenik {category} kategorian"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3220,10 +3327,15 @@ msgstr "Ikuspegirik ez"
 msgid "No winning bid"
 msgstr "Eskaintza irabazlerik ez"
 
+#: src/config/constants.ts
+msgid "Non-compliant"
+msgstr "Arauak betetzen ez dituena"
+
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3322,10 +3434,6 @@ msgstr "{0}-tik"
 msgid "of {totalStr}"
 msgstr "{totalStr}-tik"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "Aktibatuta"
-
 #: src/features/buying/order-detail-page.tsx
 msgid "On the way"
 msgstr "Bidean"
@@ -3347,7 +3455,6 @@ msgstr "Ireki ekintzak"
 msgid "Open menu"
 msgstr "Ireki menua"
 
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 #: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "Ireki nabigazioa"
@@ -3393,6 +3500,11 @@ msgstr "Aukerakoa"
 msgid "Options"
 msgstr "Aukerak"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "Laranja"
+
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
@@ -3428,6 +3540,13 @@ msgstr "Eskaeraren laburpena"
 #: src/config/constants.ts
 msgid "Other"
 msgstr "Bestelakoa"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Other reason"
+msgstr "Beste arrazoi bat"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -3506,9 +3625,13 @@ msgstr "Ordaindu nahi duzuna"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "Ezin izan da ordainketa hasi — saltzaileak agian ez du ordainketa-konfigurazioa burutu"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "Ordainketak huts egin du"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "Ordainketa ez da osatu"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "Ordainketa ez dut nik egin"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3649,18 @@ msgstr "Ordainketa epez kanpo"
 msgid "Payment pending"
 msgstr "Ordainketa zain"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "Ordainketa prozesatzen"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "Ordainketa jaso da"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "Eskaririk gabeko ordainketa"
+msgid "Payment unavailable"
+msgstr "Ordainketa ez dago erabilgarri"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3673,6 @@ msgstr "Zain"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "Pertsonak"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "aldiko"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3564,6 +3687,11 @@ msgstr "Fisikoa"
 #: src/features/selling/edit-listing-page.tsx
 msgid "Pickup"
 msgstr "Bilketa"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "Arrosa"
 
 #: src/features/listing/listing-page.tsx
 msgid "Place bid"
@@ -3684,6 +3812,10 @@ msgid "Prohibited or illegal item"
 msgstr "Debekatua edo legez kanpoko elementua"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "Galdera-aukera lehenetsira berrezarri da"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
 msgstr "Galdera-aukera gorde da"
 
@@ -3708,6 +3840,7 @@ msgstr "Argitaratu zerrenda"
 msgid "Publishing..."
 msgstr "Argitaratzen..."
 
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "Erosketa berretsita — burutu ordainketa"
@@ -3802,6 +3935,11 @@ msgstr "Grabazioak huts egin du. Saiatu berriro."
 msgid "Recording produced no audio"
 msgstr "Grabazioak ez du audiorik"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "Gorria"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Redirecting to login."
 msgstr "Saio-hasierara birbideratzen."
@@ -3831,12 +3969,24 @@ msgid "Refund approved"
 msgstr "Itzulketa onartuta"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "Stripe-k itzulketa berretsi du"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "Itzulketa ukatuta"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "Itzulketak huts egin du"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "Itzulketa egin da"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "Itzulketa Stripe-n egina"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +4018,14 @@ msgstr "Itzulia"
 msgid "Refunded (partial)"
 msgstr "Itzulia (partziala)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "Langileek itzulia"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "Saltzaileak itzulia"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +4043,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "Eskualdea"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -3945,6 +4104,7 @@ msgstr "Oroigarria"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/selling/my-listings-page.tsx
@@ -3952,16 +4112,12 @@ msgid "Remove"
 msgstr "Kendu"
 
 #. placeholder {0}: f.displayLabel
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/browse/home-page.tsx
 msgid "Remove {0} filter"
 msgstr "Kendu {0} iragazkia"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -3999,6 +4155,10 @@ msgstr "Kendu esteka"
 #: src/features/selling/my-listings-page.tsx
 msgid "Remove listing"
 msgstr "Kendu zerrenda"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "Kendu kidea"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -4053,10 +4213,11 @@ msgstr "Errepikatzen da"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "Erantzun"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "Erantzun {0}-(r)i"
@@ -4128,9 +4289,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "Erreserba-prezioa ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "Erreserba-prezioak hasierako eskaintza baino handiagoa izan behar du."
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "Erreserba-prezioak ezin du orain erosteko prezioa gainditu."
@@ -4151,6 +4314,7 @@ msgstr ""
 msgid "Resolved (buyer)"
 msgstr "Ebatzita (eroslea)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "Ebatzita (saltzailea)"
@@ -4226,8 +4390,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "<0>{0}</0>-(r)en iritzia"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "Iritzia ezkutatua"
+msgid "Review period ended"
+msgstr "Iritzien epea amaitu da"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4288,12 +4452,9 @@ msgid "RSS access revoked"
 msgstr "RSS sarbidea ezeztatuta"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "RSS jarioa"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "RSS URLa arbelera kopiatu da"
 
 #: src/features/selling/sale-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -4359,12 +4520,10 @@ msgstr "Programatuta"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/shared/region-select.tsx
 #: src/components/shared/region-select.tsx
 #: src/features/browse/home-page.tsx
@@ -4578,6 +4737,10 @@ msgstr "Ezarri jatorria eta helmuga"
 msgid "Settings"
 msgstr "Ezarpenak"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "Itzulketa batekin konpondua"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4659,6 +4822,11 @@ msgstr "Saioa amaitzen..."
 msgid "Single line of text only"
 msgstr "Lerro bakarreko testua soilik"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "Arbel-grisa"
+
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Small"
@@ -4697,6 +4865,11 @@ msgstr "Spam edo iruzurra"
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "Split"
 msgstr "Banatu"
+
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "Langileak"
 
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
@@ -4749,14 +4922,23 @@ msgstr "Utzi ikusten"
 msgid "Stripe access revoked"
 msgstr "Stripe sarbidea baliogabetu da"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "Stripe kontua beste kontu bati lotuta dago"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "Stripe kontua oraindik ez dago erabat konfiguratuta"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "Stripe kontua ez dago eskuragarri"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe-k bere prozesatze-tasa propioa kobratzen du transakzio bakoitzeko eta tasa finkoa atzera-karga bakoitzeko. Zure dibisarako eta eskualderako uneko tasak zure Stripe Dashboardean zerrendatuta daude."
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4909,6 +5091,10 @@ msgstr "Harpidetza berraktibatu da"
 msgid "Subscription resumed"
 msgstr "Harpidetza berriro hasi da"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "Harpidetza hasi da"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -4966,6 +5152,11 @@ msgstr "Etiketak"
 #: src/features/buying/saved-page.tsx
 msgid "Tap the bookmark on any listing to save it here."
 msgstr "Sakatu laster-marka edozein iragarkitan hemen gordetzeko."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "Berde urdinxka"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
@@ -5030,6 +5221,10 @@ msgstr "Eskatutako edukia ezin izan da aurkitu."
 msgid "The seller has been notified and will fulfil your order."
 msgstr "Saltzailea jakinarazi da eta zure eskaera beteko du."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The seller wins the dispute, and the order goes back to where it was."
+msgstr "Eztabaida saltzailearen alde ixten da, eta eskaera lehengo egoerara itzultzen da."
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "The server returned a web page instead of data."
 msgstr "Zerbitzariak web-orri bat itzuli du datuen ordez."
@@ -5089,22 +5284,14 @@ msgstr "Saltzaile hau ez da une honetan eskaintza berririk onartzen ari."
 msgid "This seller is not currently accepting new orders."
 msgstr "Saltzaile hau ez da une honetan eskaera berririk onartzen ari."
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "Honek {0} {1, plural, one {harpidetza} other {harpidetza}} aktibo bertan behera utziko ditu egungo fakturazio-aldiaren amaieran. Harpidedunei jakinaraziko zaie. Zerrenda erosleengandik ezkutatuko da."
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "Honek {cancelTitle} bertan behera utziko du orain. Berritze-ordainketak huts egin du, beraz sarbidea berehala amaitzen da."
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "Honek {cancelTitle} bertan behera utziko du. {0} arte izango duzu sarbidea, eta ondoren ez da berrituko."
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "Honek enkantea bertan behera utziko du eta {0} {1, plural, one {eskaintzaileri} other {eskaintzaileri}} aktibo jakinaraziko die. Zerrenda erosleengandik ezkutatuko da; geroago zirriborro berri gisa berriro zerrendatu dezakezu."
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5127,6 +5314,7 @@ msgid "Time left"
 msgstr "Geratzen den denbora"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
 msgstr "Izenburua"
@@ -5141,13 +5329,6 @@ msgstr "Nora"
 #: ../../../lib/web/src/components/layout/nav-group.tsx
 msgid "Toggle section"
 msgstr "Txandakatu atala"
-
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "Aldatu alboko barra"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
@@ -5216,12 +5397,9 @@ msgstr "Asteartea"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "Mota"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "Idatzi komando bat edo bilatu"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5244,10 +5422,6 @@ msgstr "Ezin izan da urruneko zerbitzarira konektatu"
 msgid "Unable to redirect to login. Please try again."
 msgstr "Ezin da saio-hasierara birbideratu. Saiatu berriro."
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "Baimenik gabe"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "Ez dago erabilgarri"
@@ -5255,6 +5429,10 @@ msgstr "Ez dago erabilgarri"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "Debekua kendu zaio"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "Berrikusten"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5274,9 +5452,10 @@ msgstr "Estatu Batuak"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5285,18 +5464,14 @@ msgstr "Estatu Batuak"
 msgid "Unknown"
 msgstr "Ezezaguna"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "Historia ezezaguna eskatu da"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "Kargu ezezaguna"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "Mugagabea"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "Karga ezezaguna"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5333,6 +5508,10 @@ msgstr "Izengabeko zerrenda"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "{dec} hamartar arteko"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "Eguneratu ordainketa-metodoa"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5461,6 +5640,11 @@ msgstr "Ikusi zure eskaera"
 msgid "Viewed by staff"
 msgstr "Langileek ikusia"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "Bioleta"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "Nabigatzaile honek ez du ahots-grabazioa onartzen"
@@ -5479,7 +5663,6 @@ msgid "Watch"
 msgstr "Ikusi"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "Ikusten"
 
@@ -5504,6 +5687,11 @@ msgstr "Asteazkena"
 msgid "When you publish, your listing goes through an automated check. Most listings go live immediately; some are held for Mochi staff to review before they become visible."
 msgstr "Argitaratzean, zure iragarkiak egiaztapen automatiko bat igarotzen du. Iragarki gehienak berehala argitaratzen dira; batzuk atxikita geratzen dira, Mochiko langileek ikusgai bihurtu aurretik berrikus ditzaten."
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "Zuria"
+
 #: src/features/listing/listing-page.tsx
 msgid "Whole numbers only"
 msgstr "Zenbaki osoak soilik"
@@ -5517,6 +5705,21 @@ msgstr "Zergatik berraztertu beharko litzateke zerrenda hau?"
 #: src/features/buying/checkout-page.tsx
 msgid "Winning bid"
 msgstr "Eskaintza irabazlea"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "Erretiratu eztabaida"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "Eztabaida erretiratu?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "Erostaileak erretiratua"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -5597,6 +5800,11 @@ msgstr "Zure eskaintza"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "Zure eskaintza (gutxienez {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "Zure eskaintzak erosi-orain prezioa lortzen du, beraz artikulua orain erosten du {0}(r)en truke. Ondoren 96 ordu dituzu ordaintzeko."
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

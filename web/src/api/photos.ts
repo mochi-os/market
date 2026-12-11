@@ -30,8 +30,10 @@ export const photosApi = {
       .then((r) => r.data),
 
   // Authenticated photo list for the seller's editor: returns photos for a
-  // draft / moderation-held listing the public route hides. The public
-  // `list` can't, because an anonymous request to it runs as the host owner.
+  // draft / moderation-held listing the public route hides. The public `list`
+  // can't: its Comptroller event ignores the sender (an anonymous request has
+  // none) and shows public listings only, while this route's event requires
+  // the sender and answers for the seller's own listings.
   ownedList: (listing: string) =>
     client
       .post<{ data: Photo[] }>(endpoints.photos.ownedList, { listing })

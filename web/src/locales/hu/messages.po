@@ -40,10 +40,6 @@ msgstr "(innen: {0})"
 msgid "(kept by Stripe)"
 msgstr "(a Stripe visszatartja)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(minimum)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -57,6 +53,7 @@ msgstr "(visszatérítve)"
 msgid "(you)"
 msgstr "(te)"
 
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
@@ -79,16 +76,6 @@ msgstr "{0, plural, =1 {Figyelmeztetés a személyzettől} other {Figyelmezteté
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# elérhető} other {# elérhető}}"
 
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# ajánlat} other {# ajánlat}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# kategória} other {# kategória}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -106,7 +93,7 @@ msgstr "{0, plural, one {# találat} other {# találat}}"
 msgid "{0, plural, one {# sale} other {# sales}}"
 msgstr "{0, plural, one {# eladás} other {# eladás}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -125,9 +112,17 @@ msgstr "{0, plural, one {# csillag} other {# csillag}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# beágyazott} other {+# beágyazott}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {Ez a jelenlegi számlázási időszak végén lemond # aktív előfizetést. Az előfizetők értesítést kapnak. A hirdetés el lesz rejtve a vevők elől.} other {Ez a jelenlegi számlázási időszak végén lemond # aktív előfizetést. Az előfizetők értesítést kapnak. A hirdetés el lesz rejtve a vevők elől.}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {Ez megszakítja az aukciót, és értesít # aktív licitálót. A hirdetés el lesz rejtve a vevők elől; később új piszkozatként újra meghirdetheti.} other {Ez megszakítja az aukciót, és értesít # aktív licitálót. A hirdetés el lesz rejtve a vevők elől; később új piszkozatként újra meghirdetheti.}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} nap"
@@ -148,6 +143,10 @@ msgstr "{0} évente"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "{0}% eladásonként"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {# licit} other {# licit}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -174,10 +173,6 @@ msgstr "{d} n {h} ó {m} p"
 msgid "{day}, {from} to {to}"
 msgstr "{day}, {from} és {to} között"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "{entityLabel} neve"
-
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
@@ -197,6 +192,10 @@ msgstr "{m} p {s} mp"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, one {# csillag} other {# csillag}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "A(z) {name} túl nagy. Egy fájl legfeljebb {maximum} lehet."
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} döntetlent ajánlott"
@@ -208,6 +207,14 @@ msgstr "{price} havonta"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "{price} évente"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} nap)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -488,10 +495,6 @@ msgstr "Összes megjegyzés"
 msgid "All day"
 msgstr "Egész nap"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "Bárki rákereshessen erre: {entityLabel}"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "Rendezési lehetőség engedélyezése"
@@ -500,6 +503,11 @@ msgstr "Rendezési lehetőség engedélyezése"
 #: src/features/listing/listing-page.tsx
 msgid "Already reported"
 msgstr "Már jelentve"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "Borostyán"
 
 #. placeholder {0}: order.currency.toUpperCase()
 #: src/features/selling/sale-detail-page.tsx
@@ -586,6 +594,11 @@ msgstr "Fellebbezés helyt adva"
 msgid "Apply"
 msgstr "Alkalmaz"
 
+#: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "Jóváhagyva"
+
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
@@ -791,10 +804,18 @@ msgstr "A bináris fájl nem jelenik meg"
 msgid "Biography"
 msgstr "Életrajz"
 
-#: ../../../lib/web/src/components/member-list.tsx
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "Fekete"
+
 #: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "{name} blokkolása"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "Tag blokkolása"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -812,6 +833,11 @@ msgstr "Megbízhatatlan hivatkozásra való navigáció letiltva"
 msgid "Blocks"
 msgstr "Blokkolja"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "Kék"
+
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
 msgstr "Tábla"
@@ -828,10 +854,6 @@ msgstr "Szegélyszín"
 #: src/components/layout/data/sidebar-data.ts
 msgid "Browse"
 msgstr "Tallózás"
-
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "Kategóriák böngészése"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
@@ -868,9 +890,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "Vedd meg most ár ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "A Vedd meg most árnak magasabbnak kell lennie a kezdő licitnél."
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "Megvásárolja most?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "Megvásárlás"
@@ -952,15 +980,28 @@ msgstr "Lemondás ütemezve"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
-#: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
-#: src/components/shared/status-labels.ts
-#: src/features/buying/order-detail-page.tsx
 msgid "Cancelled"
 msgstr "Visszavonva"
 
+#: src/components/shared/status-labels.ts
+msgctxt "auction status"
+msgid "Cancelled"
+msgstr "Megszakítva"
+
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
+msgid "Cancelled"
+msgstr "Lemondva"
+
+#: src/components/shared/status-labels.ts
+#: src/features/buying/order-detail-page.tsx
+msgctxt "order status"
+msgid "Cancelled"
+msgstr "Törölve"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/status-labels.ts
+msgctxt "subscription status"
 msgid "Cancelled"
 msgstr "Lemondva"
 
@@ -993,16 +1034,7 @@ msgstr "Szállító"
 msgid "Category"
 msgstr "Kategória"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "Kategória létrehozva"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "Kategória törölve"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "Kategória frissítve"
 
@@ -1028,15 +1060,6 @@ msgstr "Osztály módosítva"
 msgid "Changed occurrence"
 msgstr "Módosított előfordulás"
 
-#. placeholder {0}: chargebackReason.toLowerCase()
-#: src/features/buying/order-detail-page.tsx
-msgid "Chargeback {0}"
-msgstr "Visszaterhelés {0}"
-
-#: src/features/selling/sale-detail-page.tsx
-msgid "Chargeback {chargebackReasonText}"
-msgstr "Visszaterhelés {chargebackReasonText}"
-
 #: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback dismissed"
@@ -1055,6 +1078,11 @@ msgstr "Visszaterhelés érkezett"
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback upheld"
 msgstr "Visszaterhelésnek helyt adva"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Chargeback: {label}"
+msgstr "Visszaterhelés: {label}"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Check status"
@@ -1109,9 +1137,15 @@ msgstr "Nyelv kiválasztása"
 msgid "City"
 msgstr "Város"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "Osztály"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1124,7 +1158,6 @@ msgstr "Város"
 msgid "Clear"
 msgstr "Törlés"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/buying/saved-page.tsx
 msgid "Clear all"
@@ -1183,13 +1216,9 @@ msgstr "Bezárás"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "Navigáció bezárása"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "Panel bezárása"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1286,14 +1315,14 @@ msgstr "Fejezze be a fizetést a rendelés leadásához. Az eladó értesítést
 msgid "Completed"
 msgstr "Teljesítve"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "Automatikusan teljesítve"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "Állapot"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "Konfiguráció frissítve"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1349,10 +1378,6 @@ msgstr "A tartalom nem található."
 #: ../../../lib/web/src/lib/query-client.ts
 msgid "Content not modified"
 msgstr "A tartalom nem módosult"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "Kontextuális információk és részletek."
 
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 msgid "Continue"
@@ -1445,10 +1470,6 @@ msgstr "Ország"
 msgid "Create"
 msgstr "Létrehozás"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "{entityLabel} létrehozása"
-
 #: src/features/account/account-page.tsx
 msgid "Create a seller account to list items and reach buyers."
 msgstr "Hozzon létre eladói fiókot, hogy termékeket hirdethessen és elérje a vásárlókat."
@@ -1493,16 +1514,13 @@ msgid "Credit not processed"
 msgstr "A jóváírás nem lett feldolgozva"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "Pénznem"
 
 #: src/features/listing/listing-page.tsx
 msgid "Current bid"
 msgstr "Jelenlegi licit"
-
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "Jelenlegi hely"
 
 #. placeholder {0}: formatPrice(bid.current_bid, bid.currency ?? 'gbp')
 #: src/features/buying/my-bids-page.tsx
@@ -1517,6 +1535,11 @@ msgstr "Egyéni"
 #: src/config/constants.ts
 msgid "Customer initiated"
 msgstr "Vevő kezdeményezte"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "Cián"
 
 #: src/config/constants.ts
 msgid "Damaged"
@@ -1541,8 +1564,8 @@ msgid "Days"
 msgstr "Napok"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "Terhelés nincs engedélyezve"
+msgid "Debit not allowed"
+msgstr "A terhelés nem engedélyezett"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1706,10 +1729,6 @@ msgstr "Leírás"
 msgid "Details"
 msgstr "Részletek"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "Részletek panel"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1769,6 +1788,10 @@ msgstr "Elvetve"
 msgid "Displays the mobile sidebar."
 msgstr "Megjeleníti a mobil oldalsávot."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "Vita visszavonva"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "Vitatott"
@@ -1785,6 +1808,7 @@ msgstr "Kész"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "Letöltés"
 
@@ -1823,6 +1847,10 @@ msgstr "Húzzon egy fényképet a vásárlók által látott sorrend módosítá
 #: src/config/constants.ts
 msgid "Duplicate charge"
 msgstr "Duplikált terhelés"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "Duplikálta"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1914,6 +1942,10 @@ msgstr "Befejezve (eladva)"
 msgid "Ended (unsold)"
 msgstr "Befejezve (eladatlan)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "Eladás nélkül zárult"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "Előbb ér véget, mint elkezdődik"
@@ -1975,7 +2007,6 @@ msgstr "Összes kibontása"
 msgid "Expand sidebar"
 msgstr "Oldalsáv kibontása"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2053,10 @@ msgstr "Nem sikerült megszakítani a fizetést"
 msgid "Failed to check status"
 msgstr "Nem sikerült ellenőrizni az állapotot"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "Nem sikerült ellenőrizni a fizetést"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "A hirdetés törlése sikertelen"
@@ -2041,7 +2076,12 @@ msgstr "Nem sikerült megerősíteni"
 msgid "Failed to copy"
 msgstr "Nem sikerült másolni"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "Nem sikerült létrehozni az elemet"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Nem sikerült létrehozni a hivatkozást"
@@ -2086,6 +2126,7 @@ msgstr "Nem sikerült törölni a fényképet"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "Nem sikerült letölteni"
 
@@ -2205,6 +2246,11 @@ msgstr "Nem sikerült feladottként megjelölni"
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "Az áthelyezés sikertelen"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "Nem sikerült megnyitni a fizetési beállításokat"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2389,10 @@ msgstr "Nem sikerült feltölteni a mellékletet"
 msgid "Failed to upload photo"
 msgstr "Nem sikerült feltölteni a fényképet"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "Nem sikerült visszavonni a vitát"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "Díjak"
@@ -2410,10 +2460,6 @@ msgstr "Témából"
 msgid "Full name"
 msgstr "Teljes név"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "Jövőbeli eladói beállítások"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "Általános"
@@ -2426,6 +2472,11 @@ msgstr "Szerezze be ingyen"
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Go back"
 msgstr "Vissza"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "Zöld"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
@@ -2440,13 +2491,18 @@ msgstr "Csoportosítás"
 msgid "Group: {0}"
 msgstr "Csoport: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
-msgstr "Felülvizsgálatra fenntartva"
+msgstr "Felülvizsgálatra visszatartva"
 
 #: src/features/buying/order-detail-page.tsx
 msgid "Help future buyers — share how this order went."
 msgstr "Segíts a jövőbeli vásárlóknak — oszd meg, milyen volt a rendelés."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "Hexakód"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Hidden until the buyer reviews you, or after 14 days."
@@ -2485,6 +2541,8 @@ msgid "I sell as a business"
 msgstr "Cégként értékesítek"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "Azonosító"
 
@@ -2521,6 +2579,10 @@ msgstr "Monogramos profilkép"
 msgid "Initials avatar for {name}"
 msgstr "{name} monogramos profilképe"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "Azonnali vásárlás"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "Nem elegendő fedezet"
@@ -2533,6 +2595,7 @@ msgstr "Érdeklődés: {weight}"
 msgid "Interests"
 msgstr "Érdeklődések"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "Időköz"
@@ -2613,6 +2676,10 @@ msgstr "Hagyd üresen a teljes hátralévő {0} visszatérítéséhez."
 msgid "Leave blank to start on publish."
 msgstr "Hagyja üresen, hogy közzétételkor induljon."
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "Csak betűk, számok, kötőjelek és aláhúzásjelek"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "Csak betűk, számok, szóközök, kötőjelek és perjelek"
@@ -2626,6 +2693,8 @@ msgid "Link a Stripe account to accept payments from buyers"
 msgstr "Kapcsolj össze egy Stripe fiókot, hogy fizetést fogadhass a vásárlóktól"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Hivatkozások"
@@ -2662,10 +2731,6 @@ msgstr "Hirdetés létrehozva"
 msgid "Listing deleted"
 msgstr "Hirdetés törölve"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "Hirdetés szerkesztve"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2742,7 @@ msgid "Listing published"
 msgstr "Hirdetés közzétéve"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "Hirdetés eltávolítva"
@@ -2686,6 +2752,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "Hirdetés elküldve. A Mochi munkatársai átnézik, mielőtt aktívvá válik."
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2828,6 +2895,7 @@ msgid "Members"
 msgstr "Tagok"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "Menü"
 
@@ -2881,6 +2949,7 @@ msgstr "Min."
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "Legalább {minDisplay}"
 
@@ -2896,17 +2965,21 @@ msgstr "Minimális ár"
 msgid "Misleading description"
 msgstr "Félrevezető leírás"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "Hiányzik: {0}"
+msgid "Missing: {missingFields}"
+msgstr "Hiányzik: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Mochi díj ({0}%): <0>{1}</0> → becsült kifizetés{minor}: <1>~{2}</1> a Stripe feldolgozási díjak előtt."
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi díj ({platform}%): <0>{charged}</0> → becsült kifizetés (minimum): <1>~{paid}</1> a Stripe feldolgozási díjai előtt."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi díj ({platform}%): <0>{charged}</0> → becsült kifizetés időszakonként: <1>~{paid}</1> a Stripe feldolgozási díjai előtt."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi díj ({platform}%): <0>{charged}</0> → becsült kifizetés: <1>~{paid}</1> a Stripe feldolgozási díjai előtt."
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +3001,13 @@ msgid "Mochi web"
 msgstr "Mochi web"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "Modell"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "Moderálás"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "Moderációs küszöbök frissítve"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2955,6 +3025,8 @@ msgstr "Hónap"
 msgid "Monthly"
 msgstr "Havi"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "More actions"
 msgstr "További műveletek"
@@ -2963,13 +3035,14 @@ msgstr "További műveletek"
 msgid "More options"
 msgstr "További lehetőségek"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "További eladói fiókbeállítások jelennek meg itt, ahogy elérhetővé válnak."
-
 #: src/config/constants.ts
 msgid "Most recent"
 msgstr "Legújabb"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "Áthelyezés ide"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Moved"
@@ -2991,6 +3064,7 @@ msgstr "Saját hirdetéseim"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 msgid "Name"
 msgstr "Név"
 
@@ -3053,17 +3127,6 @@ msgstr "Következő év"
 msgid "No"
 msgstr "Nem"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "Nincs {0} hirdetés"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "Nincs {0} hirdetés itt: {1}"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "Nincs {parentClassNames}, amelyhez hozzáadható"
@@ -3076,7 +3139,16 @@ msgstr "Nincsenek konfigurált hozzáférési szabályok. Adjon hozzá szabályo
 msgid "No activity yet"
 msgstr "Még nincs tevékenység"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "Nincsenek aukciós hirdetések"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "Nincsenek aukciós hirdetések itt: {category}"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "Nincsenek licitek"
 
@@ -3091,6 +3163,22 @@ msgstr "Nincs megjeleníthető változás"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "Még nincsenek hozzászólások"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "Nincsenek digitális hirdetések"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "Nincsenek digitális hirdetések itt: {category}"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "Nincsenek fix áras hirdetések"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "Nincsenek fix áras hirdetések itt: {category}"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3206,9 @@ msgstr "Nincsenek hirdetések"
 msgid "No listings found"
 msgstr "Nem találhatók hirdetések"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "Nincs hirdetés ebben: {0}"
+msgid "No listings in {category}"
+msgstr "Nincsenek hirdetések itt: {category}"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3230,26 @@ msgstr "Még nincsenek üzenetek"
 msgid "No options found."
 msgstr "Nem találhatók opciók."
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "Nincsenek szabad áras hirdetések"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "Nincsenek szabad áras hirdetések itt: {category}"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "Nem találhatók személyek"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "Nincsenek fizikai hirdetések"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "Nincsenek fizikai hirdetések itt: {category}"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3172,10 +3275,6 @@ msgstr "Nincs találat erre: „{0}” itt: {1}"
 msgid "No results found"
 msgstr "Nincs találat"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "Nincs találat."
-
 #: src/features/account/reviews-page.tsx
 msgid "No reviews sent"
 msgstr "Nincsenek elküldött értékelések"
@@ -3191,6 +3290,14 @@ msgstr "Nincsenek eladások"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "Nincsenek feliratkozók"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "Nincsenek előfizetéses hirdetések"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "Nincsenek előfizetéses hirdetések itt: {category}"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3220,10 +3327,15 @@ msgstr "Nincsenek nézetek"
 msgid "No winning bid"
 msgstr "Nincs nyertes licit"
 
+#: src/config/constants.ts
+msgid "Non-compliant"
+msgstr "Szabályokba ütköző"
+
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3322,10 +3434,6 @@ msgstr "{0}-ból"
 msgid "of {totalStr}"
 msgstr "/ {totalStr}"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "Be"
-
 #: src/features/buying/order-detail-page.tsx
 msgid "On the way"
 msgstr "Úton van"
@@ -3347,7 +3455,6 @@ msgstr "Műveletek megnyitása"
 msgid "Open menu"
 msgstr "Menü megnyitása"
 
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 #: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "Navigáció megnyitása"
@@ -3393,6 +3500,11 @@ msgstr "Opcionális"
 msgid "Options"
 msgstr "Opciók"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "Narancs"
+
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
@@ -3428,6 +3540,13 @@ msgstr "Rendelés összegzése"
 #: src/config/constants.ts
 msgid "Other"
 msgstr "Egyéb"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Other reason"
+msgstr "Egyéb ok"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -3506,9 +3625,13 @@ msgstr "Fizess, amennyit szeretnél"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "A fizetési folyamat nem indítható — előfordulhat, hogy az eladó nem fejezte be a fizetési beállítást"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "A fizetés sikertelen"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "A fizetés nem teljesült"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "A fizetést nem én végeztem"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3649,18 @@ msgstr "Lejárt fizetés"
 msgid "Payment pending"
 msgstr "Fizetés folyamatban"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "Fizetés feldolgozása folyamatban"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "Fizetés beérkezett"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "Rendelés nélküli fizetés"
+msgid "Payment unavailable"
+msgstr "A fizetés nem érhető el"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3673,6 @@ msgstr "Függőben"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "Személyek"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "időszakonként"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3564,6 +3687,11 @@ msgstr "Fizikai"
 #: src/features/selling/edit-listing-page.tsx
 msgid "Pickup"
 msgstr "Személyes átvétel"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "Rózsaszín"
 
 #: src/features/listing/listing-page.tsx
 msgid "Place bid"
@@ -3684,6 +3812,10 @@ msgid "Prohibited or illegal item"
 msgstr "Tiltott vagy illegális tétel"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "Prompt visszaállítva alapértelmezettre"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
 msgstr "Prompt mentve"
 
@@ -3708,6 +3840,7 @@ msgstr "Hirdetés közzététele"
 msgid "Publishing..."
 msgstr "Közzététel..."
 
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "Vásárlás megerősítve — fizetés befejezése"
@@ -3802,6 +3935,11 @@ msgstr "A felvétel nem sikerült. Próbálja újra."
 msgid "Recording produced no audio"
 msgstr "A felvétel nem tartalmaz hangot"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "Piros"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Redirecting to login."
 msgstr "Átirányítás a bejelentkezéshez."
@@ -3831,12 +3969,24 @@ msgid "Refund approved"
 msgstr "Visszatérítés jóváhagyva"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "A Stripe megerősítette a visszatérítést"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "Visszatérítés elutasítva"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "A visszatérítés sikertelen"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "Visszatérítés kibocsátva"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "Visszatérítés a Stripe-ban"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +4018,14 @@ msgstr "Visszatérítve"
 msgid "Refunded (partial)"
 msgstr "Visszatérítve (részleges)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "A munkatársak visszatérítették"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "Az eladó visszatérítette"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +4043,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "Régió"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -3945,6 +4104,7 @@ msgstr "Emlékeztető"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/selling/my-listings-page.tsx
@@ -3952,16 +4112,12 @@ msgid "Remove"
 msgstr "Eltávolítás"
 
 #. placeholder {0}: f.displayLabel
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/browse/home-page.tsx
 msgid "Remove {0} filter"
 msgstr "{0} szűrő eltávolítása"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -3999,6 +4155,10 @@ msgstr "Hivatkozás eltávolítása"
 #: src/features/selling/my-listings-page.tsx
 msgid "Remove listing"
 msgstr "Hirdetés eltávolítása"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "Tag eltávolítása"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -4053,10 +4213,11 @@ msgstr "Ismétlődik"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "Válasz"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "Válasz {0} számára"
@@ -4128,9 +4289,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "Minimumár ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "A minimumárnak magasabbnak kell lennie a kezdő licitnél."
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "A minimumár nem haladhatja meg a Vedd meg most árat."
@@ -4151,6 +4314,7 @@ msgstr ""
 msgid "Resolved (buyer)"
 msgstr "Megoldva (vásárló)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "Megoldva (eladó)"
@@ -4226,8 +4390,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "Értékelés <0>{0}</0>-tól"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "Értékelés elrejtve"
+msgid "Review period ended"
+msgstr "Az értékelési időszak lejárt"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4288,12 +4452,9 @@ msgid "RSS access revoked"
 msgstr "RSS-hozzáférés visszavonva"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "RSS hírfolyam"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "RSS URL vágólapra másolva"
 
 #: src/features/selling/sale-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -4359,12 +4520,10 @@ msgstr "Ütemezve"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/shared/region-select.tsx
 #: src/components/shared/region-select.tsx
 #: src/features/browse/home-page.tsx
@@ -4578,6 +4737,10 @@ msgstr "Kiindulási és úti cél beállítása"
 msgid "Settings"
 msgstr "Beállítások"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "Visszatérítéssel rendezve"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4659,6 +4822,11 @@ msgstr "Kijelentkezés..."
 msgid "Single line of text only"
 msgstr "Csak egy sornyi szöveg"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "Palaszürke"
+
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Small"
@@ -4697,6 +4865,11 @@ msgstr "Spam vagy átverés"
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "Split"
 msgstr "Osztott"
+
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "Munkatárs"
 
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
@@ -4749,14 +4922,23 @@ msgstr "Figyelés leállítása"
 msgid "Stripe access revoked"
 msgstr "Stripe-hozzáférés visszavonva"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "A Stripe-fiók egy másik fiókhoz van kapcsolva"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "A Stripe-fiók még nincs teljesen beállítva"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "A Stripe-fiók nem érhető el"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "A Stripe saját feldolgozási díjat számít fel tranzakciónként és átalánydíjat visszaterhelésenként. A pénznemedre és régiódra vonatkozó aktuális díjak a Stripe vezérlőpultodon találhatók."
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4909,6 +5091,10 @@ msgstr "Előfizetés újraaktiválva"
 msgid "Subscription resumed"
 msgstr "Előfizetés folytatva"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "Előfizetés elindult"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -4966,6 +5152,11 @@ msgstr "Címkék"
 #: src/features/buying/saved-page.tsx
 msgid "Tap the bookmark on any listing to save it here."
 msgstr "Koppintson a könyvjelzőre bármely hirdetésen, hogy itt mentse el."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "Kékeszöld"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
@@ -5030,6 +5221,10 @@ msgstr "A kért tartalom nem található."
 msgid "The seller has been notified and will fulfil your order."
 msgstr "Az eladó értesítést kapott, és teljesíti a rendelését."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The seller wins the dispute, and the order goes back to where it was."
+msgstr "A vita az eladó javára lezárul, és a rendelés visszakerül korábbi állapotába."
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "The server returned a web page instead of data."
 msgstr "A kiszolgáló weboldalt adott vissza adatok helyett."
@@ -5089,22 +5284,14 @@ msgstr "Ez az eladó jelenleg nem fogad el új ajánlatokat."
 msgid "This seller is not currently accepting new orders."
 msgstr "Ez az eladó jelenleg nem fogad el új rendeléseket."
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "Ez törli {0} aktív {1, plural, one {előfizetést} other {előfizetést}} az aktuális számlázási időszak végén. Az előfizetők értesítést kapnak. A hirdetés el lesz rejtve a vásárlók elől."
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "Ez most lemondja a következőt: {cancelTitle}. A megújítási fizetés sikertelen volt, ezért a hozzáférés azonnal megszűnik."
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "Ezzel lemondja a következőt: {cancelTitle}. A hozzáférés {0} időpontig megmarad, ezt követően nem újul meg."
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "Ez törli az árverést és értesít {0} aktív {1, plural, one {licitálót} other {licitálót}}. A hirdetés el lesz rejtve a vásárlók elől; később új vázlatként újra meghirdetheti."
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5127,6 +5314,7 @@ msgid "Time left"
 msgstr "Hátralévő idő"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
 msgstr "Cím"
@@ -5141,13 +5329,6 @@ msgstr "Ide"
 #: ../../../lib/web/src/components/layout/nav-group.tsx
 msgid "Toggle section"
 msgstr "Szakasz be- és kikapcsolása"
-
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "Oldalsáv váltása"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
@@ -5216,12 +5397,9 @@ msgstr "Kedd"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "Típus"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "Adjon meg egy parancsot vagy keressen"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5244,10 +5422,6 @@ msgstr "Nem sikerült csatlakozni a távoli kiszolgálóhoz"
 msgid "Unable to redirect to login. Please try again."
 msgstr "Nem sikerült átirányítani a bejelentkezésre. Próbálja újra."
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "Nem engedélyezett"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "Nem elérhető"
@@ -5255,6 +5429,10 @@ msgstr "Nem elérhető"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "Tiltás feloldva"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "Felülvizsgálat alatt"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5274,9 +5452,10 @@ msgstr "Egyesült Államok"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5285,18 +5464,14 @@ msgstr "Egyesült Államok"
 msgid "Unknown"
 msgstr "Ismeretlen"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "Ismeretlen előzmény lekérése"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "Ismeretlen terhelés"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "Korlátlan"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "Nem felismert díj"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5333,6 +5508,10 @@ msgstr "Cím nélküli hirdetés"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "Legfeljebb {dec} tizedesjegy"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "Fizetési mód frissítése"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5461,6 +5640,11 @@ msgstr "Rendelés megtekintése"
 msgid "Viewed by staff"
 msgstr "Munkatárs megtekintette"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "Ibolya"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "A hangfelvétel nem támogatott ebben a böngészőben"
@@ -5479,7 +5663,6 @@ msgid "Watch"
 msgstr "Figyelés"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "Figyelt"
 
@@ -5504,6 +5687,11 @@ msgstr "Szerda"
 msgid "When you publish, your listing goes through an automated check. Most listings go live immediately; some are held for Mochi staff to review before they become visible."
 msgstr "Amikor közzéteszi, a hirdetése automatikus ellenőrzésen megy keresztül. A legtöbb hirdetés azonnal aktívvá válik; néhányat a Mochi munkatársai átnéznek, mielőtt láthatóvá válnának."
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "Fehér"
+
 #: src/features/listing/listing-page.tsx
 msgid "Whole numbers only"
 msgstr "Csak egész számok"
@@ -5517,6 +5705,21 @@ msgstr "Miért érdemes újra megvizsgálni ezt a hirdetést?"
 #: src/features/buying/checkout-page.tsx
 msgid "Winning bid"
 msgstr "Nyertes ajánlat"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "Vita visszavonása"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "Visszavonja a vitát?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "A vevő visszavonta"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -5597,6 +5800,11 @@ msgstr "Az Ön licitje"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "Az Ön ajánlata (legalább {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "A licitje eléri az azonnali vásárlási árat, így most megvásárolja a tételt {0} összegért. Ezután 96 órája van a fizetésre."
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

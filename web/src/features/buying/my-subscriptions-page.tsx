@@ -25,16 +25,28 @@ import {
   LoadMore,
   Main,
   PageHeader,
+  toast,
   toastAction,
+  getAppPath,
   getErrorMessage,
+  shellNavigateTop,
   usePageTitle,
   useFormat,
 } from '@mochi/web'
-import { MoreHorizontal, Package, Pause, Play, Store, X } from 'lucide-react'
+import {
+  CreditCard,
+  MoreHorizontal,
+  Package,
+  Pause,
+  Play,
+  Store,
+  X,
+} from 'lucide-react'
 import { subscriptionsApi } from '@/api/subscriptions'
 import { useFormatPrice } from '@/lib/format'
 import { useCursorList } from '@/lib/paging'
 import { StatusBadge } from '@/components/shared/status-badge'
+import { useCheckoutReturn } from './use-checkout-return'
 
 export function MySubscriptionsPage() {
   const { t } = useLingui()
@@ -48,6 +60,9 @@ export function MySubscriptionsPage() {
   })
   const [cancelId, setCancelId] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
+
+  // Stripe's success_url lands here with the Checkout session.
+  useCheckoutReturn(t`Subscription started`)
 
   const {
     items: subscriptions,
@@ -112,6 +127,25 @@ export function MySubscriptionsPage() {
     }
   }
 
+  // A renewal that failed leaves the subscription past due: Stripe's billing
+  // portal, on the seller's connected account, takes a new card. Only the
+  // server-vetted same-origin redirect is followed, as at checkout.
+  async function handleUpdatePayment(id: string) {
+    try {
+      const result = await subscriptionsApi.portal({
+        id,
+        return: `${window.location.origin + getAppPath()}/subscriptions`,
+      })
+      if (result.redirect) {
+        shellNavigateTop(result.redirect)
+      } else {
+        toast.error(t`Failed to open payment settings`)
+      }
+    } catch (err) {
+      toast.error(getErrorMessage(err, t`Failed to open payment settings`))
+    }
+  }
+
   async function handleCancel() {
     if (cancelId == null) return
     setLoading(true)
@@ -133,12 +167,16 @@ export function MySubscriptionsPage() {
   // Name the item and the concrete access-end date in the cancel confirmation
   // so the buyer knows what they keep and until when, rather than the abstract
   // "end of your current billing period".
+  // A past-due subscription is cancelled at once, not at the period's end:
+  // its renewal was never paid.
   const cancelSub = subscriptions.find((s) => s.id === cancelId)
   const cancelTitle = cancelSub?.title || t`Untitled listing`
   const cancelDesc =
-    cancelSub && cancelSub.ends > 0
-      ? t`This will cancel ${cancelTitle}. You will keep access until ${formatTimestamp(cancelSub.ends)}, after which it will not renew.`
-      : t`This will cancel your subscription. You will lose access at the end of your current billing period.`
+    cancelSub?.status === 'past_due'
+      ? t`This will cancel ${cancelTitle} now. Its renewal payment failed, so access ends straight away.`
+      : cancelSub && cancelSub.ends > 0
+        ? t`This will cancel ${cancelTitle}. You will keep access until ${formatTimestamp(cancelSub.ends)}, after which it will not renew.`
+        : t`This will cancel your subscription. You will lose access at the end of your current billing period.`
 
   return (
     <>
@@ -207,9 +245,10 @@ export function MySubscriptionsPage() {
                       )}
                   </div>
                   <div className='flex items-center gap-2'>
-                    <StatusBadge status={sub.status} />
+                    <StatusBadge status={sub.status} subject='subscription' />
                     {(sub.status === 'active' ||
                       sub.status === 'paused' ||
+                      sub.status === 'past_due' ||
                       sub.status === 'cancelled') && (
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
@@ -223,6 +262,14 @@ export function MySubscriptionsPage() {
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align='end'>
+                          {sub.status === 'past_due' && (
+                            <DropdownMenuItem
+                              onClick={() => handleUpdatePayment(sub.id)}
+                            >
+                              <CreditCard className='me-2 size-4' />{' '}
+                              <Trans>Update payment method</Trans>
+                            </DropdownMenuItem>
+                          )}
                           {sub.status === 'active' && sub.cancelled === 0 && (
                             <DropdownMenuItem
                               onClick={() => handlePause(sub.id)}

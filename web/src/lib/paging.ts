@@ -172,9 +172,15 @@ export function useCursorList<T, P = Record<string, unknown>>(
   const initialTotal = initial?.total
   const initialNext = initial?.next
   const initialRef = useRef(initialItems)
+  // The params a loader's first page arrived with, in the commit that took
+  // it: a route keyed on its filter hands over the filter and its page in one
+  // render, so the params effect below has nothing to ask. A filter the loader
+  // does not read (my-listings' status) changes with the page unchanged.
+  const adopted = useRef<string | undefined>(undefined)
   useEffect(() => {
     if (initialItems && initialItems !== initialRef.current) {
       initialRef.current = initialItems
+      adopted.current = paramsKey
       generation.current += 1
       setItems(initialItems)
       setTotal(initialTotal ?? 0)
@@ -183,7 +189,7 @@ export function useCursorList<T, P = Record<string, unknown>>(
       setFailed(false)
       setIsLoading(false)
     }
-  }, [initialItems, initialTotal, initialNext])
+  }, [initialItems, initialTotal, initialNext, paramsKey])
 
   const fetchPage = useCallback(
     async (request: CursorRequest, replace: boolean) => {
@@ -223,14 +229,20 @@ export function useCursorList<T, P = Record<string, unknown>>(
     []
   )
 
+  // Refetch when params change, unless the loader has just answered them:
+  // asking again would send the same request twice and replace the list twice.
   useEffect(() => {
     if (firstRun.current) {
       firstRun.current = false
       paramsKeyRef.current = paramsKey
+      adopted.current = undefined
       return
     }
     if (paramsKeyRef.current === paramsKey) return
     paramsKeyRef.current = paramsKey
+    const answered = adopted.current === paramsKey
+    adopted.current = undefined
+    if (answered) return
     void fetchPage({ page: 1, limit }, true)
   }, [paramsKey, limit, fetchPage])
 

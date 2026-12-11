@@ -5,6 +5,9 @@
 
 export interface Account {
   id: string
+  // The 9-character fingerprint a profile is addressed by, from a Comptroller
+  // that sends it.
+  fingerprint?: string
   name: string
   biography: string
   business: number
@@ -30,10 +33,28 @@ export interface Account {
   sales: number
   created: number
   updated: number
+  // A seller's public profile: their latest listings for sale, each a card.
+  listings?: ProfileListing[]
+}
+
+// A listing on a seller's public profile: photo is its first photo's id, the
+// one the public photo route serves, or "" for none.
+export interface ProfileListing {
+  id: string
+  title: string
+  price: number
+  currency: string
+  pricing: string
+  type: string
+  photo: string
+  // Sent with a subscription by a Comptroller that sends it.
+  interval?: string
 }
 
 export interface AccountSummary {
   id: string
+  // As on Account.
+  fingerprint?: string
   name: string
   location: string
   status?: string

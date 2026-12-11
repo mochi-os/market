@@ -40,10 +40,6 @@ msgstr "(จาก {0})"
 msgid "(kept by Stripe)"
 msgstr "(เก็บโดย Stripe)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(ขั้นต่ำ)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -57,6 +53,7 @@ msgstr "(คืนเงินแล้ว)"
 msgid "(you)"
 msgstr "(คุณ)"
 
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
@@ -79,16 +76,6 @@ msgstr "{0, plural, =1 {คำเตือนจากทีมงาน} other 
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# ชิ้นพร้อมจำหน่าย} other {# ชิ้นพร้อมจำหน่าย}}"
 
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# การประมูล} other {# การประมูล}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# หมวดหมู่} other {# หมวดหมู่}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -106,7 +93,7 @@ msgstr "{0, plural, one {# ผลลัพธ์} other {# ผลลัพธ์
 msgid "{0, plural, one {# sale} other {# sales}}"
 msgstr "{0, plural, one {# การขาย} other {# การขาย}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -125,9 +112,17 @@ msgstr "{0, plural, other {# ดาว}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, other {+# ที่ซ้อนอยู่}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, other {การดำเนินการนี้จะยกเลิกการสมัครสมาชิกที่ใช้งานอยู่ # รายการเมื่อสิ้นสุดรอบการเรียกเก็บเงินปัจจุบัน ผู้สมัครสมาชิกจะได้รับการแจ้งเตือน ประกาศจะถูกซ่อนจากผู้ซื้อ}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, other {การดำเนินการนี้จะยกเลิกการประมูลและแจ้งผู้เสนอราคาที่ยังใช้งานอยู่ # ราย ประกาศจะถูกซ่อนจากผู้ซื้อ คุณสามารถลงประกาศใหม่ในภายหลังเป็นแบบร่างใหม่ได้}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} วัน"
@@ -148,6 +143,10 @@ msgstr "{0} ต่อปี"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "{0}% ต่อการขาย"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, other {# การเสนอราคา}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -174,10 +173,6 @@ msgstr "{d} วัน {h} ชม. {m} น."
 msgid "{day}, {from} to {to}"
 msgstr "{day} {from} ถึง {to}"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "ชื่อ {entityLabel}"
-
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
@@ -197,6 +192,10 @@ msgstr "{m} น. {s} วิ"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, other {# ดาว}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} มีขนาดใหญ่เกินไป ไฟล์มีขนาดได้สูงสุด {maximum}"
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} เสนอเสมอ"
@@ -208,6 +207,14 @@ msgstr "{price} ต่อเดือน"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "{price} ต่อปี"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} วัน)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -488,10 +495,6 @@ msgstr "ความคิดเห็นทั้งหมด"
 msgid "All day"
 msgstr "ตลอดวัน"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "อนุญาตให้ทุกคนค้นหา{entityLabel}"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "อนุญาตให้เรียงตาม"
@@ -500,6 +503,11 @@ msgstr "อนุญาตให้เรียงตาม"
 #: src/features/listing/listing-page.tsx
 msgid "Already reported"
 msgstr "รายงานแล้ว"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "อำพัน"
 
 #. placeholder {0}: order.currency.toUpperCase()
 #: src/features/selling/sale-detail-page.tsx
@@ -586,6 +594,11 @@ msgstr "ยืนยันการอุทธรณ์แล้ว"
 msgid "Apply"
 msgstr "ใช้งาน"
 
+#: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "อนุมัติแล้ว"
+
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
@@ -791,10 +804,18 @@ msgstr "ไม่แสดงไฟล์ไบนารี"
 msgid "Biography"
 msgstr "ประวัติส่วนตัว"
 
-#: ../../../lib/web/src/components/member-list.tsx
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "ดำ"
+
 #: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "บล็อก {name}"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "บล็อกสมาชิก"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -812,6 +833,11 @@ msgstr "บล็อกการนำทางไปยังลิงก์ท
 msgid "Blocks"
 msgstr "บล็อก"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "น้ำเงิน"
+
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
 msgstr "กระดาน"
@@ -828,10 +854,6 @@ msgstr "สีขอบ"
 #: src/components/layout/data/sidebar-data.ts
 msgid "Browse"
 msgstr "เรียกดู"
-
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "เลือกดูหมวดหมู่"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
@@ -868,9 +890,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "ราคาซื้อทันที ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "ราคาซื้อทันทีต้องสูงกว่าราคาเริ่มต้น"
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "ซื้อเลยไหม?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "ซื้อเลย"
@@ -952,15 +980,28 @@ msgstr "กำหนดการยกเลิกแล้ว"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
-#: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
+msgid "Cancelled"
+msgstr "ยกเลิกแล้ว"
+
 #: src/components/shared/status-labels.ts
-#: src/features/buying/order-detail-page.tsx
+msgctxt "auction status"
 msgid "Cancelled"
 msgstr "ยกเลิกแล้ว"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
+msgid "Cancelled"
+msgstr "ยกเลิกแล้ว"
+
+#: src/components/shared/status-labels.ts
+#: src/features/buying/order-detail-page.tsx
+msgctxt "order status"
+msgid "Cancelled"
+msgstr "ยกเลิกแล้ว"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/status-labels.ts
+msgctxt "subscription status"
 msgid "Cancelled"
 msgstr "ยกเลิกแล้ว"
 
@@ -993,16 +1034,7 @@ msgstr "ผู้ขนส่ง"
 msgid "Category"
 msgstr "หมวดหมู่"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "สร้างหมวดหมู่แล้ว"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "ลบหมวดหมู่แล้ว"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "อัปเดตหมวดหมู่แล้ว"
 
@@ -1028,15 +1060,6 @@ msgstr "เปลี่ยนคลาสแล้ว"
 msgid "Changed occurrence"
 msgstr "ครั้งที่ถูกเปลี่ยนแปลง"
 
-#. placeholder {0}: chargebackReason.toLowerCase()
-#: src/features/buying/order-detail-page.tsx
-msgid "Chargeback {0}"
-msgstr "การคืนเงิน {0}"
-
-#: src/features/selling/sale-detail-page.tsx
-msgid "Chargeback {chargebackReasonText}"
-msgstr "การโต้แย้งการชำระเงิน {chargebackReasonText}"
-
 #: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback dismissed"
@@ -1055,6 +1078,11 @@ msgstr "ได้รับการเรียกเงินคืนแล้
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback upheld"
 msgstr "ยืนยันการเรียกเงินคืนแล้ว"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Chargeback: {label}"
+msgstr "การเรียกเงินคืน: {label}"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Check status"
@@ -1109,9 +1137,15 @@ msgstr "เลือกภาษา"
 msgid "City"
 msgstr "เมือง"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "คลาส"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1124,7 +1158,6 @@ msgstr "เมือง"
 msgid "Clear"
 msgstr "ล้าง"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/buying/saved-page.tsx
 msgid "Clear all"
@@ -1183,13 +1216,9 @@ msgstr "ปิด"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "ปิดการนำทาง"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "ปิดแผง"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1286,14 +1315,14 @@ msgstr "ชำระเงินให้ครบถ้วนเพื่อย
 msgid "Completed"
 msgstr "เสร็จสมบูรณ์"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "เสร็จสมบูรณ์โดยอัตโนมัติ"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "สภาพ"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "อัปเดตการตั้งค่าแล้ว"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1349,10 +1378,6 @@ msgstr "ไม่พบเนื้อหา"
 #: ../../../lib/web/src/lib/query-client.ts
 msgid "Content not modified"
 msgstr "ไม่มีการแก้ไขเนื้อหา"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "ข้อมูลบริบทและรายละเอียด"
 
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 msgid "Continue"
@@ -1445,10 +1470,6 @@ msgstr "ประเทศ"
 msgid "Create"
 msgstr "สร้าง"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "สร้าง{entityLabel}"
-
 #: src/features/account/account-page.tsx
 msgid "Create a seller account to list items and reach buyers."
 msgstr "สร้างบัญชีผู้ขายเพื่อลงรายการสินค้าและเข้าถึงผู้ซื้อ"
@@ -1493,16 +1514,13 @@ msgid "Credit not processed"
 msgstr "ไม่ได้ประมวลผลเครดิต"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "สกุลเงิน"
 
 #: src/features/listing/listing-page.tsx
 msgid "Current bid"
 msgstr "การประมูลปัจจุบัน"
-
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "ตำแหน่งปัจจุบัน"
 
 #. placeholder {0}: formatPrice(bid.current_bid, bid.currency ?? 'gbp')
 #: src/features/buying/my-bids-page.tsx
@@ -1517,6 +1535,11 @@ msgstr "กำหนดเอง"
 #: src/config/constants.ts
 msgid "Customer initiated"
 msgstr "ลูกค้าเริ่มต้น"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "ไซแอน"
 
 #: src/config/constants.ts
 msgid "Damaged"
@@ -1541,8 +1564,8 @@ msgid "Days"
 msgstr "วัน"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "ไม่อนุญาตการหักบัญชี"
+msgid "Debit not allowed"
+msgstr "ไม่อนุญาตให้หักบัญชี"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1706,10 +1729,6 @@ msgstr "คำอธิบาย"
 msgid "Details"
 msgstr "รายละเอียด"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "แผงรายละเอียด"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1769,6 +1788,10 @@ msgstr "ปิดแล้ว"
 msgid "Displays the mobile sidebar."
 msgstr "แสดงแถบด้านข้างบนมือถือ"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "ถอนข้อพิพาทแล้ว"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "มีข้อพิพาท"
@@ -1785,6 +1808,7 @@ msgstr "เสร็จสิ้น"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "ดาวน์โหลด"
 
@@ -1823,6 +1847,10 @@ msgstr "ลากรูปภาพเพื่อเปลี่ยนลำด
 #: src/config/constants.ts
 msgid "Duplicate charge"
 msgstr "เรียกเก็บเงินซ้ำ"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "ถูกทำซ้ำโดย"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1914,6 +1942,10 @@ msgstr "สิ้นสุดแล้ว (ขายแล้ว)"
 msgid "Ended (unsold)"
 msgstr "สิ้นสุดแล้ว (ไม่ขาย)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "สิ้นสุดโดยไม่มีการขาย"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "สิ้นสุดก่อนเริ่มต้น"
@@ -1975,7 +2007,6 @@ msgstr "ขยายทั้งหมด"
 msgid "Expand sidebar"
 msgstr "ขยายแถบด้านข้าง"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2053,10 @@ msgstr "ไม่สามารถยกเลิกการชำระเง
 msgid "Failed to check status"
 msgstr "ไม่สามารถตรวจสอบสถานะได้"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "ไม่สามารถตรวจสอบการชำระเงินได้"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "ล้างประกาศไม่สำเร็จ"
@@ -2041,7 +2076,12 @@ msgstr "ไม่สามารถยืนยันได้"
 msgid "Failed to copy"
 msgstr "ไม่สามารถคัดลอกได้"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "ไม่สามารถสร้างรายการได้"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "ไม่สามารถสร้างลิงก์ได้"
@@ -2086,6 +2126,7 @@ msgstr "ไม่สามารถลบรูปภาพได้"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "ไม่สามารถดาวน์โหลดได้"
 
@@ -2205,6 +2246,11 @@ msgstr "ไม่สามารถทำเครื่องหมายว่
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "ย้ายไม่สำเร็จ"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "ไม่สามารถเปิดการตั้งค่าการชำระเงินได้"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2389,10 @@ msgstr "ไม่สามารถอัปโหลดไฟล์แนบไ
 msgid "Failed to upload photo"
 msgstr "ไม่สามารถอัปโหลดรูปภาพได้"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "ไม่สามารถถอนข้อพิพาทได้"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "ค่าธรรมเนียม"
@@ -2410,10 +2460,6 @@ msgstr "จากธีม"
 msgid "Full name"
 msgstr "ชื่อ-นามสกุล"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "การตั้งค่าผู้ขายในอนาคต"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "ทั่วไป"
@@ -2426,6 +2472,11 @@ msgstr "รับฟรี"
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Go back"
 msgstr "กลับ"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "เขียว"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
@@ -2440,13 +2491,18 @@ msgstr "จัดกลุ่มตาม"
 msgid "Group: {0}"
 msgstr "กลุ่ม: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
-msgstr "รอการตรวจสอบ"
+msgstr "พักไว้เพื่อตรวจสอบ"
 
 #: src/features/buying/order-detail-page.tsx
 msgid "Help future buyers — share how this order went."
 msgstr "ช่วยผู้ซื้อในอนาคต — แบ่งปันประสบการณ์การสั่งซื้อครั้งนี้"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "รหัสฐานสิบหก"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Hidden until the buyer reviews you, or after 14 days."
@@ -2485,6 +2541,8 @@ msgid "I sell as a business"
 msgstr "ฉันขายในนามธุรกิจ"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "รหัส"
 
@@ -2521,6 +2579,10 @@ msgstr "อวาตาร์ตัวย่อ"
 msgid "Initials avatar for {name}"
 msgstr "อวาตาร์ตัวย่อของ {name}"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "ซื้อทันที"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "ยอดเงินไม่เพียงพอ"
@@ -2533,6 +2595,7 @@ msgstr "ความสนใจ {weight}"
 msgid "Interests"
 msgstr "ความสนใจ"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "ช่วงเวลา"
@@ -2613,6 +2676,10 @@ msgstr "เว้นว่างเพื่อคืนเงินทั้ง
 msgid "Leave blank to start on publish."
 msgstr "เว้นว่างเพื่อเริ่มต้นเมื่อเผยแพร่"
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "ตัวอักษร ตัวเลข ขีดกลาง และขีดล่างเท่านั้น"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "ใช้ได้เฉพาะตัวอักษร ตัวเลข ช่องว่าง ยัติภังค์ และเครื่องหมายทับ"
@@ -2626,6 +2693,8 @@ msgid "Link a Stripe account to accept payments from buyers"
 msgstr "เชื่อมโยงบัญชี Stripe เพื่อรับการชำระเงินจากผู้ซื้อ"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "ลิงก์"
@@ -2662,10 +2731,6 @@ msgstr "สร้างประกาศแล้ว"
 msgid "Listing deleted"
 msgstr "ลบประกาศแล้ว"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "แก้ไขประกาศแล้ว"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2742,7 @@ msgid "Listing published"
 msgstr "เผยแพร่ประกาศแล้ว"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "เอาประกาศออกแล้ว"
@@ -2686,6 +2752,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "ส่งรายการแล้ว เจ้าหน้าที่ Mochi จะตรวจสอบก่อนที่จะเผยแพร่"
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2828,6 +2895,7 @@ msgid "Members"
 msgstr "สมาชิก"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "เมนู"
 
@@ -2881,6 +2949,7 @@ msgstr "ต่ำสุด"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "ขั้นต่ำ {minDisplay}"
 
@@ -2896,17 +2965,21 @@ msgstr "ราคาต่ำสุด"
 msgid "Misleading description"
 msgstr "คำอธิบายที่ทำให้เข้าใจผิด"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "หายไป: {0}"
+msgid "Missing: {missingFields}"
+msgstr "ขาดข้อมูล: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "ค่าธรรมเนียม Mochi ({0}%): <0>{1}</0> → ยอดเงินโดยประมาณ{minor}: <1>~{2}</1> ก่อนค่าธรรมเนียมการประมวลผลของ Stripe"
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "ค่าธรรมเนียม Mochi ({platform}%): <0>{charged}</0> → ยอดจ่ายโดยประมาณ (ขั้นต่ำ): <1>~{paid}</1> ก่อนหักค่าธรรมเนียมการประมวลผลของ Stripe"
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "ค่าธรรมเนียม Mochi ({platform}%): <0>{charged}</0> → ยอดจ่ายโดยประมาณต่อรอบ: <1>~{paid}</1> ก่อนหักค่าธรรมเนียมการประมวลผลของ Stripe"
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "ค่าธรรมเนียม Mochi ({platform}%): <0>{charged}</0> → ยอดจ่ายโดยประมาณ: <1>~{paid}</1> ก่อนหักค่าธรรมเนียมการประมวลผลของ Stripe"
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +3001,13 @@ msgid "Mochi web"
 msgstr "Mochi เว็บ"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "รูปแบบ"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "การกลั่นกรอง"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "อัปเดตเกณฑ์การดูแลแล้ว"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2955,6 +3025,8 @@ msgstr "เดือน"
 msgid "Monthly"
 msgstr "รายเดือน"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "More actions"
 msgstr "การกระทำเพิ่มเติม"
@@ -2963,13 +3035,14 @@ msgstr "การกระทำเพิ่มเติม"
 msgid "More options"
 msgstr "ตัวเลือกเพิ่มเติม"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "การตั้งค่าบัญชีผู้ขายเพิ่มเติมจะปรากฏที่นี่เมื่อพร้อมใช้งาน"
-
 #: src/config/constants.ts
 msgid "Most recent"
 msgstr "ล่าสุด"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "ย้ายไปที่"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Moved"
@@ -2991,6 +3064,7 @@ msgstr "รายการของฉัน"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 msgid "Name"
 msgstr "ชื่อ"
 
@@ -3053,17 +3127,6 @@ msgstr "ปีถัดไป"
 msgid "No"
 msgstr "ไม่"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "ไม่มีรายการสินค้า {0}"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "ไม่มีรายการสินค้า {0} ใน {1}"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "ไม่มี {parentClassNames} ให้เพิ่ม"
@@ -3076,7 +3139,16 @@ msgstr "ยังไม่ได้ตั้งกฎการเข้าถึ
 msgid "No activity yet"
 msgstr "ยังไม่มีกิจกรรม"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "ไม่มีประกาศประมูล"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "ไม่มีประกาศประมูลใน {category}"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "ไม่มีการประมูล"
 
@@ -3091,6 +3163,22 @@ msgstr "ไม่มีการเปลี่ยนแปลงให้แส
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "ยังไม่มีความคิดเห็น"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "ไม่มีประกาศดิจิทัล"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "ไม่มีประกาศดิจิทัลใน {category}"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "ไม่มีประกาศราคาคงที่"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "ไม่มีประกาศราคาคงที่ใน {category}"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3206,9 @@ msgstr "ไม่มีรายการ"
 msgid "No listings found"
 msgstr "ไม่พบรายการ"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "ไม่มีรายการสินค้าใน {0}"
+msgid "No listings in {category}"
+msgstr "ไม่มีประกาศใน {category}"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3230,26 @@ msgstr "ยังไม่มีข้อความ"
 msgid "No options found."
 msgstr "ไม่พบตัวเลือก"
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "ไม่มีประกาศแบบจ่ายตามที่คุณต้องการ"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "ไม่มีประกาศแบบจ่ายตามที่คุณต้องการใน {category}"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "ไม่พบผู้คน"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "ไม่มีประกาศสินค้าจับต้องได้"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "ไม่มีประกาศสินค้าจับต้องได้ใน {category}"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3172,10 +3275,6 @@ msgstr "ไม่พบผลลัพธ์สำหรับ \"{0}\" ใน {1
 msgid "No results found"
 msgstr "ไม่พบผลลัพธ์"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "ไม่พบผลลัพธ์"
-
 #: src/features/account/reviews-page.tsx
 msgid "No reviews sent"
 msgstr "ยังไม่ได้ส่งรีวิว"
@@ -3191,6 +3290,14 @@ msgstr "ไม่มีการขาย"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "ไม่มีผู้ติดตาม"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "ไม่มีประกาศแบบสมัครสมาชิก"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "ไม่มีประกาศแบบสมัครสมาชิกใน {category}"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3220,10 +3327,15 @@ msgstr "ไม่มีการเข้าชม"
 msgid "No winning bid"
 msgstr "ไม่มีผู้ชนะการประมูล"
 
+#: src/config/constants.ts
+msgid "Non-compliant"
+msgstr "ไม่เป็นไปตามกฎ"
+
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3322,10 +3434,6 @@ msgstr "จาก {0}"
 msgid "of {totalStr}"
 msgstr "จาก {totalStr}"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "เปิด"
-
 #: src/features/buying/order-detail-page.tsx
 msgid "On the way"
 msgstr "กำลังจัดส่ง"
@@ -3347,7 +3455,6 @@ msgstr "เปิดการดำเนินการ"
 msgid "Open menu"
 msgstr "เปิดเมนู"
 
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 #: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "เปิดการนำทาง"
@@ -3393,6 +3500,11 @@ msgstr "ไม่บังคับ"
 msgid "Options"
 msgstr "ตัวเลือก"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "ส้ม"
+
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
@@ -3428,6 +3540,13 @@ msgstr "สรุปคำสั่งซื้อ"
 #: src/config/constants.ts
 msgid "Other"
 msgstr "อื่น ๆ"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Other reason"
+msgstr "เหตุผลอื่น"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -3506,9 +3625,13 @@ msgstr "จ่ายตามที่คุณต้องการ"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "ไม่สามารถเริ่มการชำระเงินได้ — ผู้ขายอาจยังตั้งค่าการชำระเงินไม่เสร็จ"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "การชำระเงินล้มเหลว"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "การชำระเงินไม่เสร็จสมบูรณ์"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "ฉันไม่ได้ชำระเงินนี้"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3649,18 @@ msgstr "เลยกำหนดชำระแล้ว"
 msgid "Payment pending"
 msgstr "รอการชำระเงิน"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "กำลังดำเนินการชำระเงิน"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "ได้รับการชำระเงินแล้ว"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "การชำระเงินที่ไม่มีคำสั่งซื้อ"
+msgid "Payment unavailable"
+msgstr "การชำระเงินไม่พร้อมใช้งาน"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3673,6 @@ msgstr "รอดำเนินการ"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "ผู้คน"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "ต่อรอบ"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3564,6 +3687,11 @@ msgstr "สินค้าจับต้องได้"
 #: src/features/selling/edit-listing-page.tsx
 msgid "Pickup"
 msgstr "รับเอง"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "ชมพู"
 
 #: src/features/listing/listing-page.tsx
 msgid "Place bid"
@@ -3684,6 +3812,10 @@ msgid "Prohibited or illegal item"
 msgstr "สินค้าต้องห้ามหรือผิดกฎหมาย"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "รีเซ็ตพรอมต์เป็นค่าเริ่มต้นแล้ว"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
 msgstr "บันทึกพรอมต์แล้ว"
 
@@ -3708,6 +3840,7 @@ msgstr "เผยแพร่รายการ"
 msgid "Publishing..."
 msgstr "กำลังเผยแพร่..."
 
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "ยืนยันการสั่งซื้อแล้ว — โปรดชำระเงินให้เสร็จสิ้น"
@@ -3802,6 +3935,11 @@ msgstr "การบันทึกล้มเหลว โปรดลอง�
 msgid "Recording produced no audio"
 msgstr "การบันทึกไม่มีเสียง"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "แดง"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Redirecting to login."
 msgstr "กำลังเปลี่ยนเส้นทางไปยังหน้าเข้าสู่ระบบ"
@@ -3831,12 +3969,24 @@ msgid "Refund approved"
 msgstr "อนุมัติการคืนเงินแล้ว"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "Stripe ยืนยันการคืนเงินแล้ว"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "ปฏิเสธการคืนเงิน"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "การคืนเงินล้มเหลว"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "ออกการคืนเงินแล้ว"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "คืนเงินผ่าน Stripe แล้ว"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +4018,14 @@ msgstr "คืนเงินแล้ว"
 msgid "Refunded (partial)"
 msgstr "คืนเงินแล้ว (บางส่วน)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "เจ้าหน้าที่คืนเงินแล้ว"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "ผู้ขายคืนเงินแล้ว"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +4043,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "ภูมิภาค"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -3945,6 +4104,7 @@ msgstr "การแจ้งเตือน"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/selling/my-listings-page.tsx
@@ -3952,16 +4112,12 @@ msgid "Remove"
 msgstr "ลบ"
 
 #. placeholder {0}: f.displayLabel
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/browse/home-page.tsx
 msgid "Remove {0} filter"
 msgstr "ลบตัวกรอง {0}"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -3999,6 +4155,10 @@ msgstr "ลบลิงก์"
 #: src/features/selling/my-listings-page.tsx
 msgid "Remove listing"
 msgstr "ลบรายการ"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "ลบสมาชิก"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -4053,10 +4213,11 @@ msgstr "ทำซ้ำ"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "ตอบกลับ"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "ตอบกลับ {0}"
@@ -4128,9 +4289,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "ราคาขั้นต่ำ ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "ราคาขั้นต่ำต้องสูงกว่าราคาเริ่มต้น"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "ราคาขั้นต่ำต้องไม่เกินราคาซื้อทันที"
@@ -4151,6 +4314,7 @@ msgstr ""
 msgid "Resolved (buyer)"
 msgstr "แก้ไขแล้ว (ผู้ซื้อ)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "แก้ไขแล้ว (ผู้ขาย)"
@@ -4226,8 +4390,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "รีวิวจาก <0>{0}</0>"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "ซ่อนรีวิวแล้ว"
+msgid "Review period ended"
+msgstr "ระยะเวลารีวิวสิ้นสุดแล้ว"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4288,12 +4452,9 @@ msgid "RSS access revoked"
 msgstr "เพิกถอนการเข้าถึง RSS แล้ว"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "ฟีด RSS"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "คัดลอก URL RSS ไปยังคลิปบอร์ดแล้ว"
 
 #: src/features/selling/sale-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -4359,12 +4520,10 @@ msgstr "กำหนดเวลาแล้ว"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/shared/region-select.tsx
 #: src/components/shared/region-select.tsx
 #: src/features/browse/home-page.tsx
@@ -4578,6 +4737,10 @@ msgstr "ตั้งค่าต้นทางและปลายทาง"
 msgid "Settings"
 msgstr "การตั้งค่า"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "ยุติด้วยการคืนเงิน"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4659,6 +4822,11 @@ msgstr "กำลังออกจากระบบ..."
 msgid "Single line of text only"
 msgstr "ข้อความบรรทัดเดียวเท่านั้น"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "เทาหินชนวน"
+
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Small"
@@ -4697,6 +4865,11 @@ msgstr "สแปมหรือหลอกลวง"
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "Split"
 msgstr "แยก"
+
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "เจ้าหน้าที่"
 
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
@@ -4749,14 +4922,23 @@ msgstr "หยุดติดตาม"
 msgid "Stripe access revoked"
 msgstr "เพิกถอนการเข้าถึง Stripe แล้ว"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "บัญชี Stripe เชื่อมโยงกับบัญชีอื่นแล้ว"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "บัญชี Stripe ยังตั้งค่าไม่สมบูรณ์"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "ไม่สามารถเข้าถึงบัญชี Stripe ได้"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe เรียกเก็บค่าธรรมเนียมการประมวลผลของตนเองต่อธุรกรรม และค่าธรรมเนียมคงที่ต่อการโต้แย้งการชำระเงิน อัตราปัจจุบันสำหรับสกุลเงินและภูมิภาคของคุณแสดงอยู่ในแดชบอร์ด Stripe ของคุณ"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4909,6 +5091,10 @@ msgstr "เปิดใช้งานการสมัครสมาชิก
 msgid "Subscription resumed"
 msgstr "ดำเนินการสมัครสมาชิกต่อ"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "เริ่มการสมัครสมาชิกแล้ว"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -4966,6 +5152,11 @@ msgstr "แท็ก"
 #: src/features/buying/saved-page.tsx
 msgid "Tap the bookmark on any listing to save it here."
 msgstr "แตะที่บุ๊กมาร์กในรายการใดก็ได้เพื่อบันทึกที่นี่"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "เขียวอมฟ้า"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
@@ -5030,6 +5221,10 @@ msgstr "ไม่พบเนื้อหาที่ร้องขอ"
 msgid "The seller has been notified and will fulfil your order."
 msgstr "ผู้ขายได้รับการแจ้งเตือนแล้วและจะดำเนินการตามคำสั่งซื้อของคุณ"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The seller wins the dispute, and the order goes back to where it was."
+msgstr "ข้อพิพาทจะได้รับการตัดสินให้ผู้ขายเป็นฝ่ายชนะ และคำสั่งซื้อจะกลับไปยังสถานะเดิม"
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "The server returned a web page instead of data."
 msgstr "เซิร์ฟเวอร์ส่งคืนหน้าเว็บแทนข้อมูล"
@@ -5053,7 +5248,7 @@ msgstr "รายการนี้คือ {0} การแก้ไขถู�
 
 #: src/features/listing/listing-page.tsx
 msgid "This listing is on hold pending review"
-msgstr "ประกาศนี้ถูกระงับไว้รอการตรวจสอบ"
+msgstr "ประกาศนี้ถูกพักไว้ระหว่างรอการตรวจสอบ"
 
 #: src/features/listing/listing-page.tsx
 msgid "This listing was rejected"
@@ -5089,22 +5284,14 @@ msgstr "ผู้ขายรายนี้ไม่ได้รับการ
 msgid "This seller is not currently accepting new orders."
 msgstr "ผู้ขายรายนี้ไม่ได้รับคำสั่งซื้อใหม่ในขณะนี้"
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "การดำเนินการนี้จะยกเลิกการสมัครสมาชิกที่ใช้งานอยู่ {0}{1, plural, one {รายการ} other {รายการ}} เมื่อสิ้นสุดรอบการเรียกเก็บเงินปัจจุบัน ผู้สมัครสมาชิกจะได้รับการแจ้งเตือน รายการจะถูกซ่อนจากผู้ซื้อ"
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "การดำเนินการนี้จะยกเลิก {cancelTitle} ทันที การชำระเงินเพื่อต่ออายุล้มเหลว การเข้าถึงจึงสิ้นสุดทันที"
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "การดำเนินการนี้จะยกเลิก {cancelTitle} คุณจะยังเข้าถึงได้จนถึง {0} หลังจากนั้นจะไม่มีการต่ออายุ"
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "การดำเนินการนี้จะยกเลิกการประมูลและแจ้งผู้ประมูลที่ใช้งาน {0}{1, plural, one {ราย} other {ราย}} รายการจะถูกซ่อนจากผู้ซื้อ; คุณสามารถลงรายการใหม่ในภายหลังเป็นแบบร่างใหม่ได้"
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5127,6 +5314,7 @@ msgid "Time left"
 msgstr "เวลาที่เหลือ"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
 msgstr "ชื่อ"
@@ -5141,13 +5329,6 @@ msgstr "ไปยัง"
 #: ../../../lib/web/src/components/layout/nav-group.tsx
 msgid "Toggle section"
 msgstr "สลับส่วน"
-
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "สลับแถบด้านข้าง"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
@@ -5216,12 +5397,9 @@ msgstr "วันอังคาร"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "ประเภท"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "พิมพ์คำสั่งหรือค้นหา"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5244,10 +5422,6 @@ msgstr "ไม่สามารถเชื่อมต่อกับเซิ
 msgid "Unable to redirect to login. Please try again."
 msgstr "ไม่สามารถเปลี่ยนเส้นทางไปยังการเข้าสู่ระบบได้ โปรดลองอีกครั้ง"
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "ไม่ได้รับอนุญาต"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "ไม่พร้อมใช้งาน"
@@ -5255,6 +5429,10 @@ msgstr "ไม่พร้อมใช้งาน"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "ปลดแบนแล้ว"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "อยู่ระหว่างการตรวจสอบ"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5274,9 +5452,10 @@ msgstr "สหรัฐอเมริกา"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5285,18 +5464,14 @@ msgstr "สหรัฐอเมริกา"
 msgid "Unknown"
 msgstr "ไม่ทราบ"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "มีการขอประวัติที่ไม่รู้จัก"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "รายการเรียกเก็บเงินที่ไม่รู้จัก"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "ไม่จำกัด"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "การเรียกเก็บเงินที่ไม่รู้จัก"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5333,6 +5508,10 @@ msgstr "รายการไม่มีชื่อ"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "สูงสุด {dec} ตำแหน่งทศนิยม"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "อัปเดตวิธีการชำระเงิน"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5461,6 +5640,11 @@ msgstr "ดูคำสั่งซื้อของคุณ"
 msgid "Viewed by staff"
 msgstr "เจ้าหน้าที่ดูแล้ว"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "ม่วง"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "เบราว์เซอร์นี้ไม่รองรับการบันทึกเสียง"
@@ -5479,7 +5663,6 @@ msgid "Watch"
 msgstr "ติดตาม"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "ติดตามแล้ว"
 
@@ -5502,7 +5685,12 @@ msgstr "วันพุธ"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "When you publish, your listing goes through an automated check. Most listings go live immediately; some are held for Mochi staff to review before they become visible."
-msgstr "เมื่อคุณเผยแพร่ รายการของคุณจะผ่านการตรวจสอบอัตโนมัติ รายการส่วนใหญ่จะเผยแพร่ทันที บางรายการจะถูกระงับไว้เพื่อให้เจ้าหน้าที่ Mochi ตรวจสอบก่อนที่จะปรากฏให้เห็น"
+msgstr "เมื่อคุณเผยแพร่ รายการของคุณจะผ่านการตรวจสอบอัตโนมัติ รายการส่วนใหญ่จะเผยแพร่ทันที บางรายการจะถูกพักไว้เพื่อให้เจ้าหน้าที่ Mochi ตรวจสอบก่อนที่จะปรากฏให้เห็น"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "ขาว"
 
 #: src/features/listing/listing-page.tsx
 msgid "Whole numbers only"
@@ -5517,6 +5705,21 @@ msgstr "เหตุใดควรพิจารณารายการนี
 #: src/features/buying/checkout-page.tsx
 msgid "Winning bid"
 msgstr "การประมูลที่ชนะ"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "ถอนข้อพิพาท"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "ถอนข้อพิพาทหรือไม่?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "ผู้ซื้อถอนแล้ว"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -5597,6 +5800,11 @@ msgstr "การประมูลของคุณ"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "ราคาเสนอของคุณ (ขั้นต่ำ {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "การเสนอราคาของคุณถึงราคาซื้อเลยแล้ว จึงเป็นการซื้อสินค้านี้ทันทีในราคา {0} จากนั้นคุณมีเวลา 96 ชั่วโมงในการชำระเงิน"
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

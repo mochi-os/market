@@ -25,7 +25,9 @@ vi.mock('@tanstack/react-router', async (importOriginal) => ({
   useNavigate: () => vi.fn(),
   useRouter: () => ({ invalidate: state.invalidate }),
   useSearch: () => ({}),
-  Link: ({ children }: { children: React.ReactNode }) => <a>{children}</a>,
+  Link: ({ children, to }: { children: React.ReactNode; to?: string }) => (
+    <a href={to}>{children}</a>
+  ),
 }))
 vi.mock('@/api/orders', () => ({
   ordersApi: { refund: state.refund, ship: state.ship },
@@ -131,6 +133,24 @@ describe('Issue refund', () => {
     expect(screen.getByRole('alert')).toBeInTheDocument()
     expect(confirm).toBeDisabled()
   })
+
+  // The amount field steps in the currency's smallest unit: a yen order has
+  // no fractions to step through.
+  it('steps a pound order in pence', async () => {
+    await openRefund()
+    const amount = screen.getByLabelText('Amount (GBP)')
+    expect(amount).toHaveAttribute('step', '0.01')
+    expect(amount).toHaveAttribute('min', '0.01')
+  })
+
+  it('steps a yen order in whole yen', async () => {
+    state.order.currency = 'jpy'
+    state.order.total = 2000
+    await openRefund()
+    const amount = screen.getByLabelText('Amount (JPY)')
+    expect(amount).toHaveAttribute('step', '1')
+    expect(amount).toHaveAttribute('min', '1')
+  })
 })
 
 describe('Ship order', () => {
@@ -157,5 +177,94 @@ describe('Shipping address', () => {
     show()
     expect(screen.getByText('Germany')).toBeInTheDocument()
     expect(screen.queryByText('DE')).toBeNull()
+  })
+})
+
+describe('A dispute the buyer withdrew', () => {
+  it('says the buyer withdrew it', () => {
+    ;(state.loaded.data as Record<string, unknown>).dispute = {
+      id: 'd1',
+      order: 'o1',
+      opener: 'b1',
+      reason: 'not_received',
+      description: 'Nothing came.',
+      status: 'resolved_seller',
+      response: '',
+      resolution: '',
+      resolver: 'b1',
+      decider: 'buyer',
+      fee: 0,
+      fee_refunded: 0,
+      evidence_due: 0,
+      refund_amount: 0,
+      created: 1,
+      resolved: 2,
+    }
+    show()
+    expect(screen.getByText('Withdrawn by the buyer')).toBeInTheDocument()
+  })
+})
+
+describe('A dispute reason with no label', () => {
+  function load(opener: string, reason: string) {
+    ;(state.loaded.data as Record<string, unknown>).dispute = {
+      id: 'd1',
+      order: 'o1',
+      opener,
+      reason,
+      description: '',
+      status: 'open',
+      response: '',
+      resolution: '',
+      resolver: '',
+      fee: 0,
+      fee_refunded: 0,
+      evidence_due: 0,
+      refund_amount: 0,
+      created: 1,
+      resolved: 0,
+    }
+  }
+
+  // THE POINT: a reason neither list knows reads as another reason, never
+  // as its stored token.
+  it('names a buyer reason it does not know as another reason', () => {
+    load('b1', 'invented_reason')
+    show()
+    expect(screen.getByText('Other reason')).toBeInTheDocument()
+    expect(document.body.textContent).not.toContain('invented')
+  })
+
+  it('names a chargeback reason it does not know as another reason', () => {
+    load('stripe', 'brand_new_reason')
+    show()
+    expect(screen.getByText('Chargeback: Other reason')).toBeInTheDocument()
+    expect(document.body.textContent).not.toContain('brand')
+  })
+
+  // CONTROL: Stripe's noncompliant has its own label, shown as written: a
+  // translated reason is not lower-cased, which breaks languages that
+  // capitalise nouns.
+  it('labels a noncompliant chargeback', () => {
+    load('stripe', 'noncompliant')
+    show()
+    expect(screen.getByText('Chargeback: Non-compliant')).toBeInTheDocument()
+  })
+})
+
+describe('Buyer profile link', () => {
+  const buyer = () => screen.getByRole('link', { name: 'Ada Lovelace' })
+
+  it('addresses the profile by the fingerprint the Comptroller sends', () => {
+    state.order.buyer = 'b1'.padEnd(50, 'x')
+    state.order.buyer_fingerprint = 'Abc234xyz'
+    show()
+    expect(buyer()).toHaveAttribute('href', '/account/Abc234xyz')
+  })
+
+  it('falls back to the id from a Comptroller that sends none', () => {
+    state.order.buyer = 'b1'.padEnd(50, 'x')
+    show()
+    expect(buyer()).toHaveAttribute('href', `/account/${'b1'.padEnd(50, 'x')}`)
   })
 })

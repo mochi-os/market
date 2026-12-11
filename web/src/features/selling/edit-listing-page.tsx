@@ -5,7 +5,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLoaderData, useNavigate, useRouter } from '@tanstack/react-router'
 import {
+  ASSET_SIZE_MAXIMUM,
   CURRENCIES_DATA,
+  PHOTO_SIZE_MAXIMUM,
   useAuctionDurations,
   useConditions,
   useCurrencies,
@@ -236,7 +238,7 @@ function OwnedPhotoThumb({ photo }: { photo: Photo }) {
 
 export function EditListingPage() {
   const { t } = useLingui()
-  const { formatFileSize } = useFormat()
+  const { formatFileSize, formatList } = useFormat()
   const AUCTION_DURATIONS = useAuctionDurations()
   const CONDITIONS = useConditions()
   const CURRENCIES = useCurrencies()
@@ -612,9 +614,22 @@ export function EditListingPage() {
     )
   }
 
+  // The files within limit bytes. A file over the Comptroller's maximum is
+  // refused here, before it is sent: the Comptroller would refuse it only
+  // after the whole upload.
+  function withinLimit(chosen: FileList, limit: number) {
+    const maximum = formatFileSize(limit)
+    return Array.from(chosen).filter((file) => {
+      if (file.size <= limit) return true
+      const name = file.name
+      toast.error(t`${name} is too large. A file can be at most ${maximum}.`)
+      return false
+    })
+  }
+
   async function handlePhotoUpload(e: React.ChangeEvent<HTMLInputElement>) {
     if (!listing || !e.target.files) return
-    const files = Array.from(e.target.files)
+    const files = withinLimit(e.target.files, PHOTO_SIZE_MAXIMUM)
     setUploading(files.length)
     for (const file of files) {
       try {
@@ -642,7 +657,7 @@ export function EditListingPage() {
 
   async function handleAssetUpload(e: React.ChangeEvent<HTMLInputElement>) {
     if (!listing || !e.target.files) return
-    const files = Array.from(e.target.files)
+    const files = withinLimit(e.target.files, ASSET_SIZE_MAXIMUM)
     setUploadingAssets(files.length)
     for (const file of files) {
       try {
@@ -750,6 +765,29 @@ export function EditListingPage() {
     !reserveInvalid &&
     !instantInvalid &&
     !priceBelowMinimum
+  // Why Publish is disabled, in the seller's language: the missing fields by
+  // the form's own labels, or the price, reserve or buy-now rule broken.
+  const fieldLabels: Record<PublishField, string> = {
+    title: t`Title`,
+    type: t`Type`,
+    pricing: t`Model`,
+    currency: t`Currency`,
+    interval: t`Interval`,
+  }
+  const missingFields = formatList(missing.map((field) => fieldLabels[field]))
+  const publishBlocked = canPublish
+    ? undefined
+    : !isOnboarded
+      ? t`Connect Stripe to publish`
+      : missing.length > 0
+        ? t`Missing: ${missingFields}`
+        : priceBelowMinimum
+          ? t`Minimum ${minDisplay}`
+          : reserveBelowStart
+            ? t`Reserve price must be higher than the starting bid.`
+            : reserveAboveInstant
+              ? t`Reserve price must not exceed the buy it now price.`
+              : t`Buy it now price must be higher than the starting bid.`
   const isDraft = listing.status === 'draft'
 
   async function openPublish() {
@@ -852,13 +890,7 @@ export function EditListingPage() {
                   size='sm'
                   onClick={() => void openPublish()}
                   disabled={!canPublish}
-                  title={
-                    canPublish
-                      ? undefined
-                      : !isOnboarded
-                        ? t`Connect Stripe to publish`
-                        : t`Missing: ${missing.join(', ')}`
-                  }
+                  title={publishBlocked}
                 >
                   <Send className='size-4' />
                   <Trans>Publish</Trans>
@@ -1918,8 +1950,11 @@ export function EditListingPage() {
   )
 }
 
-function publishMissing(form: ListingForm): string[] {
-  const missing: string[] = []
+// The fields Publish needs, named by key; the page shows each by its label.
+type PublishField = 'title' | 'type' | 'pricing' | 'currency' | 'interval'
+
+function publishMissing(form: ListingForm): PublishField[] {
+  const missing: PublishField[] = []
   if (!form.title.trim()) missing.push('title')
   if (!form.type) missing.push('type')
   if (!form.pricing) missing.push('pricing')

@@ -40,10 +40,6 @@ msgstr "({0} నుండి)"
 msgid "(kept by Stripe)"
 msgstr "(Stripe నిల్వ ఉంచింది)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(కనిష్ఠం)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -57,6 +53,7 @@ msgstr "(రీఫండ్ చేయబడింది)"
 msgid "(you)"
 msgstr "(మీరు)"
 
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
@@ -79,16 +76,6 @@ msgstr "{0, plural, =1 {సిబ్బంది నుండి హెచ్చ
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# అందుబాటులో ఉంది} other {# అందుబాటులో ఉంది}}"
 
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# బిడ్} other {# బిడ్‌లు}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# కేటగిరీ} other {# కేటగిరీలు}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -106,7 +93,7 @@ msgstr "{0, plural, one {# ఫలితం} other {# ఫలితాలు}}"
 msgid "{0, plural, one {# sale} other {# sales}}"
 msgstr "{0, plural, one {# అమ్మకం} other {# అమ్మకాలు}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -125,9 +112,17 @@ msgstr "{0, plural, one {# నక్షత్రం} other {# నక్షత్
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# లోపలిది} other {+# లోపలివి}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {ఇది ప్రస్తుత బిల్లింగ్ వ్యవధి ముగింపులో # సక్రియ చందాను రద్దు చేస్తుంది. చందాదారులకు తెలియజేయబడుతుంది. లిస్టింగ్ కొనుగోలుదారుల నుండి దాచబడుతుంది.} other {ఇది ప్రస్తుత బిల్లింగ్ వ్యవధి ముగింపులో # సక్రియ చందాలను రద్దు చేస్తుంది. చందాదారులకు తెలియజేయబడుతుంది. లిస్టింగ్ కొనుగోలుదారుల నుండి దాచబడుతుంది.}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {ఇది వేలాన్ని రద్దు చేసి, # సక్రియ బిడ్డర్‌కు తెలియజేస్తుంది. లిస్టింగ్ కొనుగోలుదారుల నుండి దాచబడుతుంది; మీరు దానిని తర్వాత కొత్త డ్రాఫ్ట్‌గా మళ్లీ లిస్ట్ చేయవచ్చు.} other {ఇది వేలాన్ని రద్దు చేసి, # సక్రియ బిడ్డర్‌లకు తెలియజేస్తుంది. లిస్టింగ్ కొనుగోలుదారుల నుండి దాచబడుతుంది; మీరు దానిని తర్వాత కొత్త డ్రాఫ్ట్‌గా మళ్లీ లిస్ట్ చేయవచ్చు.}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} రోజులు"
@@ -148,6 +143,10 @@ msgstr "సంవత్సరానికి {0}"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "ప్రతి అమ్మకానికి {0}%"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {# బిడ్} other {# బిడ్‌లు}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -174,10 +173,6 @@ msgstr "{d} రో {h} గం {m} ని"
 msgid "{day}, {from} to {to}"
 msgstr "{day}, {from} నుండి {to} వరకు"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "{entityLabel} పేరు"
-
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
@@ -197,6 +192,10 @@ msgstr "{m} ని {s} సె"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, one {# నక్షత్రం} other {# నక్షత్రాలు}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} చాలా పెద్దది. ఒక ఫైల్ గరిష్ఠంగా {maximum} ఉండవచ్చు."
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} డ్రా అందించారు"
@@ -208,6 +207,14 @@ msgstr "నెలకు {price}"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "సంవత్సరానికి {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} రోజులు)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -488,10 +495,6 @@ msgstr "అన్ని వ్యాఖ్యలు"
 msgid "All day"
 msgstr "రోజంతా"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "{entityLabel} కోసం వెతకడానికి ఎవరినైనా అనుమతించు"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "వీటి ద్వారా క్రమబద్ధీకరణను అనుమతించండి"
@@ -500,6 +503,11 @@ msgstr "వీటి ద్వారా క్రమబద్ధీకరణన�
 #: src/features/listing/listing-page.tsx
 msgid "Already reported"
 msgstr "ఇప్పటికే నివేదించబడింది"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "అంబర్"
 
 #. placeholder {0}: order.currency.toUpperCase()
 #: src/features/selling/sale-detail-page.tsx
@@ -586,6 +594,11 @@ msgstr "అప్పీల్ సమర్థించబడింది"
 msgid "Apply"
 msgstr "వర్తింపజేయండి"
 
+#: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "ఆమోదించబడింది"
+
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
@@ -791,10 +804,18 @@ msgstr "బైనరీ ఫైల్ చూపబడలేదు"
 msgid "Biography"
 msgstr "జీవిత చరిత్ర"
 
-#: ../../../lib/web/src/components/member-list.tsx
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "నలుపు"
+
 #: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "{name}ని బ్లాక్ చేయండి"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "సభ్యుడిని బ్లాక్ చేయండి"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -812,6 +833,11 @@ msgstr "నమ్మదగని లింక్‌కి నావిగేష�
 msgid "Blocks"
 msgstr "నిరోధిస్తుంది"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "నీలం"
+
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
 msgstr "బోర్డు"
@@ -828,10 +854,6 @@ msgstr "అంచు రంగు"
 #: src/components/layout/data/sidebar-data.ts
 msgid "Browse"
 msgstr "బ్రౌజ్ చేయండి"
-
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "వర్గాలను బ్రౌజ్ చేయండి"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
@@ -868,9 +890,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "ఇప్పుడే కొనండి ధర ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "ఇప్పుడే కొనండి ధర ప్రారంభ బిడ్ కంటే ఎక్కువగా ఉండాలి."
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "ఇప్పుడే కొనాలా?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "ఇప్పుడే కొనండి"
@@ -952,15 +980,28 @@ msgstr "రద్దు షెడ్యూల్ చేయబడింది"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
-#: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
+msgid "Cancelled"
+msgstr "రద్దు చేయబడింది"
+
 #: src/components/shared/status-labels.ts
-#: src/features/buying/order-detail-page.tsx
+msgctxt "auction status"
 msgid "Cancelled"
 msgstr "రద్దు చేయబడింది"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
+msgid "Cancelled"
+msgstr "రద్దు చేయబడింది"
+
+#: src/components/shared/status-labels.ts
+#: src/features/buying/order-detail-page.tsx
+msgctxt "order status"
+msgid "Cancelled"
+msgstr "రద్దు చేయబడింది"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/status-labels.ts
+msgctxt "subscription status"
 msgid "Cancelled"
 msgstr "రద్దు చేయబడింది"
 
@@ -993,16 +1034,7 @@ msgstr "క్యారియర్"
 msgid "Category"
 msgstr "వర్గం"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "వర్గం సృష్టించబడింది"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "వర్గం తొలగించబడింది"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "వర్గం నవీకరించబడింది"
 
@@ -1028,15 +1060,6 @@ msgstr "తరగతి మార్చబడింది"
 msgid "Changed occurrence"
 msgstr "మార్చిన పునరావృత్తి"
 
-#. placeholder {0}: chargebackReason.toLowerCase()
-#: src/features/buying/order-detail-page.tsx
-msgid "Chargeback {0}"
-msgstr "ఛార్జ్‌బ్యాక్ {0}"
-
-#: src/features/selling/sale-detail-page.tsx
-msgid "Chargeback {chargebackReasonText}"
-msgstr "ఛార్జ్‌బ్యాక్ {chargebackReasonText}"
-
 #: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback dismissed"
@@ -1055,6 +1078,11 @@ msgstr "ఛార్జ్‌బ్యాక్ స్వీకరించబ�
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback upheld"
 msgstr "ఛార్జ్‌బ్యాక్ సమర్థించబడింది"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Chargeback: {label}"
+msgstr "ఛార్జ్‌బ్యాక్: {label}"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Check status"
@@ -1109,9 +1137,15 @@ msgstr "భాషను ఎంచుకోండి"
 msgid "City"
 msgstr "నగరం"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "తరగతి"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1124,7 +1158,6 @@ msgstr "నగరం"
 msgid "Clear"
 msgstr "క్లియర్ చేయండి"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/buying/saved-page.tsx
 msgid "Clear all"
@@ -1183,13 +1216,9 @@ msgstr "మూసివేయండి"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "నావిగేషన్‌ను మూసివేయండి"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "ప్యానెల్‌ను మూసివేయండి"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1286,14 +1315,14 @@ msgstr "ఈ ఆర్డర్ చేయడానికి మీ చెల్�
 msgid "Completed"
 msgstr "పూర్తయింది"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "స్వయంచాలకంగా పూర్తయింది"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "స్థితి"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "కాన్ఫిగ్ నవీకరించబడింది"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1349,10 +1378,6 @@ msgstr "కంటెంట్ కనుగొనబడలేదు."
 #: ../../../lib/web/src/lib/query-client.ts
 msgid "Content not modified"
 msgstr "కంటెంట్ సవరించబడలేదు"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "సందర్భోచిత సమాచారం మరియు వివరాలు."
 
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 msgid "Continue"
@@ -1445,10 +1470,6 @@ msgstr "దేశం"
 msgid "Create"
 msgstr "సృష్టించండి"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "{entityLabel} సృష్టించు"
-
 #: src/features/account/account-page.tsx
 msgid "Create a seller account to list items and reach buyers."
 msgstr "వస్తువులను జాబితా చేయడానికి మరియు కొనుగోలుదారులను చేరుకోవడానికి విక్రేత ఖాతాను సృష్టించండి."
@@ -1493,16 +1514,13 @@ msgid "Credit not processed"
 msgstr "క్రెడిట్ ప్రాసెస్ చేయబడలేదు"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "కరెన్సీ"
 
 #: src/features/listing/listing-page.tsx
 msgid "Current bid"
 msgstr "ప్రస్తుత బిడ్"
-
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "ప్రస్తుత స్థానం"
 
 #. placeholder {0}: formatPrice(bid.current_bid, bid.currency ?? 'gbp')
 #: src/features/buying/my-bids-page.tsx
@@ -1517,6 +1535,11 @@ msgstr "అనుకూల"
 #: src/config/constants.ts
 msgid "Customer initiated"
 msgstr "కస్టమర్ ప్రారంభించారు"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "సయాన్"
 
 #: src/config/constants.ts
 msgid "Damaged"
@@ -1541,8 +1564,8 @@ msgid "Days"
 msgstr "రోజులు"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "డెబిట్ అధికారం ఇవ్వబడలేదు"
+msgid "Debit not allowed"
+msgstr "డెబిట్ అనుమతించబడలేదు"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1706,10 +1729,6 @@ msgstr "వివరణ"
 msgid "Details"
 msgstr "వివరాలు"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "వివరాల ప్యానెల్"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1769,6 +1788,10 @@ msgstr "విస్మరించబడింది"
 msgid "Displays the mobile sidebar."
 msgstr "మొబైల్ సైడ్‌బార్‌ను ప్రదర్శిస్తుంది."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "వివాదం ఉపసంహరించబడింది"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "వివాదం"
@@ -1785,6 +1808,7 @@ msgstr "పూర్తయింది"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "డౌన్‌లోడ్"
 
@@ -1823,6 +1847,10 @@ msgstr "కొనుగోలుదారులు చూసే క్రమా�
 #: src/config/constants.ts
 msgid "Duplicate charge"
 msgstr "నకిలీ ఛార్జ్"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "నకలు చేసినది"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1914,6 +1942,10 @@ msgstr "ముగిసింది (అమ్మబడింది)"
 msgid "Ended (unsold)"
 msgstr "ముగిసింది (అమ్మబడలేదు)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "అమ్మకం లేకుండా ముగిసింది"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "ప్రారంభానికి ముందే ముగుస్తుంది"
@@ -1975,7 +2007,6 @@ msgstr "అన్నీ విస్తరించు"
 msgid "Expand sidebar"
 msgstr "సైడ్‌బార్‌ను విస్తరించండి"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2053,10 @@ msgstr "చెక్‌అవుట్‌ను రద్దు చేయడం 
 msgid "Failed to check status"
 msgstr "స్థితిని తనిఖీ చేయడంలో విఫలమైంది"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "చెల్లింపును తనిఖీ చేయడంలో విఫలమైంది"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "లిస్టింగ్ క్లియర్ చేయడం విఫలమైంది"
@@ -2041,7 +2076,12 @@ msgstr "నిర్ధారించడంలో విఫలమైంది"
 msgid "Failed to copy"
 msgstr "కాపీ చేయడంలో విఫలమైంది"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "అంశాన్ని సృష్టించడంలో విఫలమైంది"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "లింక్‌ను సృష్టించడంలో విఫలమైంది"
@@ -2086,6 +2126,7 @@ msgstr "ఫోటోను తొలగించడంలో విఫలమై�
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "డౌన్‌లోడ్ చేయడంలో విఫలమైంది"
 
@@ -2205,6 +2246,11 @@ msgstr "షిప్ చేసినట్లు గుర్తించడం�
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "తరలించడంలో విఫలమైంది"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "చెల్లింపు సెట్టింగ్‌లను తెరవడంలో విఫలమైంది"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2389,10 @@ msgstr "జోడింపును అప్‌లోడ్ చేయడంల�
 msgid "Failed to upload photo"
 msgstr "ఫోటోను అప్‌లోడ్ చేయడంలో విఫలమైంది"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "వివాదాన్ని ఉపసంహరించడంలో విఫలమైంది"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "రుసుములు"
@@ -2410,10 +2460,6 @@ msgstr "థీమ్ నుండి"
 msgid "Full name"
 msgstr "పూర్తి పేరు"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "భవిష్యత్ విక్రేత నియంత్రణలు"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "సాధారణం"
@@ -2426,6 +2472,11 @@ msgstr "ఉచితంగా పొందండి"
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Go back"
 msgstr "వెనక్కి వెళ్ళండి"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "ఆకుపచ్చ"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
@@ -2440,13 +2491,18 @@ msgstr "దీని ద్వారా సమూహపరచు"
 msgid "Group: {0}"
 msgstr "సమూహం: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
-msgstr "సమీక్ష కోసం ఉంచబడింది"
+msgstr "సమీక్ష కోసం హోల్డ్‌లో ఉంది"
 
 #: src/features/buying/order-detail-page.tsx
 msgid "Help future buyers — share how this order went."
 msgstr "భవిష్యత్ కొనుగోలుదారులకు సహాయం చేయండి — ఈ ఆర్డర్ ఎలా జరిగిందో పంచుకోండి."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "హెక్స్ కోడ్"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Hidden until the buyer reviews you, or after 14 days."
@@ -2485,6 +2541,8 @@ msgid "I sell as a business"
 msgstr "నేను వ్యాపారంగా విక్రయిస్తాను"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "ఐడీ"
 
@@ -2521,6 +2579,10 @@ msgstr "మొదటి అక్షరాల అవతార్"
 msgid "Initials avatar for {name}"
 msgstr "{name} కోసం మొదటి అక్షరాల అవతార్"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "తక్షణ కొనుగోలు"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "తగినంత నిధులు లేవు"
@@ -2533,6 +2595,7 @@ msgstr "ఆసక్తి {weight}"
 msgid "Interests"
 msgstr "ఆసక్తులు"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "విరామం"
@@ -2613,6 +2676,10 @@ msgstr "పూర్తి మిగిలిన {0} ని తిరిగి �
 msgid "Leave blank to start on publish."
 msgstr "ప్రచురణలో ప్రారంభించడానికి ఖాళీగా ఉంచండి."
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "అక్షరాలు, సంఖ్యలు, హైఫన్‌లు, అండర్‌స్కోర్‌లు మాత్రమే"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "అక్షరాలు, సంఖ్యలు, ఖాళీలు, హైఫన్‌లు, స్లాష్‌లు మాత్రమే"
@@ -2626,6 +2693,8 @@ msgid "Link a Stripe account to accept payments from buyers"
 msgstr "కొనుగోలుదారుల నుండి చెల్లింపులను స్వీకరించడానికి Stripe ఖాతాను లింక్ చేయండి"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "లింక్‌లు"
@@ -2662,10 +2731,6 @@ msgstr "లిస్టింగ్ సృష్టించబడింది"
 msgid "Listing deleted"
 msgstr "లిస్టింగ్ తొలగించబడింది"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "లిస్టింగ్ సవరించబడింది"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2742,7 @@ msgid "Listing published"
 msgstr "లిస్టింగ్ ప్రచురించబడింది"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "లిస్టింగ్ తీసివేయబడింది"
@@ -2686,6 +2752,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "జాబితా సమర్పించబడింది. ఇది ప్రత్యక్షం కాకముందు Mochi సిబ్బంది దాన్ని సమీక్షిస్తారు."
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2828,6 +2895,7 @@ msgid "Members"
 msgstr "సభ్యులు"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "మెనూ"
 
@@ -2881,6 +2949,7 @@ msgstr "కనిష్ఠం"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "కనిష్ఠం {minDisplay}"
 
@@ -2896,17 +2965,21 @@ msgstr "కనిష్ఠ ధర"
 msgid "Misleading description"
 msgstr "తప్పుదోవ పట్టించే వివరణ"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "మిస్సింగ్: {0}"
+msgid "Missing: {missingFields}"
+msgstr "లేనివి: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Mochi రుసుము ({0}%): <0>{1}</0> → అంచనా చెల్లింపు{minor}: <1>~{2}</1> Stripe ప్రాసెసింగ్ రుసుములకు ముందు."
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi రుసుము ({platform}%): <0>{charged}</0> → అంచనా చెల్లింపు (కనిష్ఠం): <1>~{paid}</1>, Stripe ప్రాసెసింగ్ రుసుములకు ముందు."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi రుసుము ({platform}%): <0>{charged}</0> → ప్రతి వ్యవధికి అంచనా చెల్లింపు: <1>~{paid}</1>, Stripe ప్రాసెసింగ్ రుసుములకు ముందు."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi రుసుము ({platform}%): <0>{charged}</0> → అంచనా చెల్లింపు: <1>~{paid}</1>, Stripe ప్రాసెసింగ్ రుసుములకు ముందు."
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +3001,13 @@ msgid "Mochi web"
 msgstr "Mochi వెబ్"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "మోడల్"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "మోడరేషన్"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "మోడరేషన్ థ్రెషోల్డ్‌లు అప్‌డేట్ చేయబడ్డాయి"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2955,6 +3025,8 @@ msgstr "నెల"
 msgid "Monthly"
 msgstr "నెలవారీ"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "More actions"
 msgstr "మరిన్ని చర్యలు"
@@ -2963,13 +3035,14 @@ msgstr "మరిన్ని చర్యలు"
 msgid "More options"
 msgstr "మరిన్ని ఎంపికలు"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "మరిన్ని విక్రేత ఖాతా నియంత్రణలు అందుబాటులోకి వచ్చినప్పుడు ఇక్కడ కనిపిస్తాయి."
-
 #: src/config/constants.ts
 msgid "Most recent"
 msgstr "అత్యంత ఇటీవలి"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "దీనికి తరలించు"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Moved"
@@ -2991,6 +3064,7 @@ msgstr "నా లిస్టింగ్‌లు"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 msgid "Name"
 msgstr "పేరు"
 
@@ -3053,17 +3127,6 @@ msgstr "తదుపరి సంవత్సరం"
 msgid "No"
 msgstr "కాదు"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "{0} లిస్టింగ్‌లు లేవు"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "{1}లో {0} లిస్టింగ్‌లు లేవు"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "జోడించడానికి {parentClassNames} లేదు"
@@ -3076,7 +3139,16 @@ msgstr "యాక్సెస్ నియమాలు ఏవీ కాన్ఫ
 msgid "No activity yet"
 msgstr "ఇంకా యాక్టివిటీ లేదు"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "వేలం లిస్టింగ్‌లు లేవు"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "{category}లో వేలం లిస్టింగ్‌లు లేవు"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "బిడ్‌లు లేవు"
 
@@ -3091,6 +3163,22 @@ msgstr "ప్రదర్శించడానికి మార్పుల�
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "ఇంకా కామెంట్‌లు లేవు"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "డిజిటల్ లిస్టింగ్‌లు లేవు"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "{category}లో డిజిటల్ లిస్టింగ్‌లు లేవు"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "నిర్ణీత ధర లిస్టింగ్‌లు లేవు"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "{category}లో నిర్ణీత ధర లిస్టింగ్‌లు లేవు"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3206,9 @@ msgstr "లిస్టింగ్‌లు లేవు"
 msgid "No listings found"
 msgstr "లిస్టింగ్‌లు ఏవీ కనుగొనబడలేదు"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "{0}లో లిస్టింగ్‌లు లేవు"
+msgid "No listings in {category}"
+msgstr "{category}లో లిస్టింగ్‌లు లేవు"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3230,26 @@ msgstr "ఇంకా సందేశాలు లేవు"
 msgid "No options found."
 msgstr "ఆప్షన్‌లు ఏవీ కనుగొనబడలేదు."
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "మీకు కావలసినది చెల్లించే లిస్టింగ్‌లు లేవు"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "{category}లో మీకు కావలసినది చెల్లించే లిస్టింగ్‌లు లేవు"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "ఎవరూ కనుగొనబడలేదు"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "ఫిజికల్ లిస్టింగ్‌లు లేవు"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "{category}లో ఫిజికల్ లిస్టింగ్‌లు లేవు"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3172,10 +3275,6 @@ msgstr "{1}లో \"{0}\" కోసం ఫలితాలు లేవు"
 msgid "No results found"
 msgstr "ఫలితాలు కనుగొనబడలేదు"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "ఫలితాలు ఏవీ కనుగొనబడలేదు."
-
 #: src/features/account/reviews-page.tsx
 msgid "No reviews sent"
 msgstr "రివ్యూలు పంపబడలేదు"
@@ -3191,6 +3290,14 @@ msgstr "సేల్స్ లేవు"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "చందాదారులు లేరు"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "చందా లిస్టింగ్‌లు లేవు"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "{category}లో చందా లిస్టింగ్‌లు లేవు"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3220,10 +3327,15 @@ msgstr "వ్యూస్ లేవు"
 msgid "No winning bid"
 msgstr "విన్నింగ్ బిడ్ లేదు"
 
+#: src/config/constants.ts
+msgid "Non-compliant"
+msgstr "నియమాలకు అనుగుణంగా లేదు"
+
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3322,10 +3434,6 @@ msgstr "{0} లో"
 msgid "of {totalStr}"
 msgstr "{totalStr}లో"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "ఆన్"
-
 #: src/features/buying/order-detail-page.tsx
 msgid "On the way"
 msgstr "దారిలో ఉంది"
@@ -3347,7 +3455,6 @@ msgstr "చర్యలను తెరవండి"
 msgid "Open menu"
 msgstr "మెనుని ఓపెన్ చేయండి"
 
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 #: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "నావిగేషన్‌ను ఓపెన్ చేయండి"
@@ -3393,12 +3500,17 @@ msgstr "ఐచ్ఛికం"
 msgid "Options"
 msgstr "ఆప్షన్‌లు"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "నారింజ"
+
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
 msgid "Order"
-msgstr "ఆదేశం"
+msgstr "ఆర్డర్"
 
 #: src/features/buying/order-detail-page.tsx
 msgid "Order complete"
@@ -3428,6 +3540,13 @@ msgstr "ఆర్డర్ సారాంశం"
 #: src/config/constants.ts
 msgid "Other"
 msgstr "ఇతర"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Other reason"
+msgstr "ఇతర కారణం"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -3506,9 +3625,13 @@ msgstr "మీకు కావలసినది చెల్లించండ�
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "పేమెంట్ చెకవుట్ ప్రారంభించలేకపోయాము — విక్రేత పేమెంట్ సెటప్‌ను పూర్తి చేయకపోయి ఉండవచ్చు"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "పేమెంట్ విఫలమైంది"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "చెల్లింపు పూర్తి కాలేదు"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "చెల్లింపు నేను చేయలేదు"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3649,18 @@ msgstr "పేమెంట్ గడువు దాటింది"
 msgid "Payment pending"
 msgstr "చెల్లింపు పెండింగ్‌లో ఉంది"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "చెల్లింపు ప్రాసెస్ అవుతోంది"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "పేమెంట్ అందింది"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "ఆర్డర్ లేని చెల్లింపు"
+msgid "Payment unavailable"
+msgstr "చెల్లింపు అందుబాటులో లేదు"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3673,6 @@ msgstr "పెండింగ్"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "వ్యక్తులు"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "ఒక కాలానికి"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3564,6 +3687,11 @@ msgstr "ఫిజికల్"
 #: src/features/selling/edit-listing-page.tsx
 msgid "Pickup"
 msgstr "పికప్"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "గులాబీ"
 
 #: src/features/listing/listing-page.tsx
 msgid "Place bid"
@@ -3684,6 +3812,10 @@ msgid "Prohibited or illegal item"
 msgstr "నిషేధిత లేదా అక్రమ ఐటెం"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "ప్రాంప్ట్ డిఫాల్ట్‌కు రీసెట్ చేయబడింది"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
 msgstr "ప్రాంప్ట్ సేవ్ చేయబడింది"
 
@@ -3708,6 +3840,7 @@ msgstr "లిస్టింగ్‌ను పబ్లిష్ చేయం�
 msgid "Publishing..."
 msgstr "పబ్లిష్ చేస్తోంది..."
 
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "కొనుగోలు నిర్ధారించబడింది — పేమెంట్ పూర్తి చేయండి"
@@ -3802,6 +3935,11 @@ msgstr "రికార్డింగ్ విఫలమైంది. దయచ
 msgid "Recording produced no audio"
 msgstr "రికార్డింగ్‌లో శబ్దం లేదు"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "ఎరుపు"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Redirecting to login."
 msgstr "లాగిన్‌కు రీడైరెక్ట్ చేస్తోంది."
@@ -3831,12 +3969,24 @@ msgid "Refund approved"
 msgstr "రీఫండ్ ఆమోదించబడింది"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "రీఫండ్‌ను Stripe ధృవీకరించింది"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "రీఫండ్ తిరస్కరించబడింది"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "రీఫండ్ విఫలమైంది"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "రీఫండ్ ఇవ్వబడింది"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "Stripeలో రీఫండ్ చేయబడింది"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +4018,14 @@ msgstr "రీఫండ్ చేయబడింది"
 msgid "Refunded (partial)"
 msgstr "రీఫండ్ చేయబడింది (పాక్షికం)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "సిబ్బంది రీఫండ్ చేశారు"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "విక్రేత రీఫండ్ చేశారు"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +4043,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "ప్రాంతం"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -3945,6 +4104,7 @@ msgstr "రిమైండర్"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/selling/my-listings-page.tsx
@@ -3952,16 +4112,12 @@ msgid "Remove"
 msgstr "తొలగించండి"
 
 #. placeholder {0}: f.displayLabel
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/browse/home-page.tsx
 msgid "Remove {0} filter"
 msgstr "{0} ఫిల్టర్‌ను తొలగించండి"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -3999,6 +4155,10 @@ msgstr "లింక్‌ను తీసివేయి"
 #: src/features/selling/my-listings-page.tsx
 msgid "Remove listing"
 msgstr "లిస్టింగ్‌ను తొలగించండి"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "సభ్యుడిని తొలగించండి"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -4053,10 +4213,11 @@ msgstr "పునరావృతమవుతుంది"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "రిప్లై"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "{0} కి ప్రత్యుత్తరం"
@@ -4128,9 +4289,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "రిజర్వ్ ధర ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "రిజర్వ్ ధర ప్రారంభ బిడ్ కంటే ఎక్కువగా ఉండాలి."
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "రిజర్వ్ ధర ఇప్పుడే కొనండి ధరను మించరాదు."
@@ -4151,6 +4314,7 @@ msgstr ""
 msgid "Resolved (buyer)"
 msgstr "పరిష్కరించబడింది (కొనుగోలుదారు)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "పరిష్కరించబడింది (విక్రేత)"
@@ -4226,8 +4390,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "<0>{0}</0> నుండి సమీక్ష"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "సమీక్ష దాచబడింది"
+msgid "Review period ended"
+msgstr "సమీక్ష వ్యవధి ముగిసింది"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4288,12 +4452,9 @@ msgid "RSS access revoked"
 msgstr "RSS యాక్సెస్ ఉపసంహరించబడింది"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "RSS ఫీడ్"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "RSS URL క్లిప్‌బోర్డ్‌కు కాపీ చేయబడింది"
 
 #: src/features/selling/sale-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -4359,12 +4520,10 @@ msgstr "షెడ్యూల్ చేయబడింది"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/shared/region-select.tsx
 #: src/components/shared/region-select.tsx
 #: src/features/browse/home-page.tsx
@@ -4578,6 +4737,10 @@ msgstr "మూలం మరియు గమ్యస్థానాన్ని 
 msgid "Settings"
 msgstr "సెట్టింగ్‌లు"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "రీఫండ్ ద్వారా పరిష్కరించబడింది"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4659,6 +4822,11 @@ msgstr "సైన్ అవుట్ అవుతోంది..."
 msgid "Single line of text only"
 msgstr "ఒకే లైన్ టెక్స్ట్ మాత్రమే"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "స్లేట్"
+
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Small"
@@ -4697,6 +4865,11 @@ msgstr "స్పామ్ లేదా మోసం"
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "Split"
 msgstr "విభజించండి"
+
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "సిబ్బంది"
 
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
@@ -4749,14 +4922,23 @@ msgstr "చూడటం ఆపండి"
 msgid "Stripe access revoked"
 msgstr "Stripe యాక్సెస్ ఉపసంహరించబడింది"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "Stripe ఖాతా మరొక ఖాతాకు లింక్ చేయబడింది"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "Stripe ఖాతా ఇంకా పూర్తిగా సెటప్ చేయబడలేదు"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "Stripe ఖాతాను చేరుకోలేకపోతున్నాం"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe ప్రతి లావాదేవీకి తన సొంత ప్రాసెసింగ్ ఫీజు మరియు ప్రతి ఛార్జ్‌బ్యాక్‌కు ఫ్లాట్ ఫీజు తీసుకుంటుంది. మీ కరెన్సీ మరియు ప్రాంతానికి ప్రస్తుత రేట్లు మీ Stripe డాష్‌బోర్డ్‌లో జాబితా చేయబడ్డాయి."
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4909,6 +5091,10 @@ msgstr "చందా తిరిగి యాక్టివేట్ చేయ
 msgid "Subscription resumed"
 msgstr "చందా తిరిగి ప్రారంభించబడింది"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "చందా ప్రారంభమైంది"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -4966,6 +5152,11 @@ msgstr "ట్యాగ్‌లు"
 #: src/features/buying/saved-page.tsx
 msgid "Tap the bookmark on any listing to save it here."
 msgstr "ఇక్కడ సేవ్ చేయడానికి ఏదైనా జాబితాపై బుక్‌మార్క్‌ను నొక్కండి."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "టీల్"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
@@ -5030,6 +5221,10 @@ msgstr "అభ్యర్థించిన కంటెంట్ కనుగ�
 msgid "The seller has been notified and will fulfil your order."
 msgstr "విక్రేతకు తెలియజేయబడింది మరియు మీ ఆర్డర్‌ను నెరవేరుస్తారు."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The seller wins the dispute, and the order goes back to where it was."
+msgstr "వివాదం విక్రేతకు అనుకూలంగా పరిష్కరించబడుతుంది, ఆర్డర్ మునుపటి స్థితికి తిరిగి వెళ్తుంది."
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "The server returned a web page instead of data."
 msgstr "సర్వర్ డేటాకు బదులుగా వెబ్ పేజీని అందించింది."
@@ -5053,7 +5248,7 @@ msgstr "ఈ జాబితా {0}. సవరణ నిలిపివేయబ�
 
 #: src/features/listing/listing-page.tsx
 msgid "This listing is on hold pending review"
-msgstr "ఈ లిస్టింగ్ సమీక్ష పెండింగ్‌లో ఉన్నందున నిలిపివేయబడింది"
+msgstr "ఈ లిస్టింగ్ సమీక్ష పెండింగ్‌లో ఉన్నందున హోల్డ్‌లో ఉంది"
 
 #: src/features/listing/listing-page.tsx
 msgid "This listing was rejected"
@@ -5089,22 +5284,14 @@ msgstr "ఈ విక్రేత ప్రస్తుతం కొత్త �
 msgid "This seller is not currently accepting new orders."
 msgstr "ఈ విక్రేత ప్రస్తుతం కొత్త ఆర్డర్‌లను స్వీకరించడం లేదు."
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "ఇది ప్రస్తుత బిల్లింగ్ వ్యవధి ముగింపులో {0} క్రియాశీల {1, plural, one {సబ్‌స్క్రిప్షన్} other {సబ్‌స్క్రిప్షన్‌లు}} రద్దు చేస్తుంది. సబ్‌స్క్రైబర్‌లకు తెలియజేయబడుతుంది. జాబితా కొనుగోలుదారుల నుండి దాచబడుతుంది."
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "ఇది ఇప్పుడే {cancelTitle}ను రద్దు చేస్తుంది. దాని పునరుద్ధరణ చెల్లింపు విఫలమైంది, కాబట్టి యాక్సెస్ వెంటనే ముగుస్తుంది."
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "ఇది {cancelTitle}ను రద్దు చేస్తుంది. {0} వరకు మీకు యాక్సెస్ ఉంటుంది, ఆ తర్వాత అది పునరుద్ధరించబడదు."
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "ఇది వేలాన్ని రద్దు చేస్తుంది మరియు {0} క్రియాశీల {1, plural, one {బిడ్డర్‌కు} other {బిడ్డర్‌లకు}} తెలియజేస్తుంది. జాబితా కొనుగోలుదారుల నుండి దాచబడుతుంది; మీరు దానిని తర్వాత కొత్త డ్రాఫ్ట్‌గా మళ్లీ జాబితా చేయవచ్చు."
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5127,6 +5314,7 @@ msgid "Time left"
 msgstr "మిగిలిన సమయం"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
 msgstr "శీర్షిక"
@@ -5141,13 +5329,6 @@ msgstr "కు"
 #: ../../../lib/web/src/components/layout/nav-group.tsx
 msgid "Toggle section"
 msgstr "విభాగాన్ని మార్చు"
-
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "సైడ్‌బార్‌ను టోగుల్ చేయండి"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
@@ -5216,12 +5397,9 @@ msgstr "మంగళవారం"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "రకం"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "ఒక కమాండ్‌ను టైప్ చేయండి లేదా శోధించండి"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5244,10 +5422,6 @@ msgstr "రిమోట్ సర్వర్‌కు కనెక్ట్ చ
 msgid "Unable to redirect to login. Please try again."
 msgstr "లాగిన్‌కు రీడైరెక్ట్ చేయలేకపోయింది. దయచేసి మళ్ళీ ప్రయత్నించండి."
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "అనుమతి లేదు"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "అందుబాటులో లేదు"
@@ -5255,6 +5429,10 @@ msgstr "అందుబాటులో లేదు"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "నిషేధం తీసివేయబడింది"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "సమీక్షలో ఉంది"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5274,9 +5452,10 @@ msgstr "యునైటెడ్ స్టేట్స్"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5285,18 +5464,14 @@ msgstr "యునైటెడ్ స్టేట్స్"
 msgid "Unknown"
 msgstr "తెలియదు"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "తెలియని చరిత్ర అభ్యర్థించబడింది"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "తెలియని ఛార్జ్"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "అపరిమితం"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "గుర్తించబడని ఛార్జ్"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5333,6 +5508,10 @@ msgstr "శీర్షిక లేని జాబితా"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "{dec} దశాంశ స్థానాల వరకు"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "చెల్లింపు పద్ధతిని అప్‌డేట్ చేయండి"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5461,6 +5640,11 @@ msgstr "మీ ఆర్డర్‌ను వీక్షించండి"
 msgid "Viewed by staff"
 msgstr "సిబ్బంది చూశారు"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "ఊదా"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "ఈ బ్రౌజర్‌లో వాయిస్ రికార్డింగ్‌కు మద్దతు లేదు"
@@ -5479,7 +5663,6 @@ msgid "Watch"
 msgstr "చూడండి"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "వాచ్ చేయబడింది"
 
@@ -5502,7 +5685,12 @@ msgstr "బుధవారం"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "When you publish, your listing goes through an automated check. Most listings go live immediately; some are held for Mochi staff to review before they become visible."
-msgstr "మీరు ప్రచురించినప్పుడు, మీ జాబితా స్వయంచాలక తనిఖీ ద్వారా వెళుతుంది. చాలా జాబితాలు వెంటనే ప్రత్యక్షం అవుతాయి; కొన్ని కనిపించే ముందు Mochi సిబ్బంది సమీక్షించడానికి నిలిపి ఉంచబడతాయి."
+msgstr "మీరు ప్రచురించినప్పుడు, మీ జాబితా స్వయంచాలక తనిఖీ ద్వారా వెళుతుంది. చాలా జాబితాలు వెంటనే ప్రత్యక్షం అవుతాయి; కొన్ని కనిపించే ముందు Mochi సిబ్బంది సమీక్షించడానికి హోల్డ్‌లో ఉంచబడతాయి."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "తెలుపు"
 
 #: src/features/listing/listing-page.tsx
 msgid "Whole numbers only"
@@ -5517,6 +5705,21 @@ msgstr "ఈ లిస్టింగ్‌ను ఎందుకు పునః
 #: src/features/buying/checkout-page.tsx
 msgid "Winning bid"
 msgstr "గెలుపు బిడ్"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "వివాదాన్ని ఉపసంహరించండి"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "వివాదాన్ని ఉపసంహరించాలా?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "కొనుగోలుదారు ఉపసంహరించారు"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -5597,6 +5800,11 @@ msgstr "మీ బిడ్"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "మీ బిడ్ (కనిష్టం {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "మీ బిడ్ ఇప్పుడే కొనండి ధరను చేరుకుంది, కాబట్టి అది వస్తువును ఇప్పుడే {0}కి కొంటుంది. ఆ తర్వాత చెల్లించడానికి మీకు 96 గంటలు ఉంటాయి."
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

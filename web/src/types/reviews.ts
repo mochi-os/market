@@ -12,7 +12,10 @@ export interface Review {
   rating: number
   text: string
   response: string
-  visible: number
+  // The Comptroller sends 0 or 1; reviewsApi and ordersApi turn it into a
+  // boolean as the row arrives (reviewFromWire), so a review still inside its
+  // blind window never renders a stray 0.
+  visible: boolean
   status: string
   created: number
   listing?: string

@@ -23,6 +23,7 @@ import { BadgeCheck, MapPin, Star, User } from 'lucide-react'
 import { reviewsApi } from '@/api/reviews'
 import { locationName } from '@/lib/format'
 import { useCursorList } from '@/lib/paging'
+import { ListingCardFromProfile } from '@/components/shared/listing-card'
 import { RatingStars } from '@/components/shared/rating-stars'
 
 export function ProfilePage() {
@@ -161,6 +162,19 @@ export function ProfilePage() {
               </div>
             </CardContent>
           </Card>
+
+          {account.listings && account.listings.length > 0 && (
+            <div>
+              <h3 className='mb-3 text-lg font-semibold'>
+                <Trans>Listings</Trans>
+              </h3>
+              <div className='grid grid-cols-2 gap-3 sm:grid-cols-3'>
+                {account.listings.map((listing) => (
+                  <ListingCardFromProfile key={listing.id} listing={listing} />
+                ))}
+              </div>
+            </div>
+          )}
 
           {shown.length > 0 && (
             <div>

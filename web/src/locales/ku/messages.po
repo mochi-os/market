@@ -40,10 +40,6 @@ msgstr "(ji {0})"
 msgid "(kept by Stripe)"
 msgstr "(ji aliyê Stripe ve hatî girtin)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(herî kêm)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -57,6 +53,7 @@ msgstr "(hat vegerandin)"
 msgid "(you)"
 msgstr "(tu)"
 
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
@@ -79,16 +76,6 @@ msgstr "{0, plural, =1 {Hişyariya ji karmendan} other {Hişyariyên ji karmenda
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# berdest} other {# berdest}}"
 
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# pêşniyar} other {# pêşniyar}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# kategorî} other {# kategorî}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -106,7 +93,7 @@ msgstr "{0, plural, one {# encam} other {# encam}}"
 msgid "{0, plural, one {# sale} other {# sales}}"
 msgstr "{0, plural, one {# firotin} other {# firotin}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -125,9 +112,17 @@ msgstr "{0, plural, one {# stêrk} other {# stêrk}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# di nav de} other {+# di nav de}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {Ev ê di dawiya heyama fatureyê ya niha de # abonetiya çalak betal bike. Abone dê agahdar bibin. Lîste dê ji kirîyaran were veşartin.} other {Ev ê di dawiya heyama fatureyê ya niha de # abonetiyên çalak betal bike. Abone dê agahdar bibin. Lîste dê ji kirîyaran were veşartin.}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {Ev ê mezadê betal bike û # pêşkêşkerê çalak agahdar bike. Lîste dê ji kirîyaran were veşartin; tu dikarî paşê wê wekî reşnivîsek nû dîsa lîste bikî.} other {Ev ê mezadê betal bike û # pêşkêşkerên çalak agahdar bike. Lîste dê ji kirîyaran were veşartin; tu dikarî paşê wê wekî reşnivîsek nû dîsa lîste bikî.}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} roj"
@@ -148,6 +143,10 @@ msgstr "{0} ji bo her salê"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "{0}% li ser her firotinê"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {# pêşkêş} other {# pêşkêş}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -174,10 +173,6 @@ msgstr "{d} r {h} s {m} d"
 msgid "{day}, {from} to {to}"
 msgstr "{day}, ji {from} heta {to}"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "Navê {entityLabel}"
-
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
@@ -197,6 +192,10 @@ msgstr "{m} d {s} ç"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, one {# stêrk} other {# stêrk}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} pir mezin e. Pelek herî zêde dikare {maximum} be."
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} pêşniyara wekheviyê kir"
@@ -208,6 +207,14 @@ msgstr "{price} ji bo her mehê"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "{price} ji bo her salê"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} roj)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -488,10 +495,6 @@ msgstr "Hemû şîrove"
 msgid "All day"
 msgstr "Tevahiya rojê"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "Destûrê bide her kesî ku li {entityLabel} bigere"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "Destûrê bide rêzkirinê li gor"
@@ -500,6 +503,11 @@ msgstr "Destûrê bide rêzkirinê li gor"
 #: src/features/listing/listing-page.tsx
 msgid "Already reported"
 msgstr "Berê hatiye ragihandin"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "Kehrebayî"
 
 #. placeholder {0}: order.currency.toUpperCase()
 #: src/features/selling/sale-detail-page.tsx
@@ -586,6 +594,11 @@ msgstr "Îtîraz hat pejirandin"
 msgid "Apply"
 msgstr "Bicî bîne"
 
+#: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "Erêkirî"
+
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
@@ -791,10 +804,18 @@ msgstr "Pelê binar nayê nîşandan"
 msgid "Biography"
 msgstr "Jiyaname"
 
-#: ../../../lib/web/src/components/member-list.tsx
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "Reş"
+
 #: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "{name} asteng bike"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "Endamê asteng bike"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -812,6 +833,11 @@ msgstr "Gihîştin bo girêdaneke nebawer hat astengkirin"
 msgid "Blocks"
 msgstr "Blok"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "Şîn"
+
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
 msgstr "Tablo"
@@ -828,10 +854,6 @@ msgstr "Rengê sînor"
 #: src/components/layout/data/sidebar-data.ts
 msgid "Browse"
 msgstr "Bigere"
-
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "Li kategoriyan bigere"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
@@ -868,9 +890,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "Bihaya niha bikire ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "Bihaya niha bikire divê ji bilêvîya destpêkê bilindtir be."
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "Niha bikirî?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "Niha bikire"
@@ -952,15 +980,28 @@ msgstr "Betalkirin hat plankirin"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
-#: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
+msgid "Cancelled"
+msgstr "Hat betalkirin"
+
 #: src/components/shared/status-labels.ts
-#: src/features/buying/order-detail-page.tsx
+msgctxt "auction status"
 msgid "Cancelled"
 msgstr "Hat betalkirin"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
+msgid "Cancelled"
+msgstr "Hat betalkirin"
+
+#: src/components/shared/status-labels.ts
+#: src/features/buying/order-detail-page.tsx
+msgctxt "order status"
+msgid "Cancelled"
+msgstr "Hat betalkirin"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/status-labels.ts
+msgctxt "subscription status"
 msgid "Cancelled"
 msgstr "Hat betalkirin"
 
@@ -993,16 +1034,7 @@ msgstr "Vekêşek"
 msgid "Category"
 msgstr "Kategorî"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "Kategorî hat çêkirin"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "Kategorî hat jêbirin"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "Kategorî hat nûkirin"
 
@@ -1028,15 +1060,6 @@ msgstr "Pol hate guhertin"
 msgid "Changed occurrence"
 msgstr "Cara guhertî"
 
-#. placeholder {0}: chargebackReason.toLowerCase()
-#: src/features/buying/order-detail-page.tsx
-msgid "Chargeback {0}"
-msgstr "Vegerandina dravdanê {0}"
-
-#: src/features/selling/sale-detail-page.tsx
-msgid "Chargeback {chargebackReasonText}"
-msgstr "Vegerandina dravdanê {chargebackReasonText}"
-
 #: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback dismissed"
@@ -1055,6 +1078,11 @@ msgstr "Chargeback hat wergirtin"
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback upheld"
 msgstr "Chargeback hat pejirandin"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Chargeback: {label}"
+msgstr "Vegerandina dravdanê: {label}"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Check status"
@@ -1109,9 +1137,15 @@ msgstr "Ziman hilbijêre"
 msgid "City"
 msgstr "Bajar"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "Pol"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1124,7 +1158,6 @@ msgstr "Bajar"
 msgid "Clear"
 msgstr "Paqij bike"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/buying/saved-page.tsx
 msgid "Clear all"
@@ -1183,13 +1216,9 @@ msgstr "Bigire"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "Gerînê bigire"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "Panelê bigire"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1286,14 +1315,14 @@ msgstr "Dayîna xwe temam bike da ku ev ferman were danîn. Piştî dayînê dê
 msgid "Completed"
 msgstr "Temam"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "Bi xweber temam bû"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "Rewş"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "Mîheng hat nûkirin"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1349,10 +1378,6 @@ msgstr "Naverok nehat dîtin."
 #: ../../../lib/web/src/lib/query-client.ts
 msgid "Content not modified"
 msgstr "Naverok nehat guhertin"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "Agahî û hûragahiyên kontekstê."
 
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 msgid "Continue"
@@ -1445,10 +1470,6 @@ msgstr "Welat"
 msgid "Create"
 msgstr "Çêbike"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "{entityLabel} çêbike"
-
 #: src/features/account/account-page.tsx
 msgid "Create a seller account to list items and reach buyers."
 msgstr "Hesabeke firoşkar çêbike da ku tiştan rêz bikî û bigihîjî kirrîyaran."
@@ -1493,16 +1514,13 @@ msgid "Credit not processed"
 msgstr "Krêdî nehat pêvajokirin"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "Diraf"
 
 #: src/features/listing/listing-page.tsx
 msgid "Current bid"
 msgstr "Pêşkêşa niha"
-
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "Cihê niha"
 
 #. placeholder {0}: formatPrice(bid.current_bid, bid.currency ?? 'gbp')
 #: src/features/buying/my-bids-page.tsx
@@ -1517,6 +1535,11 @@ msgstr "Taybet"
 #: src/config/constants.ts
 msgid "Customer initiated"
 msgstr "Ji aliyê xerîdar ve hat destpêkirin"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "Siyan"
 
 #: src/config/constants.ts
 msgid "Damaged"
@@ -1541,8 +1564,8 @@ msgid "Days"
 msgstr "Roj"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "Debît nehat destûr dayîn"
+msgid "Debit not allowed"
+msgstr "Debît nayê destûrdan"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1706,10 +1729,6 @@ msgstr "Şirove"
 msgid "Details"
 msgstr "Hûragahî"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "Panela hûragahiyan"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1769,6 +1788,10 @@ msgstr "Hat redkirin"
 msgid "Displays the mobile sidebar."
 msgstr "Panela kêlekê ya mobîl nîşan dide."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "Nakokî paşve hat kişandin"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "Nakok"
@@ -1785,6 +1808,7 @@ msgstr "Qediya"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "Daxe"
 
@@ -1823,6 +1847,10 @@ msgstr "Wêneyekî bikişîne da ku rêza ku kirrûdar dibînin biguherînî."
 #: src/config/constants.ts
 msgid "Duplicate charge"
 msgstr "Barkirina dubare"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "Hat dubarekirin ji aliyê"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1914,6 +1942,10 @@ msgstr "Qediya (firotî)"
 msgid "Ended (unsold)"
 msgstr "Qediya (nefirotî)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "Bê firotin qediya"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "Berî ku dest pê bike diqede"
@@ -1975,7 +2007,6 @@ msgstr "Hemûyan fireh bike"
 msgid "Expand sidebar"
 msgstr "Bargeyê fireh bike"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2053,10 @@ msgstr "Betalkirina dravdanê serneket"
 msgid "Failed to check status"
 msgstr "Kontrolkirina rewşê neserkeftî bû"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "Kontrolkirina dayînê neserkeftî bû"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "Paqijkirina lîsteyê neserkeftî bû"
@@ -2041,7 +2076,12 @@ msgstr "Pejirandin neserkeftî bû"
 msgid "Failed to copy"
 msgstr "Kopîkirin neserkeftî bû"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "Çêkirina xalê neserkeftî bû"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Çêkirina lînkê neserkeftî bû"
@@ -2086,6 +2126,7 @@ msgstr "Jêbirina wêneyê neserkeftî bû"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "Daxistin neserkeftî bû"
 
@@ -2205,6 +2246,11 @@ msgstr "Wek hatî şandin nîşankirin neserkeftî bû"
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "Veguhastin bi ser neket"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "Vekirina mîhengên dayînê neserkeftî bû"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2389,10 @@ msgstr "Barkirina pêvekê neserkeftî bû"
 msgid "Failed to upload photo"
 msgstr "Barkirina wêneyê neserkeftî bû"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "Paşvekişandina nakokiyê neserkeftî bû"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "Heqdest"
@@ -2410,10 +2460,6 @@ msgstr "Ji temayê"
 msgid "Full name"
 msgstr "Navê tevahî"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "Kontrolên firoşkar ên pêşerojê"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "Giştî"
@@ -2426,6 +2472,11 @@ msgstr "Bedew bistîne"
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Go back"
 msgstr "Vegere"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "Kesk"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
@@ -2440,13 +2491,18 @@ msgstr "Li gorî kom bike"
 msgid "Group: {0}"
 msgstr "Kom: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
-msgstr "Ji bo lêkolîn hat girtin"
+msgstr "Ji bo lêkolîn hat ragirtin"
 
 #: src/features/buying/order-detail-page.tsx
 msgid "Help future buyers — share how this order went."
 msgstr "Alîkariya kirîvên pêşeroj — para xwe bibêje çawa ev sîparîş çû."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "Koda hex"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Hidden until the buyer reviews you, or after 14 days."
@@ -2485,6 +2541,8 @@ msgid "I sell as a business"
 msgstr "Ez wek karsaziyekê difiroşim"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "Nasname"
 
@@ -2521,6 +2579,10 @@ msgstr "Avatara tîpên destpêkê"
 msgid "Initials avatar for {name}"
 msgstr "Avatara tîpên destpêkê ji bo {name}"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "Kirîna yekser"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "Drav têrê nake"
@@ -2533,6 +2595,7 @@ msgstr "Eleqe {weight}"
 msgid "Interests"
 msgstr "Balkêşî"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "Navber"
@@ -2613,6 +2676,10 @@ msgstr "Vala bihêle ji bo vegerandina tev ya berdewamê {0}."
 msgid "Leave blank to start on publish."
 msgstr "Vala bihêle ji bo destpêkirinê bi weşandinê."
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "Tenê tîp, hejmar, xêzik û binxêz"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "Tenê tîp, hejmar, valahî, kêşan û xêzikên paldayî"
@@ -2626,6 +2693,8 @@ msgid "Link a Stripe account to accept payments from buyers"
 msgstr "Hesabek Stripe girê bide da ku tu dravdanan ji kiroxan qebûl bikî"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Girêdan"
@@ -2662,10 +2731,6 @@ msgstr "Lîste hat çêkirin"
 msgid "Listing deleted"
 msgstr "Lîste hat jêbirin"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "Lîste hat sererastkirin"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2742,7 @@ msgid "Listing published"
 msgstr "Lîste hat weşandin"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "Lîste hat rakirin"
@@ -2686,6 +2752,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "Îlan hate şandin. Karmendên Mochi dê berî ku zindî bibe wê binirxînin."
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2828,6 +2895,7 @@ msgid "Members"
 msgstr "Endam"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "Menû"
 
@@ -2881,6 +2949,7 @@ msgstr "Herî kêm"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "Herî kêm {minDisplay}"
 
@@ -2896,17 +2965,21 @@ msgstr "Buhayê herî kêm"
 msgid "Misleading description"
 msgstr "Şirovea xeletkêş"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "Kêm: {0}"
+msgid "Missing: {missingFields}"
+msgstr "Kêm e: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Mesrefa Mochi ({0}%): <0>{1}</0> → tahmîna paydanê{minor}: <1>~{2}</1> berî mesrefên kirpandinê yên Stripe."
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Heqdesta Mochi ({platform}%): <0>{charged}</0> → dayîna texmînkirî (kêmtirîn): <1>~{paid}</1> berî heqdestên pêvajokirina Stripe."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Heqdesta Mochi ({platform}%): <0>{charged}</0> → dayîna texmînkirî ji bo her heyamê: <1>~{paid}</1> berî heqdestên pêvajokirina Stripe."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Heqdesta Mochi ({platform}%): <0>{charged}</0> → dayîna texmînkirî: <1>~{paid}</1> berî heqdestên pêvajokirina Stripe."
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +3001,13 @@ msgid "Mochi web"
 msgstr "Mochi di gerokê de"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "Model"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "Moderasyon"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "Astên modarasyonê hatin rojanekirin"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2955,6 +3025,8 @@ msgstr "Meh"
 msgid "Monthly"
 msgstr "Mehane"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "More actions"
 msgstr "Tevgerên zêdetir"
@@ -2963,13 +3035,14 @@ msgstr "Tevgerên zêdetir"
 msgid "More options"
 msgstr "Vebijarkên zêdetir"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "Gava berdest bibin, kontrolên zêdetir ên hesabê firoşkar dê li vir xuya bibin."
-
 #: src/config/constants.ts
 msgid "Most recent"
 msgstr "Herî nû"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "Bar bike bo"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Moved"
@@ -2991,6 +3064,7 @@ msgstr "Lîsteyên min"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 msgid "Name"
 msgstr "Nav"
 
@@ -3053,17 +3127,6 @@ msgstr "Sala bê"
 msgid "No"
 msgstr "Na"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "Tu lîsteyên {0} tune"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "Tu lîsteyên {0} di {1} de tune"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "Tu {parentClassNames} ji bo zêdekirinê tune"
@@ -3076,7 +3139,16 @@ msgstr "Tu rêzikên destpêkirinê nehatine mîhengkirin. Rêzikan zêde bike d
 msgid "No activity yet"
 msgstr "Hêj tu çalakî tune"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "Tu lîsteya mezadê tune"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "Di {category} de tu lîsteya mezadê tune"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "Tu pêşniyar tune"
 
@@ -3091,6 +3163,22 @@ msgstr "Tu guhertin ji bo nîşandanê tune"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "Hêj tu şîrove tune"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "Tu lîsteya dîjîtal tune"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "Di {category} de tu lîsteya dîjîtal tune"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "Tu lîsteya buhayê sabit tune"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "Di {category} de tu lîsteya buhayê sabit tune"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3206,9 @@ msgstr "Tu lîste tune"
 msgid "No listings found"
 msgstr "Tu lîste nehatin dîtin"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "Di {0} de tu lîste tune"
+msgid "No listings in {category}"
+msgstr "Di {category} de tu lîste tune"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3230,26 @@ msgstr "Hêj tu peyam tune"
 msgid "No options found."
 msgstr "Tu vebijêrk nehatin dîtin."
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "Tu lîsteya bi buhayê azad tune"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "Di {category} de tu lîsteya bi buhayê azad tune"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "Tu kes nehatin dîtin"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "Tu lîsteya fîzîkî tune"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "Di {category} de tu lîsteya fîzîkî tune"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3172,10 +3275,6 @@ msgstr "Tu encam ji bo \"{0}\" di {1} de tune"
 msgid "No results found"
 msgstr "Encam nehat dîtin"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "Tu encam nehatin dîtin."
-
 #: src/features/account/reviews-page.tsx
 msgid "No reviews sent"
 msgstr "Tu nirxandinên hatî şandin tune"
@@ -3191,6 +3290,14 @@ msgstr "Tu firotin tune"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "Tu abone tune"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "Tu lîsteya abonetiyê tune"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "Di {category} de tu lîsteya abonetiyê tune"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3220,10 +3327,15 @@ msgstr "Tu dîtin tune"
 msgid "No winning bid"
 msgstr "Tu pêşniyara serketî tune"
 
+#: src/config/constants.ts
+msgid "Non-compliant"
+msgstr "Ne li gorî rêzikan"
+
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3322,10 +3434,6 @@ msgstr "ji {0}"
 msgid "of {totalStr}"
 msgstr "ji {totalStr}"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "Vekirî"
-
 #: src/features/buying/order-detail-page.tsx
 msgid "On the way"
 msgstr "Di rê de ye"
@@ -3347,7 +3455,6 @@ msgstr "Kiryaran veke"
 msgid "Open menu"
 msgstr "Menûyê veke"
 
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 #: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "Navîgasyonê veke"
@@ -3393,6 +3500,11 @@ msgstr "Vebijarkî"
 msgid "Options"
 msgstr "Vebijêrk"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "Porteqalî"
+
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
@@ -3428,6 +3540,13 @@ msgstr "Kurteya fermanê"
 #: src/config/constants.ts
 msgid "Other"
 msgstr "Yên din"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Other reason"
+msgstr "Sedemeke din"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -3506,9 +3625,13 @@ msgstr "Bide ku tu dixwazî"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "Pêvajoya dayînê nikare dest pê bike — dibe ku firoşkar mîhenga dayînê temam nekiriye"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "Dayîn têk çû"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "Dayîn temam nebû"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "Dayîn ne ji aliyê min ve hat kirin"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3649,18 @@ msgstr "Dayîn dereng maye"
 msgid "Payment pending"
 msgstr "Dayîn li bendê ye"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "Dayîn tê pêvajokirin"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "Dayîn hate stendin"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "Dravdan bê ferman"
+msgid "Payment unavailable"
+msgstr "Dayîn ne berdest e"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3673,6 @@ msgstr "Li bendê"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "Mirov"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "ji bo her heyamê"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3564,6 +3687,11 @@ msgstr "Fizîkî"
 #: src/features/selling/edit-listing-page.tsx
 msgid "Pickup"
 msgstr "Hilgirtin"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "Pembe"
 
 #: src/features/listing/listing-page.tsx
 msgid "Place bid"
@@ -3684,6 +3812,10 @@ msgid "Prohibited or illegal item"
 msgstr "Babetê qedexe an neqanûnî"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "Daxwaz ber bi standard ve hate vegerandin"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
 msgstr "Daxwaz hate tomarkirin"
 
@@ -3708,6 +3840,7 @@ msgstr "Lîsteyê biweşîne"
 msgid "Publishing..."
 msgstr "Tê weşandin..."
 
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "Kirîn hate erêkirin — dayînê temam bike"
@@ -3802,6 +3935,11 @@ msgstr "Tomarkirin bi ser neket. Ji kerema xwe dîsa biceribîne."
 msgid "Recording produced no audio"
 msgstr "Di tomarê de deng tune"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "Sor"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Redirecting to login."
 msgstr "Beralîkirin ber bi têketinê ve."
@@ -3831,12 +3969,24 @@ msgid "Refund approved"
 msgstr "Vegerandin hate erêkirin"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "Vegerandin ji aliyê Stripe ve hat piştrastkirin"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "Vegerandin hate redkirin"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "Vegerandin neserkeftî bû"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "Vegerandin hate dayîn"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "Vegerandin li ser Stripe hat kirin"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +4018,14 @@ msgstr "Hatiye vegerandin"
 msgid "Refunded (partial)"
 msgstr "Hatiye vegerandin (qismî)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "Ji aliyê karmendan ve hat vegerandin"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "Ji aliyê firoşker ve hat vegerandin"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +4043,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "Herêm"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -3945,6 +4104,7 @@ msgstr "Bîranîn"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/selling/my-listings-page.tsx
@@ -3952,16 +4112,12 @@ msgid "Remove"
 msgstr "Rake"
 
 #. placeholder {0}: f.displayLabel
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/browse/home-page.tsx
 msgid "Remove {0} filter"
 msgstr "Fîltera {0} rake"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -3999,6 +4155,10 @@ msgstr "Girêdanê rake"
 #: src/features/selling/my-listings-page.tsx
 msgid "Remove listing"
 msgstr "Lîsteyê rake"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "Endamê rake"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -4053,10 +4213,11 @@ msgstr "Dubare dibe"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "Bersiv"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "Bersiv ji {0} re"
@@ -4128,9 +4289,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "Bedela reserve ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "Bedela reserve divê ji bilêvîya destpêkê bilindtir be."
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "Bedela reserve nabe ji bihaya niha bikire derbas bibe."
@@ -4151,6 +4314,7 @@ msgstr ""
 msgid "Resolved (buyer)"
 msgstr "Hatiye çareserkirin (kirîer)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "Hatiye çareserkirin (firoşkar)"
@@ -4226,8 +4390,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "Nirxandin ji <0>{0}</0>"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "Nirxandin hate veşartin"
+msgid "Review period ended"
+msgstr "Heyama nirxandinê dawî bû"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4288,12 +4452,9 @@ msgid "RSS access revoked"
 msgstr "Gihîştina RSS hate vekişandin"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "Feeda RSS"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "URL ya RSS hate kopîkirin"
 
 #: src/features/selling/sale-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -4359,12 +4520,10 @@ msgstr "Plansazkirî"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/shared/region-select.tsx
 #: src/components/shared/region-select.tsx
 #: src/features/browse/home-page.tsx
@@ -4578,6 +4737,10 @@ msgstr "Çavkanî û armanc diyar bike"
 msgid "Settings"
 msgstr "Mîheng"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "Bi vegerandinê hat çareserkirin"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4659,6 +4822,11 @@ msgstr "Derketin tê kirin..."
 msgid "Single line of text only"
 msgstr "Tenê rêza yek a nivîsê"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "Bozê şîfer"
+
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Small"
@@ -4697,6 +4865,11 @@ msgstr "Spam an xapandin"
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "Split"
 msgstr "Parçe bike"
+
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "Karmend"
 
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
@@ -4749,14 +4922,23 @@ msgstr "Temaşekirinê rawestîne"
 msgid "Stripe access revoked"
 msgstr "Gihîştina Stripe hate vekişandin"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "Hesabê Stripe bi hesabek din ve girêdayî ye"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "Hesabê Stripe hîn bi temamî nehatiye sazkirin"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "Hesabê Stripe nayê gihîştin"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe ji bo her muameleyê heqê xwe yê pêvajoyê û ji bo her chargeback heqekî sabit digire. Rêjeyên niha ji bo dirav û herêma te di Stripe Dashboard de têne navnîşkirin."
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4895,7 +5077,7 @@ msgstr "Abonetî hat afirandin"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Subscription paused"
-msgstr "Abonetî hat sekinandin"
+msgstr "Abonetî hat rawestandin"
 
 #: src/components/shared/audit-labels.ts
 msgid "Subscription period ended"
@@ -4908,6 +5090,10 @@ msgstr "Abonetî ji nû ve hat çalakkirin"
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Subscription resumed"
 msgstr "Abonetî hat dewamkirin"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "Abonetî dest pê kir"
 
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
@@ -4966,6 +5152,11 @@ msgstr "Nîşan"
 #: src/features/buying/saved-page.tsx
 msgid "Tap the bookmark on any listing to save it here."
 msgstr "Ji bo li vir tomarkirinê, di her lîsteyê de bandera dîmenê bitikîne."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "Kesk-şîn"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
@@ -5030,6 +5221,10 @@ msgstr "Naveroka xwestî nehat dîtin."
 msgid "The seller has been notified and will fulfil your order."
 msgstr "Firoşkar hate agahdarkirin û dê fermana we bicih bîne."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The seller wins the dispute, and the order goes back to where it was."
+msgstr "Nakokî di berjewendiya firoşker de tê çareserkirin, û siparîş vedigere rewşa xwe ya berê."
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "The server returned a web page instead of data."
 msgstr "Rajekar li şûna daneyan rûpeleke webê vegerand."
@@ -5053,7 +5248,7 @@ msgstr "Ev lîste {0}. Sererastkirin neçalak e."
 
 #: src/features/listing/listing-page.tsx
 msgid "This listing is on hold pending review"
-msgstr "Ev reklam heta nirxandinê hatiye rawestandin"
+msgstr "Ev reklam heta nirxandinê hatiye ragirtin"
 
 #: src/features/listing/listing-page.tsx
 msgid "This listing was rejected"
@@ -5089,22 +5284,14 @@ msgstr "Ev firoşker niha pêşniyarên nû qebûl nake."
 msgid "This seller is not currently accepting new orders."
 msgstr "Ev firoşker niha sîparîşên nû qebûl nake."
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "Ev dê {0} {1, plural, one {abonetiya} other {abonetiyên}} çalak di dawiya heyama fatûreya niha de betal bike. Abone dê werin agahdarkirin. Lîste dê ji kirroxan veşartî bibe."
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "Ev ê niha {cancelTitle} betal bike. Dayîna nûkirinê neserkeftî bû, ji ber vê yekê gihîştin tavilê diqede."
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "Ev ê {cancelTitle} betal bike. Tu yê heta {0} bigihîjî, piştî wê ew ê nû nebe."
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "Ev dê mezadê betal bike û ji {0} {1, plural, one {pêşniyarderê} other {pêşniyarderên}} çalak agahdar bike. Lîste dê ji kirroxan veşartî bibe; tu dikarî wê paşê wek pêşnîvîseke nû ji nû ve lîste bikî."
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5127,6 +5314,7 @@ msgid "Time left"
 msgstr "Dema mayî"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
 msgstr "Sernav"
@@ -5141,13 +5329,6 @@ msgstr "Bo"
 #: ../../../lib/web/src/components/layout/nav-group.tsx
 msgid "Toggle section"
 msgstr "Beşê biguhêre"
-
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "Darikê alî biguhêre"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
@@ -5216,12 +5397,9 @@ msgstr "Sêşem"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "Cure"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "Fermanek an lêgerînê binivîse"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5244,17 +5422,17 @@ msgstr "Nikare bi rajekarê dûr ve girê bide"
 msgid "Unable to redirect to login. Please try again."
 msgstr "Beralîkirina bo têketinê ne mumkin e. Ji kerema xwe dîsa biceribîne."
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "Bê destûr"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "Ne berdest"
 
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
-msgstr "Qedexe hat rakirin"
+msgstr "Astengkirin hat rakirin"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "Di nirxandinê de"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5274,9 +5452,10 @@ msgstr "Dewletên Yekbûyî"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5285,18 +5464,14 @@ msgstr "Dewletên Yekbûyî"
 msgid "Unknown"
 msgstr "Nediyar"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "Dîrokeke nenas hat xwestin"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "Barkirina nenas"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "Bê sînor"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "Heqê nediyar"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5333,6 +5508,10 @@ msgstr "Lîsteya bê sernav"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "Heta {dec} cihên dehî"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "Rêbaza dayînê nû bike"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5461,6 +5640,11 @@ msgstr "Sîparîşa xwe bibîne"
 msgid "Viewed by staff"
 msgstr "Ji aliyê karmendan ve hat dîtin"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "Binefşî"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "Tomarkirina dengî di vê gerokê de nayê destekkirin"
@@ -5479,7 +5663,6 @@ msgid "Watch"
 msgstr "Temaşe bike"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "Temaşekirî"
 
@@ -5502,7 +5685,12 @@ msgstr "Çarşem"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "When you publish, your listing goes through an automated check. Most listings go live immediately; some are held for Mochi staff to review before they become visible."
-msgstr "Dema ku tu diweşînî, îlana te di kontrolek otomatîk re derbas dibe. Piraniya îlanan tavilê zindî dibin; hin ji wan têne girtin da ku karmendên Mochi berî ku xuya bibin wan binirxînin."
+msgstr "Dema ku tu diweşînî, îlana te di kontrolek otomatîk re derbas dibe. Piraniya îlanan tavilê zindî dibin; hin ji wan têne ragirtin da ku karmendên Mochi berî ku xuya bibin wan binirxînin."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "Spî"
 
 #: src/features/listing/listing-page.tsx
 msgid "Whole numbers only"
@@ -5517,6 +5705,21 @@ msgstr "Çima divê ev lîste ji nû ve werê nirxandin?"
 #: src/features/buying/checkout-page.tsx
 msgid "Winning bid"
 msgstr "Pêşniyara serketî"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "Nakokiyê paşve bikişîne"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "Nakokiyê paşve bikişînî?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "Ji aliyê kirîyar ve paşve hat kişandin"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -5597,6 +5800,11 @@ msgstr "Pêşniyara te"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "Pêşniyara te (kêmtirîn {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "Pêşkêşa te digihîje buhayê niha-bikire, ji ber vê yekê ew niha tiştê bi {0} dikire. Paşê 96 demjimêrên te hene ku bidî."
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

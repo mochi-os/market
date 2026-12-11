@@ -40,10 +40,6 @@ msgstr "(ukusuka {0})"
 msgid "(kept by Stripe)"
 msgstr "(igcinwe yi-Stripe)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(ubuncinane)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -57,6 +53,7 @@ msgstr "(ibuyisiweyo)"
 msgid "(you)"
 msgstr "(wena)"
 
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
@@ -79,16 +76,6 @@ msgstr "{0, plural, =1 {Isilumkiso esivela kubasebenzi} other {Izilumkiso ezivel
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# ziyafumaneka} other {# ziyafumaneka}}"
 
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {ibhidi eli-#} other {iibhidi ezi-#}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# uhlobo} other {# iindidi}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -106,7 +93,7 @@ msgstr "{0, plural, one {Iziphumo #} other {Iziphumo #}}"
 msgid "{0, plural, one {# sale} other {# sales}}"
 msgstr "{0, plural, one {intengiso e-#} other {iintengiso ezi-#}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -125,9 +112,17 @@ msgstr "{0, plural, one {# inkwenkwezi} other {# iinkwenkwezi}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# efakiweyo} other {+# ezifakiweyo}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {Oku kuya kurhoxisa urhumo olusebenzayo olu-# ekupheleni kwexesha langoku lokuhlawula. Ababhalisileyo baya kwaziswa. Uluhlu luya kufihlwa kubathengi.} other {Oku kuya kurhoxisa iirhumo ezisebenzayo ezi-# ekupheleni kwexesha langoku lokuhlawula. Ababhalisileyo baya kwaziswa. Uluhlu luya kufihlwa kubathengi.}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {Oku kuya kurhoxisa ifandesi kwaye kwazise umbhidi osebenzayo o-#. Uluhlu luya kufihlwa kubathengi; ungaluphinda ulufake kamva njengedrafti entsha.} other {Oku kuya kurhoxisa ifandesi kwaye kwazise ababhidi abasebenzayo aba-#. Uluhlu luya kufihlwa kubathengi; ungaluphinda ulufake kamva njengedrafti entsha.}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "iintsuku ezingu-{0}"
@@ -148,6 +143,10 @@ msgstr "{0} ngonyaka"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "{0}% ngentengiso nganye"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {ibhidi e-#} other {iibhidi ezi-#}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -174,10 +173,6 @@ msgstr "{d} d {h} h {m} min"
 msgid "{day}, {from} to {to}"
 msgstr "{day}, ukusuka ku-{from} ukuya ku-{to}"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "Igama le-{entityLabel}"
-
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
@@ -197,6 +192,10 @@ msgstr "{m} min {s} s"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, one {# inkwenkwezi} other {# iinkwenkwezi}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} inkulu kakhulu. Ifayile ingaba ngu-{maximum} ubuninzi."
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} unike idrowu"
@@ -208,6 +207,14 @@ msgstr "{price} ngenyanga"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "{price} ngonyaka"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} (iintsuku ezingu-{days})"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -488,10 +495,6 @@ msgstr "Zonke izimvo"
 msgid "All day"
 msgstr "Imini yonke"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "Vumela nabani na ukukhangela {entityLabel}"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "Vumela ukuhlela nge-"
@@ -500,6 +503,11 @@ msgstr "Vumela ukuhlela nge-"
 #: src/features/listing/listing-page.tsx
 msgid "Already reported"
 msgstr "Sele inikelwe ingxelo"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "Ambha"
 
 #. placeholder {0}: order.currency.toUpperCase()
 #: src/features/selling/sale-detail-page.tsx
@@ -586,6 +594,11 @@ msgstr "Isibheno simiselwe"
 msgid "Apply"
 msgstr "Sebenzisa"
 
+#: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "Kuvunyiwe"
+
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
@@ -791,10 +804,18 @@ msgstr "Ifayile ye-binary ayiboniswa"
 msgid "Biography"
 msgstr "Ibhayografi"
 
-#: ../../../lib/web/src/components/member-list.tsx
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "Mnyama"
+
 #: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "Vimbela u-{name}"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "Vimbela ilungu"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -812,6 +833,11 @@ msgstr "Kuvalwe ukuya kwikhonkco elingathenjwayo"
 msgid "Blocks"
 msgstr "Iyavimba"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "Luhlaza okwesibhakabhaka"
+
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
 msgstr "Ibhodi"
@@ -828,10 +854,6 @@ msgstr "Umbala womda"
 #: src/components/layout/data/sidebar-data.ts
 msgid "Browse"
 msgstr "Khangela"
-
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "Khangela iindidi"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
@@ -868,9 +890,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "Thenga ngoku ixabiso ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "Thenga ngoku ixabiso kufuneka liphezulu kunenombolo yokuqala."
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "Yithenge ngoku?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "Thenga ngoku"
@@ -952,15 +980,28 @@ msgstr "Ukurhoxiswa kucwangcisiwe"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
-#: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
+msgid "Cancelled"
+msgstr "Kurhoxisiwe"
+
 #: src/components/shared/status-labels.ts
-#: src/features/buying/order-detail-page.tsx
+msgctxt "auction status"
 msgid "Cancelled"
 msgstr "Kurhoxisiwe"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
+msgid "Cancelled"
+msgstr "Kurhoxisiwe"
+
+#: src/components/shared/status-labels.ts
+#: src/features/buying/order-detail-page.tsx
+msgctxt "order status"
+msgid "Cancelled"
+msgstr "Kurhoxisiwe"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/status-labels.ts
+msgctxt "subscription status"
 msgid "Cancelled"
 msgstr "Kurhoxisiwe"
 
@@ -993,16 +1034,7 @@ msgstr "Umthwali"
 msgid "Category"
 msgstr "Udidi"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "Udidi lwenziwe"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "Udidi lucinyiwe"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "Udidi luhlaziyiwe"
 
@@ -1028,15 +1060,6 @@ msgstr "Iklasi itshintshiwe"
 msgid "Changed occurrence"
 msgstr "Isiganeko esiguqulweyo"
 
-#. placeholder {0}: chargebackReason.toLowerCase()
-#: src/features/buying/order-detail-page.tsx
-msgid "Chargeback {0}"
-msgstr "Ukubuyiselwa kwemali {0}"
-
-#: src/features/selling/sale-detail-page.tsx
-msgid "Chargeback {chargebackReasonText}"
-msgstr "Imbuyiselo {chargebackReasonText}"
-
 #: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback dismissed"
@@ -1055,6 +1078,11 @@ msgstr "I-chargeback ifunyenwe"
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback upheld"
 msgstr "I-chargeback imiselwe"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Chargeback: {label}"
+msgstr "Ukubuyiselwa kwemali: {label}"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Check status"
@@ -1109,9 +1137,15 @@ msgstr "Khetha ulwimi"
 msgid "City"
 msgstr "Isixeko"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "Iklasi"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1124,7 +1158,6 @@ msgstr "Isixeko"
 msgid "Clear"
 msgstr "Cima"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/buying/saved-page.tsx
 msgid "Clear all"
@@ -1183,13 +1216,9 @@ msgstr "Vala"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "Vala unxibelelwano"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "Vala iphaneli"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1286,14 +1315,14 @@ msgstr "Gqiba intlawulo yakho ukuze ubeke lo myalelo. Umbhali wokuthenga uya kwa
 msgid "Completed"
 msgstr "Kugqityiwe"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "Kugqitywe ngokuzenzekelayo"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "Imeko"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "Ukulungiselelwa kuhlaziyiwe"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1349,10 +1378,6 @@ msgstr "Umxholo awufunyanwanga."
 #: ../../../lib/web/src/lib/query-client.ts
 msgid "Content not modified"
 msgstr "Umxholo awulungiswanga"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "Ulwazi nenkcukacha zomxholo."
 
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 msgid "Continue"
@@ -1445,10 +1470,6 @@ msgstr "Ilizwe"
 msgid "Create"
 msgstr "Yenza"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "Yenza {entityLabel}"
-
 #: src/features/account/account-page.tsx
 msgid "Create a seller account to list items and reach buyers."
 msgstr "Yenza i-akhawunti yomthengisi ukuze udwelise izinto kwaye ufikelele kubathengi."
@@ -1493,16 +1514,13 @@ msgid "Credit not processed"
 msgstr "Ikhredithi ayilungiswanga"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "Imali"
 
 #: src/features/listing/listing-page.tsx
 msgid "Current bid"
 msgstr "Ibhidi yangoku"
-
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "Indawo yangoku"
 
 #. placeholder {0}: formatPrice(bid.current_bid, bid.currency ?? 'gbp')
 #: src/features/buying/my-bids-page.tsx
@@ -1517,6 +1535,11 @@ msgstr "Yezifiso"
 #: src/config/constants.ts
 msgid "Customer initiated"
 msgstr "Iqaliswe ngumthengi"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "Siyani"
 
 #: src/config/constants.ts
 msgid "Damaged"
@@ -1541,8 +1564,8 @@ msgid "Days"
 msgstr "Iintsuku"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "Ukutsalwa kwemali akuvunyelwanga"
+msgid "Debit not allowed"
+msgstr "Ukutsala imali akuvumelekanga"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1706,10 +1729,6 @@ msgstr "Inkcazo"
 msgid "Details"
 msgstr "Iinkcukacha"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "Iphaneli yenkcukacha"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1769,6 +1788,10 @@ msgstr "Ikhatyiwe"
 msgid "Displays the mobile sidebar."
 msgstr "Ibonisa ibara lecala leselula."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "Impikiswano itsaliwe"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "Iphikisiwe"
@@ -1785,6 +1808,7 @@ msgstr "Kwenziwe"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "Khuphela"
 
@@ -1823,6 +1847,10 @@ msgstr "Tsala ifoto ukuze utshintshe ulandelelwano olubonwa ngabathengi."
 #: src/config/constants.ts
 msgid "Duplicate charge"
 msgstr "Intlawulo ephindiweyo"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "Iphindwe ngu"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1914,6 +1942,10 @@ msgstr "Iphelile (ithengisiwe)"
 msgid "Ended (unsold)"
 msgstr "Iphelile (ayithengiswanga)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "Iphele ngaphandle kokuthengisa"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "Iphela ingekaqali"
@@ -1975,7 +2007,6 @@ msgstr "Yandisa zonke"
 msgid "Expand sidebar"
 msgstr "Yandisa ibara lecala"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2053,10 @@ msgstr "Akuphumelelanga ukurhoxisa ukubhatala"
 msgid "Failed to check status"
 msgstr "Ayiphumelelanga ukukhangela isimo"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "Ayiphumelelanga ukujonga intlawulo"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "Akukwazekanga ukucima uluhlu"
@@ -2041,7 +2076,12 @@ msgstr "Ayiphumelelanga ukuqinisekisa"
 msgid "Failed to copy"
 msgstr "Ayiphumelelanga ukukhuphela"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "Ayiphumelelanga ukudala into"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Ayiphumelelanga ukudala ikhonkco"
@@ -2086,6 +2126,7 @@ msgstr "Ayiphumelelanga ukucima ifoto"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "Ayiphumelelanga ukukhuphela"
 
@@ -2205,6 +2246,11 @@ msgstr "Ayiphumelelanga ukuphawula njengokuthunyelweyo"
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "Akuphumelelanga ukushenxisa"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "Ayiphumelelanga ukuvula iisetingi zentlawulo"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2389,10 @@ msgstr "Ayiphumelelanga ukulayisha isiqhoboshelo"
 msgid "Failed to upload photo"
 msgstr "Ayiphumelelanga ukulayisha ifoto"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "Ayiphumelelanga ukutsala impikiswano"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "Iimali"
@@ -2410,10 +2460,6 @@ msgstr "Kwitimu"
 msgid "Full name"
 msgstr "Igama elipheleleyo"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "Izilawuli zomthengisi zexesha elizayo"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "Ngokubanzi"
@@ -2426,6 +2472,11 @@ msgstr "Yifumane simahla"
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Go back"
 msgstr "Buyela"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "Luhlaza"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
@@ -2440,6 +2491,7 @@ msgstr "Qoqa nge-"
 msgid "Group: {0}"
 msgstr "Iqela: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "Ibanjelwe uphononongo"
@@ -2447,6 +2499,10 @@ msgstr "Ibanjelwe uphononongo"
 #: src/features/buying/order-detail-page.tsx
 msgid "Help future buyers — share how this order went."
 msgstr "Nceda abathengi bakamva — yabelana ngendlela esebenze ngayo le oda."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "Ikhowudi ye-hex"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Hidden until the buyer reviews you, or after 14 days."
@@ -2485,6 +2541,8 @@ msgid "I sell as a business"
 msgstr "Ndithengisa njengeshishini"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "Isazisi"
 
@@ -2521,6 +2579,10 @@ msgstr "I-avatar yoonobumba bokuqala"
 msgid "Initials avatar for {name}"
 msgstr "I-avatar yoonobumba bokuqala ka-{name}"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "Ukuthenga ngoko nangoko"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "Imali engonelanga"
@@ -2533,6 +2595,7 @@ msgstr "Umdla {weight}"
 msgid "Interests"
 msgstr "Imidla"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "Ithuba"
@@ -2613,6 +2676,10 @@ msgstr "Yiyeke ize ukuze ubuyise {0} epheleleyo."
 msgid "Leave blank to start on publish."
 msgstr "Shiya kungenanto ukuze uqalise ngokupapasha."
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "Oonobumba, amanani, amakhonkco kunye nemigca engezantsi kuphela"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "Onobumba, amanani, izithuba, oohayifeni kunye neeslashi kuphela"
@@ -2626,6 +2693,8 @@ msgid "Link a Stripe account to accept payments from buyers"
 msgstr "Dibanisa i-akhawunti ye-Stripe ukuze wamkele iintlawulo kubathengi"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Amakhonkco"
@@ -2662,10 +2731,6 @@ msgstr "Uluhlu ludaliwe"
 msgid "Listing deleted"
 msgstr "Uluhlu lucinyiwe"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "Uluhlu luhleliwe"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2742,7 @@ msgid "Listing published"
 msgstr "Uluhlu lupapashiwe"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "Uluhlu lususiwe"
@@ -2686,6 +2752,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "Isaziso singeniswe. Abasebenzi baka-Mochi baza kusihlola ngaphambi kokuba sibonakale."
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2828,6 +2895,7 @@ msgid "Members"
 msgstr "Amalungu"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "Imenyu"
 
@@ -2881,6 +2949,7 @@ msgstr "Eyona incinci"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "Ubuncinane {minDisplay}"
 
@@ -2896,17 +2965,21 @@ msgstr "Ixabiso elincinci"
 msgid "Misleading description"
 msgstr "Inkcazelo elahlekisayo"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "Ayikho: {0}"
+msgid "Missing: {missingFields}"
+msgstr "Ezilahlekileyo: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Imali yeMochi ({0}%): <0>{1}</0> → intlawulo eqikelelweyo{minor}: <1>~{2}</1> phambi kweemali zokulungiselela ze-Stripe."
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Umrhumo we-Mochi ({platform}%): <0>{charged}</0> → imali eqikelelwayo oyifumanayo (ubuncinci): <1>~{paid}</1> phambi kweentlawulo zokulungisa ze-Stripe."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Umrhumo we-Mochi ({platform}%): <0>{charged}</0> → imali eqikelelwayo oyifumanayo ngexesha ngalinye: <1>~{paid}</1> phambi kweentlawulo zokulungisa ze-Stripe."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Umrhumo we-Mochi ({platform}%): <0>{charged}</0> → imali eqikelelwayo oyifumanayo: <1>~{paid}</1> phambi kweentlawulo zokulungisa ze-Stripe."
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +3001,13 @@ msgid "Mochi web"
 msgstr "Iwebhu ye-Mochi"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "Imodeli"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "Ulungelelwaniso"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "Imida yolungelelwaniso ihlaziyiwe"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2955,6 +3025,8 @@ msgstr "Inyanga"
 msgid "Monthly"
 msgstr "Ngenyanga"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "More actions"
 msgstr "Iintshukumo ezongezelelweyo"
@@ -2963,13 +3035,14 @@ msgstr "Iintshukumo ezongezelelweyo"
 msgid "More options"
 msgstr "Ezinye iinketho"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "Ezinye izilawuli ze-akhawunti yomthengisi ziya kubonakala apha njengoko zifumaneka."
-
 #: src/config/constants.ts
 msgid "Most recent"
 msgstr "Eyona itsha"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "Hambisa ku"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Moved"
@@ -2991,6 +3064,7 @@ msgstr "Uluhlu lwam"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 msgid "Name"
 msgstr "Igama"
 
@@ -3053,17 +3127,6 @@ msgstr "Unyaka ozayo"
 msgid "No"
 msgstr "Hayi"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "Akukho zintengiso ze-{0}"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "Akukho zintengiso ze-{0} ku-{1}"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "Akukho {parentClassNames} ongathela kuyo"
@@ -3076,7 +3139,16 @@ msgstr "Akukho mithetho yofikelelo emiselwe. Yongeza imithetho yokulawula ukuba 
 msgid "No activity yet"
 msgstr "Akukho msebenzi okwangoku"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "Akukho luhlu lwefandesi"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "Akukho luhlu lwefandesi ku-{category}"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "Akukho zabelo"
 
@@ -3091,6 +3163,22 @@ msgstr "Akukho lutshintsho lokubonisa"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "Akukho zimvo okwangoku"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "Akukho luhlu lwedijithali"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "Akukho luhlu lwedijithali ku-{category}"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "Akukho luhlu lwexabiso elimisiweyo"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "Akukho luhlu lwexabiso elimisiweyo ku-{category}"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3206,9 @@ msgstr "Akukho luhlu"
 msgid "No listings found"
 msgstr "Akukho luhlu lufunyenweyo"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "Akukho zintengiso ku-{0}"
+msgid "No listings in {category}"
+msgstr "Akukho luhlu ku-{category}"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3230,26 @@ msgstr "Akukho miyalezo okwangoku"
 msgid "No options found."
 msgstr "Akukho khetho lifumanekileyo."
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "Akukho luhlu lokuhlawula into oyifunayo"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "Akukho luhlu lokuhlawula into oyifunayo ku-{category}"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "Akukho bantu bafumanekileyo"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "Akukho luhlu lwezinto zokwenyani"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "Akukho luhlu lwezinto zokwenyani ku-{category}"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3172,10 +3275,6 @@ msgstr "Akukho ziphumo ze-\"{0}\" ku-{1}"
 msgid "No results found"
 msgstr "Akukho ziphumo zifunyenweyo"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "Akukho ziphumo zifumanekileyo."
-
 #: src/features/account/reviews-page.tsx
 msgid "No reviews sent"
 msgstr "Akukho zimvavanyo ezithunyelweyo"
@@ -3191,6 +3290,14 @@ msgstr "Akukho ntengiso"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "Akukho barhumi"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "Akukho luhlu lwerhumo"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "Akukho luhlu lwerhumo ku-{category}"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3220,10 +3327,15 @@ msgstr "Akukho zinkangeleko"
 msgid "No winning bid"
 msgstr "Akukho sabelo siphumeleleyo"
 
+#: src/config/constants.ts
+msgid "Non-compliant"
+msgstr "Ayihambelani nemithetho"
+
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3322,10 +3434,6 @@ msgstr "ye-{0}"
 msgid "of {totalStr}"
 msgstr "kwi-{totalStr}"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "Ivuliwe"
-
 #: src/features/buying/order-detail-page.tsx
 msgid "On the way"
 msgstr "Iseendleleni"
@@ -3347,7 +3455,6 @@ msgstr "Vula izenzo"
 msgid "Open menu"
 msgstr "Vula imenyu"
 
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 #: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "Vula ujikelo"
@@ -3393,6 +3500,11 @@ msgstr "Ngokukhetha"
 msgid "Options"
 msgstr "Iikhetho"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "Orenji"
+
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
@@ -3428,6 +3540,13 @@ msgstr "Isishwankathelo se-oda"
 #: src/config/constants.ts
 msgid "Other"
 msgstr "Okunye"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Other reason"
+msgstr "Esinye isizathu"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -3506,9 +3625,13 @@ msgstr "Hlawula into oyifunayo"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "Ukubhatala akuqalisanga — umthengisi mhlawumbi akagqibanga ukumisela intlawulo"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "Intlawulo ayiphumelelanga"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "Intlawulo ayigqitywanga"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "Intlawulo ayenziwanga ndim"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3649,18 @@ msgstr "Intlawulo igqithile kwixesha lokubhatala"
 msgid "Payment pending"
 msgstr "Intlawulo ilindile"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "Intlawulo iyaqhutyekwa"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "Intlawulo ifunyenwe"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "Intlawulo engenayo i-odolo"
+msgid "Payment unavailable"
+msgstr "Intlawulo ayifumaneki"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3673,6 @@ msgstr "Ilindile"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "Abantu"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "ngexesha"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3564,6 +3687,11 @@ msgstr "Eyokwenyani"
 #: src/features/selling/edit-listing-page.tsx
 msgid "Pickup"
 msgstr "Landa"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "Pinki"
 
 #: src/features/listing/listing-page.tsx
 msgid "Place bid"
@@ -3684,6 +3812,10 @@ msgid "Prohibited or illegal item"
 msgstr "Into ealelwe okanye engekho mthethweni"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "Isikhumbuzi sibuyiselwe kumiselweyo"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
 msgstr "Isikhumbuzi sigciniwe"
 
@@ -3708,6 +3840,7 @@ msgstr "Papasha uluhlu"
 msgid "Publishing..."
 msgstr "Iyapapasha..."
 
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "Ukuthenga kuqinisekisiwe — gqibezela intlawulo"
@@ -3802,6 +3935,11 @@ msgstr "Ushicilelo aluphumelelanga. Nceda uzame kwakhona."
 msgid "Recording produced no audio"
 msgstr "Ushicilelo alunasandi"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "Bomvu"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Redirecting to login."
 msgstr "Iyahanjiswa kwiportal yokungena."
@@ -3831,12 +3969,24 @@ msgid "Refund approved"
 msgstr "Imbuyekezo ivunyiwe"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "Imbuyekezo iqinisekiswe yi-Stripe"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "Imbuyekezo ikhatyiwe"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "Imbuyekezo ayiphumelelanga"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "Imbuyekezo ikhutshiwe"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "Imbuyekezo yenziwe kwi-Stripe"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +4018,14 @@ msgstr "Ibuyekeziwe"
 msgid "Refunded (partial)"
 msgstr "Kubuyiselwe (inxalenye)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "Ibuyekezwe ngabasebenzi"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "Ibuyekezwe ngumthengisi"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +4043,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "Ummandla"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -3945,6 +4104,7 @@ msgstr "Isikhumbuzo"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/selling/my-listings-page.tsx
@@ -3952,16 +4112,12 @@ msgid "Remove"
 msgstr "Susa"
 
 #. placeholder {0}: f.displayLabel
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/browse/home-page.tsx
 msgid "Remove {0} filter"
 msgstr "Susa isihluzi se-{0}"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -3999,6 +4155,10 @@ msgstr "Susa ikhonkco"
 #: src/features/selling/my-listings-page.tsx
 msgid "Remove listing"
 msgstr "Susa uluhlu"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "Susa ilungu"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -4053,10 +4213,11 @@ msgstr "Iyaphindaphindwa"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "Phendula"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "Phendula u-{0}"
@@ -4128,9 +4289,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "Ixabiso lokugcina ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "Ixabiso lokugcina kufuneka liphezulu kunenombolo yokuqala."
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "Ixabiso lokugcina alimele lidlule kwithenga ngoku ixabiso."
@@ -4151,6 +4314,7 @@ msgstr ""
 msgid "Resolved (buyer)"
 msgstr "Sombululwe (umthengi)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "Sombululwe (umthengisi)"
@@ -4226,8 +4390,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "Uphononongo oluvela ku-<0>{0}</0>"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "Uphononongo lufihliwe"
+msgid "Review period ended"
+msgstr "Ixesha lophononongo liphelile"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4288,12 +4452,9 @@ msgid "RSS access revoked"
 msgstr "Ufikelelo lwe-RSS lususiwe"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "Ifidi ye-RSS"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "I-URL ye-RSS ikhutshelwe ku-clipboard"
 
 #: src/features/selling/sale-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -4359,12 +4520,10 @@ msgstr "Icwangcisiwe"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/shared/region-select.tsx
 #: src/components/shared/region-select.tsx
 #: src/features/browse/home-page.tsx
@@ -4578,6 +4737,10 @@ msgstr "Misa indawo yokuqala neyokugqibela"
 msgid "Settings"
 msgstr "Iisetingi"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "Kusonjululwe ngembuyekezo"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4659,6 +4822,11 @@ msgstr "Iyaphuma..."
 msgid "Single line of text only"
 msgstr "Umgca omnye wokubhalwa kuphela"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "Ngwevu yesileyiti"
+
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Small"
@@ -4697,6 +4865,11 @@ msgstr "I-spam okanye ubuqhetseba"
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "Split"
 msgstr "Yahlula"
+
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "Abasebenzi"
 
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
@@ -4749,14 +4922,23 @@ msgstr "Yeka ukubukela"
 msgid "Stripe access revoked"
 msgstr "Ufikelelo lwe-Stripe lususiwe"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "I-akhawunti ye-Stripe iqhagamshelwe kwenye i-akhawunti"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "I-akhawunti ye-Stripe ayikamiselwa ngokupheleleyo"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "I-akhawunti ye-Stripe ayifikeleleki"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "I-Stripe ihlawulisa imali yayo yokulungiselela kunzulu nangakuyo nangakuyo nemali ethile ngembuyiselo nganye. Iimali zangoku zokuhlawula kwemali yakho kunye nommandla zidweliswe kwiBhodi yeStripe yakho."
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4909,6 +5091,10 @@ msgstr "Urhumo luphinde lwavulwa"
 msgid "Subscription resumed"
 msgstr "Urhumo luqhubekile"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "Urhumo luqalile"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -4926,14 +5112,14 @@ msgstr "Icawa"
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Suspended"
-msgstr "Imisiwe okwexeshana"
+msgstr "Inqunyanyisiwe"
 
 #: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/account/account-page.tsx
 #: src/features/account/profile-page.tsx
 msgid "Suspended as seller"
-msgstr "Imisiwe okwexeshana njengomthengisi"
+msgstr "Unqunyanyisiwe njengomthengisi"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Switch to view 1-9"
@@ -4966,6 +5152,11 @@ msgstr "Iiletile"
 #: src/features/buying/saved-page.tsx
 msgid "Tap the bookmark on any listing to save it here."
 msgstr "Cofa uphawu lwencwadi kuluhlu naluphi na ukuze ulugcine apha."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "Luhlaza-bhlowu"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
@@ -5030,6 +5221,10 @@ msgstr "Umxholo oceliweyo awufumanekanga."
 msgid "The seller has been notified and will fulfil your order."
 msgstr "Umthengisi uzisiwe kwaye uya kugcwalisa umyalelo wakho."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The seller wins the dispute, and the order goes back to where it was."
+msgstr "Impikiswano isonjululwa ngokuxhasa umthengisi, kwaye i-oda ibuyela apho ibikhona."
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "The server returned a web page instead of data."
 msgstr "Iseva ibuyise iphepha lewebhu endaweni yedatha."
@@ -5089,22 +5284,14 @@ msgstr "Lo mthengisi akamkeli izibheno ezitsha okwangoku."
 msgid "This seller is not currently accepting new orders."
 msgstr "Lo mthengisi akamkeli ama-oda amatsha okwangoku."
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "Oku kuya kurhoxisa {0} {1, plural, one {ubhalisi olusebenzayo} other {ubhalisi olusebenzayo}} ekupheleni kwexesha lokuhlawula langoku. Abarhumeli baya kuxelelwa. Uluhlu luya kufihlwa kubathengi."
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "Oku kuya kurhoxisa {cancelTitle} ngoku. Intlawulo yokuhlaziya ayiphumelelanga, ngoko ufikelelo luphela kwangoko."
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "Oku kuya kurhoxisa {cancelTitle}. Uya kugcina ufikelelo de kube ngu-{0}, emva koko ayisayi kuhlaziywa."
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "Oku kuya kurhoxisa ifandesi kwaye yazise {0} {1, plural, one {umbhinqi osebenzayo} other {abathengisi abasebenzayo}}. Uluhlu luya kufihlwa kubathengi; ungayidwelisa kwakhona kamva njengentlatyana entsha."
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5127,6 +5314,7 @@ msgid "Time left"
 msgstr "Ixesha eliseleyo"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
 msgstr "Isihloko"
@@ -5141,13 +5329,6 @@ msgstr "Ukuya"
 #: ../../../lib/web/src/components/layout/nav-group.tsx
 msgid "Toggle section"
 msgstr "Vula/vala icandelo"
-
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "Tshintsha i-sidebar"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
@@ -5216,12 +5397,9 @@ msgstr "Ulwesibini"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "Uhlobo"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "Bhala umyalelo okanye khangela"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5244,17 +5422,17 @@ msgstr "Ayikwazi ukuqhagamshela kwiseva ekude"
 msgid "Unable to redirect to login. Please try again."
 msgstr "Akukwazeki ukuthunyelwa kwindawo yokungena. Nceda uzame kwakhona."
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "Akuvunyelwanga"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "Ayifumaneki"
 
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
-msgstr "Ikhululiwe kwisivimbo"
+msgstr "Ukuvalelwa kususiwe"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "Iyaphononongwa"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5274,9 +5452,10 @@ msgstr "IiZwe eziManyeneyo zaseMelika"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5285,18 +5464,14 @@ msgstr "IiZwe eziManyeneyo zaseMelika"
 msgid "Unknown"
 msgstr "Akwaziwa"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "Kucelwe imbali engaziwayo"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "Intlawulo engaziwayo"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "Akunamda"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "Intlawulo engaziwayo"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5311,7 +5486,7 @@ msgstr "Yeka ukurhuma"
 
 #: src/components/shared/audit-labels.ts
 msgid "Unsuspended"
-msgstr "Kususwe ukumiswa"
+msgstr "Ukunqunyanyiswa kususiwe"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/lib/entity-title.ts
@@ -5333,6 +5508,10 @@ msgstr "Uxhobo olungenasihloko"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "Ukuya kwiindawo zedesimali ezi-{dec}"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "Hlaziya indlela yokuhlawula"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5461,6 +5640,11 @@ msgstr "Bonisa i-oda lakho"
 msgid "Viewed by staff"
 msgstr "Kubonwe ngabasebenzi"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "Mfusa"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "Ushicilelo lwelizwi aluxhaswa kule bhrawuza"
@@ -5479,7 +5663,6 @@ msgid "Watch"
 msgstr "Bukela"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "Kubukelweyo"
 
@@ -5504,6 +5687,11 @@ msgstr "Ulwesithathu"
 msgid "When you publish, your listing goes through an automated check. Most listings go live immediately; some are held for Mochi staff to review before they become visible."
 msgstr "Xa upapasha, isaziso sakho sidlula kuhlolo oluzenzekelayo. Uninzi lwezaziso luyabonakala ngoko nangoko; ezinye zibanjelwa ukuhlolwa ngabasebenzi baka-Mochi ngaphambi kokuba zibonakale."
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "Mhlophe"
+
 #: src/features/listing/listing-page.tsx
 msgid "Whole numbers only"
 msgstr "Amanani apheleleyo kuphela"
@@ -5517,6 +5705,21 @@ msgstr "Kutheni olu luhlu lufanele luphinde lujongwe?"
 #: src/features/buying/checkout-page.tsx
 msgid "Winning bid"
 msgstr "Isibheno esiphumelele"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "Tsala impikiswano"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "Tsala impikiswano?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "Itsalwe ngumthengi"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -5597,6 +5800,11 @@ msgstr "Ibhidi yakho"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "Ibhidi yakho (ubuncinane {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "Ibhidi yakho ifikelela kwixabiso lokuthenga ngoku, ngoko ithenga into ngoku nge-{0}. Emva koko uneeyure ezingama-96 zokuhlawula."
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

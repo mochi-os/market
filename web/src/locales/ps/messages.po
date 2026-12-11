@@ -40,10 +40,6 @@ msgstr "(له {0} څخه)"
 msgid "(kept by Stripe)"
 msgstr "(د Stripe لخوا ساتل شوی)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(لږ تر لږه)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -57,6 +53,7 @@ msgstr "(بیرته ورکړل شوی)"
 msgid "(you)"
 msgstr "(تاسو)"
 
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
@@ -79,16 +76,6 @@ msgstr "{0, plural, =1 {د کارکوونکو خبرداری} other {د کارک
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# شتون لري} other {# شتون لري}}"
 
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# وړاندیز} other {# وړاندیزونه}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# کټګوري} other {# کټګورۍ}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -106,7 +93,7 @@ msgstr "{0, plural, one {# پایله} other {# پایلې}}"
 msgid "{0, plural, one {# sale} other {# sales}}"
 msgstr "{0, plural, one {# پلورنه} other {# پلورنې}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -125,9 +112,17 @@ msgstr "{0, plural, one {# ستوری} other {# ستوري}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# فرعي} other {+# فرعي}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {دا به د اوسني بلینګ دورې په پای کې # فعال ګډون لغوه کړي. ګډونوالو ته به خبر ورکړل شي. لیسټینګ به له پیرودونکو پټ شي.} other {دا به د اوسني بلینګ دورې په پای کې # فعال ګډونونه لغوه کړي. ګډونوالو ته به خبر ورکړل شي. لیسټینګ به له پیرودونکو پټ شي.}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {دا به لیلام لغوه کړي او # فعال بولۍ ورکوونکي ته به خبر ورکړي. لیسټینګ به له پیرودونکو پټ شي؛ تاسو یې وروسته د نوې مسودې په توګه بیا لیست کولی شئ.} other {دا به لیلام لغوه کړي او # فعالو بولۍ ورکوونکو ته به خبر ورکړي. لیسټینګ به له پیرودونکو پټ شي؛ تاسو یې وروسته د نوې مسودې په توګه بیا لیست کولی شئ.}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} ورځې"
@@ -148,6 +143,10 @@ msgstr "{0} په کال کې"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "{0}٪ په هر پلور"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {# بولۍ} other {# بولۍ}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -174,10 +173,6 @@ msgstr "{d} ورځ {h} س {m} د"
 msgid "{day}, {from} to {to}"
 msgstr "{day}، {from} تر {to}"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "د {entityLabel} نوم"
-
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
@@ -197,6 +192,10 @@ msgstr "{m} د {s} ث"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, one {# ستوری} other {# ستوري}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} ډېر لوی دی. یو فایل تر ټولو ډېر {maximum} کېدای شي."
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} مساوي وړاندیز کړل"
@@ -208,6 +207,14 @@ msgstr "{price} په میاشت کې"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "{price} په کال کې"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} ورځې)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -488,10 +495,6 @@ msgstr "ټولې تبصرې"
 msgid "All day"
 msgstr "ټوله ورځ"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "هر چا ته اجازه ورکړئ چې {entityLabel} ولټوي"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "د ترتیب اجازه"
@@ -500,6 +503,11 @@ msgstr "د ترتیب اجازه"
 #: src/features/listing/listing-page.tsx
 msgid "Already reported"
 msgstr "مخکې راپور ورکړل شوی"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "کهربايي"
 
 #. placeholder {0}: order.currency.toUpperCase()
 #: src/features/selling/sale-detail-page.tsx
@@ -586,6 +594,11 @@ msgstr "اپیل وساتل شو"
 msgid "Apply"
 msgstr "تطبیق کړئ"
 
+#: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "ومنل شو"
+
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
@@ -791,10 +804,18 @@ msgstr "دوه‌ییزه دوتنه نه ښودل کېږي"
 msgid "Biography"
 msgstr "ژوندلیک"
 
-#: ../../../lib/web/src/components/member-list.tsx
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "تور"
+
 #: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "{name} بلاک کړئ"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "غړی بلاک کړئ"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -812,6 +833,11 @@ msgstr "نه باور لرونکي لینک ته نیویګیشن بنده شو�
 msgid "Blocks"
 msgstr "بلاکونه"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "آبي"
+
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
 msgstr "تخته"
@@ -828,10 +854,6 @@ msgstr "د څنډې رنګ"
 #: src/components/layout/data/sidebar-data.ts
 msgid "Browse"
 msgstr "وپلټئ"
-
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "کټګورۍ وپلټئ"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
@@ -868,9 +890,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "د اوس واخیستلو قیمت ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "د اوس واخیستلو قیمت باید د پیل وړاندیز څخه لوړ وي."
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "اوس یې اخلئ؟"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "اوس یې واخله"
@@ -952,10 +980,11 @@ msgstr "د لغوې لپاره مهال ویش"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
-#: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
+msgid "Cancelled"
+msgstr "لغوه شو"
+
 #: src/components/shared/status-labels.ts
-#: src/features/buying/order-detail-page.tsx
+msgctxt "auction status"
 msgid "Cancelled"
 msgstr "لغوه شو"
 
@@ -963,6 +992,18 @@ msgstr "لغوه شو"
 msgctxt "event status"
 msgid "Cancelled"
 msgstr "لغوه شوی"
+
+#: src/components/shared/status-labels.ts
+#: src/features/buying/order-detail-page.tsx
+msgctxt "order status"
+msgid "Cancelled"
+msgstr "لغوه شو"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/status-labels.ts
+msgctxt "subscription status"
+msgid "Cancelled"
+msgstr "لغوه شو"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Cancelling subscription..."
@@ -993,16 +1034,7 @@ msgstr "لیږدوونکی"
 msgid "Category"
 msgstr "کټګورۍ"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "کټګورۍ جوړه شوه"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "کټګورۍ ړنګه شوه"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "کټګورۍ نوې شوه"
 
@@ -1028,15 +1060,6 @@ msgstr "ټولګی بدل شو"
 msgid "Changed occurrence"
 msgstr "بدله شوې پیښه"
 
-#. placeholder {0}: chargebackReason.toLowerCase()
-#: src/features/buying/order-detail-page.tsx
-msgid "Chargeback {0}"
-msgstr "د پیسو بیرته اخیستنه {0}"
-
-#: src/features/selling/sale-detail-page.tsx
-msgid "Chargeback {chargebackReasonText}"
-msgstr "د پیسو بیرته اخیستنه {chargebackReasonText}"
-
 #: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback dismissed"
@@ -1055,6 +1078,11 @@ msgstr "چارج‌بیک ترلاسه شو"
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback upheld"
 msgstr "چارج‌بیک وساتل شو"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Chargeback: {label}"
+msgstr "د پیسو بیرته اخیستنه: {label}"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Check status"
@@ -1109,9 +1137,15 @@ msgstr "ژبه وټاکئ"
 msgid "City"
 msgstr "ښار"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "ټولګی"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1124,7 +1158,6 @@ msgstr "ښار"
 msgid "Clear"
 msgstr "پاک کړئ"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/buying/saved-page.tsx
 msgid "Clear all"
@@ -1183,13 +1216,9 @@ msgstr "وتړئ"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "نیویګیشن وتړئ"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "پټۍ بنده کړئ"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1286,14 +1315,14 @@ msgstr "د دې امر ځای کولو لپاره خپله تادیه بشپړه
 msgid "Completed"
 msgstr "بشپړ شو"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "په اتوماتيک ډول بشپړ شو"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "حالت"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "تنظیمات نوي شول"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1349,10 +1378,6 @@ msgstr "منځپانګه ونه موندل شوه."
 #: ../../../lib/web/src/lib/query-client.ts
 msgid "Content not modified"
 msgstr "منځپانګه نه ده بدله شوې"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "د شالید معلومات او توضیحات."
 
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 msgid "Continue"
@@ -1445,10 +1470,6 @@ msgstr "هیواد"
 msgid "Create"
 msgstr "جوړ کړئ"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "{entityLabel} جوړ کړئ"
-
 #: src/features/account/account-page.tsx
 msgid "Create a seller account to list items and reach buyers."
 msgstr "د توکو لیست کولو او پیرودونکو ته رسیدو لپاره د پلورونکي حساب جوړ کړئ."
@@ -1493,16 +1514,13 @@ msgid "Credit not processed"
 msgstr "کریډیټ پروسس نه شو"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "اسعار"
 
 #: src/features/listing/listing-page.tsx
 msgid "Current bid"
 msgstr "اوسنۍ بولۍ"
-
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "اوسنی ځای"
 
 #. placeholder {0}: formatPrice(bid.current_bid, bid.currency ?? 'gbp')
 #: src/features/buying/my-bids-page.tsx
@@ -1517,6 +1535,11 @@ msgstr "دودیز"
 #: src/config/constants.ts
 msgid "Customer initiated"
 msgstr "د پیرودونکي لخوا پیل شوی"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "اسماني"
 
 #: src/config/constants.ts
 msgid "Damaged"
@@ -1541,8 +1564,8 @@ msgid "Days"
 msgstr "ورځې"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "ډیبیټ اجازه نلري"
+msgid "Debit not allowed"
+msgstr "ډیبټ ته اجازه نشته"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1706,10 +1729,6 @@ msgstr "تفصیل"
 msgid "Details"
 msgstr "تفصیلات"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "د تفصیلاتو پینل"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1769,6 +1788,10 @@ msgstr "وردکړل شو"
 msgid "Displays the mobile sidebar."
 msgstr "موبایل څنګې پټۍ ښیي."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "شخړه بېرته واخیستل شوه"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "شخړه شو"
@@ -1785,6 +1808,7 @@ msgstr "ترسره شو"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "ډاونلوډ"
 
@@ -1823,6 +1847,10 @@ msgstr "یو عکس راکش کړئ ترڅو هغه ترتیب بدل کړئ چ�
 #: src/config/constants.ts
 msgid "Duplicate charge"
 msgstr "نقل شوې پیسې"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "نقل شوی لخوا"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1914,6 +1942,10 @@ msgstr "پای ته ورسید (پلور شو)"
 msgid "Ended (unsold)"
 msgstr "پای ته ورسید (پلور نشو)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "پرته له پلور پای ته ورسید"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "له پیل مخکې پای ته رسېږي"
@@ -1975,7 +2007,6 @@ msgstr "ټول وغځوئ"
 msgid "Expand sidebar"
 msgstr "څنګلوري لیست خلاص کړئ"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2053,10 @@ msgstr "د تادیې لغوه کول ناکام شول"
 msgid "Failed to check status"
 msgstr "د حالت کتلو پاتې راغلل"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "د تادیې په چک کولو کې پاتې راغلل"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "د لیست پاکول پاتې راغلل"
@@ -2041,7 +2076,12 @@ msgstr "د تاییدولو پاتې راغلل"
 msgid "Failed to copy"
 msgstr "د کاپي کولو پاتې راغلل"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "د توکي جوړولو پاتې راغلل"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "د لینک جوړولو پاتې راغلل"
@@ -2086,6 +2126,7 @@ msgstr "د عکس حذف کولو پاتې راغلل"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "د ډاونلوډ پاتې راغلل"
 
@@ -2205,6 +2246,11 @@ msgstr "د لیږل شوي په توګه نښه کولو پاتې راغلل"
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "لیږدول ناکام شول"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "د تادیې ترتیباتو په پرانیستلو کې پاتې راغلل"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2389,10 @@ msgstr "د ضمیمې اپلوډ پاتې راغلل"
 msgid "Failed to upload photo"
 msgstr "د عکس اپلوډ پاتې راغلل"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "د شخړې په بېرته اخیستلو کې پاتې راغلل"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "فیسونه"
@@ -2410,10 +2460,6 @@ msgstr "د ښکارندوی څخه"
 msgid "Full name"
 msgstr "بشپړ نوم"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "د راتلونکي پلورونکي کنټرولونه"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "عمومي"
@@ -2426,6 +2472,11 @@ msgstr "وړیا یې ترلاسه کړئ"
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Go back"
 msgstr "بېرته"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "زرغون"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
@@ -2440,6 +2491,7 @@ msgstr "ګروپ بندي"
 msgid "Group: {0}"
 msgstr "ډله: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "د بیا کتنې لپاره ونیول شوی"
@@ -2447,6 +2499,10 @@ msgstr "د بیا کتنې لپاره ونیول شوی"
 #: src/features/buying/order-detail-page.tsx
 msgid "Help future buyers — share how this order went."
 msgstr "د راتلونکو پیرودونکو سره مرسته وکړئ — شریک کړئ چې دا امر څنګه پای ته ورسید."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "هیکس کوډ"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Hidden until the buyer reviews you, or after 14 days."
@@ -2485,6 +2541,8 @@ msgid "I sell as a business"
 msgstr "زه د سوداګرۍ په توګه پلورم"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "پېژندنه"
 
@@ -2521,6 +2579,10 @@ msgstr "د لومړنیو تورو اوتار"
 msgid "Initials avatar for {name}"
 msgstr "د {name} لپاره د لومړنیو تورو اوتار"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "سمدستي پېرود"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "ناکافي پیسې"
@@ -2533,6 +2595,7 @@ msgstr "لېوالتیا {weight}"
 msgid "Interests"
 msgstr "علاقې"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "وقفه"
@@ -2613,6 +2676,10 @@ msgstr "د بشپړې پاتې {0} بیرته ورکړې لپاره خالي پ�
 msgid "Leave blank to start on publish."
 msgstr "د خپریدو په وخت پیل لپاره خالي پریږدئ."
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "یوازې توري، شمېرې، د نښلولو کرښې او لاندې کرښې"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "یوازې توري، شمېرې، تشې، منډکې کرښې او کږې کرښې"
@@ -2626,6 +2693,8 @@ msgid "Link a Stripe account to accept payments from buyers"
 msgstr "د پیرودونکو څخه د تادیاتو منلو لپاره د Stripe حساب وصل کړئ"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "لینکونه"
@@ -2662,10 +2731,6 @@ msgstr "لیسټینګ جوړ شو"
 msgid "Listing deleted"
 msgstr "لیسټینګ وشلید"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "لیسټینګ وسمول شو"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2742,7 @@ msgid "Listing published"
 msgstr "لیسټینګ خپور شو"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "لیسټینګ لیرې شو"
@@ -2686,6 +2752,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "لیست وسپارل شو. د خپرېدو دمخه به یې د Mochi کارکوونکي بیاکتنه وکړي."
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2828,6 +2895,7 @@ msgid "Members"
 msgstr "غړي"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "مینو"
 
@@ -2881,6 +2949,7 @@ msgstr "لږ"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "لږ تر لږه {minDisplay}"
 
@@ -2896,17 +2965,21 @@ msgstr "لږ تر لږه بیه"
 msgid "Misleading description"
 msgstr "ګمراه کوونکی تفصیل"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "ورک: {0}"
+msgid "Missing: {missingFields}"
+msgstr "ورک: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "د Mochi فیس ({0}%): <0>{1}</0> → اټکل شوې ورکړه{minor}: <1>~{2}</1> د Stripe پروسس کولو فیس څخه مخکې."
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "د Mochi فیس ({platform}%): <0>{charged}</0> ← اټکل شوې ادایګي (لږ تر لږه): <1>~{paid}</1> د Stripe د پروسس فیسونو مخکې."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "د Mochi فیس ({platform}%): <0>{charged}</0> ← په هره دوره کې اټکل شوې ادایګي: <1>~{paid}</1> د Stripe د پروسس فیسونو مخکې."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "د Mochi فیس ({platform}%): <0>{charged}</0> ← اټکل شوې ادایګي: <1>~{paid}</1> د Stripe د پروسس فیسونو مخکې."
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +3001,13 @@ msgid "Mochi web"
 msgstr "Mochi وېب"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "ماډل"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "څارنه"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "د اعتدال حدونه تازه شول"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2955,6 +3025,8 @@ msgstr "میاشت"
 msgid "Monthly"
 msgstr "میاشتني"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "More actions"
 msgstr "نورې کړنې"
@@ -2963,13 +3035,14 @@ msgstr "نورې کړنې"
 msgid "More options"
 msgstr "نور انتخابونه"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "د پلورونکي حساب نور کنټرولونه به دلته ښکاره شي کله چې شتون ولري."
-
 #: src/config/constants.ts
 msgid "Most recent"
 msgstr "ډیر تازه"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "ته ولېږدوئ"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Moved"
@@ -2991,6 +3064,7 @@ msgstr "زما لیستونه"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 msgid "Name"
 msgstr "نوم"
 
@@ -3053,17 +3127,6 @@ msgstr "راتلونکی کال"
 msgid "No"
 msgstr "نه"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "هیڅ {0} لیستونه نشته"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "په {1} کې هیڅ {0} لیستونه نشته"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "د اضافه کولو لپاره هیڅ {parentClassNames} نشته"
@@ -3076,7 +3139,16 @@ msgstr "د لاسرسي قاعدې نه دي تنظیم شوې. د دې سرچی
 msgid "No activity yet"
 msgstr "تر اوسه هیڅ فعالیت نشته"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "د لیلام هیڅ لیسټینګ نشته"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "په {category} کې د لیلام هیڅ لیسټینګ نشته"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "هیڅ بیډ نشته"
 
@@ -3091,6 +3163,22 @@ msgstr "د ښودلو لپاره هیڅ بدلون نشته"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "تر اوسه هیڅ تبصرې نشته"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "هیڅ ډیجیټل لیسټینګ نشته"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "په {category} کې هیڅ ډیجیټل لیسټینګ نشته"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "د ثابتې بیې هیڅ لیسټینګ نشته"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "په {category} کې د ثابتې بیې هیڅ لیسټینګ نشته"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3206,9 @@ msgstr "هیڅ لیستونه نشته"
 msgid "No listings found"
 msgstr "هیڅ لیستونه ونه موندل شول"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "په {0} کې هیڅ لیستونه نشته"
+msgid "No listings in {category}"
+msgstr "په {category} کې هیڅ لیسټینګ نشته"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3230,26 @@ msgstr "تر اوسه هیڅ پیغامونه نشته"
 msgid "No options found."
 msgstr "هیڅ اختیارونه ونه موندل شول."
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "د «هغه څه چې غواړئ ورکړئ» هیڅ لیسټینګ نشته"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "په {category} کې د «هغه څه چې غواړئ ورکړئ» هیڅ لیسټینګ نشته"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "هیڅ خلک ونه موندل شول"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "هیڅ فزیکي لیسټینګ نشته"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "په {category} کې هیڅ فزیکي لیسټینګ نشته"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3172,10 +3275,6 @@ msgstr "په {1} کې د \"{0}\" لپاره هیڅ پایلې نشته"
 msgid "No results found"
 msgstr "هیڅ پایله ونه موندل شوه"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "هیڅ پایلې ونه موندل شوې."
-
 #: src/features/account/reviews-page.tsx
 msgid "No reviews sent"
 msgstr "هیڅ لیږل شوې بیاکتنې نشته"
@@ -3191,6 +3290,14 @@ msgstr "هیڅ پلورنې نشته"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "هیڅ ګډونوالان نشته"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "د ګډون هیڅ لیسټینګ نشته"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "په {category} کې د ګډون هیڅ لیسټینګ نشته"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3220,10 +3327,15 @@ msgstr "هیڅ کتنې نشته"
 msgid "No winning bid"
 msgstr "هیڅ ګټونکی بیډ نشته"
 
+#: src/config/constants.ts
+msgid "Non-compliant"
+msgstr "له قواعدو سره سم نه"
+
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3322,10 +3434,6 @@ msgstr "د {0} څخه"
 msgid "of {totalStr}"
 msgstr "له {totalStr} څخه"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "فعال"
-
 #: src/features/buying/order-detail-page.tsx
 msgid "On the way"
 msgstr "لارې ده"
@@ -3347,7 +3455,6 @@ msgstr "کړنې پرانیزئ"
 msgid "Open menu"
 msgstr "مینو خلاص کړئ"
 
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 #: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "نیویګیشن خلاص کړئ"
@@ -3393,6 +3500,11 @@ msgstr "اختیاري"
 msgid "Options"
 msgstr "اختیارونه"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "نارنجي"
+
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
@@ -3428,6 +3540,13 @@ msgstr "د فرمایش لنډیز"
 #: src/config/constants.ts
 msgid "Other"
 msgstr "نور"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Other reason"
+msgstr "بل لامل"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -3506,9 +3625,13 @@ msgstr "هغه څه چې تاسو غواړئ ورکړئ"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "د تادیې چک آوټ پیل نشو — پلورونکي ممکن د تادیې تنظیم بشپړ نه وي کړی"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "تادیه ناکامه شوه"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "تادیه بشپړه نه شوه"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "تادیه ما نه ده کړې"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3649,18 @@ msgstr "تادیه له موده تېره ده"
 msgid "Payment pending"
 msgstr "تادیه پاتې ده"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "تادیه پروسس کېږي"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "تادیه ترلاسه شوه"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "له امر پرته تادیه"
+msgid "Payment unavailable"
+msgstr "تادیه نه شته"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3673,6 @@ msgstr "په تمه"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "خلک"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "په هره دوره"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3564,6 +3687,11 @@ msgstr "فزیکي"
 #: src/features/selling/edit-listing-page.tsx
 msgid "Pickup"
 msgstr "اخیستنه"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "ګلابي"
 
 #: src/features/listing/listing-page.tsx
 msgid "Place bid"
@@ -3684,6 +3812,10 @@ msgid "Prohibited or illegal item"
 msgstr "منع شوی یا غیرقانوني توکی"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "پرامپټ ډیفالټ ته بیرته تنظیم شو"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
 msgstr "پرامپټ خوندي شو"
 
@@ -3708,6 +3840,7 @@ msgstr "لیست خپرول"
 msgid "Publishing..."
 msgstr "د خپرولو په حال کې..."
 
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "پیرودنه تایید شوه — تادیه بشپړه کړئ"
@@ -3802,6 +3935,11 @@ msgstr "ثبت ناکام شو. مهرباني وکړئ بیا هڅه وکړئ."
 msgid "Recording produced no audio"
 msgstr "ثبت هیڅ غږ نه لري"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "سور"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Redirecting to login."
 msgstr "ننوتلو ته بیرته لارښود کول."
@@ -3831,12 +3969,24 @@ msgid "Refund approved"
 msgstr "بیرته ورکړه تصویب شوه"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "بیرته ورکړه د Stripe لخوا تایید شوه"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "بیرته ورکړه رد شوه"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "بیرته ورکړه ناکامه شوه"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "بیرته ورکړه وشوه"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "بیرته ورکړه په Stripe کې وشوه"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +4018,14 @@ msgstr "بیرته ورکړل شوی"
 msgid "Refunded (partial)"
 msgstr "بیرته ورکړل شوی (جزوي)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "د کارمندانو لخوا بیرته ورکړل شو"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "د خرڅوونکي لخوا بیرته ورکړل شو"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +4043,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "سیمه"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -3945,6 +4104,7 @@ msgstr "یادونه"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/selling/my-listings-page.tsx
@@ -3952,16 +4112,12 @@ msgid "Remove"
 msgstr "لرې کول"
 
 #. placeholder {0}: f.displayLabel
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/browse/home-page.tsx
 msgid "Remove {0} filter"
 msgstr "{0} فلټر لرې کړئ"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -3999,6 +4155,10 @@ msgstr "لینک لرې کړئ"
 #: src/features/selling/my-listings-page.tsx
 msgid "Remove listing"
 msgstr "لیست لرې کړئ"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "غړی لرې کړئ"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -4053,10 +4213,11 @@ msgstr "تکراریږي"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "ځواب"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "{0} ته ځواب ووایاست"
@@ -4128,9 +4289,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "د ذخیرې بیه ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "د ذخیرې بیه باید د پیل وړاندیز څخه لوړه وي."
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "د ذخیرې بیه باید د اوس واخیستلو قیمت څخه لوړه نه وي."
@@ -4151,6 +4314,7 @@ msgstr ""
 msgid "Resolved (buyer)"
 msgstr "حل شوی (پیرودونکی)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "حل شوی (پلورونکی)"
@@ -4226,8 +4390,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "بیاکتنه له <0>{0}</0>"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "بیاکتنه پټه شوه"
+msgid "Review period ended"
+msgstr "د بیاکتنې موده پای ته ورسېده"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4288,12 +4452,9 @@ msgid "RSS access revoked"
 msgstr "د RSS لاسرسی بیرته واخیستل شو"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "RSS فیډ"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "د RSS URL کلیپبورډ ته کاپي شو"
 
 #: src/features/selling/sale-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -4359,12 +4520,10 @@ msgstr "مهال ویش شوی"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/shared/region-select.tsx
 #: src/components/shared/region-select.tsx
 #: src/features/browse/home-page.tsx
@@ -4578,6 +4737,10 @@ msgstr "سرچینه او منزل وټاکئ"
 msgid "Settings"
 msgstr "تنظیمات"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "د بیرته ورکړې له لارې حل شو"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4659,6 +4822,11 @@ msgstr "د وتلو په حال کې..."
 msgid "Single line of text only"
 msgstr "یوازې د متن یوه کرښه"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "سلیټي خړ"
+
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Small"
@@ -4697,6 +4865,11 @@ msgstr "سپام یا کلاهبرداري"
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "Split"
 msgstr "وېشل"
+
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "کارکوونکي"
 
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
@@ -4749,14 +4922,23 @@ msgstr "کتل بند کړئ"
 msgid "Stripe access revoked"
 msgstr "د Stripe لاسرسی بیرته واخیستل شو"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "د Stripe حساب له بل حساب سره تړل شوی"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "د Stripe حساب لا تر اوسه بشپړ تنظیم شوی نه دی"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "د Stripe حساب ته رسېدل نه کېږي"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe د هرې راکړې ورکړې لپاره خپله پروسس فیس او د هرې چارج‌بیک لپاره ثابته فیس اخلي. ستاسو د اوسني اسعار او سیمې لپاره موجوده نرخونه ستاسو د Stripe ډشبورډ کې لیست شوي دي."
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4909,6 +5091,10 @@ msgstr "ګډون بیا فعال شو"
 msgid "Subscription resumed"
 msgstr "ګډون بیا پیل شو"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "ګډون پیل شو"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -4926,14 +5112,14 @@ msgstr "یکشنبه"
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Suspended"
-msgstr "ودرول شو"
+msgstr "ځنډول شوی"
 
 #: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/account/account-page.tsx
 #: src/features/account/profile-page.tsx
 msgid "Suspended as seller"
-msgstr "د خرڅوونکي په توګه ودرول شو"
+msgstr "د خرڅوونکي په توګه وځنډول شو"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Switch to view 1-9"
@@ -4966,6 +5152,11 @@ msgstr "ټاګونه"
 #: src/features/buying/saved-page.tsx
 msgid "Tap the bookmark on any listing to save it here."
 msgstr "دلته خوندي کولو لپاره د هرې لیست په بک مارک باندې کلیک وکړئ."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "زرغون آبي"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
@@ -5030,6 +5221,10 @@ msgstr "غوښتل شوې منځپانګه ونه موندل شوه."
 msgid "The seller has been notified and will fulfil your order."
 msgstr "پلورونکی خبر شوی او ستاسو امر به پوره کوي."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The seller wins the dispute, and the order goes back to where it was."
+msgstr "شخړه د خرڅوونکي په ګټه حل کېږي، او فرمایش خپل پخواني حالت ته راګرځي."
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "The server returned a web page instead of data."
 msgstr "سرور د معلوماتو پر ځای یوه ویب پاڼه راستنه کړه."
@@ -5053,7 +5248,7 @@ msgstr "دا لیست {0} دی. سمول غیرفعال دي."
 
 #: src/features/listing/listing-page.tsx
 msgid "This listing is on hold pending review"
-msgstr "دا اعلان تر بیاکتنې پورې ځنډول شوی"
+msgstr "دا اعلان تر بیاکتنې پورې نیول شوی"
 
 #: src/features/listing/listing-page.tsx
 msgid "This listing was rejected"
@@ -5089,22 +5284,14 @@ msgstr "دا خرڅوونکی اوس مهال نوي وړاندیزونه نه �
 msgid "This seller is not currently accepting new orders."
 msgstr "دا خرڅوونکی اوس مهال نوي امرونه نه مني."
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "دا به {0} فعال {1, plural, one {ګډون} other {ګډونونه}} د اوسنۍ بیلینګ مودې په پای کې لغوه کړي. ګډوونکو ته به خبر ورکړل شي. لیست به د پیرودونکو څخه پټ شي."
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "دا به {cancelTitle} همدا اوس لغوه کړي. د نوي کولو تادیه یې ناکامه شوه، نو لاسرسی سمدستي پای ته رسېږي."
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "دا به {cancelTitle} لغوه کړي. تاسو به تر {0} پورې لاسرسی ولرئ، له هغې وروسته به نوې نشي."
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "دا به نیلام لغوه کړي او {0} فعال {1, plural, one {وړاندیز کوونکی} other {وړاندیز کوونکي}} ته خبر ورکړي. لیست به د پیرودونکو څخه پټ شي؛ تاسو یې وروسته د نوې مسودې په توګه بیا لیست کولی شئ."
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5127,6 +5314,7 @@ msgid "Time left"
 msgstr "پاتې وخت"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
 msgstr "سرلیک"
@@ -5141,13 +5329,6 @@ msgstr "ته"
 #: ../../../lib/web/src/components/layout/nav-group.tsx
 msgid "Toggle section"
 msgstr "برخه بدلول"
-
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "د څنګ پټه بدل کړئ"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
@@ -5216,12 +5397,9 @@ msgstr "سه‌شنبه"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "ډول"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "د کمانډ یا لټون لپاره ولیکئ"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5244,10 +5422,6 @@ msgstr "له لرې پرتي سرور سره نښلېدل ونشول"
 msgid "Unable to redirect to login. Please try again."
 msgstr "ننوتلو ته لارښوونه نشي کیدلی. مهرباني وکړئ بیا هڅه وکړئ."
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "غیر مجاز"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "نه شته"
@@ -5255,6 +5429,10 @@ msgstr "نه شته"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "بندیز لرې شو"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "تر بیاکتنې لاندې"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5274,9 +5452,10 @@ msgstr "متحده ایالات"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5285,18 +5464,14 @@ msgstr "متحده ایالات"
 msgid "Unknown"
 msgstr "نامعلوم"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "نامعلوم تاریخچه وغوښتل شوه"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "نامعلوم چارج"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "بې حده"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "ناپېژندل شوې تادیه"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5311,7 +5486,7 @@ msgstr "له ګډون وتل"
 
 #: src/components/shared/audit-labels.ts
 msgid "Unsuspended"
-msgstr "ودرول لرې شو"
+msgstr "ځنډول لرې شو"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/lib/entity-title.ts
@@ -5333,6 +5508,10 @@ msgstr "بې سرلیکه لیست"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "تر {dec} اعشاری ځایونو پورې"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "د تادیې طریقه تازه کړئ"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5461,6 +5640,11 @@ msgstr "خپل امر وګورئ"
 msgid "Viewed by staff"
 msgstr "د کارمندانو لخوا ولیدل شو"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "بنفش"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "په دې براوزر کې غږ ثبتول ملاتړ نه لري"
@@ -5479,7 +5663,6 @@ msgid "Watch"
 msgstr "وګورئ"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "کتل شوی"
 
@@ -5502,7 +5685,12 @@ msgstr "چهارشنبه"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "When you publish, your listing goes through an automated check. Most listings go live immediately; some are held for Mochi staff to review before they become visible."
-msgstr "کله چې تاسو خپروئ، ستاسو لیست د اتوماتیک کتنې څخه تېرېږي. ډېری لیستونه سمدلاسه خپرېږي؛ ځینې یې د لیدلو کېدو دمخه د Mochi کارکوونکو د بیاکتنې لپاره ساتل کیږي."
+msgstr "کله چې تاسو خپروئ، ستاسو لیست د اتوماتیک کتنې څخه تېرېږي. ډېری لیستونه سمدلاسه خپرېږي؛ ځینې یې د لیدلو کېدو دمخه د Mochi کارکوونکو د بیاکتنې لپاره نیول کیږي."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "سپین"
 
 #: src/features/listing/listing-page.tsx
 msgid "Whole numbers only"
@@ -5517,6 +5705,21 @@ msgstr "ولې باید دا لیست بیا وکتل شي؟"
 #: src/features/buying/checkout-page.tsx
 msgid "Winning bid"
 msgstr "ګټونکی وړاندیز"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "شخړه بېرته واخلئ"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "شخړه بېرته اخلئ؟"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "د پیرودونکي لخوا بېرته واخیستل شوه"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -5597,6 +5800,11 @@ msgstr "ستاسو وړاندیز"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "ستاسو وړاندیز (لږ تر لږه {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "ستاسو بولۍ د «اوس یې واخله» بیې ته رسېږي، نو دا توکی همدا اوس په {0} اخلي. بیا تاسو د تادیې لپاره 96 ساعته لرئ."
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

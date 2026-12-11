@@ -3,7 +3,7 @@
 // This file is part of Mochi, licensed under the GNU AGPL v3 with the
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
 import type { Fees } from '@/types'
-import { Trans, useLingui } from '@lingui/react/macro'
+import { Trans } from '@lingui/react/macro'
 import { useFormatPrice, toMinorUnits } from '@/lib/format'
 
 interface FeePreviewProps {
@@ -19,7 +19,6 @@ export function FeePreview({
   currency,
   pricing,
 }: FeePreviewProps) {
-  const { t } = useLingui()
   const formatPrice = useFormatPrice()
   if (!fees) return null
   if (pricing === 'auction') {
@@ -48,26 +47,39 @@ export function FeePreview({
   const total = toMinorUnits(price, currency)
   const fee = Math.floor((total * fees.platform) / 100)
   const payout = total - fee
-  const minor =
-    pricing === 'pwyw'
-      ? ' ' + t`(minimum)`
-      : pricing === 'subscription'
-        ? ' ' + t`per period`
-        : ''
+  const platform = fees.platform
+  const charged = formatPrice(fee, currency)
+  const paid = formatPrice(payout, currency)
 
+  // One whole sentence per pricing model, so a translator sees the payout's
+  // qualifier inside its sentence.
   return (
     <p className='text-muted-foreground text-xs'>
-      <Trans>
-        Mochi fee ({fees.platform}%):{' '}
-        <span className='text-foreground font-medium'>
-          {formatPrice(fee, currency)}
-        </span>{' '}
-        → estimated payout{minor}:{' '}
-        <span className='text-foreground font-medium'>
-          ~{formatPrice(payout, currency)}
-        </span>{' '}
-        before Stripe processing fees.
-      </Trans>
+      {pricing === 'pwyw' ? (
+        <Trans>
+          Mochi fee ({platform}%):{' '}
+          <span className='text-foreground font-medium'>{charged}</span> →
+          estimated payout (minimum):{' '}
+          <span className='text-foreground font-medium'>~{paid}</span> before
+          Stripe processing fees.
+        </Trans>
+      ) : pricing === 'subscription' ? (
+        <Trans>
+          Mochi fee ({platform}%):{' '}
+          <span className='text-foreground font-medium'>{charged}</span> →
+          estimated payout per period:{' '}
+          <span className='text-foreground font-medium'>~{paid}</span> before
+          Stripe processing fees.
+        </Trans>
+      ) : (
+        <Trans>
+          Mochi fee ({platform}%):{' '}
+          <span className='text-foreground font-medium'>{charged}</span> →
+          estimated payout:{' '}
+          <span className='text-foreground font-medium'>~{paid}</span> before
+          Stripe processing fees.
+        </Trans>
+      )}
     </p>
   )
 }

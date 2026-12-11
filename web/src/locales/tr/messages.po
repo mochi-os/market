@@ -40,10 +40,6 @@ msgstr "({0} kaynağından)"
 msgid "(kept by Stripe)"
 msgstr "(Stripe tarafından tutulur)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(en az)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -57,6 +53,7 @@ msgstr "(iade edildi)"
 msgid "(you)"
 msgstr "(sen)"
 
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
@@ -79,16 +76,6 @@ msgstr "{0, plural, =1 {Ekipten uyarı} other {Ekipten uyarılar}}"
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# adet mevcut} other {# adet mevcut}}"
 
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# teklif} other {# teklif}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# kategori} other {# kategori}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -106,7 +93,7 @@ msgstr "{0, plural, one {# sonuç} other {# sonuç}}"
 msgid "{0, plural, one {# sale} other {# sales}}"
 msgstr "{0, plural, one {# satış} other {# satış}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -125,9 +112,17 @@ msgstr "{0, plural, one {# yıldız} other {# yıldız}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# iç içe} other {+# iç içe}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {Bu işlem, mevcut fatura döneminin sonunda # etkin aboneliği iptal edecek. Abonelere bildirim gönderilecek. İlan alıcılardan gizlenecek.} other {Bu işlem, mevcut fatura döneminin sonunda # etkin aboneliği iptal edecek. Abonelere bildirim gönderilecek. İlan alıcılardan gizlenecek.}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {Bu işlem açık artırmayı iptal edecek ve # etkin teklif vereni bilgilendirecek. İlan alıcılardan gizlenecek; daha sonra yeni bir taslak olarak yeniden listeleyebilirsin.} other {Bu işlem açık artırmayı iptal edecek ve # etkin teklif vereni bilgilendirecek. İlan alıcılardan gizlenecek; daha sonra yeni bir taslak olarak yeniden listeleyebilirsin.}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} gün"
@@ -148,6 +143,10 @@ msgstr "Yıllık {0}"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "Satış başına %{0}"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {# teklif} other {# teklif}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -174,10 +173,6 @@ msgstr "{d} g {h} sa {m} dk"
 msgid "{day}, {from} to {to}"
 msgstr "{day}, {from} - {to}"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "{entityLabel} adı"
-
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
@@ -197,6 +192,10 @@ msgstr "{m} dk {s} sn"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, one {# yıldız} other {# yıldız}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} çok büyük. Bir dosya en fazla {maximum} olabilir."
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} beraberlik teklif etti"
@@ -208,6 +207,14 @@ msgstr "Aylık {price}"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "Yıllık {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} gün)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -488,10 +495,6 @@ msgstr "Tüm yorumlar"
 msgid "All day"
 msgstr "Tüm gün"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "Herkesin {entityLabel} aramasına izin ver"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "Şuna göre sıralamaya izin ver"
@@ -500,6 +503,11 @@ msgstr "Şuna göre sıralamaya izin ver"
 #: src/features/listing/listing-page.tsx
 msgid "Already reported"
 msgstr "Zaten bildirildi"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "Kehribar"
 
 #. placeholder {0}: order.currency.toUpperCase()
 #: src/features/selling/sale-detail-page.tsx
@@ -586,6 +594,11 @@ msgstr "İtiraz kabul edildi"
 msgid "Apply"
 msgstr "Uygula"
 
+#: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "Onaylandı"
+
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
@@ -791,10 +804,18 @@ msgstr "İkili dosya gösterilmiyor"
 msgid "Biography"
 msgstr "Biyografi"
 
-#: ../../../lib/web/src/components/member-list.tsx
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "Siyah"
+
 #: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "{name} kullanıcısını engelle"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "Üyeyi engelle"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -812,6 +833,11 @@ msgstr "Güvenilmeyen bağlantıya gezinme engellendi"
 msgid "Blocks"
 msgstr "Bloklar"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "Mavi"
+
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
 msgstr "Pano"
@@ -828,10 +854,6 @@ msgstr "Kenarlık rengi"
 #: src/components/layout/data/sidebar-data.ts
 msgid "Browse"
 msgstr "Gözat"
-
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "Kategorilere göz at"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
@@ -868,9 +890,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "Hemen al fiyatı ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "Hemen al fiyatı başlangıç teklifinden yüksek olmalıdır."
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "Hemen alınsın mı?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "Şimdi satın al"
@@ -952,15 +980,28 @@ msgstr "İptal planlandı"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
-#: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
+msgid "Cancelled"
+msgstr "İptal edildi"
+
 #: src/components/shared/status-labels.ts
-#: src/features/buying/order-detail-page.tsx
+msgctxt "auction status"
 msgid "Cancelled"
 msgstr "İptal edildi"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
+msgid "Cancelled"
+msgstr "İptal edildi"
+
+#: src/components/shared/status-labels.ts
+#: src/features/buying/order-detail-page.tsx
+msgctxt "order status"
+msgid "Cancelled"
+msgstr "İptal edildi"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/status-labels.ts
+msgctxt "subscription status"
 msgid "Cancelled"
 msgstr "İptal edildi"
 
@@ -993,16 +1034,7 @@ msgstr "Kargo şirketi"
 msgid "Category"
 msgstr "Kategori"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "Kategori oluşturuldu"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "Kategori silindi"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "Kategori güncellendi"
 
@@ -1028,15 +1060,6 @@ msgstr "Sınıf değiştirildi"
 msgid "Changed occurrence"
 msgstr "Değiştirilmiş yineleme"
 
-#. placeholder {0}: chargebackReason.toLowerCase()
-#: src/features/buying/order-detail-page.tsx
-msgid "Chargeback {0}"
-msgstr "Ters ibraz {0}"
-
-#: src/features/selling/sale-detail-page.tsx
-msgid "Chargeback {chargebackReasonText}"
-msgstr "Ters ibraz {chargebackReasonText}"
-
 #: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback dismissed"
@@ -1055,6 +1078,11 @@ msgstr "Ters ibraz alındı"
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback upheld"
 msgstr "Ters ibraz kabul edildi"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Chargeback: {label}"
+msgstr "Ters ibraz: {label}"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Check status"
@@ -1109,9 +1137,15 @@ msgstr "Dil seçin"
 msgid "City"
 msgstr "Şehir"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "Sınıf"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1124,7 +1158,6 @@ msgstr "Şehir"
 msgid "Clear"
 msgstr "Temizle"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/buying/saved-page.tsx
 msgid "Clear all"
@@ -1183,13 +1216,9 @@ msgstr "Kapat"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "Gezinmeyi kapat"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "Paneli kapat"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1286,14 +1315,14 @@ msgstr "Bu siparişi vermek için ödemenizi tamamlayın. Ödeme yapıldıktan s
 msgid "Completed"
 msgstr "Tamamlandı"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "Otomatik olarak tamamlandı"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "Durum"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "Yapılandırma güncellendi"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1349,10 +1378,6 @@ msgstr "İçerik bulunamadı."
 #: ../../../lib/web/src/lib/query-client.ts
 msgid "Content not modified"
 msgstr "İçerik değiştirilmedi"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "Bağlamsal bilgi ve ayrıntılar."
 
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 msgid "Continue"
@@ -1445,10 +1470,6 @@ msgstr "Ülke"
 msgid "Create"
 msgstr "Oluştur"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "{entityLabel} oluştur"
-
 #: src/features/account/account-page.tsx
 msgid "Create a seller account to list items and reach buyers."
 msgstr "Ürün listelemek ve alıcılara ulaşmak için bir satıcı hesabı oluşturun."
@@ -1493,16 +1514,13 @@ msgid "Credit not processed"
 msgstr "Kredi işlenmedi"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "Para birimi"
 
 #: src/features/listing/listing-page.tsx
 msgid "Current bid"
 msgstr "Mevcut teklif"
-
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "Mevcut konum"
 
 #. placeholder {0}: formatPrice(bid.current_bid, bid.currency ?? 'gbp')
 #: src/features/buying/my-bids-page.tsx
@@ -1517,6 +1535,11 @@ msgstr "Özel"
 #: src/config/constants.ts
 msgid "Customer initiated"
 msgstr "Müşteri başlattı"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "Camgöbeği"
 
 #: src/config/constants.ts
 msgid "Damaged"
@@ -1541,8 +1564,8 @@ msgid "Days"
 msgstr "Gün"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "Borç yetkilendirilmedi"
+msgid "Debit not allowed"
+msgstr "Borçlandırmaya izin verilmedi"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1706,10 +1729,6 @@ msgstr "Açıklama"
 msgid "Details"
 msgstr "Ayrıntılar"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "Ayrıntılar paneli"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1769,6 +1788,10 @@ msgstr "Kapatıldı"
 msgid "Displays the mobile sidebar."
 msgstr "Mobil kenar çubuğunu görüntüler."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "Anlaşmazlık geri çekildi"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "İtiraz edildi"
@@ -1785,6 +1808,7 @@ msgstr "Tamamlandı"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "İndir"
 
@@ -1823,6 +1847,10 @@ msgstr "Alıcıların gördüğü sırayı değiştirmek için bir fotoğrafı s
 #: src/config/constants.ts
 msgid "Duplicate charge"
 msgstr "Yinelenen ücretlendirme"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "Yineleyen"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1914,6 +1942,10 @@ msgstr "Sona erdi (satıldı)"
 msgid "Ended (unsold)"
 msgstr "Sona erdi (satılmadı)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "Satış olmadan sona erdi"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "Başlamadan önce bitiyor"
@@ -1975,7 +2007,6 @@ msgstr "Tümünü genişlet"
 msgid "Expand sidebar"
 msgstr "Kenar çubuğunu genişlet"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2053,10 @@ msgstr "Ödeme iptal edilemedi"
 msgid "Failed to check status"
 msgstr "Durum kontrol edilemedi"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "Ödeme kontrol edilemedi"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "İlan temizlenemedi"
@@ -2041,7 +2076,12 @@ msgstr "Onaylanamadı"
 msgid "Failed to copy"
 msgstr "Kopyalanamadı"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "Öğe oluşturulamadı"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Bağlantı oluşturulamadı"
@@ -2086,6 +2126,7 @@ msgstr "Fotoğraf silinemedi"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "İndirilemedi"
 
@@ -2205,6 +2246,11 @@ msgstr "Kargoya verildi olarak işaretlenemedi"
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "Taşınamadı"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "Ödeme ayarları açılamadı"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2389,10 @@ msgstr "Ek yüklenemedi"
 msgid "Failed to upload photo"
 msgstr "Fotoğraf yüklenemedi"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "Anlaşmazlık geri çekilemedi"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "Ücretler"
@@ -2410,10 +2460,6 @@ msgstr "Temadan"
 msgid "Full name"
 msgstr "Tam ad"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "Gelecekteki satıcı denetimleri"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "Genel"
@@ -2426,6 +2472,11 @@ msgstr "Ücretsiz edinin"
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Go back"
 msgstr "Geri"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "Yeşil"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
@@ -2440,6 +2491,7 @@ msgstr "Şuna göre grupla"
 msgid "Group: {0}"
 msgstr "Grup: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "İnceleme için bekletiliyor"
@@ -2447,6 +2499,10 @@ msgstr "İnceleme için bekletiliyor"
 #: src/features/buying/order-detail-page.tsx
 msgid "Help future buyers — share how this order went."
 msgstr "Gelecekteki alıcılara yardımcı olun — bu siparişin nasıl gittiğini paylaşın."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "Onaltılık kod"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Hidden until the buyer reviews you, or after 14 days."
@@ -2485,6 +2541,8 @@ msgid "I sell as a business"
 msgstr "İşletme olarak satış yapıyorum"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "Kimlik"
 
@@ -2521,6 +2579,10 @@ msgstr "Baş harf avatarı"
 msgid "Initials avatar for {name}"
 msgstr "{name} için baş harf avatarı"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "Anında satın alma"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "Yetersiz bakiye"
@@ -2533,6 +2595,7 @@ msgstr "İlgi {weight}"
 msgid "Interests"
 msgstr "İlgi alanları"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "Aralık"
@@ -2613,6 +2676,10 @@ msgstr "Kalan {0} tutarının tamamını iade etmek için boş bırakın."
 msgid "Leave blank to start on publish."
 msgstr "Yayımlandığında başlatmak için boş bırakın."
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "Yalnızca harf, rakam, kısa çizgi ve alt çizgi"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "Yalnızca harfler, rakamlar, boşluklar, tireler ve eğik çizgiler"
@@ -2626,6 +2693,8 @@ msgid "Link a Stripe account to accept payments from buyers"
 msgstr "Alıcılardan ödeme kabul etmek için bir Stripe hesabı bağlayın"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Bağlantılar"
@@ -2662,10 +2731,6 @@ msgstr "İlan oluşturuldu"
 msgid "Listing deleted"
 msgstr "İlan silindi"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "İlan düzenlendi"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2742,7 @@ msgid "Listing published"
 msgstr "İlan yayımlandı"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "İlan kaldırıldı"
@@ -2686,6 +2752,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "İlan gönderildi. Mochi ekibi, yayına girmeden önce onu inceleyecek."
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2828,6 +2895,7 @@ msgid "Members"
 msgstr "Üyeler"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "Menü"
 
@@ -2881,6 +2949,7 @@ msgstr "Min"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "En az {minDisplay}"
 
@@ -2896,17 +2965,21 @@ msgstr "Asgari fiyat"
 msgid "Misleading description"
 msgstr "Yanıltıcı açıklama"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "Eksik: {0}"
+msgid "Missing: {missingFields}"
+msgstr "Eksik: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Mochi ücreti ({0}%): <0>{1}</0> → tahmini ödeme{minor}: <1>~{2}</1> Stripe işlem ücretlerinden önce."
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi ücreti ({platform}%): <0>{charged}</0> → tahmini ödeme (en az): <1>~{paid}</1>, Stripe işlem ücretlerinden önce."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi ücreti ({platform}%): <0>{charged}</0> → dönem başına tahmini ödeme: <1>~{paid}</1>, Stripe işlem ücretlerinden önce."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi ücreti ({platform}%): <0>{charged}</0> → tahmini ödeme: <1>~{paid}</1>, Stripe işlem ücretlerinden önce."
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +3001,13 @@ msgid "Mochi web"
 msgstr "Mochi web"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "Model"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "Denetim"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "Moderasyon eşikleri güncellendi"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2955,6 +3025,8 @@ msgstr "Ay"
 msgid "Monthly"
 msgstr "Aylık"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "More actions"
 msgstr "Daha fazla eylem"
@@ -2963,13 +3035,14 @@ msgstr "Daha fazla eylem"
 msgid "More options"
 msgstr "Diğer seçenekler"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "Daha fazla satıcı hesabı denetimi, kullanıma sunuldukça burada görünecek."
-
 #: src/config/constants.ts
 msgid "Most recent"
 msgstr "En son"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "Taşı"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Moved"
@@ -2991,6 +3064,7 @@ msgstr "İlanlarım"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 msgid "Name"
 msgstr "Ad"
 
@@ -3053,17 +3127,6 @@ msgstr "Sonraki yıl"
 msgid "No"
 msgstr "Hayır"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "{0} ilan yok"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "{1} içinde {0} ilan yok"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "Eklenecek {parentClassNames} yok"
@@ -3076,7 +3139,16 @@ msgstr "Erişim kuralı yapılandırılmamış. Bu kaynağa kimin erişebileceğ
 msgid "No activity yet"
 msgstr "Henüz aktivite yok"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "Açık artırma ilanı yok"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "{category} kategorisinde açık artırma ilanı yok"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "Teklif yok"
 
@@ -3091,6 +3163,22 @@ msgstr "Görüntülenecek değişiklik yok"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "Henüz yorum yok"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "Dijital ilan yok"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "{category} kategorisinde dijital ilan yok"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "Sabit fiyatlı ilan yok"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "{category} kategorisinde sabit fiyatlı ilan yok"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3206,9 @@ msgstr "İlan yok"
 msgid "No listings found"
 msgstr "İlan bulunamadı"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "{0} içinde ilan yok"
+msgid "No listings in {category}"
+msgstr "{category} kategorisinde ilan yok"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3230,26 @@ msgstr "Henüz mesaj yok"
 msgid "No options found."
 msgstr "Seçenek bulunamadı."
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "İstediğini öde ilanı yok"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "{category} kategorisinde istediğini öde ilanı yok"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "Kişi bulunamadı"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "Fiziksel ilan yok"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "{category} kategorisinde fiziksel ilan yok"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3172,10 +3275,6 @@ msgstr "{1} içinde \"{0}\" için sonuç yok"
 msgid "No results found"
 msgstr "Sonuç bulunamadı"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "Sonuç bulunamadı."
-
 #: src/features/account/reviews-page.tsx
 msgid "No reviews sent"
 msgstr "Gönderilmiş yorum yok"
@@ -3191,6 +3290,14 @@ msgstr "Satış yok"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "Abone yok"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "Abonelik ilanı yok"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "{category} kategorisinde abonelik ilanı yok"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3220,10 +3327,15 @@ msgstr "Görüntüleme yok"
 msgid "No winning bid"
 msgstr "Kazanan teklif yok"
 
+#: src/config/constants.ts
+msgid "Non-compliant"
+msgstr "Kurallara uygun değil"
+
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3322,10 +3434,6 @@ msgstr "/ {0}"
 msgid "of {totalStr}"
 msgstr "/ {totalStr}"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "Açık"
-
 #: src/features/buying/order-detail-page.tsx
 msgid "On the way"
 msgstr "Yolda"
@@ -3347,7 +3455,6 @@ msgstr "İşlemleri aç"
 msgid "Open menu"
 msgstr "Menüyü aç"
 
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 #: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "Gezinmeyi aç"
@@ -3393,6 +3500,11 @@ msgstr "İsteğe bağlı"
 msgid "Options"
 msgstr "Seçenekler"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "Turuncu"
+
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
@@ -3428,6 +3540,13 @@ msgstr "Sipariş özeti"
 #: src/config/constants.ts
 msgid "Other"
 msgstr "Diğer"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Other reason"
+msgstr "Başka neden"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -3506,9 +3625,13 @@ msgstr "İstediğinizi ödeyin"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "Ödeme başlatılamadı — satıcı ödeme kurulumunu tamamlamamış olabilir"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "Ödeme başarısız"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "Ödeme tamamlanmadı"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "Ödeme benim tarafımdan yapılmadı"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3649,18 @@ msgstr "Ödeme süresi geçti"
 msgid "Payment pending"
 msgstr "Ödeme bekleniyor"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "Ödeme işleniyor"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "Ödeme alındı"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "Siparişsiz ödeme"
+msgid "Payment unavailable"
+msgstr "Ödeme kullanılamıyor"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3673,6 @@ msgstr "Beklemede"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "Kişiler"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "dönem başına"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3564,6 +3687,11 @@ msgstr "Fiziksel"
 #: src/features/selling/edit-listing-page.tsx
 msgid "Pickup"
 msgstr "Teslim alma"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "Pembe"
 
 #: src/features/listing/listing-page.tsx
 msgid "Place bid"
@@ -3684,6 +3812,10 @@ msgid "Prohibited or illegal item"
 msgstr "Yasaklı veya yasa dışı öge"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "İstem varsayılana sıfırlandı"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
 msgstr "İstem kaydedildi"
 
@@ -3708,6 +3840,7 @@ msgstr "İlanı yayınla"
 msgid "Publishing..."
 msgstr "Yayınlanıyor..."
 
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "Satın alma onaylandı — ödemeyi tamamlayın"
@@ -3802,6 +3935,11 @@ msgstr "Kayıt başarısız oldu. Lütfen tekrar deneyin."
 msgid "Recording produced no audio"
 msgstr "Kayıtta ses yok"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "Kırmızı"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Redirecting to login."
 msgstr "Girişe yönlendiriliyor."
@@ -3831,12 +3969,24 @@ msgid "Refund approved"
 msgstr "İade onaylandı"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "İade Stripe tarafından onaylandı"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "İade reddedildi"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "İade başarısız oldu"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "İade yapıldı"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "İade Stripe üzerinde yapıldı"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +4018,14 @@ msgstr "İade edildi"
 msgid "Refunded (partial)"
 msgstr "İade edildi (kısmi)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "Personel tarafından iade edildi"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "Satıcı tarafından iade edildi"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +4043,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "Bölge"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -3945,6 +4104,7 @@ msgstr "Hatırlatıcı"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/selling/my-listings-page.tsx
@@ -3952,16 +4112,12 @@ msgid "Remove"
 msgstr "Kaldır"
 
 #. placeholder {0}: f.displayLabel
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/browse/home-page.tsx
 msgid "Remove {0} filter"
 msgstr "{0} filtresini kaldır"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -3999,6 +4155,10 @@ msgstr "Bağlantıyı kaldır"
 #: src/features/selling/my-listings-page.tsx
 msgid "Remove listing"
 msgstr "İlanı kaldır"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "Üyeyi kaldır"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -4053,10 +4213,11 @@ msgstr "Yinelenir"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "Yanıtla"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "{0} kullanıcısına yanıt ver"
@@ -4128,9 +4289,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "Rezerv fiyatı ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "Rezerv fiyatı başlangıç teklifinden yüksek olmalıdır."
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "Rezerv fiyatı hemen al fiyatını aşmamalıdır."
@@ -4151,6 +4314,7 @@ msgstr ""
 msgid "Resolved (buyer)"
 msgstr "Çözümlendi (alıcı)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "Çözümlendi (satıcı)"
@@ -4226,8 +4390,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "<0>{0}</0> tarafından yorum"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "Yorum gizlendi"
+msgid "Review period ended"
+msgstr "Değerlendirme süresi sona erdi"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4288,12 +4452,9 @@ msgid "RSS access revoked"
 msgstr "RSS erişimi geçersiz kılındı"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "RSS akışı"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "RSS URL'si panoya kopyalandı"
 
 #: src/features/selling/sale-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -4359,12 +4520,10 @@ msgstr "Zamanlandı"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/shared/region-select.tsx
 #: src/components/shared/region-select.tsx
 #: src/features/browse/home-page.tsx
@@ -4578,6 +4737,10 @@ msgstr "Başlangıç ve hedef belirle"
 msgid "Settings"
 msgstr "Ayarlar"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "İadeyle çözüldü"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4659,6 +4822,11 @@ msgstr "Çıkış yapılıyor..."
 msgid "Single line of text only"
 msgstr "Yalnızca tek satır metin"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "Arduvaz grisi"
+
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Small"
@@ -4697,6 +4865,11 @@ msgstr "Spam veya dolandırıcılık"
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "Split"
 msgstr "Böl"
+
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "Personel"
 
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
@@ -4749,14 +4922,23 @@ msgstr "İzlemeyi bırak"
 msgid "Stripe access revoked"
 msgstr "Stripe erişimi kaldırıldı"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "Stripe hesabı başka bir hesaba bağlı"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "Stripe hesabı henüz tam olarak kurulmadı"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "Stripe hesabına ulaşılamıyor"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe her işlem için kendi işlem ücretini ve her chargeback için sabit bir ücret alır. Para birimin ve bölgen için güncel oranlar Stripe Dashboard'unda listelenir."
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4909,6 +5091,10 @@ msgstr "Abonelik yeniden etkinleştirildi"
 msgid "Subscription resumed"
 msgstr "Abonelik sürdürüldü"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "Abonelik başladı"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -4966,6 +5152,11 @@ msgstr "Etiketler"
 #: src/features/buying/saved-page.tsx
 msgid "Tap the bookmark on any listing to save it here."
 msgstr "Buraya kaydetmek için herhangi bir ilanın yer iminin üzerine dokunun."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "Petrol mavisi"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
@@ -5030,6 +5221,10 @@ msgstr "İstenen içerik bulunamadı."
 msgid "The seller has been notified and will fulfil your order."
 msgstr "Satıcı bilgilendirildi ve siparişinizi yerine getirecek."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The seller wins the dispute, and the order goes back to where it was."
+msgstr "Anlaşmazlık satıcı lehine çözülür ve sipariş önceki durumuna döner."
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "The server returned a web page instead of data."
 msgstr "Sunucu veri yerine bir web sayfası döndürdü."
@@ -5053,7 +5248,7 @@ msgstr "Bu ilan {0}. Düzenleme devre dışı."
 
 #: src/features/listing/listing-page.tsx
 msgid "This listing is on hold pending review"
-msgstr "Bu ilan inceleme bekleyene kadar askıya alındı"
+msgstr "Bu ilan incelenene kadar bekletiliyor"
 
 #: src/features/listing/listing-page.tsx
 msgid "This listing was rejected"
@@ -5089,22 +5284,14 @@ msgstr "Bu satıcı şu anda yeni teklif kabul etmiyor."
 msgid "This seller is not currently accepting new orders."
 msgstr "Bu satıcı şu anda yeni sipariş kabul etmiyor."
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "Bu işlem mevcut faturalama döneminin sonunda {0} aktif {1, plural, one {aboneliği} other {aboneliği}} iptal edecek. Aboneler bilgilendirilecek. İlan alıcılardan gizlenecek."
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "Bu işlem {cancelTitle} aboneliğini şimdi iptal edecek. Yenileme ödemesi başarısız olduğu için erişim hemen sona erer."
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "Bu işlem {cancelTitle} aboneliğini iptal eder. {0} tarihine kadar erişiminiz devam eder, ardından yenilenmez."
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "Bu işlem açık artırmayı iptal edecek ve {0} aktif {1, plural, one {teklif veren} other {teklif veren}} bilgilendirilecek. İlan alıcılardan gizlenecek; daha sonra yeni bir taslak olarak yeniden listeleyebilirsin."
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5127,6 +5314,7 @@ msgid "Time left"
 msgstr "Kalan süre"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
 msgstr "Başlık"
@@ -5141,13 +5329,6 @@ msgstr "Nereye"
 #: ../../../lib/web/src/components/layout/nav-group.tsx
 msgid "Toggle section"
 msgstr "Bölümü aç/kapat"
-
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "Kenar çubuğunu aç/kapat"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
@@ -5216,12 +5397,9 @@ msgstr "Salı"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "Tür"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "Bir komut yaz veya ara"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5244,10 +5422,6 @@ msgstr "Uzak sunucuya bağlanılamadı"
 msgid "Unable to redirect to login. Please try again."
 msgstr "Giriş sayfasına yönlendirilemedi. Lütfen tekrar dene."
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "Yetkisiz"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "Kullanılamıyor"
@@ -5255,6 +5429,10 @@ msgstr "Kullanılamıyor"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "Yasak kaldırıldı"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "İncelemede"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5274,9 +5452,10 @@ msgstr "Amerika Birleşik Devletleri"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5285,18 +5464,14 @@ msgstr "Amerika Birleşik Devletleri"
 msgid "Unknown"
 msgstr "Bilinmiyor"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "Bilinmeyen geçmiş istendi"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "Bilinmeyen ücretlendirme"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "Sınırsız"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "Tanınmayan ücret"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5333,6 +5508,10 @@ msgstr "Başlıksız ilan"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "En fazla {dec} ondalık basamak"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "Ödeme yöntemini güncelle"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5461,6 +5640,11 @@ msgstr "Siparişini görüntüle"
 msgid "Viewed by staff"
 msgstr "Personel tarafından görüntülendi"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "Mor"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "Ses kaydı bu tarayıcıda desteklenmiyor"
@@ -5479,7 +5663,6 @@ msgid "Watch"
 msgstr "İzle"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "İzlenenler"
 
@@ -5504,6 +5687,11 @@ msgstr "Çarşamba"
 msgid "When you publish, your listing goes through an automated check. Most listings go live immediately; some are held for Mochi staff to review before they become visible."
 msgstr "Yayınladığınızda, ilanınız otomatik bir kontrolden geçer. Çoğu ilan anında yayına girer; bazıları görünür olmadan önce Mochi ekibinin incelemesi için bekletilir."
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "Beyaz"
+
 #: src/features/listing/listing-page.tsx
 msgid "Whole numbers only"
 msgstr "Yalnızca tam sayılar"
@@ -5517,6 +5705,21 @@ msgstr "Bu ilan neden yeniden değerlendirilmeli?"
 #: src/features/buying/checkout-page.tsx
 msgid "Winning bid"
 msgstr "Kazanan teklif"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "Anlaşmazlığı geri çek"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "Anlaşmazlık geri çekilsin mi?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "Alıcı tarafından geri çekildi"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -5597,6 +5800,11 @@ msgstr "Teklifiniz"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "Teklifiniz (en az {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "Teklifin hemen al fiyatına ulaşıyor, bu yüzden ürün şimdi {0} karşılığında satın alınır. Ardından ödemek için 96 saatin olur."
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

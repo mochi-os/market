@@ -40,10 +40,6 @@ msgstr "({0} manta)"
 msgid "(kept by Stripe)"
 msgstr "(Stripe waqaychan)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(mínimo)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -57,6 +53,7 @@ msgstr "(qullqi kutichisqa)"
 msgid "(you)"
 msgstr "(qam)"
 
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
@@ -79,16 +76,6 @@ msgstr "{0, plural, =1 {Llamk'aqkunamanta willakuy} other {Llamk'aqkunamanta wil
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# kachkan} other {# kachkan}}"
 
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# puja} other {# pujakuna}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# categoría} other {# categoríakuna}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -106,7 +93,7 @@ msgstr "{0, plural, one {# resultado} other {# resultadokuna}}"
 msgid "{0, plural, one {# sale} other {# sales}}"
 msgstr "{0, plural, one {# rantikuy} other {# rantikuykuna}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -125,9 +112,17 @@ msgstr "{0, plural, one {# quyllur} other {# quyllurkuna}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# ukhupi} other {+# ukhupi}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {Kayqa # kawsaq suscripciónta chinkachinqa kunan cobro pachap tukukuyninpi. Suscriptorkunaman willakunqa. Listadoqa rantiqkunamanta pakasqa kanqa.} other {Kayqa # kawsaq suscripciónkunata chinkachinqa kunan cobro pachap tukukuyninpi. Suscriptorkunaman willakunqa. Listadoqa rantiqkunamanta pakasqa kanqa.}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {Kayqa subastata chinkachinqa, # kawsaq pujaqmanmi willanqa. Listadoqa rantiqkunamanta pakasqa kanqa; qhipaman musuq borrador hina yapamanta listapi churayta atinki.} other {Kayqa subastata chinkachinqa, # kawsaq pujaqkunamanmi willanqa. Listadoqa rantiqkunamanta pakasqa kanqa; qhipaman musuq borrador hina yapamanta listapi churayta atinki.}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} p'unchaw"
@@ -148,6 +143,10 @@ msgstr "{0} sapa wata"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "{0}% sapa rantikuypi"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {# puja} other {# pujakuna}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -174,10 +173,6 @@ msgstr "{d} p {h} h {m} min"
 msgid "{day}, {from} to {to}"
 msgstr "{day}, {from} {to} kama"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "{entityLabel} suti"
-
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
@@ -197,6 +192,10 @@ msgstr "{m} min {s} s"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, one {# quyllur} other {# quyllurkuna}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} nisyu hatunmi. Huk archivoqa {maximum} kama kanman."
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} empateta qorqan"
@@ -208,6 +207,14 @@ msgstr "{price} sapa killa"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "{price} sapa wata"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} p'unchaw)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -488,10 +495,6 @@ msgstr "Llapan comentariokuna"
 msgid "All day"
 msgstr "Tukuy p'unchaw"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "Pillapas {entityLabel} maskananpaq saqiy"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "Ordenayta saqiy"
@@ -500,6 +503,11 @@ msgstr "Ordenayta saqiy"
 #: src/features/listing/listing-page.tsx
 msgid "Already reported"
 msgstr "Ñam reportasqa"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "Ámbar"
 
 #. placeholder {0}: order.currency.toUpperCase()
 #: src/features/selling/sale-detail-page.tsx
@@ -586,6 +594,11 @@ msgstr "Apelación takyachisqa"
 msgid "Apply"
 msgstr "Aplicay"
 
+#: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "Aprobasqa"
+
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
@@ -791,10 +804,18 @@ msgstr "Archivo binario mana rikuchisqachu"
 msgid "Biography"
 msgstr "Kawsay willariy"
 
-#: ../../../lib/web/src/components/member-list.tsx
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "Yana"
+
 #: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "{name}-ta hark'ay"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "Miembrota hark'ay"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -812,6 +833,11 @@ msgstr "Mana iñikuq t'inkiman yaykuy hark'asqa"
 msgid "Blocks"
 msgstr "Hark'aykuna"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "Anqas"
+
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
 msgstr "Tabla"
@@ -828,10 +854,6 @@ msgstr "Pata llimp'i"
 #: src/components/layout/data/sidebar-data.ts
 msgid "Browse"
 msgstr "Qhaway"
-
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "Categoríakunata qhaway"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
@@ -868,9 +890,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "Kunan rantiy chanin ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "Kunan rantiy chanin qallariy pujamanta aswan hatun kanan tiyan."
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "Kunan rantiyta munankichu?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "Kunan rantiy"
@@ -952,15 +980,28 @@ msgstr "Chinkachiy programasqa"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
-#: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
+msgid "Cancelled"
+msgstr "Chinkachisqa"
+
 #: src/components/shared/status-labels.ts
-#: src/features/buying/order-detail-page.tsx
+msgctxt "auction status"
 msgid "Cancelled"
 msgstr "Chinkachisqa"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
+msgid "Cancelled"
+msgstr "Chinkachisqa"
+
+#: src/components/shared/status-labels.ts
+#: src/features/buying/order-detail-page.tsx
+msgctxt "order status"
+msgid "Cancelled"
+msgstr "Chinkachisqa"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/status-labels.ts
+msgctxt "subscription status"
 msgid "Cancelled"
 msgstr "Chinkachisqa"
 
@@ -993,16 +1034,7 @@ msgstr "Apaq"
 msgid "Category"
 msgstr "Categoría"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "Categoría kamarisqa"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "Categoría wischusqa"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "Categoría musuqchasqa"
 
@@ -1028,15 +1060,6 @@ msgstr "Clase t'ikrasqa"
 msgid "Changed occurrence"
 msgstr "Hukchasqa evento"
 
-#. placeholder {0}: chargebackReason.toLowerCase()
-#: src/features/buying/order-detail-page.tsx
-msgid "Chargeback {0}"
-msgstr "Contracargo {0}"
-
-#: src/features/selling/sale-detail-page.tsx
-msgid "Chargeback {chargebackReasonText}"
-msgstr "Contracargo {chargebackReasonText}"
-
 #: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback dismissed"
@@ -1055,6 +1078,11 @@ msgstr "Contracargo chaskisqa"
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback upheld"
 msgstr "Contracargo takyachisqa"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Chargeback: {label}"
+msgstr "Contracargo: {label}"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Check status"
@@ -1109,9 +1137,15 @@ msgstr "Simi akllay"
 msgid "City"
 msgstr "Llaqta"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "Clase"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1124,7 +1158,6 @@ msgstr "Llaqta"
 msgid "Clear"
 msgstr "Pichay"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/buying/saved-page.tsx
 msgid "Clear all"
@@ -1183,13 +1216,9 @@ msgstr "Wichq'ay"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "Navegación wichq'ay"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "Panelta wichq'ay"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1286,14 +1315,14 @@ msgstr "Kay pedidota churanaykipaq pagoykita tukuchiy. Pagasqaykimanta qhatuqman
 msgid "Completed"
 msgstr "Tukusqa"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "Kikillanmanta tukusqa"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "Imayna kaynin"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "Config musuqchasqa"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1349,10 +1378,6 @@ msgstr "Manam contenido tarikunchu."
 #: ../../../lib/web/src/lib/query-client.ts
 msgid "Content not modified"
 msgstr "Contenido mana hukchasqachu"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "Contexto willariy hinaspa detallekuna."
 
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 msgid "Continue"
@@ -1445,10 +1470,6 @@ msgstr "Mama llaqta"
 msgid "Create"
 msgstr "Kamariy"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "{entityLabel} kamariy"
-
 #: src/features/account/account-page.tsx
 msgid "Create a seller account to list items and reach buyers."
 msgstr "Huk qhatuq cuentata kamariy imakunata qhatuyta qallarinaykipaq hinaspa rantiqkunaman chayanaykipaq."
@@ -1493,16 +1514,13 @@ msgid "Credit not processed"
 msgstr "Crédito mana ruwasqa"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "Qullqi"
 
 #: src/features/listing/listing-page.tsx
 msgid "Current bid"
 msgstr "Kunan puja"
-
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "Kunan lugar"
 
 #. placeholder {0}: formatPrice(bid.current_bid, bid.currency ?? 'gbp')
 #: src/features/buying/my-bids-page.tsx
@@ -1517,6 +1535,11 @@ msgstr "Sapankuq"
 #: src/config/constants.ts
 msgid "Customer initiated"
 msgstr "Rantiq qallarisqa"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "Cian"
 
 #: src/config/constants.ts
 msgid "Damaged"
@@ -1541,8 +1564,8 @@ msgid "Days"
 msgstr "P'unchawkuna"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "Débito mana saqisqa"
+msgid "Debit not allowed"
+msgstr "Débito mana saqisqachu"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1706,10 +1729,6 @@ msgstr "Willariy"
 msgid "Details"
 msgstr "Detallekuna"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "Detallekuna panel"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1769,6 +1788,10 @@ msgstr "Mana kasusqa"
 msgid "Displays the mobile sidebar."
 msgstr "Celular waqta barrata rikuchin."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "Disputa qichusqa"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "Disputasqa"
@@ -1785,6 +1808,7 @@ msgstr "Tukusqa"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "Uraykachiy"
 
@@ -1823,6 +1847,10 @@ msgstr "Huk fotota aysay rantiqkunapa rikusqanku ordenta tikranaykipaq."
 #: src/config/constants.ts
 msgid "Duplicate charge"
 msgstr "Iskayman cobrasqa"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "Iskaychasqa"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1914,6 +1942,10 @@ msgstr "Tukusqa (rantikusqa)"
 msgid "Ended (unsold)"
 msgstr "Tukusqa (mana rantikusqa)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "Mana qhatuspa tukusqa"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "Manaraq qallarichkaptin tukun"
@@ -1975,7 +2007,6 @@ msgstr "Llapanta mast'ariy"
 msgid "Expand sidebar"
 msgstr "Waqta barrata mast'ariy"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2053,10 @@ msgstr "Pagota mana chinkachiyta atikurqanchu"
 msgid "Failed to check status"
 msgstr "Mana estadota qhawayta atinchu"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "Mana pagota qhawayta atinchu"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "Mana listadota pichayta atinchu"
@@ -2041,7 +2076,12 @@ msgstr "Mana confirmayta atikurqanchu"
 msgid "Failed to copy"
 msgstr "Mana copiayta atinchu"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "Mana itemta kamariyta atinchu"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Mana t'inkita kamariyta atinchu"
@@ -2086,6 +2126,7 @@ msgstr "Mana fotota wischuyta atinchu"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "Mana uraykachiyta atikurqanchu"
 
@@ -2207,8 +2248,13 @@ msgid "Failed to move"
 msgstr "Mana kuyuchiyta atinchu"
 
 #: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "Mana pago configuraciónta kichayta atinchu"
+
+#: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
-msgstr "Mana sayachiyta atinchu"
+msgstr "Mana samachiyta atinchu"
 
 #: src/features/listing/listing-page.tsx
 msgid "Failed to place bid"
@@ -2343,6 +2389,10 @@ msgstr "Mana adjuntota wichachiyta atinchu"
 msgid "Failed to upload photo"
 msgstr "Mana fotota wichachiyta atinchu"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "Mana disputata qichuyta atinchu"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "Comisionkuna"
@@ -2410,10 +2460,6 @@ msgstr "Temamanta"
 msgid "Full name"
 msgstr "Hunt'a suti"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "Hamuq qhatuq kamachiykuna"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "General"
@@ -2426,6 +2472,11 @@ msgstr "Qasilla chaskiy"
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Go back"
 msgstr "Kutiy"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "Q'umir"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
@@ -2440,6 +2491,7 @@ msgstr "Kayman hina huñuchiy"
 msgid "Group: {0}"
 msgstr "Huñu: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "Qhawarinapaq hap'isqa"
@@ -2447,6 +2499,10 @@ msgstr "Qhawarinapaq hap'isqa"
 #: src/features/buying/order-detail-page.tsx
 msgid "Help future buyers — share how this order went."
 msgstr "Hamuq rantiqkunata yanapay — kay pedido imayna karqan willay."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "Hex kodigo"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Hidden until the buyer reviews you, or after 14 days."
@@ -2485,6 +2541,8 @@ msgid "I sell as a business"
 msgstr "Negocio hina qhatuni"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "ID"
 
@@ -2521,6 +2579,10 @@ msgstr "Qallariy letrakuna avatar"
 msgid "Initials avatar for {name}"
 msgstr "{name}-pa qallariy letrakuna avatar"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "Utqaylla rantiy"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "Mana aypaq qullqi"
@@ -2533,6 +2595,7 @@ msgstr "Munay {weight}"
 msgid "Interests"
 msgstr "Munaykuna"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "Pacha chawpi"
@@ -2613,6 +2676,10 @@ msgstr "Hunt'a puchuq {0}-ta kutichiypaq ch'usaqta saqiy."
 msgid "Leave blank to start on publish."
 msgstr "Publicasqapi qallarinanpaq ch'usaqta saqiy."
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "Qillqakuna, yupaykuna, guionkuna, subrayakuna sapalla"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "Letrakuna, yupaykuna, ch'usaqkuna, guionkuna hinaspa barrakunalla"
@@ -2626,6 +2693,8 @@ msgid "Link a Stripe account to accept payments from buyers"
 msgstr "Rantiqkunamanta pagokunata chaskinaykipaq Stripe cuentata t'inkiy"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "T'inkikuna"
@@ -2662,10 +2731,6 @@ msgstr "Listado kamarisqa"
 msgid "Listing deleted"
 msgstr "Listado wischusqa"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "Listado hukchasqa"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2742,7 @@ msgid "Listing published"
 msgstr "Listado publicasqa"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "Listado qichusqa"
@@ -2686,6 +2752,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "Listado apachisqa. Mochi llamk'aqkuna qhawarinqaku manaraq rikuchikuchkaptin."
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2828,6 +2895,7 @@ msgid "Members"
 msgstr "Miembrokuna"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "Menú"
 
@@ -2881,6 +2949,7 @@ msgstr "Mín"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "Mínimo {minDisplay}"
 
@@ -2896,17 +2965,21 @@ msgstr "Mínimo chanin"
 msgid "Misleading description"
 msgstr "Pantachiq willariy"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "Mana kanchu: {0}"
+msgid "Missing: {missingFields}"
+msgstr "Pisichkan: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Mochi comisión ({0}%): <0>{1}</0> → yupasqa pago{minor}: <1>~{2}</1> Stripe procesamiento comisionkuna ñawpaqta."
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi cobro ({platform}%): <0>{charged}</0> → yaqa chaskina qullqi (aswan pisi): <1>~{paid}</1>, Stripe procesamiento cobrokuna manaraq."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi cobro ({platform}%): <0>{charged}</0> → sapa pachapaq yaqa chaskina qullqi: <1>~{paid}</1>, Stripe procesamiento cobrokuna manaraq."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi cobro ({platform}%): <0>{charged}</0> → yaqa chaskina qullqi: <1>~{paid}</1>, Stripe procesamiento cobrokuna manaraq."
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +3001,13 @@ msgid "Mochi web"
 msgstr "Mochi web"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "Modelo"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "Moderación"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "Moderación umbralkuna musuqchasqa"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2955,6 +3025,8 @@ msgstr "Killa"
 msgid "Monthly"
 msgstr "Killantin"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "More actions"
 msgstr "Aswan ruwaykuna"
@@ -2963,13 +3035,14 @@ msgstr "Aswan ruwaykuna"
 msgid "More options"
 msgstr "Aswan akllanakuna"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "Aswan qhatuq cuenta kamachiykuna kaypi rikurinqa kachkaqña kaptinku."
-
 #: src/config/constants.ts
 msgid "Most recent"
 msgstr "Aswan musuq"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "Kuyuchiy"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Moved"
@@ -2991,6 +3064,7 @@ msgstr "Listadoykuna"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 msgid "Name"
 msgstr "Suti"
 
@@ -3053,17 +3127,6 @@ msgstr "Qatiq wata"
 msgid "No"
 msgstr "Manan"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "Mana {0} listadokuna kanchu"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "{1}-pi mana {0} listadokuna kanchu"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "Mana yapanapaq {parentClassNames}"
@@ -3076,7 +3139,16 @@ msgstr "Manam yaykuy kamachiykuna churasqachu. Kamachiykunata yapay pikunachus k
 msgid "No activity yet"
 msgstr "Manaraq kuyuriy kanchu"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "Mana subasta listadokuna kanchu"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "{category}-pi mana subasta listadokuna kanchu"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "Mana pujakuna kanchu"
 
@@ -3091,6 +3163,22 @@ msgstr "Rikuchinapaq mana hukchaykuna kanchu"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "Manaraq comentariokuna kanchu"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "Mana digital listadokuna kanchu"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "{category}-pi mana digital listadokuna kanchu"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "Mana sayasqa chaninniyuq listadokuna kanchu"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "{category}-pi mana sayasqa chaninniyuq listadokuna kanchu"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3206,9 @@ msgstr "Mana listadokuna kanchu"
 msgid "No listings found"
 msgstr "Mana listadokuna tarisqachu"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "{0}-pi mana listadokuna kanchu"
+msgid "No listings in {category}"
+msgstr "{category}-pi mana listadokuna kanchu"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3230,26 @@ msgstr "Manaraq willakuykuna kanchu"
 msgid "No options found."
 msgstr "Mana akllanakuna tarisqachu."
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "Mana «Hayk'a munaspaykim pagay» listadokuna kanchu"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "{category}-pi mana «Hayk'a munaspaykim pagay» listadokuna kanchu"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "Mana runakuna tarisqachu"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "Mana físico listadokuna kanchu"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "{category}-pi mana físico listadokuna kanchu"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3172,10 +3275,6 @@ msgstr "{1}-pi \"{0}\"-paq mana resultadokuna kanchu"
 msgid "No results found"
 msgstr "Manam ima tarikunchu"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "Mana resultadokuna tarisqachu."
-
 #: src/features/account/reviews-page.tsx
 msgid "No reviews sent"
 msgstr "Mana reseñakuna apachisqachu"
@@ -3191,6 +3290,14 @@ msgstr "Mana rantikuykuna kanchu"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "Mana suscriptorkuna kanchu"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "Mana suscripción listadokuna kanchu"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "{category}-pi mana suscripción listadokuna kanchu"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3220,10 +3327,15 @@ msgstr "Mana vistakuna kanchu"
 msgid "No winning bid"
 msgstr "Mana llalliq puja kanchu"
 
+#: src/config/constants.ts
+msgid "Non-compliant"
+msgstr "Kamachiykunaman mana tupaq"
+
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3322,10 +3434,6 @@ msgstr "{0}-manta"
 msgid "of {totalStr}"
 msgstr "{totalStr}-manta"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "Activasqa"
-
 #: src/features/buying/order-detail-page.tsx
 msgid "On the way"
 msgstr "Ñanpi"
@@ -3347,7 +3455,6 @@ msgstr "Ruwaykunata kichay"
 msgid "Open menu"
 msgstr "Menúta kichay"
 
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 #: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "Navegacionta kichay"
@@ -3393,6 +3500,11 @@ msgstr "Munaspa"
 msgid "Options"
 msgstr "Akllanakuna"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "Naranja"
+
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
@@ -3428,6 +3540,13 @@ msgstr "Pedido pisi willariy"
 #: src/config/constants.ts
 msgid "Other"
 msgstr "Huk"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Other reason"
+msgstr "Huk imarayku"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -3485,12 +3604,12 @@ msgstr "Patrón (regex)"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Pause"
-msgstr "Sayachiy"
+msgstr "Samachiy"
 
 #: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Paused"
-msgstr "Sayachisqa"
+msgstr "Samachisqa"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Pausing..."
@@ -3506,9 +3625,13 @@ msgstr "Hayk'a munaspaykim pagay"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "Pagota mana qallariyta atikurqanchu — qhatuqqa manaraq pago wakichiyta tukuchinmanchu"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "Pago mana atikurqanchu"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "Pago mana tukusqachu"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "Pagotaqa manam ñuqachu ruwarqani"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3649,18 @@ msgstr "Pago pachan yallisqa"
 msgid "Payment pending"
 msgstr "Pago suyakuchkan"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "Pago procesakuchkan"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "Pago chaskisqa"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "Mañakuy mana kaqpa qullqi quy"
+msgid "Payment unavailable"
+msgstr "Pago mana kanchu"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3673,6 @@ msgstr "Suyakuchkan"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "Runakuna"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "sapa mit'a"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3564,6 +3687,11 @@ msgstr "Físico"
 #: src/features/selling/edit-listing-page.tsx
 msgid "Pickup"
 msgstr "Recojo"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "Rosa"
 
 #: src/features/listing/listing-page.tsx
 msgid "Place bid"
@@ -3681,7 +3809,11 @@ msgstr "Perfil"
 
 #: src/config/constants.ts
 msgid "Prohibited or illegal item"
-msgstr "Hark'asqa utaq ilegal item"
+msgstr "Hark'asqa utaq mana kamachiman hina imakuna"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "Prompt predeterminadoman kutichisqa"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
@@ -3708,6 +3840,7 @@ msgstr "Listadota publicay"
 msgid "Publishing..."
 msgstr "Publicachkan..."
 
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "Rantiy confirmasqa — pago tukuchiy"
@@ -3802,6 +3935,11 @@ msgstr "Grabacionqa mana atikurqanchu. Kutimanta ruway."
 msgid "Recording produced no audio"
 msgstr "Grabacionpiqa manam uyarina kanchu"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "Puka"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Redirecting to login."
 msgstr "Yaykunaman pusachkan."
@@ -3831,12 +3969,24 @@ msgid "Refund approved"
 msgstr "Qullqi kutichiy aprobasqa"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "Qullqi kutichiyta Stripe takyachirqan"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "Qullqi kutichiy rechazasqa"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "Qullqi kutichiy mana atikurqanchu"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "Qullqi kutichiy qusqa"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "Qullqi kutichiy Stripe-pi ruwasqa"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +4018,14 @@ msgstr "Qullqi kutichisqa"
 msgid "Refunded (partial)"
 msgstr "Qullqi kutichisqa (huk parte)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "Llamk'aqkunam qullqita kutichirqanku"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "Qhatuqmi qullqita kutichirqan"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +4043,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "Suyu"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -3945,6 +4104,7 @@ msgstr "Yuyarichiq"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/selling/my-listings-page.tsx
@@ -3952,16 +4112,12 @@ msgid "Remove"
 msgstr "Qichuy"
 
 #. placeholder {0}: f.displayLabel
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/browse/home-page.tsx
 msgid "Remove {0} filter"
 msgstr "{0} filtrota qichuy"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -3999,6 +4155,10 @@ msgstr "T'inkita qichuy"
 #: src/features/selling/my-listings-page.tsx
 msgid "Remove listing"
 msgstr "Listadota qichuy"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "Miembrota qichuy"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -4053,10 +4213,11 @@ msgstr "Kutipakun"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "Kutichiy"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "{0}-man kutichiy"
@@ -4128,9 +4289,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "Reserva chanin ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "Reserva chanin qallariy pujamanta aswan hatun kanan tiyan."
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "Reserva chaninqa «Kunan rantiy» chaninta mana yallinanchu."
@@ -4151,6 +4314,7 @@ msgstr ""
 msgid "Resolved (buyer)"
 msgstr "Allichasqa (rantiq)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "Allichasqa (qhatuq)"
@@ -4226,8 +4390,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "<0>{0}</0>-pa reseñan"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "Reseña pakasqa"
+msgid "Review period ended"
+msgstr "Reseña pacha tukurqun"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4288,12 +4452,9 @@ msgid "RSS access revoked"
 msgstr "RSS yaykuy qichusqa"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "RSS feed"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "RSS URL clipboardman copiasqa"
 
 #: src/features/selling/sale-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -4359,12 +4520,10 @@ msgstr "Programasqa"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/shared/region-select.tsx
 #: src/components/shared/region-select.tsx
 #: src/features/browse/home-page.tsx
@@ -4578,6 +4737,10 @@ msgstr "Origenta destinotawan churay"
 msgid "Settings"
 msgstr "Wakichiykuna"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "Qullqi kutichiywan allichasqa"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4659,6 +4822,11 @@ msgstr "Lluqsichkan..."
 msgid "Single line of text only"
 msgstr "Huk siqi qillqayllata"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "Uqi rumi"
+
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Small"
@@ -4697,6 +4865,11 @@ msgstr "Spam utaq llullakuy"
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "Split"
 msgstr "T'aqasqa"
+
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "Llamk'aqkuna"
 
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
@@ -4749,14 +4922,23 @@ msgstr "Qatipayta saqiy"
 msgid "Stripe access revoked"
 msgstr "Stripe yaykuy qichusqa"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "Stripe cuentaqa huk cuentawan tinkisqa"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "Stripe cuenta manaraq hunt'asqa wakichisqachu"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "Stripe cuentaman mana chayayta atikunchu"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripeqa sapa transacciónpi kikin procesamiento comisionninta hinaspa sapa contracargopi huk kikin comisionta cobran. Qullqiykipaq hinaspa suyuykipaq kunan chaninkunaqa Stripe Dashboard-niykipi kachkan."
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4895,7 +5077,7 @@ msgstr "Suscripción kamarisqa"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Subscription paused"
-msgstr "Suscripción sayachisqa"
+msgstr "Suscripción samachisqa"
 
 #: src/components/shared/audit-labels.ts
 msgid "Subscription period ended"
@@ -4908,6 +5090,10 @@ msgstr "Suscripción kutimanta activasqa"
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Subscription resumed"
 msgstr "Suscripción kutimanta qallarisqa"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "Suscripción qallarisqa"
 
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
@@ -4966,6 +5152,11 @@ msgstr "Unanchakuna"
 #: src/features/buying/saved-page.tsx
 msgid "Tap the bookmark on any listing to save it here."
 msgstr "Mayqin listadopipas marcadorta ñit'iy kaypi waqaychanaykipaq."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "Q'umir anqas"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
@@ -5030,6 +5221,10 @@ msgstr "Mañakusqa contenido mana tarikunchu."
 msgid "The seller has been notified and will fulfil your order."
 msgstr "Qhatuqman willasqa karqan hinaspa pedidoykita hunt'anqa."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The seller wins the dispute, and the order goes back to where it was."
+msgstr "Disputaqa qhatuqpa allinninpaq allichakun, pedidotaq ñawpaq kasqanman kutin."
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "The server returned a web page instead of data."
 msgstr "Servidorqa mana datokunatachu kutichirqan, huk web páginatam."
@@ -5053,7 +5248,7 @@ msgstr "Kay listado {0}. Hukchayqa desactivasqa."
 
 #: src/features/listing/listing-page.tsx
 msgid "This listing is on hold pending review"
-msgstr "Kay listadoqa qhawarinankama hark'asqa kachkan"
+msgstr "Kay listadoqa qhawarinankama hap'isqa kachkan"
 
 #: src/features/listing/listing-page.tsx
 msgid "This listing was rejected"
@@ -5089,22 +5284,14 @@ msgstr "Kay qhatuqqa kunan musuq pujakunata mana chaskichkanchu."
 msgid "This seller is not currently accepting new orders."
 msgstr "Kay qhatuqqa kunan musuq pedidokunata mana chaskichkanchu."
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "Kayqa {0} kawsachkan {1, plural, one {suscripciónta} other {suscripcionkunata}} kunan facturación período tukukuypi chinkachinqa. Suscriptorkunaman willasqa kanqa. Listadoqa rantiqkunamanta pakasqa kanqa."
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "Kayqa {cancelTitle}-ta kunanpacha chinkachinqa. Musuqyachiy pagon mana atikurqanchu, chaymi yaykuyqa chaylla tukukun."
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "Kayqa {cancelTitle}-ta chinkachinqa. {0}-kama yaykuyniyki kanqaraq, chaymantaqa manañam musuqchakunqachu."
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "Kayqa subastata chinkachinqa hinaspa {0} kawsachkan {1, plural, one {pujaqman} other {pujaqkunaman}} willanqa. Listadoqa rantiqkunamanta pakasqa kanqa; qhipaman musuq borrador hina yapamanta listapi churayta atinki."
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5127,6 +5314,7 @@ msgid "Time left"
 msgstr "Puchuq pacha"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
 msgstr "Sutinchay"
@@ -5141,13 +5329,6 @@ msgstr "Mayman"
 #: ../../../lib/web/src/components/layout/nav-group.tsx
 msgid "Toggle section"
 msgstr "Parteta tikray"
-
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "Waqta barrata tikray"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
@@ -5216,12 +5397,9 @@ msgstr "Atichaw"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "Layan"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "Comandota qillqay utaq maskay"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5244,10 +5422,6 @@ msgstr "Karu servidorman mana t'inkiy atikunchu"
 msgid "Unable to redirect to login. Please try again."
 msgstr "Yaykunaman mana pusayta atikurqanchu. Kutimanta ruway."
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "Mana saqisqa"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "Mana kanchu"
@@ -5255,6 +5429,10 @@ msgstr "Mana kanchu"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "Hark'ay qichusqa"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "Qhawarisqa kachkan"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5274,9 +5452,10 @@ msgstr "Hukllachasqa Suyukuna"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5285,18 +5464,14 @@ msgstr "Hukllachasqa Suyukuna"
 msgid "Unknown"
 msgstr "Mana riqsisqa"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "Mana riqsisqa wiñay kawsay mañakusqa"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "Mana riqsisqa cobro"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "Mana límiteyuq"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "Mana riqsisqa cobro"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5333,6 +5508,10 @@ msgstr "Mana sutinchayniyuq listado"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "{dec} decimalkama"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "Pago ñanta musuqyachiy"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5461,6 +5640,11 @@ msgstr "Pedidoykita qhaway"
 msgid "Viewed by staff"
 msgstr "Llamk'aqkuna qhawasqa"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "Kulli"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "Kay navegadorpiqa manam kunka grabay atikunchu"
@@ -5479,7 +5663,6 @@ msgid "Watch"
 msgstr "Qatipay"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "Qatipasqa"
 
@@ -5502,7 +5685,12 @@ msgstr "Quyllurchaw"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "When you publish, your listing goes through an automated check. Most listings go live immediately; some are held for Mochi staff to review before they become visible."
-msgstr "Publicaptiykiqa, listadoykiqa huk kikinmanta qhawariyta pasan. Aswan achka listadokuna chayllam rikurinku; wakinkunataq Mochi llamk'aqkunapa qhawarinanpaq hark'asqa kanku manaraq rikuchikuchkaptin."
+msgstr "Publicaptiykiqa, listadoykiqa huk kikinmanta qhawariyta pasan. Aswan achka listadokuna chayllam rikurinku; wakinkunataq Mochi llamk'aqkunapa qhawarinanpaq hap'isqa kanku manaraq rikuchikuchkaptin."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "Yuraq"
 
 #: src/features/listing/listing-page.tsx
 msgid "Whole numbers only"
@@ -5517,6 +5705,21 @@ msgstr "Imanasqataq kay listadota kutimanta qhawana?"
 #: src/features/buying/checkout-page.tsx
 msgid "Winning bid"
 msgstr "Llalliq puja"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "Disputata qichuy"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "Disputata qichuyta munankichu?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "Rantiqmi qichurqan"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -5597,6 +5800,11 @@ msgstr "Pujayki"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "Pujayki (mínimo {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "Pujaykiqa «Kunan rantiy» chaninman chayan, chaymi kunan {0}-pi rantinki. Chaymantaqa 96 horas paganaykipaq kanqa."
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

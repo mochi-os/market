@@ -40,10 +40,6 @@ msgstr "(از {0})"
 msgid "(kept by Stripe)"
 msgstr "(نزد Stripe می‌ماند)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(حداقل)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -57,6 +53,7 @@ msgstr "(بازپرداخت‌شده)"
 msgid "(you)"
 msgstr "(شما)"
 
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
@@ -79,16 +76,6 @@ msgstr "{0, plural, =1 {هشدار از کارکنان} other {هشدارها ا
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# موجود} other {# موجود}}"
 
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# پیشنهاد} other {# پیشنهاد}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# دسته} other {# دسته}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -106,7 +93,7 @@ msgstr "{0, plural, one {# نتیجه} other {# نتیجه}}"
 msgid "{0, plural, one {# sale} other {# sales}}"
 msgstr "{0, plural, one {# فروش} other {# فروش}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -125,9 +112,17 @@ msgstr "{0, plural, one {# ستاره} other {# ستاره}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# تودرتو} other {+# تودرتو}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {این کار # اشتراک فعال را در پایان دورهٔ صورت‌حساب فعلی لغو می‌کند. به مشترکان اطلاع داده می‌شود. آگهی از دید خریداران پنهان می‌شود.} other {این کار # اشتراک فعال را در پایان دورهٔ صورت‌حساب فعلی لغو می‌کند. به مشترکان اطلاع داده می‌شود. آگهی از دید خریداران پنهان می‌شود.}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {این کار حراج را لغو می‌کند و به # پیشنهاددهندهٔ فعال اطلاع می‌دهد. آگهی از دید خریداران پنهان می‌شود؛ بعداً می‌توانید آن را به‌عنوان پیش‌نویس جدید دوباره منتشر کنید.} other {این کار حراج را لغو می‌کند و به # پیشنهاددهندهٔ فعال اطلاع می‌دهد. آگهی از دید خریداران پنهان می‌شود؛ بعداً می‌توانید آن را به‌عنوان پیش‌نویس جدید دوباره منتشر کنید.}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} روز"
@@ -148,6 +143,10 @@ msgstr "{0} در سال"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "{0}٪ به ازای هر فروش"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {# پیشنهاد} other {# پیشنهاد}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -174,10 +173,6 @@ msgstr "{d} روز {h} س {m} د"
 msgid "{day}, {from} to {to}"
 msgstr "{day}، {from} تا {to}"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "نام {entityLabel}"
-
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
@@ -197,6 +192,10 @@ msgstr "{m} د {s} ث"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, one {# ستاره} other {# ستاره}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} خیلی بزرگ است. حجم هر فایل حداکثر می‌تواند {maximum} باشد."
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} پیشنهاد مساوی داد"
@@ -208,6 +207,14 @@ msgstr "{price} در ماه"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "{price} در سال"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} روز)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -488,10 +495,6 @@ msgstr "همه نظرها"
 msgid "All day"
 msgstr "تمام‌روز"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "به همه اجازه بده {entityLabel} را جستجو کنند"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "اجازهٔ مرتب‌سازی بر اساس"
@@ -500,6 +503,11 @@ msgstr "اجازهٔ مرتب‌سازی بر اساس"
 #: src/features/listing/listing-page.tsx
 msgid "Already reported"
 msgstr "قبلاً گزارش شده است"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "کهربایی"
 
 #. placeholder {0}: order.currency.toUpperCase()
 #: src/features/selling/sale-detail-page.tsx
@@ -586,6 +594,11 @@ msgstr "درخواست تجدیدنظر پذیرفته شد"
 msgid "Apply"
 msgstr "اعمال"
 
+#: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "تأیید شد"
+
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
@@ -791,10 +804,18 @@ msgstr "فایل دودویی نمایش داده نمی‌شود"
 msgid "Biography"
 msgstr "زندگی‌نامه"
 
-#: ../../../lib/web/src/components/member-list.tsx
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "سیاه"
+
 #: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "مسدود کردن {name}"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "مسدود کردن عضو"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -812,6 +833,11 @@ msgstr "هدایت به پیوند نامعتبر مسدود شد"
 msgid "Blocks"
 msgstr "بلوک‌ها"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "آبی"
+
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
 msgstr "تابلو"
@@ -828,10 +854,6 @@ msgstr "رنگ حاشیه"
 #: src/components/layout/data/sidebar-data.ts
 msgid "Browse"
 msgstr "مرور"
-
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "مرور دسته‌ها"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
@@ -868,9 +890,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "قیمت خرید فوری ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "قیمت خرید فوری باید بیشتر از پیشنهاد آغازین باشد."
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "همین حالا خریداری شود؟"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "خرید فوری"
@@ -952,10 +980,11 @@ msgstr "لغو زمان‌بندی شد"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
-#: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
+msgid "Cancelled"
+msgstr "لغو شد"
+
 #: src/components/shared/status-labels.ts
-#: src/features/buying/order-detail-page.tsx
+msgctxt "auction status"
 msgid "Cancelled"
 msgstr "لغو شد"
 
@@ -963,6 +992,18 @@ msgstr "لغو شد"
 msgctxt "event status"
 msgid "Cancelled"
 msgstr "لغوشده"
+
+#: src/components/shared/status-labels.ts
+#: src/features/buying/order-detail-page.tsx
+msgctxt "order status"
+msgid "Cancelled"
+msgstr "لغو شد"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/status-labels.ts
+msgctxt "subscription status"
+msgid "Cancelled"
+msgstr "لغو شد"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Cancelling subscription..."
@@ -993,16 +1034,7 @@ msgstr "حامل"
 msgid "Category"
 msgstr "دسته"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "دسته ساخته شد"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "دسته حذف شد"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "دسته به‌روزرسانی شد"
 
@@ -1028,15 +1060,6 @@ msgstr "کلاس تغییر کرد"
 msgid "Changed occurrence"
 msgstr "رخداد تغییریافته"
 
-#. placeholder {0}: chargebackReason.toLowerCase()
-#: src/features/buying/order-detail-page.tsx
-msgid "Chargeback {0}"
-msgstr "مغایرت مالی {0}"
-
-#: src/features/selling/sale-detail-page.tsx
-msgid "Chargeback {chargebackReasonText}"
-msgstr "مغایرت مالی {chargebackReasonText}"
-
 #: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback dismissed"
@@ -1055,6 +1078,11 @@ msgstr "مغایرت مالی دریافت شد"
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback upheld"
 msgstr "مغایرت مالی پذیرفته شد"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Chargeback: {label}"
+msgstr "مغایرت مالی: {label}"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Check status"
@@ -1109,9 +1137,15 @@ msgstr "انتخاب زبان"
 msgid "City"
 msgstr "شهر"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "کلاس"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1124,7 +1158,6 @@ msgstr "شهر"
 msgid "Clear"
 msgstr "پاک کردن"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/buying/saved-page.tsx
 msgid "Clear all"
@@ -1183,13 +1216,9 @@ msgstr "بستن"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "بستن منوی پیمایش"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "بستن پنل"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1286,14 +1315,14 @@ msgstr "پرداخت خود را تکمیل کنید تا این سفارش ثب
 msgid "Completed"
 msgstr "تکمیل شد"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "به‌طور خودکار تکمیل شد"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "وضعیت کالا"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "پیکربندی به‌روزرسانی شد"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1349,10 +1378,6 @@ msgstr "محتوا یافت نشد."
 #: ../../../lib/web/src/lib/query-client.ts
 msgid "Content not modified"
 msgstr "محتوا تغییری نکرده است"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "اطلاعات زمینه‌ای و جزئیات."
 
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 msgid "Continue"
@@ -1445,10 +1470,6 @@ msgstr "کشور"
 msgid "Create"
 msgstr "ساختن"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "ایجاد {entityLabel}"
-
 #: src/features/account/account-page.tsx
 msgid "Create a seller account to list items and reach buyers."
 msgstr "برای فهرست کردن کالاها و دسترسی به خریداران، یک حساب فروشنده ایجاد کنید."
@@ -1493,16 +1514,13 @@ msgid "Credit not processed"
 msgstr "اعتبار پردازش نشد"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "ارز"
 
 #: src/features/listing/listing-page.tsx
 msgid "Current bid"
 msgstr "پیشنهاد فعلی"
-
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "موقعیت فعلی"
 
 #. placeholder {0}: formatPrice(bid.current_bid, bid.currency ?? 'gbp')
 #: src/features/buying/my-bids-page.tsx
@@ -1517,6 +1535,11 @@ msgstr "سفارشی"
 #: src/config/constants.ts
 msgid "Customer initiated"
 msgstr "آغاز‌شده توسط مشتری"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "فیروزه‌ای"
 
 #: src/config/constants.ts
 msgid "Damaged"
@@ -1541,7 +1564,7 @@ msgid "Days"
 msgstr "روزها"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
+msgid "Debit not allowed"
 msgstr "برداشت مجاز نیست"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
@@ -1706,10 +1729,6 @@ msgstr "توضیحات"
 msgid "Details"
 msgstr "جزئیات"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "پنل جزئیات"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1769,6 +1788,10 @@ msgstr "بسته شد"
 msgid "Displays the mobile sidebar."
 msgstr "نوار کناری موبایل را نمایش می‌دهد."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "اختلاف پس گرفته شد"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "مورد اختلاف"
@@ -1785,6 +1808,7 @@ msgstr "انجام شد"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "دانلود"
 
@@ -1823,6 +1847,10 @@ msgstr "برای تغییر ترتیبی که خریداران می‌بینند
 #: src/config/constants.ts
 msgid "Duplicate charge"
 msgstr "هزینه تکراری"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "تکرارشده توسط"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1914,6 +1942,10 @@ msgstr "پایان یافت (فروخته شد)"
 msgid "Ended (unsold)"
 msgstr "پایان یافت (فروخته نشد)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "بدون فروش پایان یافت"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "پیش از شروع پایان می‌یابد"
@@ -1975,7 +2007,6 @@ msgstr "گسترش همه"
 msgid "Expand sidebar"
 msgstr "گسترش نوار کناری"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2053,10 @@ msgstr "لغو پرداخت انجام نشد"
 msgid "Failed to check status"
 msgstr "بررسی وضعیت ناموفق بود"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "بررسی پرداخت ناموفق بود"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "پاک کردن آگهی ناموفق بود"
@@ -2041,7 +2076,12 @@ msgstr "تأیید ناموفق بود"
 msgid "Failed to copy"
 msgstr "کپی ناموفق بود"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "ایجاد مورد ناموفق بود"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "ایجاد لینک ناموفق بود"
@@ -2086,6 +2126,7 @@ msgstr "حذف عکس ناموفق بود"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "دانلود ناموفق بود"
 
@@ -2205,6 +2246,11 @@ msgstr "علامت‌گذاری به عنوان ارسال‌شده ناموفق
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "انتقال ناموفق بود"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "باز کردن تنظیمات پرداخت ناموفق بود"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2389,10 @@ msgstr "بارگذاری پیوست ناموفق بود"
 msgid "Failed to upload photo"
 msgstr "بارگذاری عکس ناموفق بود"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "پس گرفتن اختلاف ناموفق بود"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "کارمزدها"
@@ -2410,10 +2460,6 @@ msgstr "از تم"
 msgid "Full name"
 msgstr "نام کامل"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "کنترل‌های آینده فروشنده"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "عمومی"
@@ -2426,6 +2472,11 @@ msgstr "رایگان دریافت کنید"
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Go back"
 msgstr "بازگشت"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "سبز"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
@@ -2440,13 +2491,18 @@ msgstr "گروه‌بندی بر اساس"
 msgid "Group: {0}"
 msgstr "گروه: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
-msgstr "در انتظار بازبینی"
+msgstr "نگه‌داشته‌شده برای بازبینی"
 
 #: src/features/buying/order-detail-page.tsx
 msgid "Help future buyers — share how this order went."
 msgstr "به خریداران آینده کمک کنید — تجربه این سفارش را به اشتراک بگذارید."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "کد هگز"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Hidden until the buyer reviews you, or after 14 days."
@@ -2485,6 +2541,8 @@ msgid "I sell as a business"
 msgstr "به‌عنوان یک کسب‌وکار می‌فروشم"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "شناسه"
 
@@ -2521,6 +2579,10 @@ msgstr "آواتار حروف اول"
 msgid "Initials avatar for {name}"
 msgstr "آواتار حروف اول {name}"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "خرید فوری"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "موجودی ناکافی"
@@ -2533,6 +2595,7 @@ msgstr "علاقه {weight}"
 msgid "Interests"
 msgstr "علاقه‌مندی‌ها"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "بازه"
@@ -2613,6 +2676,10 @@ msgstr "برای بازپرداخت کامل باقی‌مانده {0} خالی 
 msgid "Leave blank to start on publish."
 msgstr "برای شروع هنگام انتشار، خالی بگذارید."
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "فقط حروف، اعداد، خط تیره و زیرخط"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "فقط حروف، اعداد، فاصله، خط تیره و اسلش"
@@ -2626,6 +2693,8 @@ msgid "Link a Stripe account to accept payments from buyers"
 msgstr "یک حساب Stripe را پیوند دهید تا پرداخت‌های خریداران را بپذیرید"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "لینک‌ها"
@@ -2662,10 +2731,6 @@ msgstr "آگهی ایجاد شد"
 msgid "Listing deleted"
 msgstr "آگهی حذف شد"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "آگهی ویرایش شد"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2742,7 @@ msgid "Listing published"
 msgstr "آگهی منتشر شد"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "آگهی حذف شد"
@@ -2686,6 +2752,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "آگهی ثبت شد. کارکنان Mochi پیش از انتشار آن را بررسی می‌کنند."
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2828,6 +2895,7 @@ msgid "Members"
 msgstr "اعضا"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "منو"
 
@@ -2881,6 +2949,7 @@ msgstr "حداقل"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "حداقل {minDisplay}"
 
@@ -2896,17 +2965,21 @@ msgstr "حداقل قیمت"
 msgid "Misleading description"
 msgstr "توضیحات گمراه‌کننده"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "از دست رفته: {0}"
+msgid "Missing: {missingFields}"
+msgstr "موارد ناقص: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "کارمزد Mochi ({0}%): <0>{1}</0> ← پرداخت تخمینی{minor}: <1>~{2}</1> پیش از کارمزد پردازش Stripe."
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "کارمزد Mochi ({platform}%): <0>{charged}</0> ← مبلغ تخمینی واریزی (حداقل): <1>~{paid}</1> پیش از کسر کارمزدهای پردازش Stripe."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "کارمزد Mochi ({platform}%): <0>{charged}</0> ← مبلغ تخمینی واریزی در هر دوره: <1>~{paid}</1> پیش از کسر کارمزدهای پردازش Stripe."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "کارمزد Mochi ({platform}%): <0>{charged}</0> ← مبلغ تخمینی واریزی: <1>~{paid}</1> پیش از کسر کارمزدهای پردازش Stripe."
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +3001,13 @@ msgid "Mochi web"
 msgstr "وب Mochi"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "مدل"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "نظارت"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "آستانه‌های نظارت به‌روزرسانی شد"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2955,6 +3025,8 @@ msgstr "ماه"
 msgid "Monthly"
 msgstr "ماهانه"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "More actions"
 msgstr "اقدامات بیشتر"
@@ -2963,13 +3035,14 @@ msgstr "اقدامات بیشتر"
 msgid "More options"
 msgstr "گزینه‌های بیشتر"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "کنترل‌های بیشتر حساب فروشنده با در دسترس قرار گرفتن، در اینجا نمایش داده می‌شوند."
-
 #: src/config/constants.ts
 msgid "Most recent"
 msgstr "جدیدترین"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "انتقال به"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Moved"
@@ -2991,6 +3064,7 @@ msgstr "آگهی‌های من"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 msgid "Name"
 msgstr "نام"
 
@@ -3053,17 +3127,6 @@ msgstr "سال بعد"
 msgid "No"
 msgstr "خیر"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "هیچ آگهی {0} وجود ندارد"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "هیچ آگهی {0} در {1} وجود ندارد"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "هیچ {parentClassNames} برای افزودن به آن وجود ندارد"
@@ -3076,7 +3139,16 @@ msgstr "هیچ قاعده دسترسی پیکربندی نشده است. برا�
 msgid "No activity yet"
 msgstr "هنوز فعالیتی وجود ندارد"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "هیچ آگهی حراجی وجود ندارد"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "هیچ آگهی حراجی در {category} وجود ندارد"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "هیچ پیشنهادی وجود ندارد"
 
@@ -3091,6 +3163,22 @@ msgstr "تغییری برای نمایش وجود ندارد"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "هنوز نظری وجود ندارد"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "هیچ آگهی دیجیتالی وجود ندارد"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "هیچ آگهی دیجیتالی در {category} وجود ندارد"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "هیچ آگهی با قیمت ثابت وجود ندارد"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "هیچ آگهی با قیمت ثابت در {category} وجود ندارد"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3206,9 @@ msgstr "هیچ آگهی‌ای وجود ندارد"
 msgid "No listings found"
 msgstr "آگهی‌ای یافت نشد"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "هیچ آگهی‌ای در {0} وجود ندارد"
+msgid "No listings in {category}"
+msgstr "هیچ آگهی‌ای در {category} وجود ندارد"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3230,26 @@ msgstr "هنوز پیامی وجود ندارد"
 msgid "No options found."
 msgstr "گزینه‌ای یافت نشد."
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "هیچ آگهی با قیمت دلخواه وجود ندارد"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "هیچ آگهی با قیمت دلخواه در {category} وجود ندارد"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "شخصی یافت نشد"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "هیچ آگهی فیزیکی وجود ندارد"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "هیچ آگهی فیزیکی در {category} وجود ندارد"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3172,10 +3275,6 @@ msgstr "هیچ نتیجه‌ای برای «{0}» در {1} وجود ندارد"
 msgid "No results found"
 msgstr "نتیجه‌ای یافت نشد"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "نتیجه‌ای یافت نشد."
-
 #: src/features/account/reviews-page.tsx
 msgid "No reviews sent"
 msgstr "هیچ بازبینی‌ای ارسال نشده است"
@@ -3191,6 +3290,14 @@ msgstr "هیچ فروشی وجود ندارد"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "هیچ مشترکی وجود ندارد"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "هیچ آگهی اشتراکی وجود ندارد"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "هیچ آگهی اشتراکی در {category} وجود ندارد"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3220,10 +3327,15 @@ msgstr "بدون بازدید"
 msgid "No winning bid"
 msgstr "پیشنهاد برنده‌ای وجود ندارد"
 
+#: src/config/constants.ts
+msgid "Non-compliant"
+msgstr "مغایر با قوانین"
+
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3322,10 +3434,6 @@ msgstr "از {0}"
 msgid "of {totalStr}"
 msgstr "از {totalStr}"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "روشن"
-
 #: src/features/buying/order-detail-page.tsx
 msgid "On the way"
 msgstr "در راه"
@@ -3347,7 +3455,6 @@ msgstr "باز کردن عملیات"
 msgid "Open menu"
 msgstr "باز کردن منو"
 
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 #: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "باز کردن ناوبری"
@@ -3393,6 +3500,11 @@ msgstr "اختیاری"
 msgid "Options"
 msgstr "گزینه‌ها"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "نارنجی"
+
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
@@ -3428,6 +3540,13 @@ msgstr "خلاصه سفارش"
 #: src/config/constants.ts
 msgid "Other"
 msgstr "سایر"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Other reason"
+msgstr "دلیل دیگر"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -3506,9 +3625,13 @@ msgstr "هر مقدار که می‌خواهید پرداخت کنید"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "پرداخت قابل شروع نبود — ممکن است فروشنده تنظیمات پرداخت را تکمیل نکرده باشد"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "پرداخت ناموفق بود"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "پرداخت تکمیل نشد"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "این پرداخت را من انجام نداده‌ام"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3649,18 @@ msgstr "پرداخت سررسید گذشته"
 msgid "Payment pending"
 msgstr "در انتظار پرداخت"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "پرداخت در حال پردازش"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "پرداخت دریافت شد"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "پرداخت بدون سفارش"
+msgid "Payment unavailable"
+msgstr "پرداخت در دسترس نیست"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3673,6 @@ msgstr "در انتظار"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "افراد"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "در هر دوره"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3564,6 +3687,11 @@ msgstr "فیزیکی"
 #: src/features/selling/edit-listing-page.tsx
 msgid "Pickup"
 msgstr "تحویل حضوری"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "صورتی"
 
 #: src/features/listing/listing-page.tsx
 msgid "Place bid"
@@ -3684,6 +3812,10 @@ msgid "Prohibited or illegal item"
 msgstr "آیتم ممنوع یا غیرقانونی"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "پرامپت به پیش‌فرض بازنشانی شد"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
 msgstr "پرامپت ذخیره شد"
 
@@ -3708,6 +3840,7 @@ msgstr "انتشار آگهی"
 msgid "Publishing..."
 msgstr "در حال انتشار..."
 
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "خرید تأیید شد — پرداخت را تکمیل کنید"
@@ -3802,6 +3935,11 @@ msgstr "ضبط ناموفق بود. لطفاً دوباره تلاش کنید."
 msgid "Recording produced no audio"
 msgstr "ضبط صدایی ندارد"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "قرمز"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Redirecting to login."
 msgstr "در حال تغییر مسیر به ورود."
@@ -3831,12 +3969,24 @@ msgid "Refund approved"
 msgstr "بازپرداخت تأیید شد"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "بازپرداخت توسط Stripe تأیید شد"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "بازپرداخت رد شد"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "بازپرداخت ناموفق بود"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "بازپرداخت صادر شد"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "بازپرداخت در Stripe انجام شد"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +4018,14 @@ msgstr "بازپرداخت شد"
 msgid "Refunded (partial)"
 msgstr "بازپرداخت شد (جزئی)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "توسط کارکنان بازپرداخت شد"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "توسط فروشنده بازپرداخت شد"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +4043,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "منطقه"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -3945,6 +4104,7 @@ msgstr "یادآور"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/selling/my-listings-page.tsx
@@ -3952,16 +4112,12 @@ msgid "Remove"
 msgstr "حذف"
 
 #. placeholder {0}: f.displayLabel
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/browse/home-page.tsx
 msgid "Remove {0} filter"
 msgstr "حذف فیلتر {0}"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -3999,6 +4155,10 @@ msgstr "حذف پیوند"
 #: src/features/selling/my-listings-page.tsx
 msgid "Remove listing"
 msgstr "حذف آگهی"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "حذف عضو"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -4053,10 +4213,11 @@ msgstr "تکرار می‌شود"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "پاسخ"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "پاسخ به {0}"
@@ -4128,9 +4289,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "حداقل قیمت ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "حداقل قیمت باید بیشتر از پیشنهاد آغازین باشد."
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "حداقل قیمت نباید از قیمت خرید فوری بیشتر باشد."
@@ -4151,6 +4314,7 @@ msgstr ""
 msgid "Resolved (buyer)"
 msgstr "رفع شد (خریدار)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "رفع شد (فروشنده)"
@@ -4226,8 +4390,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "بازبینی از <0>{0}</0>"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "بازبینی پنهان شد"
+msgid "Review period ended"
+msgstr "دوره بازبینی پایان یافت"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4288,12 +4452,9 @@ msgid "RSS access revoked"
 msgstr "دسترسی RSS ابطال شد"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "فید RSS"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "URL RSS در کلیپ‌بورد کپی شد"
 
 #: src/features/selling/sale-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -4359,12 +4520,10 @@ msgstr "زمان‌بندی‌شده"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/shared/region-select.tsx
 #: src/components/shared/region-select.tsx
 #: src/features/browse/home-page.tsx
@@ -4578,6 +4737,10 @@ msgstr "تنظیم مبدأ و مقصد"
 msgid "Settings"
 msgstr "تنظیمات"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "با بازپرداخت حل‌وفصل شد"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4659,6 +4822,11 @@ msgstr "در حال خروج..."
 msgid "Single line of text only"
 msgstr "فقط یک خط متن"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "خاکستری تخته‌سنگی"
+
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Small"
@@ -4697,6 +4865,11 @@ msgstr "هرزنامه یا کلاهبرداری"
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "Split"
 msgstr "تقسیم"
+
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "کارکنان"
 
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
@@ -4749,14 +4922,23 @@ msgstr "توقف تماشا"
 msgid "Stripe access revoked"
 msgstr "دسترسی Stripe ابطال شد"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "حساب Stripe به حساب دیگری متصل است"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "حساب Stripe هنوز به‌طور کامل راه‌اندازی نشده است"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "حساب Stripe در دسترس نیست"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe برای هر تراکنش کارمزد پردازش خود و برای هر بازگشت وجه یک کارمزد ثابت دریافت می‌کند. نرخ‌های فعلی برای ارز و منطقه شما در داشبورد Stripe شما فهرست شده است."
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4909,6 +5091,10 @@ msgstr "اشتراک دوباره فعال شد"
 msgid "Subscription resumed"
 msgstr "اشتراک از سر گرفته شد"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "اشتراک آغاز شد"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -4966,6 +5152,11 @@ msgstr "برچسب‌ها"
 #: src/features/buying/saved-page.tsx
 msgid "Tap the bookmark on any listing to save it here."
 msgstr "برای ذخیره در اینجا، روی نشانک هر آگهی ضربه بزنید."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "سبزآبی"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
@@ -5030,6 +5221,10 @@ msgstr "محتوای درخواستی یافت نشد."
 msgid "The seller has been notified and will fulfil your order."
 msgstr "فروشنده مطلع شده است و سفارش شما را انجام خواهد داد."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The seller wins the dispute, and the order goes back to where it was."
+msgstr "اختلاف به نفع فروشنده بسته می‌شود و سفارش به وضعیت قبلی خود بازمی‌گردد."
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "The server returned a web page instead of data."
 msgstr "سرور به‌جای داده، یک صفحهٔ وب برگرداند."
@@ -5053,7 +5248,7 @@ msgstr "این آگهی {0} است. ویرایش غیرفعال شده است."
 
 #: src/features/listing/listing-page.tsx
 msgid "This listing is on hold pending review"
-msgstr "این آگهی تا بررسی متوقف شده است"
+msgstr "این آگهی تا بررسی نگه داشته شده است"
 
 #: src/features/listing/listing-page.tsx
 msgid "This listing was rejected"
@@ -5089,22 +5284,14 @@ msgstr "این فروشنده در حال حاضر پیشنهادهای جدید
 msgid "This seller is not currently accepting new orders."
 msgstr "این فروشنده در حال حاضر سفارش‌های جدید را نمی‌پذیرد."
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "این کار {0} {1, plural, one {اشتراک فعال} other {اشتراک فعال}} را در پایان دوره صورتحساب فعلی لغو می‌کند. به مشترکان اطلاع داده خواهد شد. آگهی از خریداران پنهان خواهد شد."
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "این کار {cancelTitle} را همین حالا لغو می‌کند. پرداخت تمدید آن ناموفق بود، بنابراین دسترسی بلافاصله پایان می‌یابد."
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "این کار {cancelTitle} را لغو می‌کند. دسترسی شما تا {0} حفظ می‌شود و پس از آن تمدید نخواهد شد."
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "این کار حراج را لغو می‌کند و به {0} {1, plural, one {پیشنهاددهنده فعال} other {پیشنهاددهنده فعال}} اطلاع می‌دهد. آگهی از خریداران پنهان خواهد شد؛ می‌توانید بعداً آن را به‌عنوان پیش‌نویس جدید دوباره فهرست کنید."
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5127,6 +5314,7 @@ msgid "Time left"
 msgstr "زمان باقی‌مانده"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
 msgstr "عنوان"
@@ -5141,13 +5329,6 @@ msgstr "به"
 #: ../../../lib/web/src/components/layout/nav-group.tsx
 msgid "Toggle section"
 msgstr "تغییر وضعیت بخش"
-
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "تغییر وضعیت نوار کناری"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
@@ -5216,12 +5397,9 @@ msgstr "سه‌شنبه"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "نوع"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "یک فرمان تایپ کنید یا جست‌وجو کنید"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5244,10 +5422,6 @@ msgstr "اتصال به سرور راه دور ممکن نیست"
 msgid "Unable to redirect to login. Please try again."
 msgstr "ریدایرکت به ورود ممکن نیست. لطفاً دوباره تلاش کنید."
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "غیرمجاز"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "در دسترس نیست"
@@ -5255,6 +5429,10 @@ msgstr "در دسترس نیست"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "رفع مسدودی شد"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "در حال بررسی"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5274,9 +5452,10 @@ msgstr "ایالات متحده"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5285,18 +5464,14 @@ msgstr "ایالات متحده"
 msgid "Unknown"
 msgstr "ناشناخته"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "سابقه ناشناخته درخواست شد"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "هزینهٔ ناشناخته"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "نامحدود"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "پرداخت ناشناخته"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5333,6 +5508,10 @@ msgstr "آگهی بدون عنوان"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "تا {dec} رقم اعشار"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "به‌روزرسانی روش پرداخت"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5461,6 +5640,11 @@ msgstr "نمایش سفارش شما"
 msgid "Viewed by staff"
 msgstr "مشاهده‌شده توسط کارکنان"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "بنفش"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "ضبط صدا در این مرورگر پشتیبانی نمی‌شود"
@@ -5479,7 +5663,6 @@ msgid "Watch"
 msgstr "تماشا"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "تماشا شد"
 
@@ -5504,6 +5687,11 @@ msgstr "چهارشنبه"
 msgid "When you publish, your listing goes through an automated check. Most listings go live immediately; some are held for Mochi staff to review before they become visible."
 msgstr "هنگام انتشار، آگهی شما یک بررسی خودکار را طی می‌کند. بیشتر آگهی‌ها بلافاصله منتشر می‌شوند؛ برخی برای بررسی توسط کارکنان Mochi پیش از نمایان‌شدن نگه داشته می‌شوند."
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "سفید"
+
 #: src/features/listing/listing-page.tsx
 msgid "Whole numbers only"
 msgstr "فقط اعداد صحیح"
@@ -5517,6 +5705,21 @@ msgstr "چرا این آگهی باید دوباره بررسی شود؟"
 #: src/features/buying/checkout-page.tsx
 msgid "Winning bid"
 msgstr "پیشنهاد برنده"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "پس گرفتن اختلاف"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "اختلاف پس گرفته شود؟"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "توسط خریدار پس گرفته شد"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -5597,6 +5800,11 @@ msgstr "پیشنهاد شما"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "پیشنهاد شما (حداقل {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "پیشنهاد شما به قیمت خرید فوری می‌رسد، بنابراین کالا را همین حالا به مبلغ {0} می‌خرد. سپس 96 ساعت برای پرداخت فرصت دارید."
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

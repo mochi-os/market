@@ -12,7 +12,6 @@ import {
 } from '@mochi/web'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
-import { MarketCommandMenu } from '@/components/layout/market-command-menu'
 
 export const Route = createRootRouteWithContext<{
   queryClient: QueryClient
@@ -22,7 +21,6 @@ export const Route = createRootRouteWithContext<{
       <>
         <NotificationTitle />
         <Outlet />
-        <MarketCommandMenu />
         <Toaster duration={5000} />
         {import.meta.env.MODE === 'development' && (
           <>

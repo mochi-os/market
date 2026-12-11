@@ -50,7 +50,9 @@ export interface ListingDetailResponse {
   threads: number
   my_order: { id: string; status: string } | null
   my_reservation: { id: string; type: string; created: number } | null
-  my_subscription: { id: string; status: string } | null
+  // entitled: the subscription gives file access now (live and paid through
+  // a date still to come), as the Comptroller judges it for downloads.
+  my_subscription: { id: string; status: string; entitled?: boolean } | null
   appeal_pending: boolean
   warnings: Array<{ reason: string; created: number }>
   // The server's clock as it answered, from a Comptroller that sends it.
@@ -86,8 +88,9 @@ export interface RemovalCheck {
   has_active_orders: boolean
 }
 
-// Public endpoints never carry personalisation (an anonymous request runs
-// server-side as the host owner); logged-in viewers use the viewer endpoints.
+// Public endpoints never carry personalisation (the Comptroller's public
+// events ignore the sender, and an anonymous request has none); logged-in
+// viewers use the viewer endpoints, whose events require one.
 const authenticated = () => useAuthStore.getState().isAuthenticated
 
 export const listingsApi = {

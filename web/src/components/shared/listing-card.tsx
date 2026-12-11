@@ -4,7 +4,7 @@
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
 import { Link } from '@tanstack/react-router'
 import { APP_ROUTES } from '@/config/routes'
-import type { Listing, Photo } from '@/types'
+import type { Listing, Photo, ProfileListing } from '@/types'
 import { Trans } from '@lingui/react/macro'
 import {
   Card,
@@ -143,4 +143,33 @@ function ListingCard({ listing, photo }: ListingCardProps) {
 
 export function ListingCardFromSearch({ listing }: { listing: Listing }) {
   return <ListingCard listing={listing} photo={listing.photo ?? undefined} />
+}
+
+// A listing on a seller's public profile: the Comptroller's card row, the
+// fields a card draws, with its first photo by id. The card leaves out what
+// the row does not carry (the seller, whose profile it is, and the condition).
+export function ListingCardFromProfile({
+  listing,
+}: {
+  listing: ProfileListing
+}) {
+  return (
+    <ListingCard
+      listing={
+        {
+          id: listing.id,
+          title: listing.title,
+          price: listing.price,
+          currency: listing.currency,
+          pricing: listing.pricing,
+          type: listing.type,
+          interval: listing.interval ?? '',
+          seller: '',
+          condition: '',
+          status: 'active',
+        } as unknown as Listing
+      }
+      photo={listing.photo ? ({ id: listing.photo } as Photo) : undefined}
+    />
+  )
 }

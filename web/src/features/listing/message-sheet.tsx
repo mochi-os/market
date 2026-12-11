@@ -30,10 +30,7 @@ import {
   getErrorMessage,
   useAuthStore,
   useFormat,
-  websocketFailed,
-  websocketOpened,
   websocketProtocols,
-  websocketQueryToken,
 } from '@mochi/web'
 import { Flag, MessageCircle, Send } from 'lucide-react'
 import { reportsApi } from '@/api/reports'
@@ -98,28 +95,13 @@ export function MessageSheet({
         messagesApi.read(data.thread.id)
 
         // Connect websocket for real-time updates. The token rides in the
-        // subprotocol rather than the URL, where it would land in access logs;
-        // a page that has fallen back for a server which ignores it puts the
-        // token back in the query string.
+        // subprotocol rather than the URL, where it would land in access logs.
         const proto = location.protocol === 'https:' ? 'wss:' : 'ws:'
-        const query = websocketQueryToken(token)
-        const parameter = query ? '&token=' + encodeURIComponent(query) : ''
-        const url = `${proto}//${location.host}/_/websocket?key=market-thread-${data.thread.id}${parameter}`
-        const protocols = websocketProtocols(token)
-        ws = new WebSocket(url, protocols)
+        const url = `${proto}//${location.host}/_/websocket?key=market-thread-${data.thread.id}`
+        ws = new WebSocket(url, websocketProtocols(token))
         if (cancelled) {
           ws.close()
           return
-        }
-        // A handshake that never opens is how a server that ignores the token
-        // subprotocol presents itself, and the next attempt then falls back.
-        let established = false
-        ws.onopen = () => {
-          established = true
-          websocketOpened(protocols)
-        }
-        ws.onclose = () => {
-          if (!established) websocketFailed(protocols)
         }
         ws.onmessage = () => {
           if (cancelled) return

@@ -46,6 +46,14 @@ export function useDeliveryMethods() {
   ]
 }
 
+// The largest digital asset a listing may hold, in bytes: the Comptroller's
+// ASSET_SIZE_MAXIMUM. The editor refuses a larger file before sending it.
+export const ASSET_SIZE_MAXIMUM = 100 * 1024 * 1024
+
+// The largest listing photo, in bytes: the Comptroller's PHOTO_SIZE_MAXIMUM.
+// The editor refuses a larger file before sending it.
+export const PHOTO_SIZE_MAXIMUM = 10 * 1024 * 1024
+
 // Static currency data; only `label` needs translation, via useCurrencies().
 // `minimum` is a fallback for the Comptroller's CURRENCY_MINIMUMS (live values
 // come from accounts/fees) and sits above Stripe's published minimum, which
@@ -107,7 +115,7 @@ export function useDisputeReasons() {
     { value: 'not_received' as const, label: t`Not received` },
     { value: 'not_as_described' as const, label: t`Not as described` },
     { value: 'damaged' as const, label: t`Damaged` },
-    { value: 'unauthorised' as const, label: t`Unauthorised` },
+    { value: 'unauthorised' as const, label: t`Payment not made by me` },
     { value: 'other' as const, label: t`Other` },
   ]
 }
@@ -120,16 +128,17 @@ export function useStripeChargebackReasons(): Record<string, string> {
     check_returned: t`Cheque returned`,
     credit_not_processed: t`Credit not processed`,
     customer_initiated: t`Customer initiated`,
-    debit_not_authorized: t`Debit not authorised`,
+    debit_not_authorized: t`Debit not allowed`,
     duplicate: t`Duplicate charge`,
     fraudulent: t`Fraudulent`,
     general: t`General`,
     incorrect_account_details: t`Incorrect account details`,
     insufficient_funds: t`Insufficient funds`,
+    noncompliant: t`Non-compliant`,
     product_not_received: t`Product not received`,
     product_unacceptable: t`Product unacceptable`,
     subscription_canceled: t`Subscription cancelled`,
-    unrecognized: t`Unrecognised charge`,
+    unrecognized: t`Unknown charge`,
   }
 }
 

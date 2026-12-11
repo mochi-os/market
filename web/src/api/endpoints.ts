@@ -68,6 +68,9 @@ export const endpoints = {
   reservations: {
     cancel: '-/reservations/cancel',
   },
+  checkout: {
+    confirm: '-/checkout/confirm',
+  },
   subscriptions: {
     create: '-/subscriptions/create',
     mine: '-/subscriptions/mine',
@@ -76,6 +79,7 @@ export const endpoints = {
     pause: '-/subscriptions/pause',
     resume: '-/subscriptions/resume',
     reactivate: '-/subscriptions/reactivate',
+    portal: '-/subscriptions/portal',
   },
   threads: {
     create: '-/threads/create',
@@ -97,8 +101,8 @@ export const endpoints = {
     create: '-/reports/create',
   },
   disputes: {
-    get: '-/disputes/get',
     respond: '-/disputes/respond',
+    withdraw: '-/disputes/withdraw',
   },
   audit: {
     object: '-/audit/object',

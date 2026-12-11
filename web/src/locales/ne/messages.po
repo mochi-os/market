@@ -38,11 +38,7 @@ msgstr "({0} बाट)"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "(kept by Stripe)"
-msgstr "(Stripe द्वारे ठेवले)"
-
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(किमान)"
+msgstr "(Stripe ले राखेको)"
 
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
@@ -57,6 +53,7 @@ msgstr "(फिर्ता गरियो)"
 msgid "(you)"
 msgstr "(तपाईं)"
 
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
@@ -79,16 +76,6 @@ msgstr "{0, plural, =1 {कर्मचारीबाट चेतावनी}
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# उपलब्ध} other {# उपलब्ध}}"
 
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# बोली} other {# बोली}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# श्रेणी} other {# श्रेणीहरू}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -106,7 +93,7 @@ msgstr "{0, plural, one {# परिणाम} other {# परिणामहर
 msgid "{0, plural, one {# sale} other {# sales}}"
 msgstr "{0, plural, one {# बिक्री} other {# बिक्री}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -125,9 +112,17 @@ msgstr "{0, plural, one {# तारा} other {# ताराहरू}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# नेस्टेड} other {+# नेस्टेड}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {यसले हालको बिलिङ अवधिको अन्त्यमा # सक्रिय सदस्यता रद्द गर्नेछ। सदस्यहरूलाई सूचित गरिनेछ। सूची खरिदकर्ताबाट लुकाइनेछ।} other {यसले हालको बिलिङ अवधिको अन्त्यमा # सक्रिय सदस्यताहरू रद्द गर्नेछ। सदस्यहरूलाई सूचित गरिनेछ। सूची खरिदकर्ताबाट लुकाइनेछ।}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {यसले लिलामी रद्द गर्नेछ र # सक्रिय बोलीकर्तालाई सूचित गर्नेछ। सूची खरिदकर्ताबाट लुकाइनेछ; तपाईं पछि यसलाई नयाँ मस्यौदाको रूपमा फेरि सूचीबद्ध गर्न सक्नुहुन्छ।} other {यसले लिलामी रद्द गर्नेछ र # सक्रिय बोलीकर्ताहरूलाई सूचित गर्नेछ। सूची खरिदकर्ताबाट लुकाइनेछ; तपाईं पछि यसलाई नयाँ मस्यौदाको रूपमा फेरि सूचीबद्ध गर्न सक्नुहुन्छ।}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} दिन"
@@ -136,18 +131,22 @@ msgstr "{0} दिन"
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/selling/my-subscribers-page.tsx
 msgid "{0} per month"
-msgstr "{0} दर महिन्याला"
+msgstr "{0} प्रति महिना"
 
 #. placeholder {0}: formatPrice(sub.amount, sub.currency)
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/selling/my-subscribers-page.tsx
 msgid "{0} per year"
-msgstr "{0} दर वर्षाला"
+msgstr "{0} प्रति वर्ष"
 
 #. placeholder {0}: fees.platform
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "प्रति बिक्री {0}%"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {# बोली} other {# बोलीहरू}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -174,10 +173,6 @@ msgstr "{d} दिन {h} घ {m} मि"
 msgid "{day}, {from} to {to}"
 msgstr "{day}, {from} देखि {to} सम्म"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "{entityLabel} नाम"
-
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
@@ -197,17 +192,29 @@ msgstr "{m} मि {s} से"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, one {# तारा} other {# ताराहरू}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} धेरै ठूलो छ। फाइल बढीमा {maximum} हुन सक्छ।"
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} ले बराबरीको प्रस्ताव गर्‍यो"
 
 #: src/components/shared/price-display.tsx
 msgid "{price} per month"
-msgstr "{price} दर महिन्याला"
+msgstr "{price} प्रति महिना"
 
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
-msgstr "{price} दर वर्षाला"
+msgstr "{price} प्रति वर्ष"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} दिन)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -488,10 +495,6 @@ msgstr "सबै टिप्पणीहरू"
 msgid "All day"
 msgstr "दिनभरि"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "जो कोहीलाई {entityLabel} खोज्न अनुमति दिनुहोस्"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "क्रमबद्धताको आधारमा अनुमति दिनुहोस्"
@@ -500,6 +503,11 @@ msgstr "क्रमबद्धताको आधारमा अनुमत�
 #: src/features/listing/listing-page.tsx
 msgid "Already reported"
 msgstr "पहिले नै रिपोर्ट गरिएको"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "एम्बर"
 
 #. placeholder {0}: order.currency.toUpperCase()
 #: src/features/selling/sale-detail-page.tsx
@@ -586,6 +594,11 @@ msgstr "अपील कायम राखियो"
 msgid "Apply"
 msgstr "लागू गर्नुहोस्"
 
+#: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "स्वीकृत"
+
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
@@ -791,10 +804,18 @@ msgstr "बाइनरी फाइल देखाइएको छैन"
 msgid "Biography"
 msgstr "जीवनी"
 
-#: ../../../lib/web/src/components/member-list.tsx
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "कालो"
+
 #: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "{name} लाई ब्लक गर्नुहोस्"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "सदस्यलाई ब्लक गर्नुहोस्"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -812,6 +833,11 @@ msgstr "अविश्वसित लिङ्कमा नेभिगेस�
 msgid "Blocks"
 msgstr "रोक्छ"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "निलो"
+
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
 msgstr "बोर्ड"
@@ -828,10 +854,6 @@ msgstr "किनाराको रङ"
 #: src/components/layout/data/sidebar-data.ts
 msgid "Browse"
 msgstr "ब्राउज गर्नुहोस्"
-
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "श्रेणीहरू ब्राउज गर्नुहोस्"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
@@ -868,9 +890,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "अहिले किन्नुहोस् मूल्य ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "अहिले किन्नुहोस् मूल्य सुरुवाती बोलीभन्दा बढी हुनुपर्छ।"
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "अहिले नै किन्ने?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "अहिले किन्नुहोस्"
@@ -952,10 +980,11 @@ msgstr "रद्दीकरण निर्धारित"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
-#: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
+msgid "Cancelled"
+msgstr "रद्द गरियो"
+
 #: src/components/shared/status-labels.ts
-#: src/features/buying/order-detail-page.tsx
+msgctxt "auction status"
 msgid "Cancelled"
 msgstr "रद्द गरियो"
 
@@ -963,6 +992,18 @@ msgstr "रद्द गरियो"
 msgctxt "event status"
 msgid "Cancelled"
 msgstr "रद्द"
+
+#: src/components/shared/status-labels.ts
+#: src/features/buying/order-detail-page.tsx
+msgctxt "order status"
+msgid "Cancelled"
+msgstr "रद्द गरियो"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/status-labels.ts
+msgctxt "subscription status"
+msgid "Cancelled"
+msgstr "रद्द गरियो"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Cancelling subscription..."
@@ -993,16 +1034,7 @@ msgstr "क्यारियर"
 msgid "Category"
 msgstr "श्रेणी"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "श्रेणी सिर्जना गरियो"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "श्रेणी मेटाइयो"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "श्रेणी अद्यावधिक गरियो"
 
@@ -1028,15 +1060,6 @@ msgstr "वर्ग परिवर्तन गरियो"
 msgid "Changed occurrence"
 msgstr "परिवर्तित पुनरावृत्ति"
 
-#. placeholder {0}: chargebackReason.toLowerCase()
-#: src/features/buying/order-detail-page.tsx
-msgid "Chargeback {0}"
-msgstr "चार्जब्याक {0}"
-
-#: src/features/selling/sale-detail-page.tsx
-msgid "Chargeback {chargebackReasonText}"
-msgstr "चार्जबॅक {chargebackReasonText}"
-
 #: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback dismissed"
@@ -1055,6 +1078,11 @@ msgstr "चार्जब्याक प्राप्त भयो"
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback upheld"
 msgstr "चार्जब्याक कायम राखियो"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Chargeback: {label}"
+msgstr "चार्जब्याक: {label}"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Check status"
@@ -1109,9 +1137,15 @@ msgstr "भाषा छनोट गर्नुहोस्"
 msgid "City"
 msgstr "सहर"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "वर्ग"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1124,7 +1158,6 @@ msgstr "सहर"
 msgid "Clear"
 msgstr "खाली गर्नुहोस्"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/buying/saved-page.tsx
 msgid "Clear all"
@@ -1183,13 +1216,9 @@ msgstr "बन्द गर्नुहोस्"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "नेभिगेसन बन्द गर्नुहोस्"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "प्यानल बन्द गर्नुहोस्"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1286,14 +1315,14 @@ msgstr "यो अर्डर गर्न भुक्तानी पूर�
 msgid "Completed"
 msgstr "पूरा भयो"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "स्वचालित रूपमा पूरा भयो"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "अवस्था"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "कन्फिग अद्यावधिक गरियो"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1349,10 +1378,6 @@ msgstr "सामग्री फेला परेन।"
 #: ../../../lib/web/src/lib/query-client.ts
 msgid "Content not modified"
 msgstr "सामग्री परिमार्जन गरिएको छैन"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "प्रासङ्गिक जानकारी र विवरणहरू।"
 
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 msgid "Continue"
@@ -1445,10 +1470,6 @@ msgstr "देश"
 msgid "Create"
 msgstr "सिर्जना गर्नुहोस्"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "{entityLabel} सिर्जना गर्नुहोस्"
-
 #: src/features/account/account-page.tsx
 msgid "Create a seller account to list items and reach buyers."
 msgstr "वस्तुहरू सूचीबद्ध गर्न र क्रेताहरूसम्म पुग्न विक्रेता खाता सिर्जना गर्नुहोस्।"
@@ -1493,16 +1514,13 @@ msgid "Credit not processed"
 msgstr "क्रेडिट प्रशोधन गरिएन"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "मुद्रा"
 
 #: src/features/listing/listing-page.tsx
 msgid "Current bid"
 msgstr "हालको बोली"
-
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "हालको स्थान"
 
 #. placeholder {0}: formatPrice(bid.current_bid, bid.currency ?? 'gbp')
 #: src/features/buying/my-bids-page.tsx
@@ -1517,6 +1535,11 @@ msgstr "अनुकूलन"
 #: src/config/constants.ts
 msgid "Customer initiated"
 msgstr "ग्राहकद्वारा सुरु गरिएको"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "सायन"
 
 #: src/config/constants.ts
 msgid "Damaged"
@@ -1541,8 +1564,8 @@ msgid "Days"
 msgstr "दिनहरू"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "डेबिट अधिकृत छैन"
+msgid "Debit not allowed"
+msgstr "डेबिट अनुमति छैन"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1706,10 +1729,6 @@ msgstr "विवरण"
 msgid "Details"
 msgstr "विवरणहरू"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "विवरण प्यानल"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1769,6 +1788,10 @@ msgstr "खारेज गरियो"
 msgid "Displays the mobile sidebar."
 msgstr "मोबाइल साइडबार देखाउँछ।"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "विवाद फिर्ता लिइयो"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "विवादित"
@@ -1785,6 +1808,7 @@ msgstr "सम्पन्न"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "डाउनलोड"
 
@@ -1823,6 +1847,10 @@ msgstr "खरिदकर्ताहरूले देख्ने क्र�
 #: src/config/constants.ts
 msgid "Duplicate charge"
 msgstr "दोहोरिएको शुल्क"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "द्वारा नक्कल गरिएको"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1914,6 +1942,10 @@ msgstr "संपले (विकले)"
 msgid "Ended (unsold)"
 msgstr "संपले (न विकले)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "बिक्री बिना समाप्त भयो"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "सुरु हुनुअघि नै सकिन्छ"
@@ -1975,7 +2007,6 @@ msgstr "सबै विस्तार गर्नुहोस्"
 msgid "Expand sidebar"
 msgstr "साइडबार विस्तार गर्नुहोस्"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2053,10 @@ msgstr "चेकआउट रद्द गर्न सकिएन"
 msgid "Failed to check status"
 msgstr "स्थिति जाँच गर्न असफल"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "भुक्तानी जाँच गर्न असफल"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "सूची हटाउन असफल"
@@ -2041,7 +2076,12 @@ msgstr "पुष्टि गर्न असफल"
 msgid "Failed to copy"
 msgstr "प्रतिलिपि गर्न असफल"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "वस्तु सिर्जना गर्न असफल"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "लिङ्क सिर्जना गर्न असफल"
@@ -2086,6 +2126,7 @@ msgstr "फोटो मेटाउन असफल"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "डाउनलोड गर्न असफल"
 
@@ -2205,6 +2246,11 @@ msgstr "शिप गरिएको रूपमा चिन्ह लगा�
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "सार्न असफल"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "भुक्तानी सेटिङहरू खोल्न असफल"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2389,10 @@ msgstr "एट्याचमेन्ट अपलोड गर्न असफ
 msgid "Failed to upload photo"
 msgstr "फोटो अपलोड गर्न असफल"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "विवाद फिर्ता लिन असफल"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "शुल्क"
@@ -2410,10 +2460,6 @@ msgstr "थिमबाट"
 msgid "Full name"
 msgstr "पूरा नाम"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "भविष्यका विक्रेता नियन्त्रणहरू"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "सामान्य"
@@ -2426,6 +2472,11 @@ msgstr "नि:शुल्क प्राप्त गर्नुहोस्
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Go back"
 msgstr "फर्कनुहोस्"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "हरियो"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
@@ -2440,13 +2491,18 @@ msgstr "अनुसार समूह"
 msgid "Group: {0}"
 msgstr "समूह: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
-msgstr "समीक्षाका लागि रोकिएको"
+msgstr "समीक्षाका लागि होल्डमा"
 
 #: src/features/buying/order-detail-page.tsx
 msgid "Help future buyers — share how this order went."
 msgstr "भविष्यका खरिदकर्ताहरूलाई मद्दत गर्नुहोस् — यो अर्डर कस्तो रह्यो भनेर साझा गर्नुहोस्।"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "हेक्स कोड"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Hidden until the buyer reviews you, or after 14 days."
@@ -2485,6 +2541,8 @@ msgid "I sell as a business"
 msgstr "म व्यवसायको रूपमा बेच्छु"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "आईडी"
 
@@ -2521,6 +2579,10 @@ msgstr "आद्यक्षर अवतार"
 msgid "Initials avatar for {name}"
 msgstr "{name} को आद्यक्षर अवतार"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "तुरुन्त खरिद"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "अपर्याप्त रकम"
@@ -2533,6 +2595,7 @@ msgstr "रुचि {weight}"
 msgid "Interests"
 msgstr "रुचिहरू"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "अन्तराल"
@@ -2613,6 +2676,10 @@ msgstr "पूर्ण बाँकी {0} फिर्ता गर्न र�
 msgid "Leave blank to start on publish."
 msgstr "प्रकाशनमा सुरु गर्न खाली छोड्नुहोस्।"
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "केवल अक्षर, अङ्क, हाइफन र अन्डरस्कोर"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "अक्षर, अङ्क, खाली ठाउँ, योजक चिह्न र स्ल्यास मात्र"
@@ -2626,6 +2693,8 @@ msgid "Link a Stripe account to accept payments from buyers"
 msgstr "खरिदकर्ताहरूबाट भुक्तानी स्वीकार गर्न Stripe खाता लिङ्क गर्नुहोस्"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "लिङ्कहरू"
@@ -2662,10 +2731,6 @@ msgstr "सूची सिर्जना भयो"
 msgid "Listing deleted"
 msgstr "सूची मेटाइयो"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "सूची सम्पादन गरियो"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2742,7 @@ msgid "Listing published"
 msgstr "सूची प्रकाशित भयो"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "सूची हटाइयो"
@@ -2686,6 +2752,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "सूची पेश गरियो। यो प्रकाशित हुनुअघि Mochi कर्मचारीहरूले यसको समीक्षा गर्नेछन्।"
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2828,6 +2895,7 @@ msgid "Members"
 msgstr "सदस्यहरू"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "मेनु"
 
@@ -2881,6 +2949,7 @@ msgstr "न्यूनतम"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "न्यूनतम {minDisplay}"
 
@@ -2896,17 +2965,21 @@ msgstr "न्यूनतम मूल्य"
 msgid "Misleading description"
 msgstr "भ्रामक विवरण"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "गहाळ: {0}"
+msgid "Missing: {missingFields}"
+msgstr "छुटेको: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Mochi शुल्क ({0}%): <0>{1}</0> → अंदाजित पेमेंट{minor}: <1>~{2}</1> Stripe प्रक्रिया शुल्कापूर्वी."
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi शुल्क ({platform}%): <0>{charged}</0> → अनुमानित भुक्तानी (न्यूनतम): <1>~{paid}</1>, Stripe प्रशोधन शुल्क अघि।"
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi शुल्क ({platform}%): <0>{charged}</0> → प्रति अवधि अनुमानित भुक्तानी: <1>~{paid}</1>, Stripe प्रशोधन शुल्क अघि।"
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi शुल्क ({platform}%): <0>{charged}</0> → अनुमानित भुक्तानी: <1>~{paid}</1>, Stripe प्रशोधन शुल्क अघि।"
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +3001,13 @@ msgid "Mochi web"
 msgstr "Mochi वेब"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "मोडेल"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "मोडरेसन"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "मोडरेसन थ्रेसहोल्ड अद्यावधिक गरियो"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2955,6 +3025,8 @@ msgstr "महिना"
 msgid "Monthly"
 msgstr "मासिक"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "More actions"
 msgstr "थप कार्यहरू"
@@ -2963,13 +3035,14 @@ msgstr "थप कार्यहरू"
 msgid "More options"
 msgstr "थप विकल्पहरू"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "थप विक्रेता खाता नियन्त्रणहरू उपलब्ध हुनासाथ यहाँ देखा पर्नेछन्।"
-
 #: src/config/constants.ts
 msgid "Most recent"
 msgstr "सबैभन्दा हालैको"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "यहाँ सार्नुहोस्"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Moved"
@@ -2991,6 +3064,7 @@ msgstr "मेरा लिस्टिङहरू"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 msgid "Name"
 msgstr "नाम"
 
@@ -3053,17 +3127,6 @@ msgstr "अर्को वर्ष"
 msgid "No"
 msgstr "होइन"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "कुनै {0} लिस्टिङ छैन"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "{1} मा कुनै {0} लिस्टिङ छैन"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "थप्न कुनै {parentClassNames} छैन"
@@ -3076,7 +3139,16 @@ msgstr "कुनै पहुँच नियम कन्फिगर गर�
 msgid "No activity yet"
 msgstr "अहिलेसम्म कुनै गतिविधि छैन"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "कुनै लिलामी सूची छैन"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "{category} मा कुनै लिलामी सूची छैन"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "कुनै बोली छैन"
 
@@ -3091,6 +3163,22 @@ msgstr "देखाउन कुनै परिवर्तन छैन"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "अहिलेसम्म कुनै टिप्पणी छैन"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "कुनै डिजिटल सूची छैन"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "{category} मा कुनै डिजिटल सूची छैन"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "कुनै निश्चित मूल्य सूची छैन"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "{category} मा कुनै निश्चित मूल्य सूची छैन"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3206,9 @@ msgstr "कुनै लिस्टिङ छैन"
 msgid "No listings found"
 msgstr "कुनै लिस्टिङ भेटिएन"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "{0} मा कुनै लिस्टिङ छैन"
+msgid "No listings in {category}"
+msgstr "{category} मा कुनै सूची छैन"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3230,26 @@ msgstr "अहिलेसम्म कुनै सन्देश छैन"
 msgid "No options found."
 msgstr "कुनै विकल्प भेटिएन।"
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "कुनै जति चाहनुहुन्छ तिर्नुहोस् सूची छैन"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "{category} मा कुनै जति चाहनुहुन्छ तिर्नुहोस् सूची छैन"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "कुनै व्यक्ति भेटिएन"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "कुनै भौतिक सूची छैन"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "{category} मा कुनै भौतिक सूची छैन"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3172,10 +3275,6 @@ msgstr "{1} मा \"{0}\" का लागि कुनै नतिजा छ�
 msgid "No results found"
 msgstr "कुनै परिणाम फेला परेन"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "कुनै नतिजा भेटिएन।"
-
 #: src/features/account/reviews-page.tsx
 msgid "No reviews sent"
 msgstr "कुनै समीक्षा पठाइएको छैन"
@@ -3191,6 +3290,14 @@ msgstr "कुनै बिक्री छैन"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "कुनै सदस्य छैन"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "कुनै सदस्यता सूची छैन"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "{category} मा कुनै सदस्यता सूची छैन"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3220,10 +3327,15 @@ msgstr "कुनै भ्यु छैन"
 msgid "No winning bid"
 msgstr "कुनै विजयी बोली छैन"
 
+#: src/config/constants.ts
+msgid "Non-compliant"
+msgstr "नियम अनुरूप छैन"
+
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3322,10 +3434,6 @@ msgstr "{0} पैकी"
 msgid "of {totalStr}"
 msgstr "{totalStr} मध्ये"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "चालु"
-
 #: src/features/buying/order-detail-page.tsx
 msgid "On the way"
 msgstr "बाटोमा छ"
@@ -3347,7 +3455,6 @@ msgstr "कार्यहरू खोल्नुहोस्"
 msgid "Open menu"
 msgstr "मेनु खोल्नुहोस्"
 
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 #: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "नेभिगेसन खोल्नुहोस्"
@@ -3393,6 +3500,11 @@ msgstr "वैकल्पिक"
 msgid "Options"
 msgstr "विकल्पहरू"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "सुन्तला"
+
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
@@ -3428,6 +3540,13 @@ msgstr "अर्डर सारांश"
 #: src/config/constants.ts
 msgid "Other"
 msgstr "अन्य"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Other reason"
+msgstr "अन्य कारण"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -3506,9 +3625,13 @@ msgstr "जति चाहनुहुन्छ तिर्नुहोस्"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "भुक्तानी चेकआउट सुरु गर्न सकिएन — विक्रेताले भुक्तानी सेटअप पूरा नगरेका हुन सक्छन्"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "भुक्तानी असफल भयो"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "भुक्तानी पूरा भएन"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "भुक्तानी मैले गरेको होइन"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3649,18 @@ msgstr "भुक्तानी म्याद नाघिसक्यो"
 msgid "Payment pending"
 msgstr "भुक्तानी बाँकी छ"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "भुक्तानी प्रशोधन हुँदैछ"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "भुक्तानी प्राप्त भयो"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "अर्डरबिनाको भुक्तानी"
+msgid "Payment unavailable"
+msgstr "भुक्तानी अनुपलब्ध"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3673,6 @@ msgstr "बाँकी"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "मानिसहरू"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "प्रति कालावधी"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3564,6 +3687,11 @@ msgstr "भौतिक"
 #: src/features/selling/edit-listing-page.tsx
 msgid "Pickup"
 msgstr "पिकअप"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "गुलाबी"
 
 #: src/features/listing/listing-page.tsx
 msgid "Place bid"
@@ -3684,6 +3812,10 @@ msgid "Prohibited or illegal item"
 msgstr "निषेधित वा अवैध वस्तु"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "प्रोम्प्ट पूर्वनिर्धारितमा रिसेट गरियो"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
 msgstr "प्रोम्प्ट बचत गरियो"
 
@@ -3708,6 +3840,7 @@ msgstr "लिस्टिङ प्रकाशन गर्नुहोस्"
 msgid "Publishing..."
 msgstr "प्रकाशन गर्दै..."
 
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "किनमेल पुष्टि भयो — भुक्तानी पूरा गर्नुहोस्"
@@ -3802,6 +3935,11 @@ msgstr "रेकर्डिङ असफल भयो। कृपया फ�
 msgid "Recording produced no audio"
 msgstr "रेकर्डिङमा कुनै आवाज छैन"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "रातो"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Redirecting to login."
 msgstr "लग इनमा रिडाइरेक्ट गर्दै।"
@@ -3831,12 +3969,24 @@ msgid "Refund approved"
 msgstr "फिर्ता स्वीकृत गरियो"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "Stripe द्वारा फिर्ता पुष्टि गरियो"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "फिर्ता अस्वीकृत गरियो"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "फिर्ता असफल भयो"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "फिर्ता जारी गरियो"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "Stripe मा फिर्ता गरियो"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +4018,14 @@ msgstr "फिर्ता गरियो"
 msgid "Refunded (partial)"
 msgstr "फिर्ता गरियो (आंशिक)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "कर्मचारीले फिर्ता गरेको"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "बिक्रेताले फिर्ता गरेको"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +4043,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "क्षेत्र"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -3897,7 +4056,7 @@ msgstr "स्टाफद्वारा अस्वीकृत"
 #. placeholder {0}: appealListing.notes
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejection reason: {0}"
-msgstr "नकाराचे कारण: {0}"
+msgstr "अस्वीकृतिको कारण: {0}"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -3945,6 +4104,7 @@ msgstr "सम्झना"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/selling/my-listings-page.tsx
@@ -3952,16 +4112,12 @@ msgid "Remove"
 msgstr "हटाउनुहोस्"
 
 #. placeholder {0}: f.displayLabel
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/browse/home-page.tsx
 msgid "Remove {0} filter"
 msgstr "{0} फिल्टर हटाउनुहोस्"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -3999,6 +4155,10 @@ msgstr "लिङ्क हटाउनुहोस्"
 #: src/features/selling/my-listings-page.tsx
 msgid "Remove listing"
 msgstr "लिस्टिङ हटाउनुहोस्"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "सदस्य हटाउनुहोस्"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -4053,10 +4213,11 @@ msgstr "दोहोरिन्छ"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "जवाफ दिनुहोस्"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "{0} लाई जवाफ"
@@ -4128,9 +4289,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "आरक्षित मूल्य ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "आरक्षित मूल्य सुरुवाती बोलीभन्दा बढी हुनुपर्छ।"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "आरक्षित मूल्य अहिले किन्नुहोस् मूल्यभन्दा बढी हुनु हुँदैन।"
@@ -4151,6 +4314,7 @@ msgstr ""
 msgid "Resolved (buyer)"
 msgstr "समाधान गरियो (क्रेता)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "समाधान भयो (बिक्रेता)"
@@ -4226,8 +4390,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "<0>{0}</0> कडून पुनरावलोकन"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "समीक्षा लुकाइयो"
+msgid "Review period ended"
+msgstr "समीक्षा अवधि सकियो"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4288,12 +4452,9 @@ msgid "RSS access revoked"
 msgstr "RSS पहुँच फिर्ता लिइयो"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "RSS फिड"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "RSS URL क्लिपबोर्डमा प्रतिलिपि गरियो"
 
 #: src/features/selling/sale-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -4359,12 +4520,10 @@ msgstr "नियोजित"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/shared/region-select.tsx
 #: src/components/shared/region-select.tsx
 #: src/features/browse/home-page.tsx
@@ -4510,7 +4669,7 @@ msgstr "विक्रेता सेटअप अपूर्ण"
 
 #: src/components/shared/audit-labels.ts
 msgid "Seller warned"
-msgstr "विक्रेत्याला चेतावणी दिली"
+msgstr "विक्रेतालाई चेतावनी दिइयो"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
@@ -4577,6 +4736,10 @@ msgstr "उत्पत्ति र गन्तव्य सेट गर्�
 #: src/components/layout/data/sidebar-data.ts
 msgid "Settings"
 msgstr "सेटिङहरू"
+
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "फिर्ताद्वारा समाधान गरियो"
 
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
@@ -4659,6 +4822,11 @@ msgstr "साइन आउट गर्दै..."
 msgid "Single line of text only"
 msgstr "पाठको एक लाइन मात्र"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "स्लेट"
+
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Small"
@@ -4697,6 +4865,11 @@ msgstr "स्प्याम वा घोटाला"
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "Split"
 msgstr "विभाजन"
+
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "कर्मचारी"
 
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
@@ -4749,14 +4922,23 @@ msgstr "हेर्न रोक्नुहोस्"
 msgid "Stripe access revoked"
 msgstr "Stripe पहुँच फिर्ता लिइयो"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "Stripe खाता अर्को खातासँग जोडिएको छ"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "Stripe खाता अहिलेसम्म पूर्ण रूपमा सेटअप भएको छैन"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "Stripe खातामा पहुँच हुन सकेन"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe प्रति लेनदेन आफ्नो प्रशोधन शुल्क र प्रति चार्जब्याक एक फ्ल्याट शुल्क लिन्छ। तपाईंको मुद्रा र क्षेत्रको लागि हालको दरहरू तपाईंको Stripe ड्यासबोर्डमा सूचीबद्ध छन्।"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4909,6 +5091,10 @@ msgstr "सदस्यता पुनः सक्रिय गरियो"
 msgid "Subscription resumed"
 msgstr "सदस्यता पुनः सुरु गरियो"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "सदस्यता सुरु भयो"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -4966,6 +5152,11 @@ msgstr "ट्यागहरू"
 #: src/features/buying/saved-page.tsx
 msgid "Tap the bookmark on any listing to save it here."
 msgstr "यहाँ बचत गर्न कुनै पनि सूचीमा बुकमार्क ट्याप गर्नुहोस्।"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "टिल"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
@@ -5030,6 +5221,10 @@ msgstr "अनुरोध गरिएको सामग्री फेला
 msgid "The seller has been notified and will fulfil your order."
 msgstr "विक्रेतालाई सूचित गरिएको छ र उहाँले तपाईंको अर्डर पूरा गर्नुहुनेछ।"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The seller wins the dispute, and the order goes back to where it was."
+msgstr "विवाद बिक्रेताको पक्षमा समाधान हुन्छ, र अर्डर पहिलेको अवस्थामा फर्कन्छ।"
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "The server returned a web page instead of data."
 msgstr "सर्भरले डेटाको सट्टा वेब पृष्ठ फिर्ता गर्‍यो।"
@@ -5053,7 +5248,7 @@ msgstr "यो सूची {0} छ। सम्पादन असक्षम 
 
 #: src/features/listing/listing-page.tsx
 msgid "This listing is on hold pending review"
-msgstr "यो सूची समीक्षा नहुँदासम्म रोकिएको छ"
+msgstr "यो सूची समीक्षा नहुँदासम्म होल्डमा छ"
 
 #: src/features/listing/listing-page.tsx
 msgid "This listing was rejected"
@@ -5089,22 +5284,14 @@ msgstr "यो बिक्रेताले अहिले नयाँ ब�
 msgid "This seller is not currently accepting new orders."
 msgstr "यो बिक्रेताले अहिले नयाँ अर्डर स्वीकार गरिरहेको छैन।"
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "यसले हालको बिलिङ अवधिको अन्त्यमा {0} सक्रिय {1, plural, one {सदस्यता} other {सदस्यताहरू}} रद्द गर्नेछ। सदस्यहरूलाई सूचित गरिनेछ। सूची खरिदकर्ताबाट लुकाइनेछ।"
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "यसले {cancelTitle} अहिले नै रद्द गर्नेछ। यसको नवीकरण भुक्तानी असफल भयो, त्यसैले पहुँच तुरुन्तै समाप्त हुन्छ।"
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "यसले {cancelTitle} रद्द गर्नेछ। तपाईंसँग {0} सम्म पहुँच रहनेछ, त्यसपछि यो नवीकरण हुनेछैन।"
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "यसले लिलामी रद्द गर्नेछ र {0} सक्रिय {1, plural, one {बोलकर्ता} other {बोलकर्ताहरू}} लाई सूचित गर्नेछ। सूची खरिदकर्ताबाट लुकाइनेछ; तपाईं पछि यसलाई नयाँ मस्यौदाको रूपमा फेरि सूचीबद्ध गर्न सक्नुहुन्छ।"
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5116,7 +5303,7 @@ msgstr "यसले तपाईंको सदस्यता रद्द �
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "This will resolve the open dispute."
-msgstr "हे खुले विवाद निराकरण करेल."
+msgstr "यसले खुला विवाद समाधान गर्नेछ।"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Thursday"
@@ -5126,6 +5313,7 @@ msgstr "बिहीबार"
 msgid "Time left"
 msgstr "बाँकी समय"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
@@ -5141,13 +5329,6 @@ msgstr "सम्म"
 #: ../../../lib/web/src/components/layout/nav-group.tsx
 msgid "Toggle section"
 msgstr "खण्ड टगल गर्नुहोस्"
-
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "साइडबार टगल गर्नुहोस्"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
@@ -5216,12 +5397,9 @@ msgstr "मङ्गलबार"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "प्रकार"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "आदेश टाइप गर्नुहोस् वा खोज्नुहोस्"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5244,10 +5422,6 @@ msgstr "रिमोट सर्भरमा जडान गर्न सक�
 msgid "Unable to redirect to login. Please try again."
 msgstr "लगइनमा रिडाइरेक्ट गर्न असमर्थ। कृपया फेरि प्रयास गर्नुहोस्।"
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "अनधिकृत"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "अनुपलब्ध"
@@ -5255,6 +5429,10 @@ msgstr "अनुपलब्ध"
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
 msgstr "प्रतिबन्ध हटाइयो"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "समीक्षाधीन"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5274,9 +5452,10 @@ msgstr "संयुक्त राज्य अमेरिका"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5285,18 +5464,14 @@ msgstr "संयुक्त राज्य अमेरिका"
 msgid "Unknown"
 msgstr "अज्ञात"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "अज्ञात इतिहास माग गरियो"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "अज्ञात शुल्क"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "असीमित"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "अपरिचित शुल्क"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5333,6 +5508,10 @@ msgstr "शीर्षकविहीन सूची"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "{dec} दशमलव स्थानसम्म"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "भुक्तानी विधि अद्यावधिक गर्नुहोस्"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5461,6 +5640,11 @@ msgstr "आफ्नो अर्डर हेर्नुहोस्"
 msgid "Viewed by staff"
 msgstr "कर्मचारीले हेरेको"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "बैजनी"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "यो ब्राउजरमा भ्वाइस रेकर्डिङ समर्थित छैन"
@@ -5479,7 +5663,6 @@ msgid "Watch"
 msgstr "हेर्नुहोस्"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "हेरिएको"
 
@@ -5502,7 +5685,12 @@ msgstr "बुधबार"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "When you publish, your listing goes through an automated check. Most listings go live immediately; some are held for Mochi staff to review before they become visible."
-msgstr "तपाईंले प्रकाशित गर्दा, तपाईंको सूची स्वचालित जाँचबाट जान्छ। धेरैजसो सूचीहरू तुरुन्तै प्रकाशित हुन्छन्; केही दृश्यमान हुनुअघि Mochi कर्मचारीहरूले समीक्षा गर्नका लागि रोकिन्छन्।"
+msgstr "तपाईंले प्रकाशित गर्दा, तपाईंको सूची स्वचालित जाँचबाट जान्छ। धेरैजसो सूचीहरू तुरुन्तै प्रकाशित हुन्छन्; केही दृश्यमान हुनुअघि Mochi कर्मचारीहरूले समीक्षा गर्नका लागि होल्डमा राखिन्छन्।"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "सेतो"
 
 #: src/features/listing/listing-page.tsx
 msgid "Whole numbers only"
@@ -5517,6 +5705,21 @@ msgstr "यो लिस्टिङ किन पुनर्विचार �
 #: src/features/buying/checkout-page.tsx
 msgid "Winning bid"
 msgstr "विजयी बोल"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "विवाद फिर्ता लिनुहोस्"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "विवाद फिर्ता लिने?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "खरिदकर्ताले फिर्ता लिएको"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -5597,6 +5800,11 @@ msgstr "तपाईंको बोली"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "तपाईंको बोली (न्यूनतम {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "तपाईंको बोली अहिले नै किन्ने मूल्यमा पुग्छ, त्यसैले यसले वस्तु अहिले नै {0} मा किन्छ। त्यसपछि तपाईंसँग भुक्तानी गर्न 96 घण्टा हुन्छ।"
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

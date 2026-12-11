@@ -40,10 +40,6 @@ msgstr "({0} ішінен)"
 msgid "(kept by Stripe)"
 msgstr "(Stripe сақтаған)"
 
-#: src/components/shared/fee-preview.tsx
-msgid "(minimum)"
-msgstr "(ең аз)"
-
 #: ../../../lib/web/src/components/calendar/event-title.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "(No title)"
@@ -57,6 +53,7 @@ msgstr "(қайтарылды)"
 msgid "(you)"
 msgstr "(сіз)"
 
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
@@ -79,16 +76,6 @@ msgstr "{0, plural, =1 {Қызметкерлерден ескерту} other {Қ
 msgid "{0, plural, one {# available} other {# available}}"
 msgstr "{0, plural, one {# қолжетімді} other {# қолжетімді}}"
 
-#. placeholder {0}: auction.bids
-#: src/features/listing/listing-page.tsx
-msgid "{0, plural, one {# bid} other {# bids}}"
-msgstr "{0, plural, one {# ұсыныс} other {# ұсыныс}}"
-
-#. placeholder {0}: categories.length
-#: src/features/browse/home-page.tsx
-msgid "{0, plural, one {# category} other {# categories}}"
-msgstr "{0, plural, one {# санат} other {# санат}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -106,7 +93,7 @@ msgstr "{0, plural, one {# нәтиже} other {# нәтиже}}"
 msgid "{0, plural, one {# sale} other {# sales}}"
 msgstr "{0, plural, one {# сатылым} other {# сатылым}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -125,9 +112,17 @@ msgstr "{0, plural, one {# жұлдыз} other {# жұлдыз}}"
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# кірістірілген} other {+# кірістірілген}}"
 
+#. placeholder {0}: removalCheck.active_subscribers
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel # active subscription at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.} other {This will cancel # active subscriptions at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers.}}"
+msgstr "{0, plural, one {Бұл ағымдағы есеп айырысу кезеңінің соңында # белсенді жазылымды болдырмайды. Жазылушыларға хабарланады. Хабарландыру сатып алушылардан жасырылады.} other {Бұл ағымдағы есеп айырысу кезеңінің соңында # белсенді жазылымды болдырмайды. Жазылушыларға хабарланады. Хабарландыру сатып алушылардан жасырылады.}}"
+
+#. placeholder {0}: removalCheck.active_bidders
+#: src/features/selling/my-listings-page.tsx
+msgid "{0, plural, one {This will cancel the auction and notify # active bidder. The listing will be hidden from buyers; you can relist it later as a new draft.} other {This will cancel the auction and notify # active bidders. The listing will be hidden from buyers; you can relist it later as a new draft.}}"
+msgstr "{0, plural, one {Бұл аукционды болдырмайды және # белсенді қатысушыға хабарлайды. Хабарландыру сатып алушылардан жасырылады; кейін оны жаңа жоба ретінде қайта жариялай аласыз.} other {Бұл аукционды болдырмайды және # белсенді қатысушыға хабарлайды. Хабарландыру сатып алушылардан жасырылады; кейін оны жаңа жоба ретінде қайта жариялай аласыз.}}"
+
 #. placeholder {0}: opt.days
-#. placeholder {0}: s.days
-#: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "{0} days"
 msgstr "{0} күн"
@@ -148,6 +143,10 @@ msgstr "жылына {0}"
 #: src/features/selling/seller-settings-page.tsx
 msgid "{0}% per sale"
 msgstr "Әр сатылымнан {0}%"
+
+#: src/features/listing/listing-page.tsx
+msgid "{bidCount, plural, one {# bid} other {# bids}}"
+msgstr "{bidCount, plural, one {# ставка} other {# ставка}}"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -174,10 +173,6 @@ msgstr "{d} к {h} сағ {m} мин"
 msgid "{day}, {from} to {to}"
 msgstr "{day}, {from} – {to}"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "{entityLabel} атауы"
-
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/tooltip.ts
@@ -197,6 +192,10 @@ msgstr "{m} мин {s} с"
 msgid "{n, plural, one {# star} other {# stars}}"
 msgstr "{n, plural, one {# жұлдыз} other {# жұлдыз}}"
 
+#: src/features/selling/edit-listing-page.tsx
+msgid "{name} is too large. A file can be at most {maximum}."
+msgstr "{name} тым үлкен. Файл ең көбі {maximum} болуы мүмкін."
+
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "{opponentName} offered a draw"
 msgstr "{opponentName} тең ойын ұсынды"
@@ -208,6 +207,14 @@ msgstr "айына {price}"
 #: src/components/shared/price-display.tsx
 msgid "{price} per year"
 msgstr "жылына {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price}"
+msgstr "{region} — {price}"
+
+#: src/features/buying/checkout-page.tsx
+msgid "{region} — {price} ({days} days)"
+msgstr "{region} — {price} ({days} күн)"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
@@ -488,10 +495,6 @@ msgstr "Барлық пікірлер"
 msgid "All day"
 msgstr "Күні бойы"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "Кез келген адам {entityLabel} іздей алсын"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "Сұрыптауға рұқсат ету"
@@ -500,6 +503,11 @@ msgstr "Сұрыптауға рұқсат ету"
 #: src/features/listing/listing-page.tsx
 msgid "Already reported"
 msgstr "Бұрыннан хабарланған"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "Янтарь"
 
 #. placeholder {0}: order.currency.toUpperCase()
 #: src/features/selling/sale-detail-page.tsx
@@ -586,6 +594,11 @@ msgstr "Шағым қолдау табылды"
 msgid "Apply"
 msgstr "Қолдану"
 
+#: src/components/shared/audit-labels.ts
+msgid "Approved"
+msgstr "Мақұлданды"
+
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/listing/listing-page.tsx
 msgid "Approved by staff"
@@ -791,10 +804,18 @@ msgstr "Екілік файл көрсетілмейді"
 msgid "Biography"
 msgstr "Өмірбаян"
 
-#: ../../../lib/web/src/components/member-list.tsx
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "Қара"
+
 #: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "{name} бұғаттау"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "Мүшені бұғаттау"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -812,6 +833,11 @@ msgstr "Сенімсіз сілтемеге өту бөгелді"
 msgid "Blocks"
 msgstr "Бөгейді"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "Көк"
+
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
 msgstr "Тақта"
@@ -828,10 +854,6 @@ msgstr "Шекара түсі"
 #: src/components/layout/data/sidebar-data.ts
 msgid "Browse"
 msgstr "Шолу"
-
-#: src/features/browse/home-page.tsx
-msgid "Browse categories"
-msgstr "Санаттарды шолу"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Browse subscriptions"
@@ -868,9 +890,15 @@ msgid "Buy it now price ({currencySymbol})"
 msgstr "Қазір сатып алу бағасы ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Buy it now price must be higher than the starting bid."
 msgstr "Қазір сатып алу бағасы бастапқы ұсыныстан жоғары болуы керек."
 
+#: src/features/listing/listing-page.tsx
+msgid "Buy it now?"
+msgstr "Қазір сатып аласыз ба?"
+
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Buy now"
 msgstr "Қазір сатып алу"
@@ -952,15 +980,28 @@ msgstr "Болдырмау жоспарланған"
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
 #: ../../../lib/web/src/lib/shell-errors.ts
-#: src/components/shared/audit-labels.ts
-#: src/components/shared/audit-labels.ts
+msgid "Cancelled"
+msgstr "Болдырылмады"
+
 #: src/components/shared/status-labels.ts
-#: src/features/buying/order-detail-page.tsx
+msgctxt "auction status"
 msgid "Cancelled"
 msgstr "Болдырылмады"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
+msgid "Cancelled"
+msgstr "Болдырылмады"
+
+#: src/components/shared/status-labels.ts
+#: src/features/buying/order-detail-page.tsx
+msgctxt "order status"
+msgid "Cancelled"
+msgstr "Болдырылмады"
+
+#: src/components/shared/audit-labels.ts
+#: src/components/shared/status-labels.ts
+msgctxt "subscription status"
 msgid "Cancelled"
 msgstr "Болдырылмады"
 
@@ -993,16 +1034,7 @@ msgstr "Тасымалдаушы"
 msgid "Category"
 msgstr "Санат"
 
-#: src/components/shared/audit-labels.ts
-msgid "Category created"
-msgstr "Санат құрылды"
-
-#: src/components/shared/audit-labels.ts
-msgid "Category deleted"
-msgstr "Санат жойылды"
-
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
-#: src/components/shared/audit-labels.ts
 msgid "Category updated"
 msgstr "Санат жаңартылды"
 
@@ -1028,15 +1060,6 @@ msgstr "Сынып өзгертілді"
 msgid "Changed occurrence"
 msgstr "Өзгертілген қайталану"
 
-#. placeholder {0}: chargebackReason.toLowerCase()
-#: src/features/buying/order-detail-page.tsx
-msgid "Chargeback {0}"
-msgstr "Чарджбэк {0}"
-
-#: src/features/selling/sale-detail-page.tsx
-msgid "Chargeback {chargebackReasonText}"
-msgstr "Чарджбэк {chargebackReasonText}"
-
 #: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback dismissed"
@@ -1055,6 +1078,11 @@ msgstr "Чарджбэк алынды"
 #: src/components/shared/audit-labels.ts
 msgid "Chargeback upheld"
 msgstr "Чарджбэк қолдау табылды"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Chargeback: {label}"
+msgstr "Чарджбэк: {label}"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Check status"
@@ -1109,9 +1137,15 @@ msgstr "Тілді таңдау"
 msgid "City"
 msgstr "Қала"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "Сынып"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -1124,7 +1158,6 @@ msgstr "Қала"
 msgid "Clear"
 msgstr "Тазалау"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/buying/saved-page.tsx
 msgid "Clear all"
@@ -1183,13 +1216,9 @@ msgstr "Жабу"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "Шарлауды жабу"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "Тақтаны жабу"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -1286,14 +1315,14 @@ msgstr "Тапсырысты орналастыру үшін төлемді ая
 msgid "Completed"
 msgstr "Аяқталды"
 
+#: src/components/shared/audit-labels.ts
+msgid "Completed automatically"
+msgstr "Автоматты түрде аяқталды"
+
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Condition"
 msgstr "Күйі"
-
-#: src/components/shared/audit-labels.ts
-msgid "Config updated"
-msgstr "Конфигурация жаңартылды"
 
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 msgid "Configure option settings"
@@ -1349,10 +1378,6 @@ msgstr "Мазмұн табылмады."
 #: ../../../lib/web/src/lib/query-client.ts
 msgid "Content not modified"
 msgstr "Мазмұн өзгертілмеген"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "Мәтінмәндік ақпарат пен мәліметтер."
 
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 msgid "Continue"
@@ -1445,10 +1470,6 @@ msgstr "Ел"
 msgid "Create"
 msgstr "Құру"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "{entityLabel} жасау"
-
 #: src/features/account/account-page.tsx
 msgid "Create a seller account to list items and reach buyers."
 msgstr "Тауарларды тізімдеу және сатып алушыларға жету үшін сатушы тіркелгісін жасаңыз."
@@ -1493,16 +1514,13 @@ msgid "Credit not processed"
 msgstr "Кредит өңделмеді"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Currency"
 msgstr "Валюта"
 
 #: src/features/listing/listing-page.tsx
 msgid "Current bid"
 msgstr "Ағымдағы ставка"
-
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "Ағымдағы орын"
 
 #. placeholder {0}: formatPrice(bid.current_bid, bid.currency ?? 'gbp')
 #: src/features/buying/my-bids-page.tsx
@@ -1517,6 +1535,11 @@ msgstr "Реттелетін"
 #: src/config/constants.ts
 msgid "Customer initiated"
 msgstr "Тапсырыс беруші бастаған"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "Көгілдір"
 
 #: src/config/constants.ts
 msgid "Damaged"
@@ -1541,8 +1564,8 @@ msgid "Days"
 msgstr "Күндер"
 
 #: src/config/constants.ts
-msgid "Debit not authorised"
-msgstr "Дебет рұқсат етілмеген"
+msgid "Debit not allowed"
+msgstr "Дебеттеуге рұқсат жоқ"
 
 #: ../../../lib/web/src/components/game/game-draw-offer-banner.tsx
 msgid "Decline"
@@ -1706,10 +1729,6 @@ msgstr "Сипаттама"
 msgid "Details"
 msgstr "Мәліметтер"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "Мәліметтер тақтасы"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1769,6 +1788,10 @@ msgstr "Жабылды"
 msgid "Displays the mobile sidebar."
 msgstr "Мобильді бүйір тақтаны көрсетеді."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Dispute withdrawn"
+msgstr "Дау қайтарып алынды"
+
 #: src/components/shared/status-labels.ts
 msgid "Disputed"
 msgstr "Дауланды"
@@ -1785,6 +1808,7 @@ msgstr "Дайын"
 #: ../../../lib/web/src/components/entity/entity-object-attachments.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Download"
 msgstr "Жүктеп алу"
 
@@ -1823,6 +1847,10 @@ msgstr "Сатып алушылар көретін ретті өзгерту ү�
 #: src/config/constants.ts
 msgid "Duplicate charge"
 msgstr "Қайталанатын төлем"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "Қайталанды"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1914,6 +1942,10 @@ msgstr "Аяқталды (сатылды)"
 msgid "Ended (unsold)"
 msgstr "Аяқталды (сатылмады)"
 
+#: src/features/listing/listing-page.tsx
+msgid "Ended without a sale"
+msgstr "Сатылымсыз аяқталды"
+
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 msgid "Ends before it starts"
 msgstr "Басталмай тұрып аяқталады"
@@ -1975,7 +2007,6 @@ msgstr "Барлығын жаю"
 msgid "Expand sidebar"
 msgstr "Бүйір тақтаны кеңейту"
 
-#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Expired"
@@ -2022,6 +2053,10 @@ msgstr "Төлемнен бас тарту мүмкін болмады"
 msgid "Failed to check status"
 msgstr "Күйді тексеру сәтсіз аяқталды"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Failed to check the payment"
+msgstr "Төлемді тексеру сәтсіз аяқталды"
+
 #: src/features/selling/my-listings-page.tsx
 msgid "Failed to clear listing"
 msgstr "Хабарландыруды тазалау сәтсіз аяқталды"
@@ -2041,7 +2076,12 @@ msgstr "Растау сәтсіз аяқталды"
 msgid "Failed to copy"
 msgstr "Көшіру сәтсіз аяқталды"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "Элемент жасау сәтсіз аяқталды"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Сілтеме жасау сәтсіз аяқталды"
@@ -2086,6 +2126,7 @@ msgstr "Фотосуретті жою сәтсіз аяқталды"
 #: src/api/assets.ts
 #: src/api/assets.ts
 #: src/features/buying/order-detail-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "Failed to download"
 msgstr "Жүктеп алу сәтсіз аяқталды"
 
@@ -2205,6 +2246,11 @@ msgstr "Жөнелтілді деп белгілеу сәтсіз аяқталд
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Failed to move"
 msgstr "Жылжыту сәтсіз аяқталды"
+
+#: src/features/buying/my-subscriptions-page.tsx
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Failed to open payment settings"
+msgstr "Төлем параметрлерін ашу сәтсіз аяқталды"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "Failed to pause"
@@ -2343,6 +2389,10 @@ msgstr "Тіркемені жүктеп салу сәтсіз аяқталды"
 msgid "Failed to upload photo"
 msgstr "Фотосуретті жүктеп салу сәтсіз аяқталды"
 
+#: src/features/buying/order-detail-page.tsx
+msgid "Failed to withdraw dispute"
+msgstr "Дауды қайтарып алу сәтсіз аяқталды"
+
 #: src/features/selling/seller-settings-page.tsx
 msgid "Fees"
 msgstr "Алымдар"
@@ -2410,10 +2460,6 @@ msgstr "Тақырыптан"
 msgid "Full name"
 msgstr "Толық аты-жөні"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "Future seller controls"
-msgstr "Болашақ сатушы басқару элементтері"
-
 #: src/config/constants.ts
 msgid "General"
 msgstr "Жалпы"
@@ -2426,6 +2472,11 @@ msgstr "Тегін алу"
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Go back"
 msgstr "Артқа"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "Жасыл"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
@@ -2440,6 +2491,7 @@ msgstr "Бойынша топтау"
 msgid "Group: {0}"
 msgstr "Топ: {0}"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Held for review"
 msgstr "Қарап шығу үшін ұсталды"
@@ -2447,6 +2499,10 @@ msgstr "Қарап шығу үшін ұсталды"
 #: src/features/buying/order-detail-page.tsx
 msgid "Help future buyers — share how this order went."
 msgstr "Болашақ сатып алушыларға көмектесіңіз — осы тапсырыс қалай өткенін бөлісіңіз."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "Он алтылық код"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Hidden until the buyer reviews you, or after 14 days."
@@ -2485,6 +2541,8 @@ msgid "I sell as a business"
 msgstr "Мен бизнес ретінде сатамын"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "Идентификатор"
 
@@ -2521,6 +2579,10 @@ msgstr "Аты-жөні әріптерінің аватары"
 msgid "Initials avatar for {name}"
 msgstr "{name} аты-жөні әріптерінің аватары"
 
+#: src/components/shared/audit-labels.ts
+msgid "Instant purchase"
+msgstr "Лезде сатып алу"
+
 #: src/config/constants.ts
 msgid "Insufficient funds"
 msgstr "Қаражат жеткіліксіз"
@@ -2533,6 +2595,7 @@ msgstr "Қызығушылық {weight}"
 msgid "Interests"
 msgstr "Қызығушылықтар"
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Interval"
 msgstr "Аралық"
@@ -2613,6 +2676,10 @@ msgstr "Қалған {0} толық қайтару үшін бос қалдыр�
 msgid "Leave blank to start on publish."
 msgstr "Жариялау кезінде басталу үшін бос қалдырыңыз."
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "Тек әріптер, сандар, дефистер және астын сызу белгілері"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "Тек әріптер, сандар, бос орындар, дефистер және қиғаш сызықтар"
@@ -2626,6 +2693,8 @@ msgid "Link a Stripe account to accept payments from buyers"
 msgstr "Сатып алушылардан төлемдерді қабылдау үшін Stripe тіркелгісін байланыстырыңыз"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Сілтемелер"
@@ -2662,10 +2731,6 @@ msgstr "Хабарландыру жасалды"
 msgid "Listing deleted"
 msgstr "Хабарландыру жойылды"
 
-#: src/components/shared/audit-labels.ts
-msgid "Listing edited"
-msgstr "Хабарландыру өңделді"
-
 #: src/features/buying/checkout-page.tsx
 #: src/features/listing/listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -2677,6 +2742,7 @@ msgid "Listing published"
 msgstr "Хабарландыру жарияланды"
 
 #: src/components/shared/audit-labels.ts
+#: src/components/shared/audit-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Listing removed"
 msgstr "Хабарландыру жойылды"
@@ -2686,6 +2752,7 @@ msgid "Listing submitted. Mochi staff will review it before it goes live."
 msgstr "Хабарландыру жіберілді. Mochi қызметкерлері оны жариялау алдында тексереді."
 
 #: src/components/layout/data/sidebar-data.ts
+#: src/features/account/profile-page.tsx
 #: src/features/selling/my-listings-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Listings"
@@ -2828,6 +2895,7 @@ msgid "Members"
 msgstr "Мүшелер"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "Мәзір"
 
@@ -2881,6 +2949,7 @@ msgstr "Мин"
 
 #: src/features/buying/checkout-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Minimum {minDisplay}"
 msgstr "Кемінде {minDisplay}"
 
@@ -2896,17 +2965,21 @@ msgstr "Ең төмен баға"
 msgid "Misleading description"
 msgstr "Жаңылыстыратын сипаттама"
 
-#. placeholder {0}: missing.join(', ')
 #: src/features/selling/edit-listing-page.tsx
-msgid "Missing: {0}"
-msgstr "Жоқ: {0}"
+msgid "Missing: {missingFields}"
+msgstr "Жетіспейді: {missingFields}"
 
-#. placeholder {0}: fees.platform
-#. placeholder {1}: formatPrice(fee, currency)
-#. placeholder {2}: formatPrice(payout, currency)
 #: src/components/shared/fee-preview.tsx
-msgid "Mochi fee ({0}%): <0>{1}</0> → estimated payout{minor}: <1>~{2}</1> before Stripe processing fees."
-msgstr "Mochi алымы ({0}%): <0>{1}</0> → бағаланған төлем{minor}: Stripe өңдеу алымдарына дейін <1>~{2}</1>."
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout (minimum): <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi комиссиясы ({platform}%): <0>{charged}</0> → болжалды төлем (ең аз): <1>~{paid}</1>, Stripe өңдеу комиссиясына дейін."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout per period: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi комиссиясы ({platform}%): <0>{charged}</0> → кезеңге болжалды төлем: <1>~{paid}</1>, Stripe өңдеу комиссиясына дейін."
+
+#: src/components/shared/fee-preview.tsx
+msgid "Mochi fee ({platform}%): <0>{charged}</0> → estimated payout: <1>~{paid}</1> before Stripe processing fees."
+msgstr "Mochi комиссиясы ({platform}%): <0>{charged}</0> → болжалды төлем: <1>~{paid}</1>, Stripe өңдеу комиссиясына дейін."
 
 #. placeholder {0}: fees.platform
 #: src/components/shared/fee-preview.tsx
@@ -2928,16 +3001,13 @@ msgid "Mochi web"
 msgstr "Mochi веб"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Model"
 msgstr "Үлгі"
 
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Moderation"
 msgstr "Модерация"
-
-#: src/components/shared/audit-labels.ts
-msgid "Moderation thresholds updated"
-msgstr "Модерация шектері жаңартылды"
 
 #: src/components/shared/audit-labels.ts
 msgid "moderation: {moderation}"
@@ -2955,6 +3025,8 @@ msgstr "Ай"
 msgid "Monthly"
 msgstr "Ай сайын"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "More actions"
 msgstr "Көбірек әрекеттер"
@@ -2963,13 +3035,14 @@ msgstr "Көбірек әрекеттер"
 msgid "More options"
 msgstr "Қосымша опциялар"
 
-#: src/features/selling/seller-settings-page.tsx
-msgid "More seller account controls will appear here as they become available."
-msgstr "Қол жетімді болған сайын қосымша сатушы тіркелгісі басқару элементтері осында пайда болады."
-
 #: src/config/constants.ts
 msgid "Most recent"
 msgstr "Ең соңғы"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "Жылжыту"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Moved"
@@ -2991,6 +3064,7 @@ msgstr "Менің хабарландыруларым"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 msgid "Name"
 msgstr "Атау"
 
@@ -3053,17 +3127,6 @@ msgstr "Келесі жыл"
 msgid "No"
 msgstr "Жоқ"
 
-#. placeholder {0}: primary.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings"
-msgstr "{0} хабарландырулары жоқ"
-
-#. placeholder {0}: primary.displayLabel
-#. placeholder {1}: cat.displayLabel
-#: src/features/browse/home-page.tsx
-msgid "No {0} listings in {1}"
-msgstr "{1} ішінде {0} хабарландырулары жоқ"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
 msgstr "Қосуға болатын {parentClassNames} жоқ"
@@ -3076,7 +3139,16 @@ msgstr "Қатынау ережелері реттелмеген. Кімнің �
 msgid "No activity yet"
 msgstr "Әрекет әлі жоқ"
 
+#: src/features/browse/home-page.tsx
+msgid "No auction listings"
+msgstr "Аукцион хабарландырулары жоқ"
+
+#: src/features/browse/home-page.tsx
+msgid "No auction listings in {category}"
+msgstr "{category} санатында аукцион хабарландырулары жоқ"
+
 #: src/features/buying/my-bids-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "No bids"
 msgstr "Ұсыныстар жоқ"
 
@@ -3091,6 +3163,22 @@ msgstr "Көрсетілетін өзгерістер жоқ"
 #: ../../../lib/web/src/components/entity/entity-comment-list.tsx
 msgid "No comments yet"
 msgstr "Әлі пікірлер жоқ"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings"
+msgstr "Сандық хабарландырулар жоқ"
+
+#: src/features/browse/home-page.tsx
+msgid "No digital listings in {category}"
+msgstr "{category} санатында сандық хабарландырулар жоқ"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings"
+msgstr "Бекітілген бағалы хабарландырулар жоқ"
+
+#: src/features/browse/home-page.tsx
+msgid "No fixed-price listings in {category}"
+msgstr "{category} санатында бекітілген бағалы хабарландырулар жоқ"
 
 #: ../../../lib/web/src/components/game/game-empty-state.tsx
 msgid "No games yet"
@@ -3118,10 +3206,9 @@ msgstr "Хабарландырулар жоқ"
 msgid "No listings found"
 msgstr "Хабарландырулар табылмады"
 
-#. placeholder {0}: cat.displayLabel
 #: src/features/browse/home-page.tsx
-msgid "No listings in {0}"
-msgstr "{0} ішінде хабарландырулар жоқ"
+msgid "No listings in {category}"
+msgstr "{category} санатында хабарландырулар жоқ"
 
 #: src/features/browse/home-page.tsx
 msgid "No listings yet"
@@ -3143,10 +3230,26 @@ msgstr "Хабарламалар әлі жоқ"
 msgid "No options found."
 msgstr "Опциялар табылмады."
 
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings"
+msgstr "Еркін бағалы хабарландырулар жоқ"
+
+#: src/features/browse/home-page.tsx
+msgid "No pay-what-you-want listings in {category}"
+msgstr "{category} санатында еркін бағалы хабарландырулар жоқ"
+
 #: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "No people found"
 msgstr "Адамдар табылмады"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings"
+msgstr "Физикалық хабарландырулар жоқ"
+
+#: src/features/browse/home-page.tsx
+msgid "No physical listings in {category}"
+msgstr "{category} санатында физикалық хабарландырулар жоқ"
 
 #: ../../../lib/web/src/components/place-picker.tsx
 msgid "No places found"
@@ -3172,10 +3275,6 @@ msgstr "{1} ішінде \"{0}\" бойынша нәтижелер жоқ"
 msgid "No results found"
 msgstr "Нәтиже табылмады"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "Нәтижелер табылмады."
-
 #: src/features/account/reviews-page.tsx
 msgid "No reviews sent"
 msgstr "Жіберілген шолулар жоқ"
@@ -3191,6 +3290,14 @@ msgstr "Сатылымдар жоқ"
 #: src/features/selling/my-subscribers-page.tsx
 msgid "No subscribers"
 msgstr "Жазылушылар жоқ"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings"
+msgstr "Жазылым хабарландырулары жоқ"
+
+#: src/features/browse/home-page.tsx
+msgid "No subscription listings in {category}"
+msgstr "{category} санатында жазылым хабарландырулары жоқ"
 
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "No subscriptions"
@@ -3220,10 +3327,15 @@ msgstr "Көріністер жоқ"
 msgid "No winning bid"
 msgstr "Жеңімпаз ұсыныс жоқ"
 
+#: src/config/constants.ts
+msgid "Non-compliant"
+msgstr "Ережелерге сәйкес емес"
+
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -3322,10 +3434,6 @@ msgstr "{0}-нен"
 msgid "of {totalStr}"
 msgstr "{totalStr} ішінен"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "Қосулы"
-
 #: src/features/buying/order-detail-page.tsx
 msgid "On the way"
 msgstr "Жолда"
@@ -3347,7 +3455,6 @@ msgstr "Әрекеттерді ашу"
 msgid "Open menu"
 msgstr "Мәзірді ашу"
 
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 #: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "Навигацияны ашу"
@@ -3393,6 +3500,11 @@ msgstr "Қосымша"
 msgid "Options"
 msgstr "Опциялар"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "Қызғылт сары"
+
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
 #: src/features/buying/order-detail-page.tsx
@@ -3428,6 +3540,13 @@ msgstr "Тапсырыс қорытындысы"
 #: src/config/constants.ts
 msgid "Other"
 msgstr "Басқа"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Other reason"
+msgstr "Басқа себеп"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -3506,9 +3625,13 @@ msgstr "Қалағаныңызды төлеңіз"
 msgid "Payment checkout could not be started — the seller may not have completed payment setup"
 msgstr "Төлемді бастау мүмкін болмады — сатушы төлемді реттеп бітірмеген болуы мүмкін"
 
-#: src/components/shared/audit-labels.ts
-msgid "Payment failed"
-msgstr "Төлем сәтсіз"
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment not completed"
+msgstr "Төлем аяқталмады"
+
+#: src/config/constants.ts
+msgid "Payment not made by me"
+msgstr "Төлемді мен жасаған жоқпын"
 
 #: src/components/shared/status-labels.ts
 msgid "Payment overdue"
@@ -3526,14 +3649,18 @@ msgstr "Төлем мерзімі өтіп кетті"
 msgid "Payment pending"
 msgstr "Төлем күтілуде"
 
+#: src/features/buying/use-checkout-return.ts
+msgid "Payment processing"
+msgstr "Төлем өңделуде"
+
 #: src/components/shared/audit-labels.ts
 #: src/features/buying/order-detail-page.tsx
 msgid "Payment received"
 msgstr "Төлем алынды"
 
 #: src/components/shared/audit-labels.ts
-msgid "Payment with no order"
-msgstr "Тапсырыссыз төлем"
+msgid "Payment unavailable"
+msgstr "Төлем қолжетімсіз"
 
 #: src/features/selling/seller-settings-page.tsx
 msgid "Payments"
@@ -3546,10 +3673,6 @@ msgstr "Күтуде"
 #: ../../../lib/web/src/components/person-picker.tsx
 msgid "People"
 msgstr "Адамдар"
-
-#: src/components/shared/fee-preview.tsx
-msgid "per period"
-msgstr "кезеңіне"
 
 #: src/features/selling/edit-listing-page.tsx
 msgid "Photos"
@@ -3564,6 +3687,11 @@ msgstr "Физикалық"
 #: src/features/selling/edit-listing-page.tsx
 msgid "Pickup"
 msgstr "Алып кету"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "Қызғылт"
 
 #: src/features/listing/listing-page.tsx
 msgid "Place bid"
@@ -3684,6 +3812,10 @@ msgid "Prohibited or illegal item"
 msgstr "Тыйым салынған немесе заңсыз тауар"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "Сұрау әдепкіге қайтарылды"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
 msgstr "Сұрау сақталды"
 
@@ -3708,6 +3840,7 @@ msgstr "Хабарландыруды жариялау"
 msgid "Publishing..."
 msgstr "Жарияланып жатыр..."
 
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Purchase confirmed — complete payment"
 msgstr "Сатып алу расталды — төлемді аяқтаңыз"
@@ -3802,6 +3935,11 @@ msgstr "Жазу сәтсіз аяқталды. Қайталап көріңіз.
 msgid "Recording produced no audio"
 msgstr "Жазбада дыбыс жоқ"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "Қызыл"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Redirecting to login."
 msgstr "Кіруге қайта бағыттау."
@@ -3831,12 +3969,24 @@ msgid "Refund approved"
 msgstr "Қайтару бекітілді"
 
 #: src/components/shared/audit-labels.ts
+msgid "Refund confirmed by Stripe"
+msgstr "Қайтаруды Stripe растады"
+
+#: src/components/shared/audit-labels.ts
 msgid "Refund declined"
 msgstr "Қайтару қабылданбады"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund failed"
+msgstr "Қайтару сәтсіз аяқталды"
 
 #: src/features/selling/sale-detail-page.tsx
 msgid "Refund issued"
 msgstr "Қайтару рәсімделді"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refund made on Stripe"
+msgstr "Қайтару Stripe-та жасалды"
 
 #: src/features/buying/order-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -3868,6 +4018,14 @@ msgstr "Қайтарылды"
 msgid "Refunded (partial)"
 msgstr "Қайтарылды (ішінара)"
 
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by staff"
+msgstr "Қызметкерлер қайтарды"
+
+#: src/components/shared/audit-labels.ts
+msgid "Refunded by the seller"
+msgstr "Сатушы қайтарды"
+
 #: src/components/shared/condition-badge.tsx
 #: src/config/constants.ts
 msgid "Refurbished"
@@ -3885,6 +4043,7 @@ msgctxt "shipping zone"
 msgid "Region"
 msgstr "Аймақ"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 #: src/features/selling/my-listings-page.tsx
 msgid "Rejected"
@@ -3945,6 +4104,7 @@ msgstr "Еске салғыш"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 #: src/features/selling/my-listings-page.tsx
@@ -3952,16 +4112,12 @@ msgid "Remove"
 msgstr "Жою"
 
 #. placeholder {0}: f.displayLabel
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/browse/home-page.tsx
 msgid "Remove {0} filter"
 msgstr "{0} сүзгісін жою"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -3999,6 +4155,10 @@ msgstr "Сілтемені жою"
 #: src/features/selling/my-listings-page.tsx
 msgid "Remove listing"
 msgstr "Хабарландыруды жою"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "Мүшені жою"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
@@ -4053,10 +4213,11 @@ msgstr "Қайталанады"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "Жауап беру"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "{0} жауап беру"
@@ -4128,9 +4289,11 @@ msgid "Reserve price ({currencySymbol})"
 msgstr "Резерв бағасы ({currencySymbol})"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must be higher than the starting bid."
 msgstr "Резерв бағасы бастапқы ұсыныстан жоғары болуы керек."
 
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Reserve price must not exceed the buy it now price."
 msgstr "Резерв бағасы қазір сатып алу бағасынан аспауы керек."
@@ -4151,6 +4314,7 @@ msgstr ""
 msgid "Resolved (buyer)"
 msgstr "Шешілді (сатып алушы)"
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/status-labels.ts
 msgid "Resolved (seller)"
 msgstr "Шешілді (сатушы)"
@@ -4226,8 +4390,8 @@ msgid "Review from <0>{0}</0>"
 msgstr "<0>{0}</0> шолуы"
 
 #: src/components/shared/audit-labels.ts
-msgid "Review hidden"
-msgstr "Шолу жасырылды"
+msgid "Review period ended"
+msgstr "Шолу кезеңі аяқталды"
 
 #: src/components/shared/audit-labels.ts
 msgid "Review removed"
@@ -4288,12 +4452,9 @@ msgid "RSS access revoked"
 msgstr "RSS кіру құқығы қайтарылды"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "RSS арнасы"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "RSS URL алмасу буферіне көшірілді"
 
 #: src/features/selling/sale-detail-page.tsx
 #: src/features/selling/sale-detail-page.tsx
@@ -4359,12 +4520,10 @@ msgstr "Жоспарланды"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 #: src/components/shared/region-select.tsx
 #: src/components/shared/region-select.tsx
 #: src/features/browse/home-page.tsx
@@ -4578,6 +4737,10 @@ msgstr "Шығу және бару нүктесін орнату"
 msgid "Settings"
 msgstr "Параметрлер"
 
+#: src/components/shared/audit-labels.ts
+msgid "Settled by a refund"
+msgstr "Қаражатты қайтару арқылы реттелді"
+
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/seller-settings-page.tsx
 msgid "Setup incomplete"
@@ -4659,6 +4822,11 @@ msgstr "Шығу..."
 msgid "Single line of text only"
 msgstr "Тек бір жолдық мәтін"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "Тақтатас сұр"
+
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Small"
@@ -4697,6 +4865,11 @@ msgstr "Спам немесе алаяқтық"
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "Split"
 msgstr "Бөлу"
+
+#: src/components/shared/audit-timeline.tsx
+msgctxt "actor"
+msgid "Staff"
+msgstr "Қызметкерлер"
 
 #: src/components/shared/audit-labels.ts
 msgid "Staff member added"
@@ -4749,14 +4922,23 @@ msgstr "Қарауды тоқтату"
 msgid "Stripe access revoked"
 msgstr "Stripe рұқсаты қайтарып алынды"
 
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account linked to another account"
+msgstr "Stripe тіркелгісі басқа тіркелгіге байланыстырылған"
+
 #: src/features/selling/use-seller-setup.ts
 msgid "Stripe account not fully set up yet"
 msgstr "Stripe есептік жазбасы әлі толық орнатылмаған"
+
+#: src/components/shared/audit-labels.ts
+msgid "Stripe account unreachable"
+msgstr "Stripe тіркелгісі қолжетімсіз"
 
 #: src/components/shared/fee-disclosure.tsx
 msgid "Stripe charges its own processing fee per transaction and a flat fee per chargeback. Current rates for your currency and region are listed in your Stripe Dashboard."
 msgstr "Stripe әр транзакция үшін өзінің өңдеу комиссиясын және әр чарджбэк үшін тіркелген комиссиясын алады. Сіздің валютаңыз бен аймағыңыз үшін ағымдағы мөлшерлемелер Stripe бақылау тақтасында көрсетілген."
 
+#: src/components/shared/audit-labels.ts
 #: src/components/shared/audit-labels.ts
 #: src/features/selling/seller-settings-page.tsx
 #: src/features/selling/use-stripe-connect.ts
@@ -4909,6 +5091,10 @@ msgstr "Жазылым қайта белсендірілді"
 msgid "Subscription resumed"
 msgstr "Жазылым жалғастырылды"
 
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Subscription started"
+msgstr "Жазылым басталды"
+
 #: src/components/layout/data/sidebar-data.ts
 #: src/features/buying/my-subscriptions-page.tsx
 #: src/features/buying/my-subscriptions-page.tsx
@@ -4966,6 +5152,11 @@ msgstr "Тегтер"
 #: src/features/buying/saved-page.tsx
 msgid "Tap the bookmark on any listing to save it here."
 msgstr "Осы жерде сақтау үшін кез келген хабарландырудағы бетбелгіні басыңыз."
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "Көкшіл жасыл"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
@@ -5030,6 +5221,10 @@ msgstr "Сұралған мазмұн табылмады."
 msgid "The seller has been notified and will fulfil your order."
 msgstr "Сатушыға хабарланды және тапсырысыңызды орындайды."
 
+#: src/features/buying/order-detail-page.tsx
+msgid "The seller wins the dispute, and the order goes back to where it was."
+msgstr "Дау сатушының пайдасына жабылады, ал тапсырыс бұрынғы күйіне оралады."
+
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "The server returned a web page instead of data."
 msgstr "Сервер деректердің орнына веб-бетті қайтарды."
@@ -5053,7 +5248,7 @@ msgstr "Бұл тізім {0}. Өңдеу өшірілген."
 
 #: src/features/listing/listing-page.tsx
 msgid "This listing is on hold pending review"
-msgstr "Бұл хабарландыру тексеруге дейін тоқтатылды"
+msgstr "Бұл хабарландыру тексерілгенге дейін ұсталып тұр"
 
 #: src/features/listing/listing-page.tsx
 msgid "This listing was rejected"
@@ -5089,22 +5284,14 @@ msgstr "Бұл сатушы қазіргі уақытта жаңа ұсыныс�
 msgid "This seller is not currently accepting new orders."
 msgstr "Бұл сатушы қазіргі уақытта жаңа тапсырыстарды қабылдамайды."
 
-#. placeholder {0}: removalCheck.active_subscribers
-#. placeholder {1}: removalCheck.active_subscribers
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel {0} active {1, plural, one {subscription} other {subscriptions}} at the end of the current billing period. Subscribers will be notified. The listing will be hidden from buyers."
-msgstr "Бұл ағымдағы есеп айырысу кезеңінің соңында {0} белсенді {1, plural, one {жазылымды} other {жазылымдарды}} болдырмайды. Жазылушылар хабардар етіледі. Тізім сатып алушылардан жасырылады."
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "This will cancel {cancelTitle} now. Its renewal payment failed, so access ends straight away."
+msgstr "Бұл әрекет {cancelTitle} жазылымын қазір болдырмайды. Оны ұзарту төлемі сәтсіз болды, сондықтан қолжетімділік бірден тоқтайды."
 
 #. placeholder {0}: formatTimestamp(cancelSub.ends)
 #: src/features/buying/my-subscriptions-page.tsx
 msgid "This will cancel {cancelTitle}. You will keep access until {0}, after which it will not renew."
 msgstr "Бұл {cancelTitle} жазылымын тоқтатады. {0} күніне дейін қолжетімділік сақталады, одан кейін ол жаңартылмайды."
-
-#. placeholder {0}: removalCheck.active_bidders
-#. placeholder {1}: removalCheck.active_bidders
-#: src/features/selling/my-listings-page.tsx
-msgid "This will cancel the auction and notify {0} active {1, plural, one {bidder} other {bidders}}. The listing will be hidden from buyers; you can relist it later as a new draft."
-msgstr "Бұл аукционды болдырмайды және {0} белсенді {1, plural, one {ұсынушыны} other {ұсынушыларды}} хабардар етеді. Тізім сатып алушылардан жасырылады; оны кейінірек жаңа жоба ретінде қайта тізімге қосуға болады."
 
 #: src/features/selling/my-listings-page.tsx
 msgid "This will cancel the auction. The listing will be hidden from buyers; you can relist it later as a new draft."
@@ -5127,6 +5314,7 @@ msgid "Time left"
 msgstr "Қалған уақыт"
 
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/my-listings-page.tsx
 msgid "Title"
 msgstr "Тақырып"
@@ -5141,13 +5329,6 @@ msgstr "Қайда"
 #: ../../../lib/web/src/components/layout/nav-group.tsx
 msgid "Toggle section"
 msgstr "Бөлімді ауыстыру"
-
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "Бүйірлік панельді ауыстыру"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
@@ -5216,12 +5397,9 @@ msgstr "Сейсенбі"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: src/features/browse/home-page.tsx
 #: src/features/selling/edit-listing-page.tsx
+#: src/features/selling/edit-listing-page.tsx
 msgid "Type"
 msgstr "Түрі"
-
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "Команданы теріңіз немесе іздеңіз"
 
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
@@ -5244,17 +5422,17 @@ msgstr "Қашықтағы серверге қосылу мүмкін болма
 msgid "Unable to redirect to login. Please try again."
 msgstr "Кіру бетіне қайта бағыттау мүмкін болмады. Қайталап көріңіз."
 
-#: src/config/constants.ts
-msgid "Unauthorised"
-msgstr "Рұқсат етілмеген"
-
 #: ../../../lib/web/src/components/attachment-image.tsx
 msgid "Unavailable"
 msgstr "Қолжетімсіз"
 
 #: src/components/shared/audit-labels.ts
 msgid "Unbanned"
-msgstr "Бұғаттаудан босатылды"
+msgstr "Тыйым алынды"
+
+#: src/components/shared/audit-labels.ts
+msgid "Under review"
+msgstr "Қаралуда"
 
 #: ../../../lib/web/src/lib/request.ts
 #: ../../../lib/web/src/lib/request.ts
@@ -5274,9 +5452,10 @@ msgstr "Америка Құрама Штаттары"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -5285,18 +5464,14 @@ msgstr "Америка Құрама Штаттары"
 msgid "Unknown"
 msgstr "Белгісіз"
 
-#: src/components/shared/audit-labels.ts
-msgid "Unknown history requested"
-msgstr "Белгісіз тарих сұралды"
+#: src/config/constants.ts
+msgid "Unknown charge"
+msgstr "Белгісіз төлем"
 
 #: src/features/selling/edit-listing-page.tsx
 #: src/features/selling/edit-listing-page.tsx
 msgid "Unlimited"
 msgstr "Шектеусіз"
-
-#: src/config/constants.ts
-msgid "Unrecognised charge"
-msgstr "Танылмаған төлем"
 
 #: src/components/shared/saved-button.tsx
 #: src/components/shared/saved-button.tsx
@@ -5333,6 +5508,10 @@ msgstr "Атаусыз тізім"
 #: src/features/listing/listing-page.tsx
 msgid "Up to {dec} decimal places"
 msgstr "{dec} ондық таңбаға дейін"
+
+#: src/features/buying/my-subscriptions-page.tsx
+msgid "Update payment method"
+msgstr "Төлем әдісін жаңарту"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
@@ -5461,6 +5640,11 @@ msgstr "Тапсырысыңызды көру"
 msgid "Viewed by staff"
 msgstr "Қызметкер қарады"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "Күлгін"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "Дауыс жазу бұл браузерде қолдау таппайды"
@@ -5479,7 +5663,6 @@ msgid "Watch"
 msgstr "Бақылау"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "Бақыланды"
 
@@ -5504,6 +5687,11 @@ msgstr "Сәрсенбі"
 msgid "When you publish, your listing goes through an automated check. Most listings go live immediately; some are held for Mochi staff to review before they become visible."
 msgstr "Жариялаған кезде хабарландыруыңыз автоматты тексеруден өтеді. Хабарландырулардың көпшілігі бірден жарияланады; кейбіреулері көрінетін болғанға дейін Mochi қызметкерлерінің тексеруі үшін ұсталады."
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "Ақ"
+
 #: src/features/listing/listing-page.tsx
 msgid "Whole numbers only"
 msgstr "Тек бүтін сандар"
@@ -5517,6 +5705,21 @@ msgstr "Бұл тізімді неге қайта қарау керек?"
 #: src/features/buying/checkout-page.tsx
 msgid "Winning bid"
 msgstr "Жеңімпаз ұсынысы"
+
+#: src/features/buying/order-detail-page.tsx
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute"
+msgstr "Дауды қайтарып алу"
+
+#: src/features/buying/order-detail-page.tsx
+msgid "Withdraw dispute?"
+msgstr "Дауды қайтарып аласыз ба?"
+
+#: src/components/shared/audit-labels.ts
+#: src/features/buying/order-detail-page.tsx
+#: src/features/selling/sale-detail-page.tsx
+msgid "Withdrawn by the buyer"
+msgstr "Сатып алушы қайтарып алды"
 
 #: src/components/shared/status-labels.ts
 #: src/features/buying/my-bids-page.tsx
@@ -5597,6 +5800,11 @@ msgstr "Сіздің ұсынысыңыз"
 #: src/features/listing/listing-page.tsx
 msgid "Your bid (minimum {0})"
 msgstr "Сіздің ұсынысыңыз (кемінде {0})"
+
+#. placeholder {0}: formatPrice(auction.instant, listing.currency)
+#: src/features/listing/listing-page.tsx
+msgid "Your bid reaches the buy-now price, so it buys the item now for {0}. You then have 96 hours to pay."
+msgstr "Ставкаңыз «Қазір сатып алу» бағасына жетеді, сондықтан ол тауарды қазір {0} бағасына сатып алады. Содан кейін төлеуге 96 сағатыңыз бар."
 
 #: src/features/listing/listing-page.tsx
 msgid "Your bid was placed but immediately outbid. Another bidder has a higher maximum. Their bid is now {newBid}."

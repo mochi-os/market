@@ -44,13 +44,14 @@ export const accountsApi = {
       )
       .then((r) => r.data),
 
-  // Finish a Stripe connection handed back to the page it started on. The
-  // Comptroller compares the signed-in seller with the one who started it.
-  stripeComplete: (code: string, state: string) =>
+  // Finish a Stripe connection handed back to the page it started on, from
+  // its state alone: the Comptroller keeps Stripe's code. It compares the
+  // signed-in seller with the one who started it.
+  stripeComplete: (state: string) =>
     client
       .post<{ data: { connected?: string; error?: string } }>(
         endpoints.accounts.stripeComplete,
-        { code, state }
+        { state }
       )
       .then((r) => r.data),
 

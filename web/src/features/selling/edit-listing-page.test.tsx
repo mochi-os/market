@@ -6,9 +6,10 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import type { Asset, Listing, Photo, ShippingOption } from '@/types'
 import { i18n } from '@lingui/core'
 import { I18nProvider } from '@lingui/react'
-import { useAuthStore } from '@mochi/web'
+import { toast, useAuthStore } from '@mochi/web'
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { rememberRelist } from '@/lib/relist'
 import { EditListingPage } from './edit-listing-page'
 
 const listing: Listing = {
@@ -68,6 +69,8 @@ const api = vi.hoisted(() => ({
   remove: vi.fn(),
   shipping: vi.fn(),
   removeAsset: vi.fn(),
+  uploadAsset: vi.fn(),
+  uploadPhoto: vi.fn(),
   publish: vi.fn(),
 }))
 
@@ -134,9 +137,14 @@ vi.mock('@/api/accounts', () => ({
 }))
 // The thumbnail never arrives, so the tile keeps its placeholder.
 vi.mock('@/api/photos', () => ({
-  photosApi: { ownedBlob: () => new Promise<Blob>(() => {}) },
+  photosApi: {
+    ownedBlob: () => new Promise<Blob>(() => {}),
+    upload: api.uploadPhoto,
+  },
 }))
-vi.mock('@/api/assets', () => ({ assetsApi: { remove: api.removeAsset } }))
+vi.mock('@/api/assets', () => ({
+  assetsApi: { remove: api.removeAsset, upload: api.uploadAsset },
+}))
 vi.mock('@/stores/account-store', () => ({
   useAccountStore: () => ({ account: null, isOnboarded: seller.onboarded }),
 }))
@@ -182,6 +190,8 @@ beforeEach(() => {
   api.remove.mockReset().mockResolvedValue({})
   api.shipping.mockReset().mockResolvedValue({})
   api.removeAsset.mockReset().mockResolvedValue({})
+  api.uploadAsset.mockReset().mockResolvedValue({ ...manual, id: 'a2' })
+  api.uploadPhoto.mockReset().mockResolvedValue({ ...cover, id: 'p2' })
   loaded.detail = null
   loaded.photos = []
   fetched.mockReset().mockImplementation(async () => answered(200))
@@ -424,6 +434,144 @@ describe('Listing editor asset delete', () => {
   })
 })
 
+// The Comptroller holds a digital asset of at most 100 MB and would refuse a
+// larger one only after the whole upload.
+describe('Listing editor asset upload', () => {
+  beforeEach(() => {
+    loaded.detail = { listing: digital, assets: [], shipping: [] }
+  })
+
+  // A file of the given size without its bytes.
+  const file = (name: string, size: number) => {
+    const value = new File(['x'], name, { type: 'application/pdf' })
+    Object.defineProperty(value, 'size', { value: size })
+    return value
+  }
+
+  const choose = (...files: File[]) => {
+    const input = Array.from(
+      document.querySelectorAll<HTMLInputElement>('input[type=file]')
+    ).find((candidate) => !candidate.accept)
+    if (!input) throw new Error('no asset input')
+    fireEvent.change(input, { target: { files } })
+  }
+
+  it('refuses a file over 100 MB before sending it, naming the limit', async () => {
+    const error = vi.spyOn(toast, 'error')
+    show()
+    choose(file('film.mp4', 100 * 1024 * 1024 + 1))
+    await settle()
+    expect(api.uploadAsset).not.toHaveBeenCalled()
+    expect(error).toHaveBeenCalledWith(
+      expect.stringMatching(/^film\.mp4 is too large\. A file can be at most 100\b.*MB\.$/)
+    )
+    error.mockRestore()
+  })
+
+  it('sends a file of 100 MB, and the others chosen with a larger one', async () => {
+    const error = vi.spyOn(toast, 'error')
+    show()
+    choose(
+      file('film.mp4', 100 * 1024 * 1024 + 1),
+      file('book.pdf', 100 * 1024 * 1024)
+    )
+    await settle()
+    await settle()
+    expect(api.uploadAsset).toHaveBeenCalledTimes(1)
+    expect((api.uploadAsset.mock.calls[0][1] as File).name).toBe('book.pdf')
+    expect(error).toHaveBeenCalledTimes(1)
+    error.mockRestore()
+  })
+})
+
+// The Comptroller holds a listing photo of at most 10 MB and would refuse a
+// larger one only after the whole upload.
+describe('Listing editor photo upload', () => {
+  beforeEach(() => {
+    loaded.detail = { listing: digital, assets: [], shipping: [] }
+  })
+
+  // A photo of the given size without its bytes.
+  const file = (name: string, size: number) => {
+    const value = new File(['x'], name, { type: 'image/jpeg' })
+    Object.defineProperty(value, 'size', { value: size })
+    return value
+  }
+
+  const choose = (...files: File[]) => {
+    const input = document.querySelector<HTMLInputElement>(
+      'input[type=file][accept="image/*"]'
+    )
+    if (!input) throw new Error('no photo input')
+    fireEvent.change(input, { target: { files } })
+  }
+
+  // THE POINT: a photo over 10 MB is never sent.
+  it('refuses a photo over 10 MB before sending it, naming the limit', async () => {
+    const error = vi.spyOn(toast, 'error')
+    show()
+    choose(file('poster.jpg', 10 * 1024 * 1024 + 1))
+    await settle()
+    expect(api.uploadPhoto).not.toHaveBeenCalled()
+    expect(error).toHaveBeenCalledWith(
+      expect.stringMatching(/^poster\.jpg is too large\. A file can be at most 10\b.*MB\.$/)
+    )
+    error.mockRestore()
+  })
+
+  // CONTROL: a photo of 10 MB, chosen with a larger one, is still sent.
+  it('sends a photo of 10 MB, and the others chosen with a larger one', async () => {
+    const error = vi.spyOn(toast, 'error')
+    show()
+    choose(
+      file('poster.jpg', 10 * 1024 * 1024 + 1),
+      file('front.jpg', 10 * 1024 * 1024)
+    )
+    await settle()
+    await settle()
+    expect(api.uploadPhoto).toHaveBeenCalledTimes(1)
+    expect((api.uploadPhoto.mock.calls[0][1] as File).name).toBe('front.jpg')
+    expect(error).toHaveBeenCalledTimes(1)
+    error.mockRestore()
+  })
+})
+
+// Why Publish is disabled, in the seller's language: never a field's key, and
+// never an empty "Missing:".
+describe('Listing editor publish reason', () => {
+  const publish = () => screen.getAllByRole('button', { name: 'Publish' })[0]
+
+  it('names a missing field by its label', () => {
+    seller.onboarded = true
+    loaded.detail = {
+      listing: { ...listing, title: '' },
+      assets: [],
+      shipping: [],
+    }
+    show()
+    expect(publish()).toBeDisabled()
+    expect(publish()).toHaveAttribute('title', 'Missing: Title')
+  })
+
+  it('says which auction price is wrong when nothing is missing', () => {
+    seller.onboarded = true
+    loaded.detail = {
+      listing: { ...listing, pricing: 'auction', price: 500 },
+      assets: [],
+      shipping: [],
+    }
+    show()
+    fireEvent.change(screen.getByLabelText(/^Reserve price/), {
+      target: { value: '3' },
+    })
+    expect(publish()).toBeDisabled()
+    expect(publish()).toHaveAttribute(
+      'title',
+      'Reserve price must be higher than the starting bid.'
+    )
+  })
+})
+
 // A listing is shared from its menu once it is for sale; publishing names no
 // accounts on other networks for it to go to.
 describe('Listing publish accounts', () => {
@@ -486,15 +634,17 @@ describe('Listing editor relisted auction', () => {
       assets: [],
       shipping: [],
     }
-    sessionStorage.setItem(
-      'relist:l1',
-      JSON.stringify({
+    rememberRelist(
+      'l1',
+      {
         reserve: 1000,
         instant: 0,
-        duration: '7',
+        opens: 0,
+        closes: 7 * 86400,
         extend: 0,
         extension: 15,
-      })
+      },
+      ['1', '3', '5', '7', '10', '14']
     )
     show()
     fireEvent.click(screen.getAllByRole('button', { name: 'Publish' })[0])

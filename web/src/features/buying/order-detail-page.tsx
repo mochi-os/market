@@ -51,9 +51,11 @@ import {
   ShoppingBag,
   Star,
   Truck,
+  Undo2,
   User,
 } from 'lucide-react'
 import { assetsApi } from '@/api/assets'
+import { disputesApi } from '@/api/disputes'
 import { ordersApi } from '@/api/orders'
 import { reviewsApi } from '@/api/reviews'
 import { useFormatPrice, formatFingerprint } from '@/lib/format'
@@ -77,6 +79,7 @@ export function OrderDetailPage() {
   const search = useSearch({ strict: false }) as { thread?: string }
   const [loading, setLoading] = useState(false)
   const [refundOpen, setRefundOpen] = useState(false)
+  const [withdrawOpen, setWithdrawOpen] = useState(false)
   const [refundReason, setRefundReason] = useState('other')
   const [refundDesc, setRefundDesc] = useState('')
   const [downloading, setDownloading] = useState<Set<string>>(new Set())
@@ -149,6 +152,23 @@ export function OrderDetailPage() {
       await router.invalidate()
     } catch (err) {
       toast.error(getErrorMessage(err, t`Failed to request refund`))
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  // The buyer closes their own dispute for the seller: the order goes back
+  // where the dispute found it.
+  async function handleWithdraw() {
+    if (!dispute) return
+    setLoading(true)
+    try {
+      await disputesApi.withdraw(dispute.id)
+      toast.success(t`Dispute withdrawn`)
+      setWithdrawOpen(false)
+      await router.invalidate()
+    } catch (err) {
+      toast.error(getErrorMessage(err, t`Failed to withdraw dispute`))
     } finally {
       setLoading(false)
     }
@@ -327,11 +347,10 @@ export function OrderDetailPage() {
             {dispute &&
               (() => {
                 const isChargeback = dispute.opener === 'stripe'
-                const chargebackReason =
-                  STRIPE_CHARGEBACK_REASONS[dispute.reason] ??
-                  dispute.reason.replace(/_/g, ' ')
+                const label =
+                  STRIPE_CHARGEBACK_REASONS[dispute.reason] ?? t`Other reason`
                 const chargebackLabel = isChargeback
-                  ? t`Chargeback ${chargebackReason.toLowerCase()}`
+                  ? t`Chargeback: ${label}`
                   : null
                 return (
                   <Card className='rounded-lg'>
@@ -350,7 +369,7 @@ export function OrderDetailPage() {
                           <span className='text-sm'>
                             {DISPUTE_REASONS.find(
                               (r) => r.value === dispute.reason
-                            )?.label ?? dispute.reason}
+                            )?.label ?? t`Other reason`}
                           </span>
                         </div>
                       )}
@@ -418,6 +437,24 @@ export function OrderDetailPage() {
                           </div>
                         </div>
                       )}
+                      {dispute.decider === 'buyer' && (
+                        <p className='text-muted-foreground text-sm'>
+                          <Trans>Withdrawn by the buyer</Trans>
+                        </p>
+                      )}
+                      {/* The buyer may close their own request while it is
+                          open or answered; a chargeback is the bank's */}
+                      {!isChargeback &&
+                        (dispute.status === 'open' ||
+                          dispute.status === 'responded') && (
+                          <Button
+                            variant='outline'
+                            onClick={() => setWithdrawOpen(true)}
+                          >
+                            <Undo2 className='size-4' />
+                            <Trans>Withdraw dispute</Trans>
+                          </Button>
+                        )}
                     </CardContent>
                   </Card>
                 )
@@ -485,7 +522,10 @@ export function OrderDetailPage() {
                     <h3 className='font-medium'>
                       <Trans>Review from </Trans>
                       <Link
-                        to={APP_ROUTES.PROFILE(order.seller)}
+                        to={APP_ROUTES.PROFILE(
+                          order.seller,
+                          order.seller_fingerprint
+                        )}
                         className='hover:text-foreground underline'
                       >
                         {peerReview.reviewer_name ||
@@ -606,7 +646,10 @@ export function OrderDetailPage() {
                     </dt>
                     <dd className='text-right'>
                       <Link
-                        to={APP_ROUTES.PROFILE(order.seller)}
+                        to={APP_ROUTES.PROFILE(
+                          order.seller,
+                          order.seller_fingerprint
+                        )}
                         className='hover:text-foreground underline'
                       >
                         {order.seller_name ||
@@ -747,6 +790,18 @@ export function OrderDetailPage() {
             </Button>
           </div>
         )}
+
+        <ConfirmDialog
+          open={withdrawOpen}
+          onOpenChange={setWithdrawOpen}
+          title={t`Withdraw dispute?`}
+          desc={t`The seller wins the dispute, and the order goes back to where it was.`}
+          handleConfirm={handleWithdraw}
+          confirmText={t`Withdraw dispute`}
+          icon={<Undo2 className='size-4' />}
+          destructive
+          isLoading={loading}
+        />
 
         <ConfirmDialog
           open={refundOpen}
@@ -890,7 +945,10 @@ function useHeroConfig(status: string, delivery: string, hasAssets: boolean) {
   if (status === 'refunded' || status === 'cancelled') {
     return {
       icon: Package,
-      title: status === 'refunded' ? t`Refunded` : t`Cancelled`,
+      title:
+        status === 'refunded'
+          ? t`Refunded`
+          : t({ message: 'Cancelled', context: 'order status' }),
       description:
         status === 'refunded'
           ? t`This order has been refunded.`

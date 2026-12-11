@@ -2,13 +2,13 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // This file is part of Mochi, licensed under the GNU AGPL v3 with the
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { nearestDuration, rememberRelist, takeRelist } from './relist'
 
 const offered = ['1', '3', '5', '7', '10', '14']
 
-beforeEach(() => {
-  sessionStorage.clear()
+afterEach(() => {
+  vi.unstubAllGlobals()
 })
 
 describe('relist settings', () => {
@@ -32,7 +32,47 @@ describe('relist settings', () => {
       extend: 0,
       extension: 10,
     })
-    expect(sessionStorage.getItem('relist:l9')).toBeNull()
+  })
+
+  // Relisting needs a signed-in seller, inside the shell's sandboxed frame,
+  // whose opaque origin refuses storage: the settings travel in memory.
+  it('reach the editor where storage refuses every use', () => {
+    const refused = () => {
+      throw new DOMException('The operation is insecure.', 'SecurityError')
+    }
+    vi.stubGlobal('sessionStorage', {
+      getItem: refused,
+      setItem: refused,
+      removeItem: refused,
+    })
+    vi.stubGlobal('localStorage', {
+      getItem: refused,
+      setItem: refused,
+      removeItem: refused,
+    })
+    rememberRelist(
+      'l10',
+      {
+        reserve: 2500,
+        instant: 0,
+        opens: 100,
+        closes: 100 + 3 * 86400,
+        extend: 300,
+        extension: 120,
+      },
+      offered
+    )
+    expect(takeRelist('l10')).toEqual({
+      reserve: 2500,
+      instant: 0,
+      duration: '3',
+      extend: 300,
+      extension: 120,
+    })
+  })
+
+  it('hold nothing for a draft this page did not relist', () => {
+    expect(takeRelist('l11')).toBeNull()
   })
 
   it('give a length the editor offers', () => {

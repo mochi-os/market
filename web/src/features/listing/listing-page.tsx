@@ -13,7 +13,7 @@ import {
 } from '@tanstack/react-router'
 import { useAuctionDurations, useReportReasons } from '@/config/constants'
 import { APP_ROUTES } from '@/config/routes'
-import type { Auction, Bid, Listing, Photo, Review } from '@/types'
+import type { Asset, Auction, Bid, Listing, Photo, Review } from '@/types'
 import { Plural, Trans, useLingui } from '@lingui/react/macro'
 import {
   Badge,
@@ -56,6 +56,7 @@ import {
   ChevronRight,
   CreditCard,
   Download,
+  ExternalLink,
   Pencil,
   Eye,
   Flag,
@@ -73,6 +74,7 @@ import {
   ShoppingCart,
   X,
 } from 'lucide-react'
+import { assetsApi } from '@/api/assets'
 import { bidsApi } from '@/api/auctions'
 import { listingsApi } from '@/api/listings'
 import { reservationsApi } from '@/api/orders'
@@ -88,7 +90,11 @@ import {
   currencyDecimals,
   safeJsonParse,
 } from '@/lib/format'
-import { galleryAddresses, getThumbnailUrl } from '@/lib/photos'
+import {
+  galleryAddresses,
+  getThumbnailUrl,
+  type PhotoRoute,
+} from '@/lib/photos'
 import { addRecentlyViewed } from '@/lib/recently-viewed'
 import { rememberRelist } from '@/lib/relist'
 import { isReported, markReported } from '@/lib/reported'
@@ -140,13 +146,25 @@ export function ListingPage() {
   const prevPhoto = () =>
     goToPhoto((selectedPhoto - 1 + photos.length) % photos.length)
   const nextPhoto = () => goToPhoto((selectedPhoto + 1) % photos.length)
-  const gallery = galleryAddresses(photos, selectedPhoto)
 
   const listing = data?.listing
+  // The seller sees their own listing's photos through the owned routes,
+  // which answer whatever the listing's state: the public ones refuse a
+  // listing that is held, rejected, removed or whose seller is suspended, and
+  // only the Comptroller knows which of those applies.
+  const photoRoute: PhotoRoute =
+    isLoggedIn && !!listing && account?.id === listing.seller
+      ? 'owned'
+      : 'public'
+  const gallery = galleryAddresses(photos, selectedPhoto, photoRoute)
   usePageTitle(listing?.title || t`Listing`)
   const regionName = useRegionName()
   const shipping = byRegionName(data?.shipping ?? [], regionName)
   const assets = data?.assets ?? []
+  // The Comptroller's own judgement of file access: a live subscription paid
+  // through a date still to come.
+  const entitled = data?.my_subscription?.entitled === true
+  const [downloading, setDownloading] = useState<Set<string>>(new Set())
   const seller = data?.seller
   const auction = data?.auction
   const routeThreadId = params.threadId ? params.threadId : search.thread
@@ -206,15 +224,18 @@ export function ListingPage() {
   }, [photos.length])
 
   // The loader asked for the photos beside the listing; a listing reached by
-  // another id, or a loader that predates it, asks here.
+  // another id, or a loader that predates it, asks here. The seller's own
+  // listing is asked for through the owned list.
   useEffect(() => {
     if (!listing) return
     let current = true
     setPhotosLoaded(false)
     const list =
-      loadedPhotos?.listing === listing.id
-        ? loadedPhotos.list
-        : photosApi.list(listing.id).catch(() => null)
+      photoRoute === 'owned'
+        ? photosApi.ownedList(listing.id).catch(() => null)
+        : loadedPhotos?.listing === listing.id
+          ? loadedPhotos.list
+          : photosApi.list(listing.id).catch(() => null)
     void list.then((answer) => {
       if (!current) return
       if (answer) setPhotos(answer)
@@ -223,7 +244,7 @@ export function ListingPage() {
     return () => {
       current = false
     }
-  }, [listing, loadedPhotos])
+  }, [listing, loadedPhotos, photoRoute])
 
   // The seller's reviews need the listing's answer, so they are asked for once
   // it is here rather than holding the whole page back. Supplementary: a
@@ -284,6 +305,21 @@ export function ListingPage() {
 
   function handleMessageSeller() {
     setMessageOpen(true)
+  }
+
+  async function handleDownload(asset: Asset) {
+    setDownloading((prev) => new Set(prev).add(asset.id))
+    try {
+      await assetsApi.download(asset.id, asset.filename, asset.hosting)
+    } catch (err) {
+      toast.error(getErrorMessage(err, t`Failed to download`))
+    } finally {
+      setDownloading((prev) => {
+        const next = new Set(prev)
+        next.delete(asset.id)
+        return next
+      })
+    }
   }
 
   async function handleReport() {
@@ -474,8 +510,8 @@ export function ListingPage() {
                             : 'hover:border-border-strong border-transparent opacity-70 hover:opacity-100'
                         }`}
                       >
-                        <img
-                          src={getThumbnailUrl(photo)}
+                        <AssetImage
+                          src={getThumbnailUrl(photo, photoRoute)}
                           alt=''
                           className='size-full object-cover'
                         />
@@ -605,7 +641,8 @@ export function ListingPage() {
               </div>
             )}
 
-            {/* Assets */}
+            {/* Assets: a subscriber whose subscription gives access now
+                downloads them here, as a buyer does from the order */}
             {assets.length > 0 && (
               <div>
                 <h3 className='mb-3 text-sm font-semibold'>
@@ -615,11 +652,30 @@ export function ListingPage() {
                   {assets.map((asset) => (
                     <div
                       key={asset.id}
-                      className='flex items-center justify-between text-sm'
+                      className='flex items-center justify-between gap-2 text-sm'
                     >
-                      <span>{asset.filename}</span>
-                      <span className='text-muted-foreground'>
-                        {formatFileSize(asset.size)}
+                      <span className='min-w-0 truncate'>{asset.filename}</span>
+                      <span className='flex shrink-0 items-center gap-2'>
+                        <span className='text-muted-foreground'>
+                          {formatFileSize(asset.size)}
+                        </span>
+                        {entitled && (
+                          <Button
+                            variant='outline'
+                            size='sm'
+                            loading={downloading.has(asset.id)}
+                            icon={
+                              asset.hosting === 'external' ? (
+                                <ExternalLink className='size-4' />
+                              ) : (
+                                <Download className='size-4' />
+                              )
+                            }
+                            onClick={() => void handleDownload(asset)}
+                          >
+                            <Trans>Download</Trans>
+                          </Button>
+                        )}
                       </span>
                     </div>
                   ))}
@@ -636,7 +692,7 @@ export function ListingPage() {
                   </h3>
                   {reviews.total > reviews.reviews.length && (
                     <Link
-                      to={APP_ROUTES.PROFILE(seller.id)}
+                      to={APP_ROUTES.PROFILE(seller.id, seller.fingerprint)}
                       className='text-muted-foreground hover:text-foreground text-xs hover:underline'
                     >
                       <Trans>See all {reviews.total}</Trans>
@@ -907,7 +963,7 @@ export function ListingPage() {
 
             {/* Seller card */}
             {seller && (
-              <Link to={APP_ROUTES.PROFILE(seller.id)}>
+              <Link to={APP_ROUTES.PROFILE(seller.id, seller.fingerprint)}>
                 <Card className='hover:border-primary/30 rounded-lg transition-all hover:shadow-md'>
                   <CardContent className='space-y-3 p-4'>
                     <p className='text-muted-foreground text-xs'>
@@ -1045,13 +1101,23 @@ function AuctionPanel({
   const [ceilingError, setCeilingError] = useState<string | null>(null)
   const [bidding, setBidding] = useState(false)
   const [bidAction, setBidAction] = useState<'bid' | 'instant' | null>(null)
+  // A bid waiting on the bidder's word that it is the purchase it will be.
+  const [pending, setPending] = useState<{
+    amount: number
+    ceiling: number
+  } | null>(null)
 
   const remaining = auction.closes - serverNow(skew)
 
   const currentBid = auction.bid > 0 ? auction.bid : listing.price
   const minBid = auction.bid > 0 ? auction.bid + 1 : listing.price
+  // The count of bids on the auction, from a Comptroller that sends it.
+  const bidCount = typeof auction.bids === 'number' ? auction.bids : null
 
-  async function handleBid() {
+  // The Comptroller turns a bid whose amount or maximum reaches the buy-now
+  // price into an immediate purchase at that price: the auction ends and the
+  // bidder has 96 hours to pay. So the bidder is asked first.
+  function handleBid() {
     const amount = toMinorUnits(bidAmount, listing.currency)
     if (amount < minBid) {
       toast.error(
@@ -1066,6 +1132,17 @@ function AuctionPanel({
       toast.error(t`Maximum bid must be at least your bid amount`)
       return
     }
+    if (
+      auction.instant > 0 &&
+      (amount >= auction.instant || ceiling >= auction.instant)
+    ) {
+      setPending({ amount, ceiling })
+      return
+    }
+    void placeBid(amount, ceiling)
+  }
+
+  async function placeBid(amount: number, ceiling: number) {
     setBidding(true)
     setBidAction('bid')
     try {
@@ -1074,7 +1151,11 @@ function AuctionPanel({
         amount,
         ceiling,
       })
-      if (result.outbid) {
+      setPending(null)
+      if (result.instant) {
+        toast.success(t`Purchase confirmed — complete payment`)
+        navigate({ to: APP_ROUTES.CHECKOUT(listing.id) })
+      } else if (result.outbid) {
         const newBid = formatPrice(
           result.current_bid ?? amount,
           listing.currency
@@ -1139,13 +1220,22 @@ function AuctionPanel({
   }
 
   if (auction.status === 'ended_unsold') {
+    // The Comptroller ends an auction unsold for one of three reasons: no
+    // bids, the reserve not met, or no winning bid.
+    const reserved = auction.has_reserve ?? auction.reserve > 0
     return (
       <div className='rounded-lg bg-amber-50 p-3 dark:bg-amber-900/20'>
         <p className='text-sm font-medium'>
           <Trans>Auction ended</Trans>
         </p>
         <p className='text-muted-foreground text-sm'>
-          <Trans>Reserve not met</Trans>
+          {bidCount === 0 ? (
+            <Trans>No bids</Trans>
+          ) : reserved && !auction.reserve_met ? (
+            <Trans>Reserve not met</Trans>
+          ) : (
+            <Trans>Ended without a sale</Trans>
+          )}
         </p>
       </div>
     )
@@ -1252,12 +1342,16 @@ function AuctionPanel({
             />
           </span>
         </div>
-        <p className='text-muted-foreground mt-2 text-xs'>
-          <Plural value={auction.bids} one='# bid' other='# bids' />
-          {auction.has_reserve &&
-            ' · ' +
+        {(bidCount !== null || auction.has_reserve) && (
+          <p className='text-muted-foreground mt-2 text-xs'>
+            {bidCount !== null && (
+              <Plural value={bidCount} one='# bid' other='# bids' />
+            )}
+            {bidCount !== null && auction.has_reserve && ' · '}
+            {auction.has_reserve &&
               (auction.reserve_met ? t`reserve met` : t`reserve not yet met`)}
-        </p>
+          </p>
+        )}
         {bids.length > 0 && (
           <details className='mt-3'>
             <summary className='text-muted-foreground hover:text-foreground cursor-pointer text-xs'>
@@ -1425,6 +1519,18 @@ function AuctionPanel({
             </div>
           )
         })()}
+      <ConfirmDialog
+        open={pending !== null}
+        onOpenChange={(open) => !open && setPending(null)}
+        title={t`Buy it now?`}
+        desc={t`Your bid reaches the buy-now price, so it buys the item now for ${formatPrice(auction.instant, listing.currency)}. You then have 96 hours to pay.`}
+        handleConfirm={() => {
+          if (pending) void placeBid(pending.amount, pending.ceiling)
+        }}
+        confirmText={t`Buy now`}
+        icon={<ShoppingCart className='size-4' />}
+        isLoading={bidding}
+      />
     </div>
   )
 }

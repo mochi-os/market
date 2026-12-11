@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // This file is part of Mochi, licensed under the GNU AGPL v3 with the
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
-import { useEffect } from 'react'
-import { Link, useLoaderData, useSearch } from '@tanstack/react-router'
+import { Link, useLoaderData } from '@tanstack/react-router'
 import { APP_ROUTES } from '@/config/routes'
 import type { Bid, Order } from '@/types'
 import { Trans, useLingui } from '@lingui/react/macro'
@@ -15,7 +14,6 @@ import {
   LoadMore,
   Main,
   PageHeader,
-  toast,
   usePageTitle,
   useFormat,
 } from '@mochi/web'
@@ -24,6 +22,7 @@ import { ordersApi } from '@/api/orders'
 import { useFormatPrice, formatFingerprint } from '@/lib/format'
 import { useCursorList } from '@/lib/paging'
 import { StatusBadge } from '@/components/shared/status-badge'
+import { useCheckoutReturn } from './use-checkout-return'
 
 export function MyPurchasesPage() {
   const { t } = useLingui()
@@ -33,16 +32,9 @@ export function MyPurchasesPage() {
   const { data, wonBids, error } = useLoaderData({
     from: '/_authenticated/purchases',
   })
-  const search = useSearch({ strict: false }) as { paid?: string }
-
-  // Stripe success_url lands here with ?paid=1 — surface a toast and clean
-  // the query param so a refresh doesn't fire it again.
-  useEffect(() => {
-    if (search.paid) {
-      toast.success(t`Order placed`)
-      window.history.replaceState(null, '', window.location.pathname)
-    }
-  }, [search.paid, t])
+  // Stripe's success_url lands here with the Checkout session: say what Stripe
+  // says of it, not what the address claims.
+  useCheckoutReturn(t`Order placed`)
 
   const {
     items: orders,

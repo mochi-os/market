@@ -5,13 +5,13 @@
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
 
 {
-	"version": "2.3",
+	"version": "2.5",
 	"label": "app.name",
 	"paths": ["market"],
 	"services": ["market-notify"],
 	"architecture": {"engine": "starlark", "version": 4},
 	"execute": ["lib/assets.star", "market.star"],
-	"require": {"version": {"minimum": "2.0.18"}},
+	"require": {"version": {"minimum": "2.0.26"}},
 
 	"database": {
 		"schema": 7,
@@ -35,7 +35,10 @@
 		"-/accounts/fees":              {"function": "action_accounts_fees", "public": true, "read": true},
 		"-/accounts/stripe/onboarding": {"function": "action_accounts_stripe_onboarding"},
 		"-/accounts/stripe/oauth/complete": {"function": "action_accounts_stripe_oauth_complete"},
-		"-/accounts/stripe/status":     {"function": "action_accounts_stripe_status", "read": true},
+		// A write: the check records the seller's onboarding state and spends
+		// the allowance their Stripe connection draws on, so a GET must not run
+		// it.
+		"-/accounts/stripe/status":     {"function": "action_accounts_stripe_status"},
 		"-/redirect":                   {"function": "action_redirect", "public": true, "read": true},
 
 		"-/categories/list":            {"function": "action_categories_list", "public": true, "read": true},
@@ -76,7 +79,7 @@
 		"-/assets/external":            {"function": "action_assets_external"},
 		"-/assets/remove":              {"function": "action_assets_remove"},
 		"-/assets/reorder":             {"function": "action_assets_reorder"},
-		"-/assets/download":            {"function": "action_assets_download", "read": true},
+		"-/assets/download":            {"function": "action_assets_download", "read": true}, // asset-ok: a download the client fetches with its app token
 
 		"-/bids/place":                 {"function": "action_bids_place"},
 		"-/bids/mine":                  {"function": "action_bids_mine", "read": true},
@@ -92,6 +95,7 @@
 		"-/orders/refund":              {"function": "action_orders_refund"},
 
 		"-/reservations/cancel":        {"function": "action_reservations_cancel"},
+		"-/checkout/confirm":           {"function": "action_checkout_confirm"},
 
 		"-/subscriptions/create":       {"function": "action_subscriptions_create"},
 		"-/subscriptions/mine":         {"function": "action_subscriptions_mine", "read": true},
@@ -100,6 +104,7 @@
 		"-/subscriptions/pause":        {"function": "action_subscriptions_pause"},
 		"-/subscriptions/resume":       {"function": "action_subscriptions_resume"},
 		"-/subscriptions/reactivate":   {"function": "action_subscriptions_reactivate"},
+		"-/subscriptions/portal":       {"function": "action_subscriptions_portal"},
 
 		"-/threads/create":             {"function": "action_threads_create"},
 		"-/threads/mine":               {"function": "action_threads_mine", "read": true},
@@ -118,6 +123,7 @@
 
 		"-/disputes/get":               {"function": "action_disputes_get", "read": true},
 		"-/disputes/respond":           {"function": "action_disputes_respond"},
+		"-/disputes/withdraw":          {"function": "action_disputes_withdraw"},
 
 		"-/listings/appeal":            {"function": "action_listings_appeal"},
 

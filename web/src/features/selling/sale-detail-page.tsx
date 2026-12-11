@@ -242,7 +242,7 @@ export function SaleDetailPage() {
                   <Trans>Buyer</Trans>
                 </span>
                 <Link
-                  to={APP_ROUTES.PROFILE(order.buyer)}
+                  to={APP_ROUTES.PROFILE(order.buyer, order.buyer_fingerprint)}
                   className='hover:text-foreground text-sm underline'
                 >
                   {order.buyer_name ||
@@ -341,14 +341,12 @@ export function SaleDetailPage() {
           {dispute &&
             (() => {
               const isChargeback = dispute.opener === 'stripe'
-              const chargebackReasonText = (
-                STRIPE_CHARGEBACK_REASONS[dispute.reason] ??
-                dispute.reason.replace(/_/g, ' ')
-              ).toLowerCase()
+              const label =
+                STRIPE_CHARGEBACK_REASONS[dispute.reason] ?? t`Other reason`
               const reasonLabel = isChargeback
-                ? t`Chargeback ${chargebackReasonText}`
+                ? t`Chargeback: ${label}`
                 : (DISPUTE_REASONS.find((r) => r.value === dispute.reason)
-                    ?.label ?? dispute.reason)
+                    ?.label ?? t`Other reason`)
               return (
                 <Card className='rounded-lg'>
                   <CardContent className='space-y-3 p-4'>
@@ -476,6 +474,11 @@ export function SaleDetailPage() {
                           {dispute.resolution}
                         </div>
                       </div>
+                    )}
+                    {dispute.decider === 'buyer' && (
+                      <p className='text-muted-foreground text-sm'>
+                        <Trans>Withdrawn by the buyer</Trans>
+                      </p>
                     )}
                     {!isChargeback && dispute.status === 'open' && (
                       <Button onClick={() => setRespondOpen(true)}>
@@ -657,7 +660,10 @@ export function SaleDetailPage() {
                     <Trans>
                       Review from{' '}
                       <Link
-                        to={APP_ROUTES.PROFILE(order.buyer)}
+                        to={APP_ROUTES.PROFILE(
+                          order.buyer,
+                          order.buyer_fingerprint
+                        )}
                         className='hover:text-foreground underline'
                       >
                         {peerReview.reviewer_name ||
@@ -780,8 +786,9 @@ export function SaleDetailPage() {
             <Input
               id='refundAmount'
               type='number'
-              step='0.01'
-              min='0'
+              // The currency's smallest unit: 0.01 for pounds, 1 for yen.
+              step={String(fromMinorUnits(1, order.currency))}
+              min={String(fromMinorUnits(1, order.currency))}
               placeholder={
                 // i18n-format-ok: placeholder for a type="number" input, whose
                 // value must be dot-decimal regardless of locale; locale-aware

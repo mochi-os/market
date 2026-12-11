@@ -15,6 +15,9 @@ export interface Dispute {
   response: string
   resolution: string
   resolver: string
+  // Who closed it: 'staff', 'seller', 'stripe', or 'buyer' for a dispute the
+  // buyer withdrew. Empty while it is open.
+  decider?: string
   fee: number
   fee_refunded: number
   evidence_due: number
@@ -24,13 +27,14 @@ export interface Dispute {
 }
 
 export const disputesApi = {
-  get: (id: string) =>
-    client
-      .post<{ data: Dispute }>(endpoints.disputes.get, { id })
-      .then((r) => r.data),
-
   respond: (params: { id: string; body: string }) =>
     client
       .post<{ data: Dispute }>(endpoints.disputes.respond, params)
+      .then((r) => r.data),
+
+  // The buyer closes their own open or answered dispute for the seller.
+  withdraw: (id: string) =>
+    client
+      .post<{ data: Dispute }>(endpoints.disputes.withdraw, { id })
       .then((r) => r.data),
 }
