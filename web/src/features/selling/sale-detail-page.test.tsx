@@ -134,22 +134,37 @@ describe('Issue refund', () => {
     expect(confirm).toBeDisabled()
   })
 
-  // The amount field steps in the currency's smallest unit: a yen order has
-  // no fractions to step through.
-  it('steps a pound order in pence', async () => {
-    await openRefund()
-    const amount = screen.getByLabelText('Amount (GBP)')
-    expect(amount).toHaveAttribute('step', '0.01')
-    expect(amount).toHaveAttribute('min', '0.01')
+  // A number field hands script '' for text it cannot read, which read as
+  // blank and so as a full refund; as text it reaches the check.
+  it('refuses text that is no amount, rather than refunding everything', async () => {
+    const confirm = await openRefund('12,50')
+    expect(screen.getByLabelText('Amount (GBP)')).toHaveValue('12,50')
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'Enter an amount between £0.01 and £20.00'
+    )
+    expect(confirm).toBeDisabled()
+    fireEvent.click(confirm)
+    await settle()
+    expect(state.refund).not.toHaveBeenCalled()
   })
 
-  it('steps a yen order in whole yen', async () => {
+  // The keyboard offered: a decimal point for pounds, none for yen.
+  it('offers a pound order a decimal keyboard', async () => {
+    await openRefund()
+    expect(screen.getByLabelText('Amount (GBP)')).toHaveAttribute(
+      'inputmode',
+      'decimal'
+    )
+  })
+
+  it('offers a yen order a numeric keyboard', async () => {
     state.order.currency = 'jpy'
     state.order.total = 2000
     await openRefund()
-    const amount = screen.getByLabelText('Amount (JPY)')
-    expect(amount).toHaveAttribute('step', '1')
-    expect(amount).toHaveAttribute('min', '1')
+    expect(screen.getByLabelText('Amount (JPY)')).toHaveAttribute(
+      'inputmode',
+      'numeric'
+    )
   })
 })
 
