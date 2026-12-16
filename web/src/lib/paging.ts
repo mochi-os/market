@@ -14,9 +14,8 @@ import {
   useCallback,
   useEffect,
   useRef,
-  useState,
 } from 'react'
-import { getErrorMessage, toast } from '@mochi/web'
+import { getErrorMessage, toast, useLoadMore } from '@mochi/web'
 
 export interface CursorPage<T> {
   items: T[]
@@ -135,138 +134,43 @@ export interface UseCursorListResult<T> {
   setTotal: Dispatch<SetStateAction<number>>
 }
 
+// useCursorList(options) -> a list paged by @mochi/web's useLoadMore, which
+// holds the paging itself, with what market adds: a page that cannot be read
+// is said in a toast, in the list's own words when the server says nothing,
+// and marks the list failed.
 export function useCursorList<T, P = Record<string, unknown>>(
   options: UseCursorListOptions<T, P>
 ): UseCursorListResult<T> {
-  const { fetcher, initial, params, limit = 20, id, failure } = options
-  const paramsKey = JSON.stringify(params ?? {})
-
-  const [items, setItems] = useState<T[]>(initial?.items ?? [])
-  const [total, setTotal] = useState(initial?.total ?? 0)
-  const [next, setNext] = useState<string | undefined>(initial?.next)
-  const [page, setPage] = useState(1)
-  const [isLoading, setIsLoading] = useState(false)
-  const [failed, setFailed] = useState(false)
-
-  // The newest first page; an answer to an older one is dropped, so a filter
-  // changed twice in quick succession cannot leave the first one's rows.
-  const generation = useRef(0)
-  const itemsRef = useRef(items)
-  itemsRef.current = items
-  const firstRun = useRef(true)
-  const paramsKeyRef = useRef(paramsKey)
+  const { fetcher, failure, ...rest } = options
   const fetcherRef = useRef(fetcher)
-  const idRef = useRef(id)
   const failureRef = useRef(failure)
-  const paramsRef = useRef(params)
   useEffect(() => {
     fetcherRef.current = fetcher
-    idRef.current = id
     failureRef.current = failure
-    paramsRef.current = params
   })
-
-  // Keyed on the rows array: the wrapper is built inline by callers and is a
-  // new object every render, while the rows change only when the loader runs.
-  const initialItems = initial?.items
-  const initialTotal = initial?.total
-  const initialNext = initial?.next
-  const initialRef = useRef(initialItems)
-  // The params a loader's first page arrived with, in the commit that took
-  // it: a route keyed on its filter hands over the filter and its page in one
-  // render, so the params effect below has nothing to ask. A filter the loader
-  // does not read (my-listings' status) changes with the page unchanged.
-  const adopted = useRef<string | undefined>(undefined)
-  useEffect(() => {
-    if (initialItems && initialItems !== initialRef.current) {
-      initialRef.current = initialItems
-      adopted.current = paramsKey
-      generation.current += 1
-      setItems(initialItems)
-      setTotal(initialTotal ?? 0)
-      setNext(initialNext)
-      setPage(1)
-      setFailed(false)
-      setIsLoading(false)
+  // The failure carries the list's own fallback, which useLoadMore's answer
+  // keeps as the error, since what it would fall back on says only that the
+  // load failed.
+  const read = useCallback(async (params: P & CursorRequest) => {
+    try {
+      return await fetcherRef.current(params)
+    } catch (err) {
+      throw new Error(getErrorMessage(err, failureRef.current))
     }
-  }, [initialItems, initialTotal, initialNext, paramsKey])
-
-  const fetchPage = useCallback(
-    async (request: CursorRequest, replace: boolean) => {
-      if (replace) generation.current += 1
-      const current = generation.current
-      setIsLoading(true)
-      try {
-        const answer = await fetcherRef.current({
-          ...(paramsRef.current ?? ({} as P)),
-          ...request,
-        })
-        if (current !== generation.current) return
-        const held = replace ? [] : itemsRef.current
-        const merged = appendPage(held, answer.items, idRef.current)
-        itemsRef.current = merged
-        setItems(merged)
-        setTotal(answer.total)
-        setNext(
-          replace
-            ? answer.next
-            : nextCursor(
-                request.after,
-                answer.next,
-                merged.length - held.length
-              )
-        )
-        setPage(request.page)
-        setFailed(false)
-      } catch (err) {
-        if (current !== generation.current) return
-        setFailed(true)
-        toast.error(getErrorMessage(err, failureRef.current))
-      } finally {
-        if (current === generation.current) setIsLoading(false)
-      }
-    },
-    []
-  )
-
-  // Refetch when params change, unless the loader has just answered them:
-  // asking again would send the same request twice and replace the list twice.
+  }, [])
+  const list = useLoadMore<T, P>({ ...rest, fetcher: read })
   useEffect(() => {
-    if (firstRun.current) {
-      firstRun.current = false
-      paramsKeyRef.current = paramsKey
-      adopted.current = undefined
-      return
-    }
-    if (paramsKeyRef.current === paramsKey) return
-    paramsKeyRef.current = paramsKey
-    const answered = adopted.current === paramsKey
-    adopted.current = undefined
-    if (answered) return
-    void fetchPage({ page: 1, limit }, true)
-  }, [paramsKey, limit, fetchPage])
-
-  const hasMore = pagesRemain(items.length, total, next)
-
-  const loadMore = useCallback(async () => {
-    if (isLoading || !hasMore) return
-    await fetchPage(pageRequest(page + 1, limit, next), false)
-  }, [fetchPage, hasMore, isLoading, limit, next, page])
-
-  const reset = useCallback(
-    () => fetchPage({ page: 1, limit }, true),
-    [fetchPage, limit]
-  )
-
+    if (list.error) toast.error(list.error)
+  }, [list.error])
   return {
-    items,
-    total,
-    hasMore,
-    isLoading,
-    failed,
-    loadMore,
-    reset,
-    setItems,
-    setTotal,
+    items: list.items,
+    total: list.total,
+    hasMore: list.hasMore,
+    isLoading: list.isLoading,
+    failed: list.error !== null,
+    loadMore: list.loadMore,
+    reset: list.reset,
+    setItems: list.setItems,
+    setTotal: list.setTotal,
   }
 }

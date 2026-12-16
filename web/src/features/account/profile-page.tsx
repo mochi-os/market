@@ -17,12 +17,12 @@ import {
   PageHeader,
   usePageTitle,
   useFormat,
-  getAppPath,
 } from '@mochi/web'
 import { BadgeCheck, MapPin, Star, User } from 'lucide-react'
 import { reviewsApi } from '@/api/reviews'
 import { locationName } from '@/lib/format'
 import { useCursorList } from '@/lib/paging'
+import { userAsset } from '@/lib/user-assets'
 import { ListingCardFromProfile } from '@/components/shared/listing-card'
 import { RatingStars } from '@/components/shared/rating-stars'
 
@@ -115,8 +115,8 @@ export function ProfilePage() {
               <div className='-mt-10 mb-4 flex items-end gap-4'>
                 <div className='ring-card shrink-0 overflow-hidden rounded-xl ring-4'>
                   <EntityAvatar
-                    src={`${getAppPath()}/-/user/${account.id}/asset/avatar`}
-                    styleUrl={`${getAppPath()}/-/user/${account.id}/asset/style`}
+                    src={userAsset(account.id, 'avatar')}
+                    styleUrl={userAsset(account.id, 'style')}
                     seed={account.id}
                     name={account.name || t`Anonymous`}
                     size='2xl'

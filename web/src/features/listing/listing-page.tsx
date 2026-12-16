@@ -49,7 +49,6 @@ import {
   usePageTitle,
   useFormat,
   useAuthStore,
-  getAppPath,
   shellNavigateTop,
   AssetImage,
 } from '@mochi/web'
@@ -104,6 +103,7 @@ import { rememberRelist } from '@/lib/relist'
 import { isReported, markReported } from '@/lib/reported'
 import { useShareLabels } from '@/lib/share-labels'
 import { byRegionName, useRegionName } from '@/lib/shipping'
+import { userAsset } from '@/lib/user-assets'
 import { AuditTimeline } from '@/components/shared/audit-timeline'
 import { ConditionBadge } from '@/components/shared/condition-badge'
 import { Countdown } from '@/components/shared/countdown'
@@ -975,8 +975,8 @@ export function ListingPage() {
                     </p>
                     <p className='flex items-center gap-2 font-medium'>
                       <EntityAvatar
-                        src={`${getAppPath()}/-/user/${seller.id}/asset/avatar`}
-                        styleUrl={`${getAppPath()}/-/user/${seller.id}/asset/style`}
+                        src={userAsset(seller.id, 'avatar')}
+                        styleUrl={userAsset(seller.id, 'style')}
                         seed={seller.id}
                         name={seller.name || t`Anonymous seller`}
                         size='md'
