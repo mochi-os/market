@@ -14,6 +14,7 @@ import { MyListingsPage } from './my-listings-page'
 const state = vi.hoisted(() => ({
   listings: [] as Listing[],
   removal: vi.fn(),
+  appeal: vi.fn(),
   // What each listing's Share was handed, by the listing it was drawn for.
   shared: [] as { share: () => { text: string; url?: string } }[],
 }))
@@ -42,7 +43,11 @@ vi.mock('@/api/listings', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@/api/listings')>()
   return {
     ...actual,
-    listingsApi: { ...actual.listingsApi, removalCheck: state.removal },
+    listingsApi: {
+      ...actual.listingsApi,
+      removalCheck: state.removal,
+      appeal: state.appeal,
+    },
   }
 })
 
@@ -100,6 +105,37 @@ beforeEach(() => {
   i18n.activate('en')
   state.shared = []
   window.history.replaceState(null, '', '/market/account/seller')
+})
+
+// The Comptroller refuses a second appeal while one waits on staff, so a
+// rejected listing whose appeal is pending offers none.
+describe('Appealing a rejected listing', () => {
+  const rejected = { ...listing, status: 'removed', moderation: 'rejected' }
+
+  it('is offered while no appeal is pending', () => {
+    show(rejected as Listing)
+    expect(screen.getByRole('button', { name: 'Appeal' })).toBeInTheDocument()
+  })
+
+  it('is not offered while an appeal is pending', () => {
+    show({ ...rejected, appeal_pending: true } as Listing)
+    expect(screen.queryByRole('button', { name: 'Appeal' })).toBeNull()
+  })
+
+  it('is not offered again once submitted', async () => {
+    state.appeal.mockReset().mockResolvedValue({})
+    show(rejected as Listing)
+    fireEvent.click(screen.getByRole('button', { name: 'Appeal' }))
+    fireEvent.change(
+      screen.getByPlaceholderText('Why should this listing be reconsidered?'),
+      { target: { value: 'It is a teapot.' } }
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Submit appeal' }))
+    await act(() => Promise.resolve())
+    await act(() => Promise.resolve())
+    expect(state.appeal).toHaveBeenCalledWith('l1', 'It is a teapot.')
+    expect(screen.queryByRole('button', { name: 'Appeal' })).toBeNull()
+  })
 })
 
 describe('Sharing a listing', () => {

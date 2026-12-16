@@ -183,6 +183,14 @@ msgstr "{from} မှ {to}"
 msgid "{h}h {m}m {s}s"
 msgstr "{h} နာရီ {m} မိနစ် {s} စက္ကန့်"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{before}</0> → <1>{value}</1>"
+msgstr "{label}: <0>{before}</0> → <1>{value}</1>"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{value}</0>"
+msgstr "{label}: <0>{value}</0>"
+
 #: src/components/shared/countdown.tsx
 msgid "{m}m {s}s"
 msgstr "{m} မိနစ် {s} စက္ကန့်"
@@ -686,6 +694,10 @@ msgid "Auction ended unsold"
 msgstr "လေလံ ပြီးဆုံးသွားပြီး မရောင်းရပါ"
 
 #: src/features/listing/listing-page.tsx
+msgid "Auction is closing…"
+msgstr "လေလံပွဲ ပိတ်နေပါသည်…"
+
+#: src/features/listing/listing-page.tsx
 msgid "Auction is opening…"
 msgstr "လေလံပွဲ ဖွင့်နေပါသည်…"
 
@@ -1123,6 +1135,10 @@ msgstr "ရက်စွဲ ရွေးပါ"
 msgid "Choose a game from the sidebar or start a new one."
 msgstr "ဘေးဘားမှ ဂိမ်းတစ်ခုကို ရွေးချယ်ပါ သို့မဟုတ် အသစ်တစ်ခု စတင်ပါ။"
 
+#: src/features/buying/checkout-page.tsx
+msgid "Choose a shipping option"
+msgstr "ပို့ဆောင်ရွေးချယ်စရာ ရွေးပါ"
+
 #: ../../../lib/web/src/components/ui/time-picker.tsx
 msgid "Choose a time"
 msgstr "အချိန် ရွေးပါ"
@@ -1285,15 +1301,6 @@ msgstr "ကျစ်လျစ်"
 #: src/features/account/account-page.tsx
 msgid "Company"
 msgstr "ကုမ္ပဏီ"
-
-#: src/features/listing/listing-page.tsx
-#: src/features/listing/listing-page.tsx
-msgid "Complete payment now"
-msgstr "ယခု ငွေပေးချေမှု ပြီးမြောက်ပါ"
-
-#: src/features/listing/listing-page.tsx
-msgid "Complete payment now to keep this item before the seller relists."
-msgstr "ရောင်းသူသည် ပြန်လည်ဖော်ပြခြင်းမပြုမီ ဤပစ္စည်းကိုသိမ်းရန် ယခု ငွေပေးချေမှု ပြီးမြောက်ပါ။"
 
 #: src/features/buying/my-bids-page.tsx
 #: src/features/buying/my-purchases-page.tsx
@@ -1959,10 +1966,6 @@ msgstr "{0} နှင့် {1} ကြား ပမာဏ ထည့်ပါ"
 #: ../../../lib/web/src/components/banner-section.tsx
 msgid "Enter banner text (markdown supported)"
 msgstr "ဘန်နာ စာသား ထည့်ပါ (markdown ပံ့ပိုးသည်)"
-
-#: src/features/buying/checkout-page.tsx
-msgid "Enter your country to see shipping options"
-msgstr "ပို့ဆောင်ရေး ရွေးချယ်မှုများ ကြည့်ရန် နိုင်ငံ ထည့်ပါ"
 
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Error"
@@ -3637,10 +3640,6 @@ msgstr "ငွေပေးချေမှုကို ကျွန်ုပ် �
 msgid "Payment overdue"
 msgstr "ငွေပေးချေမှု ရက်လွန်နေသည်"
 
-#: src/features/listing/listing-page.tsx
-msgid "Payment overdue — your purchase is at risk"
-msgstr "ငွေပေးချေမှု ကြန့်ကြာနေသည် — သင့်ဝယ်ယူမှု အန္တရာယ်ရှိနေသည်"
-
 #: src/components/shared/audit-labels.ts
 msgid "Payment past due"
 msgstr "ငွေပေးချေမှု ရက်လွန်နေသည်"
@@ -3949,6 +3948,7 @@ msgstr "ဝင်ရောက်ခြင်း သို့ လမ်းကြ�
 msgid "Reduce interest"
 msgstr "စိတ်ဝင်စားမှု လျှော့ချ"
 
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Refresh"
 msgstr "ပြန်စစ်ဆေး"
@@ -5237,6 +5237,11 @@ msgstr "ဤအက်ပ်သည် သင့် ဝင်ရောက်ခွ�
 msgid "This draft listing will be permanently removed."
 msgstr "ဤ မူကြမ်း စာရင်းကို အပြီးတိုင်ဖျက်လိုက်ပါမည်။"
 
+#. placeholder {0}: regionName(address.address_country.trim())
+#: src/features/buying/checkout-page.tsx
+msgid "This listing does not ship to {0}"
+msgstr "ဤစာရင်းကို {0} သို့ ပို့ဆောင်မပေးပါ"
+
 #. placeholder {0}: STATUS_LABELS[listing.status] ?? listing.status
 #: src/features/selling/edit-listing-page.tsx
 msgid "This listing is {0}. Editing is disabled."
@@ -5628,6 +5633,7 @@ msgid "View seller settings"
 msgstr "ရောင်းသူ ဆက်တင်များကို ကြည့်ပါ"
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "View your order"
 msgstr "သင်၏ အမှာစာ ကြည့်ရှုမည်"
 
@@ -5763,6 +5769,10 @@ msgstr "သင်ဝယ်ယူခြင်း သို့မဟုတ် ရ�
 #: src/features/account/account-page.tsx
 msgid "You cannot create or edit listings, and buyers cannot place new orders, bids, or subscriptions on your listings. You can still buy from other sellers."
 msgstr "သင်သည် စာရင်းသွင်းပစ္စည်းများ ဖန်တီးခြင်း သို့မဟုတ် တည်းဖြတ်ခြင်း မပြုနိုင်ပါ၊ ဝယ်သူများသည်လည်း သင်၏ စာရင်းသွင်းပစ္စည်းများပေါ်တွင် အမှာစာအသစ်များ၊ ဈေးပြိုင်ချက်များ သို့မဟုတ် subscription များ မလုပ်နိုင်ပါ။ အခြားရောင်းသူများထံမှ ဆဲ ဝယ်ယူနိုင်ပါသည်။"
+
+#: src/features/listing/listing-page.tsx
+msgid "You did not pay in time, so this sale has lapsed"
+msgstr "သင် အချိန်မီ ငွေမပေးခဲ့သဖြင့် ဤရောင်းချမှု ပျက်ပြယ်သွားပါပြီ"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."

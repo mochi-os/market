@@ -183,6 +183,14 @@ msgstr "{from} থেকে {to}"
 msgid "{h}h {m}m {s}s"
 msgstr "{h} ঘ {m} মি {s} সে"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{before}</0> → <1>{value}</1>"
+msgstr "{label}: <0>{before}</0> → <1>{value}</1>"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{value}</0>"
+msgstr "{label}: <0>{value}</0>"
+
 #: src/components/shared/countdown.tsx
 msgid "{m}m {s}s"
 msgstr "{m} মি {s} সে"
@@ -686,6 +694,10 @@ msgid "Auction ended unsold"
 msgstr "নিলাম অবিক্রিত অবস্থায় শেষ হয়েছে"
 
 #: src/features/listing/listing-page.tsx
+msgid "Auction is closing…"
+msgstr "নিলাম বন্ধ হচ্ছে…"
+
+#: src/features/listing/listing-page.tsx
 msgid "Auction is opening…"
 msgstr "নিলাম খুলছে…"
 
@@ -1123,6 +1135,10 @@ msgstr "একটি তারিখ বেছে নিন"
 msgid "Choose a game from the sidebar or start a new one."
 msgstr "সাইডবার থেকে একটি গেম বেছে নিন বা একটি নতুন শুরু করুন।"
 
+#: src/features/buying/checkout-page.tsx
+msgid "Choose a shipping option"
+msgstr "একটি শিপিং অপশন বেছে নিন"
+
 #: ../../../lib/web/src/components/ui/time-picker.tsx
 msgid "Choose a time"
 msgstr "একটি সময় বেছে নিন"
@@ -1285,15 +1301,6 @@ msgstr "কম্প্যাক্ট"
 #: src/features/account/account-page.tsx
 msgid "Company"
 msgstr "কোম্পানি"
-
-#: src/features/listing/listing-page.tsx
-#: src/features/listing/listing-page.tsx
-msgid "Complete payment now"
-msgstr "এখন পেমেন্ট সম্পূর্ণ করুন"
-
-#: src/features/listing/listing-page.tsx
-msgid "Complete payment now to keep this item before the seller relists."
-msgstr "বিক্রেতা পুনরায় তালিকাভুক্ত করার আগে এই আইটেমটি রাখতে এখনই পেমেন্ট সম্পূর্ণ করুন।"
 
 #: src/features/buying/my-bids-page.tsx
 #: src/features/buying/my-purchases-page.tsx
@@ -1959,10 +1966,6 @@ msgstr "{0} এবং {1}-এর মধ্যে একটি পরিমাণ
 #: ../../../lib/web/src/components/banner-section.tsx
 msgid "Enter banner text (markdown supported)"
 msgstr "ব্যানার টেক্সট লিখুন (মার্কডাউন সমর্থিত)"
-
-#: src/features/buying/checkout-page.tsx
-msgid "Enter your country to see shipping options"
-msgstr "শিপিং অপশন দেখতে আপনার দেশ লিখুন"
 
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Error"
@@ -3637,10 +3640,6 @@ msgstr "পেমেন্টটি আমি করিনি"
 msgid "Payment overdue"
 msgstr "পেমেন্ট বকেয়া"
 
-#: src/features/listing/listing-page.tsx
-msgid "Payment overdue — your purchase is at risk"
-msgstr "পেমেন্ট বিলম্বিত — আপনার ক্রয় ঝুঁকিতে"
-
 #: src/components/shared/audit-labels.ts
 msgid "Payment past due"
 msgstr "পেমেন্টের সময়সীমা পেরিয়ে গেছে"
@@ -3949,6 +3948,7 @@ msgstr "লগইনে রিডাইরেক্ট করা হচ্ছে
 msgid "Reduce interest"
 msgstr "আগ্রহ কমান"
 
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Refresh"
 msgstr "রিফ্রেশ"
@@ -5237,6 +5237,11 @@ msgstr "এই অ্যাপটিকে আপনার পাসকি ব�
 msgid "This draft listing will be permanently removed."
 msgstr "এই খসড়া লিস্টিং স্থায়ীভাবে সরিয়ে ফেলা হবে।"
 
+#. placeholder {0}: regionName(address.address_country.trim())
+#: src/features/buying/checkout-page.tsx
+msgid "This listing does not ship to {0}"
+msgstr "এই বিজ্ঞাপনটি {0}-এ পাঠানো হয় না"
+
 #. placeholder {0}: STATUS_LABELS[listing.status] ?? listing.status
 #: src/features/selling/edit-listing-page.tsx
 msgid "This listing is {0}. Editing is disabled."
@@ -5628,6 +5633,7 @@ msgid "View seller settings"
 msgstr "বিক্রেতা সেটিংস দেখুন"
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "View your order"
 msgstr "আপনার অর্ডার দেখুন"
 
@@ -5763,6 +5769,10 @@ msgstr "আপনি কিনতে বা বিক্রি করতে প�
 #: src/features/account/account-page.tsx
 msgid "You cannot create or edit listings, and buyers cannot place new orders, bids, or subscriptions on your listings. You can still buy from other sellers."
 msgstr "আপনি তালিকা তৈরি বা সম্পাদনা করতে পারবেন না, এবং ক্রেতারা আপনার তালিকায় নতুন অর্ডার, বিড বা সাবস্ক্রিপশন রাখতে পারবেন না। আপনি এখনও অন্যান্য বিক্রেতাদের কাছ থেকে কিনতে পারেন।"
+
+#: src/features/listing/listing-page.tsx
+msgid "You did not pay in time, so this sale has lapsed"
+msgstr "আপনি সময়মতো পেমেন্ট করেননি, তাই এই বিক্রয় বাতিল হয়ে গেছে"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."

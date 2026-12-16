@@ -52,7 +52,6 @@ function subscription(fields: Partial<Subscription>): Subscription {
     listing: 'l1',
     buyer: 'b1',
     seller: 'v1',
-    stripe: 'sub_1',
     interval: 'monthly',
     amount: 500,
     currency: 'gbp',
@@ -166,6 +165,66 @@ describe('A past-due subscription', () => {
     const menu = await openMenu()
     expect(
       menu.queryByRole('menuitem', { name: 'Update payment method' })
+    ).toBeNull()
+  })
+
+  // Its listing was removed, which schedules every subscription to end: the
+  // Comptroller opens no billing portal and reactivates nothing for it, but
+  // ends it now, so Stripe stops retrying the unpaid renewal.
+  it('offers only Cancel once it is scheduled to end', async () => {
+    state.subscriptions = [
+      subscription({
+        status: 'past_due',
+        cancelled: 1700000000,
+        listing_status: 'removed',
+      }),
+    ]
+    show()
+    await settle()
+    const menu = await openMenu()
+    expect(menu.getByRole('menuitem', { name: 'Cancel' })).toBeInTheDocument()
+    expect(
+      menu.queryByRole('menuitem', { name: 'Update payment method' })
+    ).toBeNull()
+    expect(menu.queryByRole('menuitem', { name: 'Reactivate' })).toBeNull()
+  })
+
+  it('keeps the payment update off a listing no longer for sale', async () => {
+    state.subscriptions = [
+      subscription({ status: 'past_due', listing_status: 'removed' }),
+    ]
+    show()
+    await settle()
+    const menu = await openMenu()
+    expect(
+      menu.queryByRole('menuitem', { name: 'Update payment method' })
+    ).toBeNull()
+    expect(menu.getByRole('menuitem', { name: 'Cancel' })).toBeInTheDocument()
+  })
+})
+
+describe('A subscription scheduled to end', () => {
+  it('offers Reactivate while its listing is for sale', async () => {
+    state.subscriptions = [
+      subscription({ cancelled: 1700000000, listing_status: 'active' }),
+    ]
+    show()
+    await settle()
+    const menu = await openMenu()
+    expect(
+      menu.getByRole('menuitem', { name: 'Reactivate' })
+    ).toBeInTheDocument()
+    expect(menu.queryByRole('menuitem', { name: 'Cancel' })).toBeNull()
+  })
+
+  it('offers nothing once its listing is gone', async () => {
+    state.subscriptions = [
+      subscription({ cancelled: 1700000000, listing_status: 'removed' }),
+    ]
+    show()
+    await settle()
+    expect(
+      screen.queryByRole('button', { name: 'Open subscription actions' })
     ).toBeNull()
   })
 })

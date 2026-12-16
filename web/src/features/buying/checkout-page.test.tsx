@@ -136,6 +136,31 @@ describe('Checkout', () => {
     expect(offered[2]).toMatch(/^Worldwide/)
   })
 
+  it("says the listing does not ship to the buyer's country when nothing does", async () => {
+    const every = fixture.shipping
+    fixture.shipping = [every[2]]
+    try {
+      show()
+      choose(
+        screen.getByRole('combobox', { name: 'Delivery method' }),
+        'Shipping'
+      )
+      expect(
+        await screen.findByText('This listing does not ship to United Kingdom')
+      ).toBeInTheDocument()
+      expect(
+        screen.queryByRole('combobox', { name: 'Shipping option' })
+      ).toBeNull()
+      // The heading labels nothing while there is no picker to label.
+      expect(screen.getByText('Shipping option')).not.toHaveAttribute('for')
+      expect(
+        screen.getByRole('button', { name: 'Proceed to payment' })
+      ).toBeDisabled()
+    } finally {
+      fixture.shipping = every
+    }
+  })
+
   it('chooses the cheapest option that ships there', async () => {
     await shipped()
     expect(summary().getByText('Shipping')).toBeInTheDocument()

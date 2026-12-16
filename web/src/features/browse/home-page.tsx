@@ -34,8 +34,6 @@ import {
   TooltipTrigger,
   TooltipContent,
   usePageTitle,
-  toast,
-  getErrorMessage,
   useAuthStore,
 } from '@mochi/web'
 import {
@@ -55,7 +53,7 @@ import {
 import { listingsApi } from '@/api/listings'
 import { photosApi } from '@/api/photos'
 import { fromMinorUnits, toMinorUnits, useFormatPrice } from '@/lib/format'
-import { appendPage, nextCursor, pageRequest, pagesRemain } from '@/lib/paging'
+import { useCursorList } from '@/lib/paging'
 import {
   getRecentlyViewed,
   clearRecentlyViewed,
@@ -113,16 +111,34 @@ export function HomePage() {
   const [maxPrice, setMaxPrice] = useState('')
   const [priceCurrency, setPriceCurrency] = useState('usd')
   const [priceOpen, setPriceOpen] = useState(false)
-  const [allListings, setAllListings] = useState<Listing[]>([])
   const [recentlyViewed, setRecentlyViewed] = useState<Listing[]>([])
-  const [page, setPage] = useState(1)
-  const [listed, setListed] = useState(0)
-  const [next, setNext] = useState<string | undefined>(undefined)
-  const [isLoadingMore, setIsLoadingMore] = useState(false)
-  // A page that could not be read stops the scroll from asking again, until
-  // the reader retries.
-  const [failed, setFailed] = useState(false)
-  const hasMore = pagesRemain(allListings.length, listed, next)
+
+  // The grid pages through the search the loader answered: each new first
+  // page from the loader starts a new generation of the list, so a page still
+  // being read for an earlier search is dropped when it lands rather than
+  // laid over the new search's rows and cursor. A page that could not be
+  // read stops the scroll from asking again, until the reader retries.
+  const {
+    items: allListings,
+    hasMore,
+    isLoading: isLoadingMore,
+    failed,
+    loadMore: fetchMore,
+  } = useCursorList<Listing, typeof routeSearch>({
+    fetcher: (params) =>
+      listingsApi.search({ sort: 'recent', ...params }).then((data) => ({
+        items: data.listings,
+        total: data.total,
+        next: data.next,
+      })),
+    initial: results
+      ? { items: results.listings, total: results.total, next: results.next }
+      : undefined,
+    params: routeSearch,
+    limit: 24,
+    id: (l) => l.id,
+    failure: t`Failed to load more listings`,
+  })
 
   // The filters come from the router, the same search the loader read: inside
   // the shell the frame's own address can stay on the page it was loaded with
@@ -130,11 +146,6 @@ export function HomePage() {
   // the route.
   useEffect(() => {
     if (results) {
-      setAllListings(results.listings)
-      setPage(1)
-      setListed(results.total)
-      setNext(results.next)
-      setFailed(false)
       setQuery(routeSearch.query ?? '')
       // min/max are stored in the URL as minor units (matching the server's
       // price column); show them to the user in major units of the chosen
@@ -150,33 +161,6 @@ export function HomePage() {
       void getRecentlyViewed().then(setRecentlyViewed)
     }
   }, [results, routeSearch])
-
-  // The page after the last one read: the rows after its last row.
-  const fetchMore = useCallback(async () => {
-    if (isLoadingMore || !hasMore) return
-    setIsLoadingMore(true)
-    setFailed(false)
-    try {
-      const request = pageRequest(page + 1, 24, next)
-      const data = await listingsApi.search({
-        sort: 'recent',
-        ...routeSearch,
-        ...request,
-      })
-      const merged = appendPage(allListings, data.listings, (l) => l.id)
-      setAllListings(merged)
-      setListed(data.total)
-      setNext(
-        nextCursor(request.after, data.next, merged.length - allListings.length)
-      )
-      setPage(page + 1)
-    } catch (err) {
-      setFailed(true)
-      toast.error(getErrorMessage(err, t`Failed to load more listings`))
-    } finally {
-      setIsLoadingMore(false)
-    }
-  }, [isLoadingMore, hasMore, page, next, allListings, routeSearch, t])
 
   const loadMore = useCallback(() => {
     if (!failed) void fetchMore()

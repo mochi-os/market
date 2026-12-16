@@ -183,6 +183,14 @@ msgstr "{from} ຫາ {to}"
 msgid "{h}h {m}m {s}s"
 msgstr "{h} ຊມ {m} ນທ {s} ວິ"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{before}</0> → <1>{value}</1>"
+msgstr "{label}: <0>{before}</0> → <1>{value}</1>"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{value}</0>"
+msgstr "{label}: <0>{value}</0>"
+
 #: src/components/shared/countdown.tsx
 msgid "{m}m {s}s"
 msgstr "{m} ນທ {s} ວິ"
@@ -686,6 +694,10 @@ msgid "Auction ended unsold"
 msgstr "ການປະມູນສິ້ນສຸດ — ຂາຍບໍ່ໄດ້"
 
 #: src/features/listing/listing-page.tsx
+msgid "Auction is closing…"
+msgstr "ການປະມູນກຳລັງປິດ…"
+
+#: src/features/listing/listing-page.tsx
 msgid "Auction is opening…"
 msgstr "ການປະມູນກຳລັງເປີດ…"
 
@@ -1123,6 +1135,10 @@ msgstr "ເລືອກວັນທີ"
 msgid "Choose a game from the sidebar or start a new one."
 msgstr "ເລືອກເກມຈາກແຖບຂ້າງ ຫຼື ເລີ່ມຕົ້ນອັນໃໝ່."
 
+#: src/features/buying/checkout-page.tsx
+msgid "Choose a shipping option"
+msgstr "ເລືອກຕົວເລືອກການສົ່ງ"
+
 #: ../../../lib/web/src/components/ui/time-picker.tsx
 msgid "Choose a time"
 msgstr "ເລືອກເວລາ"
@@ -1285,15 +1301,6 @@ msgstr "ຫຍໍ້"
 #: src/features/account/account-page.tsx
 msgid "Company"
 msgstr "ບໍລິສັດ"
-
-#: src/features/listing/listing-page.tsx
-#: src/features/listing/listing-page.tsx
-msgid "Complete payment now"
-msgstr "ກໍ່ສຳເລັດການຈ່າຍດຽວນີ້"
-
-#: src/features/listing/listing-page.tsx
-msgid "Complete payment now to keep this item before the seller relists."
-msgstr "ກໍ່ສຳເລັດການຈ່າຍດຽວນີ້ ເພື່ອຮັກສາສິນຄ້ານີ້ກ່ອນຜູ້ຂາຍລົງລາຍການຄືນ."
 
 #: src/features/buying/my-bids-page.tsx
 #: src/features/buying/my-purchases-page.tsx
@@ -1959,10 +1966,6 @@ msgstr "ປ້ອນຈຳນວນລະຫວ່າງ {0} ແລະ {1}"
 #: ../../../lib/web/src/components/banner-section.tsx
 msgid "Enter banner text (markdown supported)"
 msgstr "ປ້ອນຂໍ້ຄວາມແບນເນີ (ຮອງຮັບ markdown)"
-
-#: src/features/buying/checkout-page.tsx
-msgid "Enter your country to see shipping options"
-msgstr "ປ້ອນປະເທດຂອງທ່ານເພື່ອເບິ່ງຕົວເລືອກການຂົນສົ່ງ"
 
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Error"
@@ -3637,10 +3640,6 @@ msgstr "ຂ້ອຍບໍ່ໄດ້ເປັນຜູ້ຊຳລະເງິ
 msgid "Payment overdue"
 msgstr "ຄ້າງຊຳລະ"
 
-#: src/features/listing/listing-page.tsx
-msgid "Payment overdue — your purchase is at risk"
-msgstr "ການຊໍາລະຄ້າງ — ການຊື້ຂອງທ່ານມີຄວາມສ່ຽງ"
-
 #: src/components/shared/audit-labels.ts
 msgid "Payment past due"
 msgstr "ຄ້າງຊຳລະ"
@@ -3949,6 +3948,7 @@ msgstr "ກຳລັງປ່ຽນເສັ້ນທາງໄປຫາການ
 msgid "Reduce interest"
 msgstr "ຫຼຸດຄວາມສົນໃຈ"
 
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Refresh"
 msgstr "ໂຫຼດໃໝ່"
@@ -5237,6 +5237,11 @@ msgstr "ແອັບນີ້ບໍ່ໄດ້ຮັບອະນຸຍາດໃ
 msgid "This draft listing will be permanently removed."
 msgstr "ລາຍການສະບັບຮ່າງນີ້ຈະຖືກລົບແບບຖາວອນ."
 
+#. placeholder {0}: regionName(address.address_country.trim())
+#: src/features/buying/checkout-page.tsx
+msgid "This listing does not ship to {0}"
+msgstr "ລາຍການນີ້ບໍ່ສົ່ງໄປ {0}"
+
 #. placeholder {0}: STATUS_LABELS[listing.status] ?? listing.status
 #: src/features/selling/edit-listing-page.tsx
 msgid "This listing is {0}. Editing is disabled."
@@ -5628,6 +5633,7 @@ msgid "View seller settings"
 msgstr "ເບິ່ງການຕັ້ງຄ່າຜູ້ຂາຍ"
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "View your order"
 msgstr "ເບິ່ງຄຳສັ່ງຊື້ຂອງທ່ານ"
 
@@ -5763,6 +5769,10 @@ msgstr "ທ່ານບໍ່ສາມາດຊື້ຫຼືຂາຍ."
 #: src/features/account/account-page.tsx
 msgid "You cannot create or edit listings, and buyers cannot place new orders, bids, or subscriptions on your listings. You can still buy from other sellers."
 msgstr "ທ່ານບໍ່ສາມາດສ້າງຫຼືແກ້ໄຂລາຍການ, ແລະຜູ້ຊື້ບໍ່ສາມາດສັ່ງຊື້ໃໝ່, ປະມູນ, ຫຼືສະໝັກສະມາຊິກໃນລາຍການຂອງທ່ານ. ທ່ານຍັງສາມາດຊື້ຈາກຜູ້ຂາຍອື່ນໄດ້."
+
+#: src/features/listing/listing-page.tsx
+msgid "You did not pay in time, so this sale has lapsed"
+msgstr "ທ່ານບໍ່ໄດ້ຈ່າຍທັນເວລາ, ສະນັ້ນການຂາຍນີ້ໝົດອາຍຸແລ້ວ"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."

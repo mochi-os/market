@@ -183,6 +183,14 @@ msgstr "{from} മുതൽ {to} വരെ"
 msgid "{h}h {m}m {s}s"
 msgstr "{h} മ {m} മി {s} സെ"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{before}</0> → <1>{value}</1>"
+msgstr "{label}: <0>{before}</0> → <1>{value}</1>"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{value}</0>"
+msgstr "{label}: <0>{value}</0>"
+
 #: src/components/shared/countdown.tsx
 msgid "{m}m {s}s"
 msgstr "{m} മി {s} സെ"
@@ -686,6 +694,10 @@ msgid "Auction ended unsold"
 msgstr "ലേലം വിൽക്കാതെ അവസാനിച്ചു"
 
 #: src/features/listing/listing-page.tsx
+msgid "Auction is closing…"
+msgstr "ലേലം അവസാനിക്കുന്നു…"
+
+#: src/features/listing/listing-page.tsx
 msgid "Auction is opening…"
 msgstr "ലേലം തുറക്കുന്നു…"
 
@@ -1123,6 +1135,10 @@ msgstr "ഒരു തീയതി തിരഞ്ഞെടുക്കുക"
 msgid "Choose a game from the sidebar or start a new one."
 msgstr "സൈഡ്ബാറിൽ നിന്ന് ഒരു ഗെയിം തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ ഒരു പുതിയത് ആരംഭിക്കുക."
 
+#: src/features/buying/checkout-page.tsx
+msgid "Choose a shipping option"
+msgstr "ഒരു ഷിപ്പിംഗ് ഓപ്ഷൻ തിരഞ്ഞെടുക്കുക"
+
 #: ../../../lib/web/src/components/ui/time-picker.tsx
 msgid "Choose a time"
 msgstr "ഒരു സമയം തിരഞ്ഞെടുക്കുക"
@@ -1285,15 +1301,6 @@ msgstr "കോംപാക്റ്റ്"
 #: src/features/account/account-page.tsx
 msgid "Company"
 msgstr "കമ്പനി"
-
-#: src/features/listing/listing-page.tsx
-#: src/features/listing/listing-page.tsx
-msgid "Complete payment now"
-msgstr "ഇപ്പോൾ പേയ്മെന്റ് പൂർത്തിയാക്കുക"
-
-#: src/features/listing/listing-page.tsx
-msgid "Complete payment now to keep this item before the seller relists."
-msgstr "വിൽപ്പനക്കാരൻ വീണ്ടും ലിസ്റ്റ് ചെയ്യുന്നതിന് മുമ്പ് ഈ ഇനം നിലനിർത്താൻ ഇപ്പോൾ പേയ്മെന്റ് പൂർത്തിയാക്കുക."
 
 #: src/features/buying/my-bids-page.tsx
 #: src/features/buying/my-purchases-page.tsx
@@ -1959,10 +1966,6 @@ msgstr "{0}-നും {1}-നും ഇടയിലുള്ള തുക നൽ
 #: ../../../lib/web/src/components/banner-section.tsx
 msgid "Enter banner text (markdown supported)"
 msgstr "ബാനർ ടെക്സ്റ്റ് നൽകുക (മാർക്ക്ഡൗൺ പിന്തുണയ്‌ക്കുന്നു)"
-
-#: src/features/buying/checkout-page.tsx
-msgid "Enter your country to see shipping options"
-msgstr "ഷിപ്പിംഗ് ഓപ്ഷനുകൾ കാണാൻ നിങ്ങളുടെ രാജ്യം നൽകുക"
 
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Error"
@@ -3637,10 +3640,6 @@ msgstr "പേയ്മെന്റ് ഞാൻ നടത്തിയതല്�
 msgid "Payment overdue"
 msgstr "പേയ്മെന്റ് കാലഹരണപ്പെട്ടു"
 
-#: src/features/listing/listing-page.tsx
-msgid "Payment overdue — your purchase is at risk"
-msgstr "പേയ്മെന്റ് കാലഹരണപ്പെട്ടു — നിങ്ങളുടെ വാങ്ങൽ അപകടത്തിലാണ്"
-
 #: src/components/shared/audit-labels.ts
 msgid "Payment past due"
 msgstr "പേയ്മെന്റ് കാലാവധി കഴിഞ്ഞു"
@@ -3949,6 +3948,7 @@ msgstr "ലോഗിനിലേക്ക് തിരിച്ചുവിട�
 msgid "Reduce interest"
 msgstr "താൽപ്പര്യം കുറയ്ക്കുക"
 
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Refresh"
 msgstr "പുതുക്കുക"
@@ -5237,6 +5237,11 @@ msgstr "ഈ ആപ്പിന് നിങ്ങളുടെ പാസ്കീ
 msgid "This draft listing will be permanently removed."
 msgstr "ഈ ഡ്രാഫ്റ്റ് ലിസ്റ്റിംഗ് സ്ഥിരമായി നീക്കം ചെയ്യപ്പെടും."
 
+#. placeholder {0}: regionName(address.address_country.trim())
+#: src/features/buying/checkout-page.tsx
+msgid "This listing does not ship to {0}"
+msgstr "ഈ ലിസ്റ്റിംഗ് {0}-ലേക്ക് ഷിപ്പ് ചെയ്യില്ല"
+
 #. placeholder {0}: STATUS_LABELS[listing.status] ?? listing.status
 #: src/features/selling/edit-listing-page.tsx
 msgid "This listing is {0}. Editing is disabled."
@@ -5628,6 +5633,7 @@ msgid "View seller settings"
 msgstr "വിൽപ്പനക്കാരൻ ക്രമീകരണങ്ങൾ കാണുക"
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "View your order"
 msgstr "നിങ്ങളുടെ ഓർഡർ കാണുക"
 
@@ -5763,6 +5769,10 @@ msgstr "നിങ്ങൾക്ക് വാങ്ങാനോ വിൽക്�
 #: src/features/account/account-page.tsx
 msgid "You cannot create or edit listings, and buyers cannot place new orders, bids, or subscriptions on your listings. You can still buy from other sellers."
 msgstr "നിങ്ങൾക്ക് ലിസ്റ്റിംഗുകൾ സൃഷ്ടിക്കാനോ എഡിറ്റ് ചെയ്യാനോ കഴിയില്ല, വാങ്ങുന്നവർക്ക് നിങ്ങളുടെ ലിസ്റ്റിംഗുകളിൽ പുതിയ ഓർഡറുകൾ, ബിഡുകൾ, അല്ലെങ്കിൽ സബ്സ്‌ക്രിപ്ഷനുകൾ വയ്ക്കാൻ കഴിയില്ല. നിങ്ങൾക്ക് ഇപ്പോഴും മറ്റ് വിൽപ്പനക്കാരിൽ നിന്ന് വാങ്ങാം."
+
+#: src/features/listing/listing-page.tsx
+msgid "You did not pay in time, so this sale has lapsed"
+msgstr "നിങ്ങൾ കൃത്യസമയത്ത് പണമടച്ചില്ല, അതിനാൽ ഈ വിൽപ്പന റദ്ദായി"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."

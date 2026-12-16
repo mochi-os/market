@@ -154,6 +154,16 @@ export function useReportReasons() {
   ]
 }
 
+// useReasonText() -> (reason) -> text: A sanction's or a warning's stored
+// reason as the reader reads it. Where staff wrote no notes the Comptroller
+// stores the report's reason code, which is named by its label; anything
+// else is staff's own words, shown as written.
+export function useReasonText() {
+  const reasons = useReportReasons()
+  return (reason: string) =>
+    reasons.find((r) => r.value === reason)?.label ?? reason
+}
+
 // The reasons that fit a conversation rather than a listing.
 export function useConversationReportReasons() {
   const reasons = useReportReasons()

@@ -9,7 +9,6 @@ export interface Subscription {
   listing: string
   buyer: string
   seller: string
-  stripe: string
   interval: Interval
   amount: number
   currency: Currency
@@ -20,6 +19,8 @@ export interface Subscription {
   cancelled: number
   title?: string
   listing_type?: string
+  // The listing's own status; absent from a Comptroller that predates it.
+  listing_status?: string
   buyer_name?: string
   buyer_fingerprint?: string
   seller_fingerprint?: string

@@ -183,6 +183,14 @@ msgstr "{from} کان {to}"
 msgid "{h}h {m}m {s}s"
 msgstr "{h} ڪ {m} م {s} س"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{before}</0> → <1>{value}</1>"
+msgstr "{label}: <0>{before}</0> ← <1>{value}</1>"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{value}</0>"
+msgstr "{label}: <0>{value}</0>"
+
 #: src/components/shared/countdown.tsx
 msgid "{m}m {s}s"
 msgstr "{m} م {s} س"
@@ -686,6 +694,10 @@ msgid "Auction ended unsold"
 msgstr "نيلامي بنا وڪري جي ختم"
 
 #: src/features/listing/listing-page.tsx
+msgid "Auction is closing…"
+msgstr "نيلامي بند ٿي رهي آهي…"
+
+#: src/features/listing/listing-page.tsx
 msgid "Auction is opening…"
 msgstr "نیلامي کلجي رهي آهي…"
 
@@ -1123,6 +1135,10 @@ msgstr "تاريخ چونڊيو"
 msgid "Choose a game from the sidebar or start a new one."
 msgstr "سائڊبار مان راند چونڊيو يا نئين شروع ڪريو."
 
+#: src/features/buying/checkout-page.tsx
+msgid "Choose a shipping option"
+msgstr "شپنگ اختيار چونڊيو"
+
 #: ../../../lib/web/src/components/ui/time-picker.tsx
 msgid "Choose a time"
 msgstr "وقت چونڊيو"
@@ -1285,15 +1301,6 @@ msgstr "گهٽ"
 #: src/features/account/account-page.tsx
 msgid "Company"
 msgstr "ڪمپني"
-
-#: src/features/listing/listing-page.tsx
-#: src/features/listing/listing-page.tsx
-msgid "Complete payment now"
-msgstr "هاڻي ادائگي مڪمل ڪريو"
-
-#: src/features/listing/listing-page.tsx
-msgid "Complete payment now to keep this item before the seller relists."
-msgstr "ھيءَ شيءَ کي رکڻ لاءِ ادائيگي مڪمل ڪريو وڪرو ڪندڙ ان کي ٻيهر فهرست ڪرڻ کان اڳ."
 
 #: src/features/buying/my-bids-page.tsx
 #: src/features/buying/my-purchases-page.tsx
@@ -1959,10 +1966,6 @@ msgstr "{0} ۽ {1} جي وچ ۾ رقم داخل ڪريو"
 #: ../../../lib/web/src/components/banner-section.tsx
 msgid "Enter banner text (markdown supported)"
 msgstr "بينر متن داخل ڪريو (markdown سپورٽ ٿيل)"
-
-#: src/features/buying/checkout-page.tsx
-msgid "Enter your country to see shipping options"
-msgstr "شپنگ آپشن ڏسڻ لاءِ پنهنجو ملڪ داخل ڪريو"
 
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Error"
@@ -3637,10 +3640,6 @@ msgstr "ادائگي مون نه ڪئي"
 msgid "Payment overdue"
 msgstr "ادائيگي زائد المياد"
 
-#: src/features/listing/listing-page.tsx
-msgid "Payment overdue — your purchase is at risk"
-msgstr "ادائگي دير سان آهي — توهان جي خريداري خطري ۾ آهي"
-
 #: src/components/shared/audit-labels.ts
 msgid "Payment past due"
 msgstr "ادائيگي مقرر تاريخ گذري وئي"
@@ -3949,6 +3948,7 @@ msgstr "لاگ ان ڏانهن ريڊائريڪٽ ٿي رهيو آهي."
 msgid "Reduce interest"
 msgstr "دلچسپي گهٽايو"
 
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Refresh"
 msgstr "ريفريش"
@@ -5237,6 +5237,11 @@ msgstr "هن ايپ کي توهان جي پاس ڪي استعمال ڪرڻ جي 
 msgid "This draft listing will be permanently removed."
 msgstr "ھي ڊرافٽ لسٽ مستقل طور تي ھٽائي ويندي."
 
+#. placeholder {0}: regionName(address.address_country.trim())
+#: src/features/buying/checkout-page.tsx
+msgid "This listing does not ship to {0}"
+msgstr "هي لسٽنگ {0} ڏانهن نه موڪلي ويندي آهي"
+
 #. placeholder {0}: STATUS_LABELS[listing.status] ?? listing.status
 #: src/features/selling/edit-listing-page.tsx
 msgid "This listing is {0}. Editing is disabled."
@@ -5628,6 +5633,7 @@ msgid "View seller settings"
 msgstr "وڪرو ڪندڙ جون سيٽنگون ڏسو"
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "View your order"
 msgstr "پنھنجو آرڊر ڏسو"
 
@@ -5763,6 +5769,10 @@ msgstr "توھان خريد يا وڪرو نه ٿا ڪري سگھو."
 #: src/features/account/account-page.tsx
 msgid "You cannot create or edit listings, and buyers cannot place new orders, bids, or subscriptions on your listings. You can still buy from other sellers."
 msgstr "توھان لسٽ ٺاھي يا ايڊٽ نه ٿا ڪري سگھو، ۽ خريدار توھان جي لسٽ تي نيون آرڊر، بوليون، يا سبسڪرپشن نه ٿا ڪري سگھن. توھان اڃا تائين ٻين وڪرو ڪندڙن کان خريد ڪري سگھو ٿا."
+
+#: src/features/listing/listing-page.tsx
+msgid "You did not pay in time, so this sale has lapsed"
+msgstr "توهان وقت تي ادائگي نه ڪئي، تنهن ڪري هي وڪرو منسوخ ٿي ويو"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."

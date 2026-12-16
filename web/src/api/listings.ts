@@ -61,15 +61,16 @@ export interface ListingDetailResponse {
   skew?: number
 }
 
-// clockSkew(now, asked, answered) -> seconds: How far the server's clock is
-// ahead of this one, judged at the middle of the request; 0 without a clock.
-export function clockSkew(
-  now: number | undefined,
-  asked: number,
-  answered: number
-): number {
+// clockSkew(now, answered) -> seconds: How far the server's clock is ahead of
+// this one, at least; 0 without a clock. The server read its clock, in whole
+// seconds, before its answer arrived (answered, this clock's time in seconds
+// with their fraction), so its clock is at least now - answered ahead: the
+// page's estimate of the server's time never runs ahead of it, and an auction
+// is never taken to have closed before the server will say so. It can run
+// behind by the request's time and a second.
+export function clockSkew(now: number | undefined, answered: number): number {
   if (typeof now !== 'number' || !Number.isFinite(now) || now <= 0) return 0
-  return now - Math.round((asked + answered) / 2)
+  return now - answered
 }
 
 interface RelistAuction {
@@ -107,18 +108,16 @@ export const listingsApi = {
   // Shipping comes in the server's own order: a page sorts it by the region
   // names its reader sees. skew is the server's clock less this one's, in
   // seconds, for counting down to the server's close of an auction.
-  get: (id: string) => {
-    const asked = Math.floor(Date.now() / 1000)
-    return client
+  get: (id: string) =>
+    client
       .post<{ data: ListingDetailResponse }>(
         authenticated() ? endpoints.listings.viewerGet : endpoints.listings.get,
         { id }
       )
       .then((r) => ({
         ...r.data,
-        skew: clockSkew(r.data.now, asked, Math.floor(Date.now() / 1000)),
-      }))
-  },
+        skew: clockSkew(r.data.now, Date.now() / 1000),
+      })),
 
   // The current card of each listing a signed-in viewer can still open; one
   // that is gone is left out.

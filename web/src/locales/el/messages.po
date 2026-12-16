@@ -183,6 +183,14 @@ msgstr "{from} έως {to}"
 msgid "{h}h {m}m {s}s"
 msgstr "{h} ω {m} λ {s} δ"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{before}</0> → <1>{value}</1>"
+msgstr "{label}: <0>{before}</0> → <1>{value}</1>"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{value}</0>"
+msgstr "{label}: <0>{value}</0>"
+
 #: src/components/shared/countdown.tsx
 msgid "{m}m {s}s"
 msgstr "{m} λ {s} δ"
@@ -686,6 +694,10 @@ msgid "Auction ended unsold"
 msgstr "Η δημοπρασία έληξε χωρίς πώληση"
 
 #: src/features/listing/listing-page.tsx
+msgid "Auction is closing…"
+msgstr "Η δημοπρασία κλείνει…"
+
+#: src/features/listing/listing-page.tsx
 msgid "Auction is opening…"
 msgstr "Η δημοπρασία ανοίγει…"
 
@@ -1123,6 +1135,10 @@ msgstr "Επιλέξτε ημερομηνία"
 msgid "Choose a game from the sidebar or start a new one."
 msgstr "Επιλέξτε ένα παιχνίδι από την πλαϊνή στήλη ή ξεκινήστε ένα νέο."
 
+#: src/features/buying/checkout-page.tsx
+msgid "Choose a shipping option"
+msgstr "Επιλέξτε τρόπο αποστολής"
+
 #: ../../../lib/web/src/components/ui/time-picker.tsx
 msgid "Choose a time"
 msgstr "Επιλέξτε ώρα"
@@ -1285,15 +1301,6 @@ msgstr "Συμπαγές"
 #: src/features/account/account-page.tsx
 msgid "Company"
 msgstr "Εταιρεία"
-
-#: src/features/listing/listing-page.tsx
-#: src/features/listing/listing-page.tsx
-msgid "Complete payment now"
-msgstr "Ολοκλήρωση πληρωμής τώρα"
-
-#: src/features/listing/listing-page.tsx
-msgid "Complete payment now to keep this item before the seller relists."
-msgstr "Ολοκληρώστε την πληρωμή τώρα για να κρατήσετε αυτό το αντικείμενο πριν ο πωλητής το επανακαταχωρήσει."
 
 #: src/features/buying/my-bids-page.tsx
 #: src/features/buying/my-purchases-page.tsx
@@ -1959,10 +1966,6 @@ msgstr "Εισαγάγετε ένα ποσό μεταξύ {0} και {1}"
 #: ../../../lib/web/src/components/banner-section.tsx
 msgid "Enter banner text (markdown supported)"
 msgstr "Εισαγάγετε κείμενο μπάνερ (υποστηρίζεται markdown)"
-
-#: src/features/buying/checkout-page.tsx
-msgid "Enter your country to see shipping options"
-msgstr "Εισάγετε τη χώρα σας για να δείτε επιλογές αποστολής"
 
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Error"
@@ -3637,10 +3640,6 @@ msgstr "Η πληρωμή δεν έγινε από εμένα"
 msgid "Payment overdue"
 msgstr "Καθυστερημένη πληρωμή"
 
-#: src/features/listing/listing-page.tsx
-msgid "Payment overdue — your purchase is at risk"
-msgstr "Καθυστερημένη πληρωμή — η αγορά σας κινδυνεύει"
-
 #: src/components/shared/audit-labels.ts
 msgid "Payment past due"
 msgstr "Πληρωμή σε υπερημερία"
@@ -3949,6 +3948,7 @@ msgstr "Ανακατεύθυνση στη σύνδεση."
 msgid "Reduce interest"
 msgstr "Μείωση ενδιαφέροντος"
 
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Refresh"
 msgstr "Ανανέωση"
@@ -5237,6 +5237,11 @@ msgstr "Αυτή η εφαρμογή δεν επιτρέπεται να χρησ
 msgid "This draft listing will be permanently removed."
 msgstr "Αυτή η πρόχειρη καταχώριση θα αφαιρεθεί οριστικά."
 
+#. placeholder {0}: regionName(address.address_country.trim())
+#: src/features/buying/checkout-page.tsx
+msgid "This listing does not ship to {0}"
+msgstr "Αυτή η αγγελία δεν αποστέλλεται σε: {0}"
+
 #. placeholder {0}: STATUS_LABELS[listing.status] ?? listing.status
 #: src/features/selling/edit-listing-page.tsx
 msgid "This listing is {0}. Editing is disabled."
@@ -5628,6 +5633,7 @@ msgid "View seller settings"
 msgstr "Προβολή ρυθμίσεων πωλητή"
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "View your order"
 msgstr "Προβολή της παραγγελίας σας"
 
@@ -5763,6 +5769,10 @@ msgstr "Δεν μπορείτε να αγοράσετε ή να πουλήσετ
 #: src/features/account/account-page.tsx
 msgid "You cannot create or edit listings, and buyers cannot place new orders, bids, or subscriptions on your listings. You can still buy from other sellers."
 msgstr "Δεν μπορείτε να δημιουργήσετε ή να επεξεργαστείτε αγγελίες, και οι αγοραστές δεν μπορούν να υποβάλουν νέες παραγγελίες, προσφορές ή συνδρομές στις αγγελίες σας. Μπορείτε ακόμα να αγοράσετε από άλλους πωλητές."
+
+#: src/features/listing/listing-page.tsx
+msgid "You did not pay in time, so this sale has lapsed"
+msgstr "Δεν πληρώσατε εγκαίρως, οπότε αυτή η πώληση έληξε"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
