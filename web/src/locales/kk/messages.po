@@ -183,6 +183,14 @@ msgstr "{from} – {to}"
 msgid "{h}h {m}m {s}s"
 msgstr "{h} сағ {m} мин {s} с"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{before}</0> → <1>{value}</1>"
+msgstr "{label}: <0>{before}</0> → <1>{value}</1>"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{value}</0>"
+msgstr "{label}: <0>{value}</0>"
+
 #: src/components/shared/countdown.tsx
 msgid "{m}m {s}s"
 msgstr "{m} мин {s} с"
@@ -686,6 +694,10 @@ msgid "Auction ended unsold"
 msgstr "Аукцион сатылмаған күйде аяқталды"
 
 #: src/features/listing/listing-page.tsx
+msgid "Auction is closing…"
+msgstr "Аукцион жабылуда…"
+
+#: src/features/listing/listing-page.tsx
 msgid "Auction is opening…"
 msgstr "Аукцион ашылуда…"
 
@@ -1123,6 +1135,10 @@ msgstr "Күнді таңдаңыз"
 msgid "Choose a game from the sidebar or start a new one."
 msgstr "Бүйір тақтадан ойынды таңдаңыз немесе жаңасын бастаңыз."
 
+#: src/features/buying/checkout-page.tsx
+msgid "Choose a shipping option"
+msgstr "Жеткізу нұсқасын таңдаңыз"
+
 #: ../../../lib/web/src/components/ui/time-picker.tsx
 msgid "Choose a time"
 msgstr "Уақытты таңдаңыз"
@@ -1285,15 +1301,6 @@ msgstr "Ықшам"
 #: src/features/account/account-page.tsx
 msgid "Company"
 msgstr "Компания"
-
-#: src/features/listing/listing-page.tsx
-#: src/features/listing/listing-page.tsx
-msgid "Complete payment now"
-msgstr "Төлемді қазір аяқтаңыз"
-
-#: src/features/listing/listing-page.tsx
-msgid "Complete payment now to keep this item before the seller relists."
-msgstr "Сатушы оны қайта тізімдегенге дейін осы тауарды сақтап қалу үшін төлемді қазір аяқтаңыз."
 
 #: src/features/buying/my-bids-page.tsx
 #: src/features/buying/my-purchases-page.tsx
@@ -1959,10 +1966,6 @@ msgstr "{0} мен {1} арасында сома енгізіңіз"
 #: ../../../lib/web/src/components/banner-section.tsx
 msgid "Enter banner text (markdown supported)"
 msgstr "Баннер мәтінін енгізіңіз (markdown қолдау көрсетіледі)"
-
-#: src/features/buying/checkout-page.tsx
-msgid "Enter your country to see shipping options"
-msgstr "Жеткізу опцияларын көру үшін еліңізді енгізіңіз"
 
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Error"
@@ -3637,10 +3640,6 @@ msgstr "Төлемді мен жасаған жоқпын"
 msgid "Payment overdue"
 msgstr "Төлем мерзімі өтіп кетті"
 
-#: src/features/listing/listing-page.tsx
-msgid "Payment overdue — your purchase is at risk"
-msgstr "Төлем мерзімі өтіп кетті — сатып алуыңыз қауіп астында"
-
 #: src/components/shared/audit-labels.ts
 msgid "Payment past due"
 msgstr "Төлем мерзімі өтіп кетті"
@@ -3949,6 +3948,7 @@ msgstr "Кіруге қайта бағыттау."
 msgid "Reduce interest"
 msgstr "Қызығушылықты азайту"
 
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Refresh"
 msgstr "Жаңарту"
@@ -4312,7 +4312,7 @@ msgstr "Ойыннан бас тарту керек пе?"
 
 #: ../../../lib/web/src/components/ui/sidebar.tsx
 msgid "Resize sidebar"
-msgstr ""
+msgstr "Бүйірлік панельдің өлшемін өзгерту"
 
 #: src/components/shared/status-labels.ts
 msgid "Resolved (buyer)"
@@ -5249,6 +5249,11 @@ msgstr "Бұл қолданбаға сіздің кіру кілтіңізді �
 msgid "This draft listing will be permanently removed."
 msgstr "Бұл жоба тізімі біржола жойылады."
 
+#. placeholder {0}: regionName(address.address_country.trim())
+#: src/features/buying/checkout-page.tsx
+msgid "This listing does not ship to {0}"
+msgstr "Бұл хабарландыру мына елге жеткізілмейді: {0}"
+
 #. placeholder {0}: STATUS_LABELS[listing.status] ?? listing.status
 #: src/features/selling/edit-listing-page.tsx
 msgid "This listing is {0}. Editing is disabled."
@@ -5351,6 +5356,7 @@ msgid "Too many requests"
 msgstr "Сұраулар тым көп"
 
 #: ../../../lib/web/src/components/ui/sort-selector.tsx
+msgctxt "sort order"
 msgid "Top"
 msgstr "Үздіктер"
 
@@ -5640,6 +5646,7 @@ msgid "View seller settings"
 msgstr "Сатушы параметрлерін көру"
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "View your order"
 msgstr "Тапсырысыңызды көру"
 
@@ -5775,6 +5782,10 @@ msgstr "Сіз сатып ала немесе сата алмайсыз."
 #: src/features/account/account-page.tsx
 msgid "You cannot create or edit listings, and buyers cannot place new orders, bids, or subscriptions on your listings. You can still buy from other sellers."
 msgstr "Сіз тізімдерді жасай немесе өңдей алмайсыз және сатып алушылар тізімдеріңізге жаңа тапсырыстар, ұсыныстар немесе жазылымдар бере алмайды. Басқа сатушылардан сатып алуға болады."
+
+#: src/features/listing/listing-page.tsx
+msgid "You did not pay in time, so this sale has lapsed"
+msgstr "Сіз уақытында төлемедіңіз, сондықтан бұл сатылым күшін жойды"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."

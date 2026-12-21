@@ -183,6 +183,14 @@ msgstr "od {from} do {to}"
 msgid "{h}h {m}m {s}s"
 msgstr "{h} h {m} min {s} s"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{before}</0> → <1>{value}</1>"
+msgstr "{label}: <0>{before}</0> → <1>{value}</1>"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{value}</0>"
+msgstr "{label}: <0>{value}</0>"
+
 #: src/components/shared/countdown.tsx
 msgid "{m}m {s}s"
 msgstr "{m} min {s} s"
@@ -686,6 +694,10 @@ msgid "Auction ended unsold"
 msgstr "Aukcija završena neprodano"
 
 #: src/features/listing/listing-page.tsx
+msgid "Auction is closing…"
+msgstr "Aukcija se zatvara…"
+
+#: src/features/listing/listing-page.tsx
 msgid "Auction is opening…"
 msgstr "Aukcija se otvara…"
 
@@ -1123,6 +1135,10 @@ msgstr "Odaberite datum"
 msgid "Choose a game from the sidebar or start a new one."
 msgstr "Odaberite igru iz bočne trake ili započnite novu."
 
+#: src/features/buying/checkout-page.tsx
+msgid "Choose a shipping option"
+msgstr "Odaberite opciju dostave"
+
 #: ../../../lib/web/src/components/ui/time-picker.tsx
 msgid "Choose a time"
 msgstr "Odaberite vrijeme"
@@ -1285,15 +1301,6 @@ msgstr "Kompaktno"
 #: src/features/account/account-page.tsx
 msgid "Company"
 msgstr "Tvrtka"
-
-#: src/features/listing/listing-page.tsx
-#: src/features/listing/listing-page.tsx
-msgid "Complete payment now"
-msgstr "Dovrši plaćanje sada"
-
-#: src/features/listing/listing-page.tsx
-msgid "Complete payment now to keep this item before the seller relists."
-msgstr "Dovršite plaćanje sada kako biste zadržali ovaj artikl prije nego što ga prodavač ponovno postavi na prodaju."
 
 #: src/features/buying/my-bids-page.tsx
 #: src/features/buying/my-purchases-page.tsx
@@ -1959,10 +1966,6 @@ msgstr "Unesite iznos između {0} i {1}"
 #: ../../../lib/web/src/components/banner-section.tsx
 msgid "Enter banner text (markdown supported)"
 msgstr "Unesite tekst natpisa (markdown podržan)"
-
-#: src/features/buying/checkout-page.tsx
-msgid "Enter your country to see shipping options"
-msgstr "Unesite svoju zemlju za pregled mogućnosti dostave"
 
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Error"
@@ -3637,10 +3640,6 @@ msgstr "Plaćanje nije izvršeno s moje strane"
 msgid "Payment overdue"
 msgstr "Plaćanje prekoračeno"
 
-#: src/features/listing/listing-page.tsx
-msgid "Payment overdue — your purchase is at risk"
-msgstr "Plaćanje kasni — vaša kupnja je u opasnosti"
-
 #: src/components/shared/audit-labels.ts
 msgid "Payment past due"
 msgstr "Plaćanje zakasnilo"
@@ -3949,6 +3948,7 @@ msgstr "Preusmjeravanje na prijavu."
 msgid "Reduce interest"
 msgstr "Smanji interes"
 
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Refresh"
 msgstr "Osvježi"
@@ -4312,7 +4312,7 @@ msgstr "Predati igru?"
 
 #: ../../../lib/web/src/components/ui/sidebar.tsx
 msgid "Resize sidebar"
-msgstr ""
+msgstr "Promijeni veličinu bočne trake"
 
 #: src/components/shared/status-labels.ts
 msgid "Resolved (buyer)"
@@ -5249,6 +5249,11 @@ msgstr "Ova aplikacija ne smije koristiti vaš pristupni ključ. Dopustite joj t
 msgid "This draft listing will be permanently removed."
 msgstr "Ovaj skicirani oglas bit će trajno uklonjen."
 
+#. placeholder {0}: regionName(address.address_country.trim())
+#: src/features/buying/checkout-page.tsx
+msgid "This listing does not ship to {0}"
+msgstr "Ovaj se oglas ne šalje u državu: {0}"
+
 #. placeholder {0}: STATUS_LABELS[listing.status] ?? listing.status
 #: src/features/selling/edit-listing-page.tsx
 msgid "This listing is {0}. Editing is disabled."
@@ -5351,6 +5356,7 @@ msgid "Too many requests"
 msgstr "Previše zahtjeva"
 
 #: ../../../lib/web/src/components/ui/sort-selector.tsx
+msgctxt "sort order"
 msgid "Top"
 msgstr "Najbolje"
 
@@ -5640,6 +5646,7 @@ msgid "View seller settings"
 msgstr "Prikaži postavke prodavatelja"
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "View your order"
 msgstr "Prikaži svoju narudžbu"
 
@@ -5775,6 +5782,10 @@ msgstr "Ne možete kupovati ni prodavati."
 #: src/features/account/account-page.tsx
 msgid "You cannot create or edit listings, and buyers cannot place new orders, bids, or subscriptions on your listings. You can still buy from other sellers."
 msgstr "Ne možete stvarati ili uređivati oglase, a kupci ne mogu davati nove narudžbe, ponude ili pretplate na vaše oglase. I dalje možete kupovati od drugih prodavača."
+
+#: src/features/listing/listing-page.tsx
+msgid "You did not pay in time, so this sale has lapsed"
+msgstr "Niste platili na vrijeme pa je ova prodaja istekla"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."

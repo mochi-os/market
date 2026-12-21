@@ -11,7 +11,11 @@ import {
   useRouter,
   useSearch,
 } from '@tanstack/react-router'
-import { useAuctionDurations, useReportReasons } from '@/config/constants'
+import {
+  useAuctionDurations,
+  useReasonText,
+  useReportReasons,
+} from '@/config/constants'
 import { APP_ROUTES } from '@/config/routes'
 import type { Asset, Auction, Bid, Listing, Photo, Review } from '@/types'
 import { Plural, Trans, useLingui } from '@lingui/react/macro'
@@ -45,7 +49,6 @@ import {
   usePageTitle,
   useFormat,
   useAuthStore,
-  getAppPath,
   shellNavigateTop,
   AssetImage,
 } from '@mochi/web'
@@ -82,7 +85,7 @@ import { photosApi } from '@/api/photos'
 import { reportsApi } from '@/api/reports'
 import { reviewsApi } from '@/api/reviews'
 import { useAccountStore } from '@/stores/account-store'
-import { serverNow } from '@/lib/clock'
+import { serverNow, useClosingReread } from '@/lib/clock'
 import {
   useFormatPrice,
   locationName,
@@ -100,6 +103,7 @@ import { rememberRelist } from '@/lib/relist'
 import { isReported, markReported } from '@/lib/reported'
 import { useShareLabels } from '@/lib/share-labels'
 import { byRegionName, useRegionName } from '@/lib/shipping'
+import { userAsset } from '@/lib/user-assets'
 import { AuditTimeline } from '@/components/shared/audit-timeline'
 import { ConditionBadge } from '@/components/shared/condition-badge'
 import { Countdown } from '@/components/shared/countdown'
@@ -971,8 +975,8 @@ export function ListingPage() {
                     </p>
                     <p className='flex items-center gap-2 font-medium'>
                       <EntityAvatar
-                        src={`${getAppPath()}/-/user/${seller.id}/asset/avatar`}
-                        styleUrl={`${getAppPath()}/-/user/${seller.id}/asset/style`}
+                        src={userAsset(seller.id, 'avatar')}
+                        styleUrl={userAsset(seller.id, 'style')}
                         seed={seller.id}
                         name={seller.name || t`Anonymous seller`}
                         size='md'
@@ -1108,6 +1112,12 @@ function AuctionPanel({
   } | null>(null)
 
   const remaining = auction.closes - serverNow(skew)
+  // The close has passed on this page's estimate of the server's clock, but
+  // the server's last answer still has the auction open: it is asked again,
+  // a few times, until it says how the auction ended or that its close moved
+  // (a bid near the end extends it).
+  const closing = auction.status === 'active' && remaining <= 0
+  useClosingReread(closing, auction, () => void router.invalidate())
 
   const currentBid = auction.bid > 0 ? auction.bid : listing.price
   const minBid = auction.bid > 0 ? auction.bid + 1 : listing.price
@@ -1241,44 +1251,31 @@ function AuctionPanel({
     )
   }
 
+  // The winner's payment window passed: the Comptroller has expired the
+  // listing and the winning bid and takes no payment for it any more, so the
+  // winner is told the sale lapsed and offered nothing to pay.
   if (auction.status === 'payment_overdue') {
     return (
       <div className='space-y-3'>
         <div className='rounded-lg bg-red-50 p-3 dark:bg-red-900/20'>
           <p className='text-sm font-medium'>
-            {isWinner
-              ? t`Payment overdue — your purchase is at risk`
+            {isWinner && !myOrder
+              ? t`You did not pay in time, so this sale has lapsed`
               : t`Auction ended — buyer did not pay`}
           </p>
-          {isWinner && (
-            <p className='text-muted-foreground mt-1 text-xs'>
-              <Trans>
-                Complete payment now to keep this item before the seller
-                relists.
-              </Trans>
-            </p>
-          )}
           {isOwner && (
             <p className='text-muted-foreground mt-1 text-xs'>
               <Trans>You can relist this item</Trans>
             </p>
           )}
         </div>
-        {isWinner && myOrder ? (
+        {isWinner && myOrder && (
           <Link to={APP_ROUTES.PURCHASE(myOrder.id)}>
-            <Button className='w-full'>
-              <CreditCard className='size-4' />
-              <Trans>Complete payment now</Trans>
+            <Button variant='outline' className='w-full'>
+              <Trans>View your order</Trans>
             </Button>
           </Link>
-        ) : isWinner ? (
-          <Link to={APP_ROUTES.CHECKOUT(listing.id)}>
-            <Button className='w-full'>
-              <CreditCard className='size-4' />
-              <Trans>Complete payment now</Trans>
-            </Button>
-          </Link>
-        ) : null}
+        )}
       </div>
     )
   }
@@ -1315,6 +1312,25 @@ function AuctionPanel({
             onExpire={() => router.invalidate()}
           />
         </p>
+      </div>
+    )
+  }
+
+  if (closing) {
+    return (
+      <div className='bg-primary/5 dark:bg-primary/10 rounded-lg p-3'>
+        <p className='text-sm font-medium'>
+          <Trans>Auction is closing…</Trans>
+        </p>
+        <Button
+          variant='outline'
+          size='sm'
+          className='mt-2'
+          onClick={() => router.invalidate()}
+        >
+          <RefreshCw className='size-3.5' />
+          <Trans>Refresh</Trans>
+        </Button>
       </div>
     )
   }
@@ -1625,6 +1641,7 @@ function WarningCard({
 }: {
   warnings: Array<{ reason: string; created: number }>
 }) {
+  const reasonText = useReasonText()
   return (
     <Card className='rounded-lg border-amber-200 dark:border-amber-900'>
       <CardContent className='space-y-2 p-4'>
@@ -1640,7 +1657,7 @@ function WarningCard({
             key={i}
             className='text-muted-foreground text-sm whitespace-pre-wrap'
           >
-            {w.reason}
+            {reasonText(w.reason)}
           </p>
         ))}
       </CardContent>

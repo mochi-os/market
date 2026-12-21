@@ -45,6 +45,9 @@ export interface Listing {
   seller_reviews?: number
   seller_onboarded?: number
   my_subscription?: { id: string; status: string } | null
+  // On the seller's own list: an appeal of the hold or rejection waits on
+  // staff. Absent from a Comptroller that predates it.
+  appeal_pending?: boolean
 }
 
 export interface Photo {

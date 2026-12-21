@@ -13,12 +13,12 @@ import {
   Tooltip,
   TooltipTrigger,
   TooltipContent,
-  getAppPath,
   AssetImage,
 } from '@mochi/web'
 import { BadgeCheck, Download, Package } from 'lucide-react'
 import { formatFingerprint } from '@/lib/format'
 import { getMediumUrl } from '@/lib/photos'
+import { userAsset } from '@/lib/user-assets'
 import { ConditionBadge } from './condition-badge'
 import { PriceDisplay } from './price-display'
 import { RatingStars } from './rating-stars'
@@ -113,8 +113,8 @@ function ListingCard({ listing, photo }: ListingCardProps) {
               <div className='border-border/60 mt-1.5 border-t pt-1.5 sm:mt-2 sm:pt-2'>
                 <p className='text-muted-foreground flex min-w-0 items-center gap-1.5 truncate text-[11px] sm:text-xs'>
                   <EntityAvatar
-                    src={`${getAppPath()}/-/user/${listing.seller}/asset/avatar`}
-                    styleUrl={`${getAppPath()}/-/user/${listing.seller}/asset/style`}
+                    src={userAsset(listing.seller, 'avatar')}
+                    styleUrl={userAsset(listing.seller, 'style')}
                     seed={listing.seller}
                     name={sellerLabel}
                     size='xs'

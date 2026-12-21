@@ -133,6 +133,7 @@ export function MyListingsPage() {
     hasMore,
     isLoading,
     loadMore,
+    setItems,
   } = useCursorList<Listing, { status?: string; query?: string }>({
     fetcher: (p) =>
       listingsApi
@@ -236,6 +237,13 @@ export function MyListingsPage() {
         success: t`Appeal submitted`,
         error: (e) => getErrorMessage(e, t`Failed to submit appeal`),
       })
+      // The appeal now waits on staff: the row offers no second one.
+      const appealed = appealListing.id
+      setItems((rows) =>
+        rows.map((row) =>
+          row.id === appealed ? { ...row, appeal_pending: true } : row
+        )
+      )
       setAppealListing(null)
       setAppealReason('')
     } catch {
@@ -351,19 +359,20 @@ export function MyListingsPage() {
                                 : listing.status
                           }
                         />
-                        {listing.moderation === 'rejected' && (
-                          <Button
-                            size='sm'
-                            variant='outline'
-                            onClick={(e) => {
-                              e.preventDefault()
-                              setAppealListing(listing)
-                            }}
-                          >
-                            <Flag className='size-4' />
-                            <Trans>Appeal</Trans>
-                          </Button>
-                        )}
+                        {listing.moderation === 'rejected' &&
+                          !listing.appeal_pending && (
+                            <Button
+                              size='sm'
+                              variant='outline'
+                              onClick={(e) => {
+                                e.preventDefault()
+                                setAppealListing(listing)
+                              }}
+                            >
+                              <Flag className='size-4' />
+                              <Trans>Appeal</Trans>
+                            </Button>
+                          )}
                         {showMenu && (
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>

@@ -3,6 +3,7 @@
 // This file is part of Mochi, licensed under the GNU AGPL v3 with the
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
 import { useEffect, type ReactNode, useState } from 'react'
+import { useReasonText } from '@/config/constants'
 import type { Fees } from '@/types'
 import { Trans, useLingui } from '@lingui/react/macro'
 import {
@@ -30,6 +31,7 @@ import { useSellerSetup } from '@/features/selling/use-seller-setup'
 
 export function SellerSettingsPage() {
   const { t } = useLingui()
+  const reasonText = useReasonText()
   const { account, isOnboarded } = useAccountStore()
   const [fees, setFees] = useState<Fees | null>(null)
   const {
@@ -215,7 +217,7 @@ export function SellerSettingsPage() {
               <SummarySection title={t`Account status`} value={statusLabel}>
                 {(isBanned || isSuspended) && account?.reason && (
                   <p className='text-muted-foreground text-xs whitespace-pre-wrap'>
-                    {account.reason}
+                    {reasonText(account.reason)}
                   </p>
                 )}
               </SummarySection>

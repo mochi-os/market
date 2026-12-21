@@ -15,7 +15,6 @@ import {
   LoadMore,
   Main,
   PageHeader,
-  getAppPath,
   usePageTitle,
   useFormat,
 } from '@mochi/web'
@@ -24,6 +23,7 @@ import { threadsApi } from '@/api/threads'
 import { formatFingerprint } from '@/lib/format'
 import { useCursorList } from '@/lib/paging'
 import { getThumbnailUrl } from '@/lib/photos'
+import { userAsset } from '@/lib/user-assets'
 
 // threadParty(thread) -> string: Who a conversation is with, as the inbox names
 // them: their name, else their fingerprint; never an id.
@@ -86,8 +86,8 @@ export function MessagesPage() {
                     <div className='hover:border-primary/30 flex items-center gap-3 rounded-lg border p-4 transition-all hover:shadow-md'>
                       {thread.other && (
                         <EntityAvatar
-                          src={`${getAppPath()}/-/user/${thread.other}/asset/avatar`}
-                          styleUrl={`${getAppPath()}/-/user/${thread.other}/asset/style`}
+                          src={userAsset(thread.other, 'avatar')}
+                          styleUrl={userAsset(thread.other, 'style')}
                           seed={thread.other}
                           name={party}
                           size='md'

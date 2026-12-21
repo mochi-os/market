@@ -183,6 +183,14 @@ msgstr "{from} से {to} तक"
 msgid "{h}h {m}m {s}s"
 msgstr "{h} घं {m} मि {s} से"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{before}</0> → <1>{value}</1>"
+msgstr "{label}: <0>{before}</0> → <1>{value}</1>"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{value}</0>"
+msgstr "{label}: <0>{value}</0>"
+
 #: src/components/shared/countdown.tsx
 msgid "{m}m {s}s"
 msgstr "{m} मि {s} से"
@@ -686,6 +694,10 @@ msgid "Auction ended unsold"
 msgstr "नीलामी बिना बिकले समाप्त"
 
 #: src/features/listing/listing-page.tsx
+msgid "Auction is closing…"
+msgstr "नीलामी बंद हो रहल बा…"
+
+#: src/features/listing/listing-page.tsx
 msgid "Auction is opening…"
 msgstr "नीलामी खुल रहल बा…"
 
@@ -1123,6 +1135,10 @@ msgstr "तारीख चुनीं"
 msgid "Choose a game from the sidebar or start a new one."
 msgstr "साइडबार से एगो खेल चुनीं भा एगो नया शुरू करीं।"
 
+#: src/features/buying/checkout-page.tsx
+msgid "Choose a shipping option"
+msgstr "शिपिंग विकल्प चुनीं"
+
 #: ../../../lib/web/src/components/ui/time-picker.tsx
 msgid "Choose a time"
 msgstr "समय चुनीं"
@@ -1285,15 +1301,6 @@ msgstr "कॉम्पैक्ट"
 #: src/features/account/account-page.tsx
 msgid "Company"
 msgstr "कंपनी"
-
-#: src/features/listing/listing-page.tsx
-#: src/features/listing/listing-page.tsx
-msgid "Complete payment now"
-msgstr "अबहीं भुगतान पूरा करीं"
-
-#: src/features/listing/listing-page.tsx
-msgid "Complete payment now to keep this item before the seller relists."
-msgstr "विक्रेता एकरा फेरु से लिस्ट करे से पहिले एह आइटम के राखे खातिर अबहीं भुगतान पूरा करीं।"
 
 #: src/features/buying/my-bids-page.tsx
 #: src/features/buying/my-purchases-page.tsx
@@ -1959,10 +1966,6 @@ msgstr "{0} आ {1} के बीच एगो रकम लिखीं"
 #: ../../../lib/web/src/components/banner-section.tsx
 msgid "Enter banner text (markdown supported)"
 msgstr "बैनर टेक्स्ट लिखीं (markdown समर्थित)"
-
-#: src/features/buying/checkout-page.tsx
-msgid "Enter your country to see shipping options"
-msgstr "शिपिंग विकल्प देखे खातिर आपन देश लिखीं"
 
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Error"
@@ -3637,10 +3640,6 @@ msgstr "भुगतान हम ना कइनी"
 msgid "Payment overdue"
 msgstr "भुगतान बकाया"
 
-#: src/features/listing/listing-page.tsx
-msgid "Payment overdue — your purchase is at risk"
-msgstr "भुगतान देरी से बा — रउवा खरीद खतरा में बा"
-
 #: src/components/shared/audit-labels.ts
 msgid "Payment past due"
 msgstr "भुगतान के देय तिथि बीत गइल"
@@ -3949,6 +3948,7 @@ msgstr "लॉगिन पर रीडायरेक्ट कर रहल �
 msgid "Reduce interest"
 msgstr "रुचि कम करीं"
 
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Refresh"
 msgstr "रिफ्रेश करीं"
@@ -4312,7 +4312,7 @@ msgstr "खेल में हार मानीं?"
 
 #: ../../../lib/web/src/components/ui/sidebar.tsx
 msgid "Resize sidebar"
-msgstr ""
+msgstr "साइडबार के आकार बदलीं"
 
 #: src/components/shared/status-labels.ts
 msgid "Resolved (buyer)"
@@ -5249,6 +5249,11 @@ msgstr "ई ऐप के रउआ पासकी इस्तेमाल क
 msgid "This draft listing will be permanently removed."
 msgstr "ई ड्राफ्ट लिस्टिंग स्थायी रूप से हटा दिहल जाई।"
 
+#. placeholder {0}: regionName(address.address_country.trim())
+#: src/features/buying/checkout-page.tsx
+msgid "This listing does not ship to {0}"
+msgstr "ई लिस्टिंग {0} में ना भेजल जाला"
+
 #. placeholder {0}: STATUS_LABELS[listing.status] ?? listing.status
 #: src/features/selling/edit-listing-page.tsx
 msgid "This listing is {0}. Editing is disabled."
@@ -5351,6 +5356,7 @@ msgid "Too many requests"
 msgstr "बहुते जादा अनुरोध"
 
 #: ../../../lib/web/src/components/ui/sort-selector.tsx
+msgctxt "sort order"
 msgid "Top"
 msgstr "टॉप"
 
@@ -5640,6 +5646,7 @@ msgid "View seller settings"
 msgstr "बेचेवाला सेटिंग देखीं"
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "View your order"
 msgstr "अपना ऑर्डर देखीं"
 
@@ -5775,6 +5782,10 @@ msgstr "आप खरीद या बेच ना सकेनीं।"
 #: src/features/account/account-page.tsx
 msgid "You cannot create or edit listings, and buyers cannot place new orders, bids, or subscriptions on your listings. You can still buy from other sellers."
 msgstr "आप लिस्टिंग बना या संपादित ना कर सकेनीं, आ खरीददार आपके लिस्टिंग पर नया ऑर्डर, बोली, या सदस्यता ना लगा सकेलें। आप अबहियो दूसरा विक्रेता से खरीद सकेनीं।"
+
+#: src/features/listing/listing-page.tsx
+msgid "You did not pay in time, so this sale has lapsed"
+msgstr "रउआ समय पर भुगतान ना कइनी, एह से ई बिक्री रद्द हो गइल"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."

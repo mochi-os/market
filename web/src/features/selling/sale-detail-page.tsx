@@ -785,14 +785,17 @@ export function SaleDetailPage() {
             </Label>
             <Input
               id='refundAmount'
-              type='number'
-              // The currency's smallest unit: 0.01 for pounds, 1 for yen.
-              step={String(fromMinorUnits(1, order.currency))}
-              min={String(fromMinorUnits(1, order.currency))}
+              // Text, as the other money fields are: a number input hands
+              // script '' for text it cannot read ("12,50" on an English
+              // page), which reads as blank and so as a full refund. As text
+              // every character reaches refundAmount, which refuses it.
+              inputMode={
+                currencyDecimals(order.currency) === 0 ? 'numeric' : 'decimal'
+              }
               placeholder={
-                // i18n-format-ok: placeholder for a type="number" input, whose
-                // value must be dot-decimal regardless of locale; locale-aware
-                // formatNumber would emit a hint the input cannot accept.
+                // i18n-format-ok: the amount as the field takes it,
+                // dot-decimal as refundAmount reads it whatever the locale;
+                // locale-aware formatNumber would emit a hint it refuses.
                 fromMinorUnits(remaining, order.currency).toFixed(
                   currencyDecimals(order.currency)
                 )

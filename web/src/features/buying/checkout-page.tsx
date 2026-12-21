@@ -109,6 +109,9 @@ export function CheckoutPage() {
       ),
     [data?.shipping, regions, address.address_country, regionName]
   )
+  // A country has been entered and no option ships there.
+  const unshipped =
+    address.address_country.trim() !== '' && shippingOptions.length === 0
 
   // Seed the pay-what-you-want amount with the listing's minimum; an empty
   // field gets past the client guard and fails on the server.
@@ -478,32 +481,45 @@ export function CheckoutPage() {
                 />
 
                 <div>
-                  <Label htmlFor='shipping-option'>
+                  {/* The label names the picker only while there is one: a
+                      label for a status line labels nothing. */}
+                  <Label htmlFor={unshipped ? undefined : 'shipping-option'}>
                     <Trans>Shipping option</Trans>
                   </Label>
-                  <Select value={option} onValueChange={setOption}>
-                    <SelectTrigger id='shipping-option'>
-                      <SelectValue
-                        placeholder={t`Enter your country to see shipping options`}
-                      />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {shippingOptions.map((s) => {
-                        // One whole message: days is the seller's own text
-                        // ("3-5"), so it cannot take a plural.
-                        const region = regionName(s.region)
-                        const price = formatPrice(s.price, s.currency)
-                        const days = s.days
-                        return (
-                          <SelectItem key={s.id} value={String(s.id)}>
-                            {days
-                              ? t`${region} — ${price} (${days} days)`
-                              : t`${region} — ${price}`}
-                          </SelectItem>
-                        )
-                      })}
-                    </SelectContent>
-                  </Select>
+                  {/* A country no option ships to is said so, rather than an
+                      empty picker that leaves Pay disabled with no reason. */}
+                  {unshipped ? (
+                    <p
+                      className='text-muted-foreground text-sm'
+                      role='status'
+                    >
+                      {t`This listing does not ship to ${regionName(address.address_country.trim())}`}
+                    </p>
+                  ) : (
+                    <Select value={option} onValueChange={setOption}>
+                      <SelectTrigger id='shipping-option'>
+                        <SelectValue
+                          placeholder={t`Choose a shipping option`}
+                        />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {shippingOptions.map((s) => {
+                          // One whole message: days is the seller's own text
+                          // ("3-5"), so it cannot take a plural.
+                          const region = regionName(s.region)
+                          const price = formatPrice(s.price, s.currency)
+                          const days = s.days
+                          return (
+                            <SelectItem key={s.id} value={String(s.id)}>
+                              {days
+                                ? t`${region} — ${price} (${days} days)`
+                                : t`${region} — ${price}`}
+                            </SelectItem>
+                          )
+                        })}
+                      </SelectContent>
+                    </Select>
+                  )}
                 </div>
               </>
             )}

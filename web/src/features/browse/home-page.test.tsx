@@ -94,14 +94,20 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-function show() {
-  return render(
-    <QueryClientProvider client={new QueryClient()}>
+const client = new QueryClient()
+
+function tree() {
+  return (
+    <QueryClientProvider client={client}>
       <I18nProvider i18n={i18n}>
         <HomePage />
       </I18nProvider>
     </QueryClientProvider>
   )
+}
+
+function show() {
+  return render(tree())
 }
 
 describe('Home listings', () => {
@@ -141,6 +147,57 @@ describe('Home listings', () => {
     await settle()
     expect(state.search).toHaveBeenCalledTimes(2)
     expect(screen.getByText('Listing b')).toBeInTheDocument()
+  })
+
+  it('keeps a new search when a page of the earlier one lands after it', async () => {
+    let release: (answer: unknown) => void = () => {}
+    state.search.mockResolvedValue({
+      listings: [listing('y')],
+      total: 2,
+      next: '',
+    })
+    state.search.mockImplementationOnce(
+      () => new Promise((resolve) => (release = resolve))
+    )
+    const view = show()
+    await settle()
+    expect(state.search).toHaveBeenCalledTimes(1)
+
+    // The reader changes the search while the second page is being read.
+    state.route = { query: 'lamp' }
+    state.loaded = {
+      results: {
+        listings: [listing('x')],
+        total: 2,
+        limit: 24,
+        offset: 0,
+        next: 'x1',
+      },
+      categories: [],
+      error: null,
+    }
+    view.rerender(tree())
+    await settle()
+    for (const fire of state.observers) act(() => fire())
+    await settle()
+
+    release({ listings: [listing('b'), listing('c')], total: 3, next: '' })
+    await settle()
+
+    expect(screen.getByText('Listing x')).toBeInTheDocument()
+    expect(screen.getByText('Listing y')).toBeInTheDocument()
+    expect(screen.queryByText('Listing a')).not.toBeInTheDocument()
+    expect(screen.queryByText('Listing b')).not.toBeInTheDocument()
+    expect(screen.queryByText('Listing c')).not.toBeInTheDocument()
+    // The new search's next page was asked with its own filters and cursor,
+    // not held back by the earlier search's page in flight.
+    expect(state.search).toHaveBeenLastCalledWith({
+      sort: 'recent',
+      query: 'lamp',
+      page: 2,
+      limit: 24,
+      after: 'x1',
+    })
   })
 })
 
@@ -196,7 +253,10 @@ describe('Home empty result title', () => {
   it.each([
     [{ type: 'digital', category: '3' }, 'No digital listings in Books'],
     [{ type: 'physical' }, 'No physical listings'],
-    [{ pricing: 'pwyw', category: '3' }, 'No pay-what-you-want listings in Books'],
+    [
+      { pricing: 'pwyw', category: '3' },
+      'No pay-what-you-want listings in Books',
+    ],
     [{ pricing: 'auction' }, 'No auction listings'],
     [{ category: '3' }, 'No listings in Books'],
   ])('names %o as one sentence', async (route, title) => {

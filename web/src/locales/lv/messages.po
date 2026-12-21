@@ -183,6 +183,14 @@ msgstr "no {from} līdz {to}"
 msgid "{h}h {m}m {s}s"
 msgstr "{h} h {m} min {s} s"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{before}</0> → <1>{value}</1>"
+msgstr "{label}: <0>{before}</0> → <1>{value}</1>"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{value}</0>"
+msgstr "{label}: <0>{value}</0>"
+
 #: src/components/shared/countdown.tsx
 msgid "{m}m {s}s"
 msgstr "{m} min {s} s"
@@ -686,6 +694,10 @@ msgid "Auction ended unsold"
 msgstr "Izsole beigusies — nepārdota"
 
 #: src/features/listing/listing-page.tsx
+msgid "Auction is closing…"
+msgstr "Izsole tiek slēgta…"
+
+#: src/features/listing/listing-page.tsx
 msgid "Auction is opening…"
 msgstr "Izsole atveras…"
 
@@ -1123,6 +1135,10 @@ msgstr "Izvēlieties datumu"
 msgid "Choose a game from the sidebar or start a new one."
 msgstr "Izvēlies spēli no sānu joslas vai sāc jaunu."
 
+#: src/features/buying/checkout-page.tsx
+msgid "Choose a shipping option"
+msgstr "Izvēlieties piegādes opciju"
+
 #: ../../../lib/web/src/components/ui/time-picker.tsx
 msgid "Choose a time"
 msgstr "Izvēlieties laiku"
@@ -1285,15 +1301,6 @@ msgstr "Kompakts"
 #: src/features/account/account-page.tsx
 msgid "Company"
 msgstr "Uzņēmums"
-
-#: src/features/listing/listing-page.tsx
-#: src/features/listing/listing-page.tsx
-msgid "Complete payment now"
-msgstr "Pabeigt maksājumu tūlīt"
-
-#: src/features/listing/listing-page.tsx
-msgid "Complete payment now to keep this item before the seller relists."
-msgstr "Pabeidziet maksājumu tūlīt, lai paturētu šo preci, pirms pārdevējs to atkārtoti uzskaita."
 
 #: src/features/buying/my-bids-page.tsx
 #: src/features/buying/my-purchases-page.tsx
@@ -1959,10 +1966,6 @@ msgstr "Ievadiet summu no {0} līdz {1}"
 #: ../../../lib/web/src/components/banner-section.tsx
 msgid "Enter banner text (markdown supported)"
 msgstr "Ievadiet reklāmkaroga tekstu (atbalsta markdown)"
-
-#: src/features/buying/checkout-page.tsx
-msgid "Enter your country to see shipping options"
-msgstr "Ievadiet savu valsti, lai redzētu piegādes opcijas"
 
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Error"
@@ -3637,10 +3640,6 @@ msgstr "Maksājumu neveicu es"
 msgid "Payment overdue"
 msgstr "Maksājums nokavēts"
 
-#: src/features/listing/listing-page.tsx
-msgid "Payment overdue — your purchase is at risk"
-msgstr "Maksājums ir nokavēts — jūsu pirkums ir apdraudēts"
-
 #: src/components/shared/audit-labels.ts
 msgid "Payment past due"
 msgstr "Maksājuma termiņš pagājis"
@@ -3949,6 +3948,7 @@ msgstr "Pāradresē uz pieteikšanos."
 msgid "Reduce interest"
 msgstr "Samazināt interesi"
 
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Refresh"
 msgstr "Atsvaidzināt"
@@ -4312,7 +4312,7 @@ msgstr "Padoties spēlē?"
 
 #: ../../../lib/web/src/components/ui/sidebar.tsx
 msgid "Resize sidebar"
-msgstr ""
+msgstr "Mainīt sānu joslas izmēru"
 
 #: src/components/shared/status-labels.ts
 msgid "Resolved (buyer)"
@@ -5249,6 +5249,11 @@ msgstr "Šai lietotnei nav atļauts izmantot jūsu piekļuves atslēgu. Atļauji
 msgid "This draft listing will be permanently removed."
 msgstr "Šis melnraksta sludinājums tiks neatgriezeniski noņemts."
 
+#. placeholder {0}: regionName(address.address_country.trim())
+#: src/features/buying/checkout-page.tsx
+msgid "This listing does not ship to {0}"
+msgstr "Šis sludinājums netiek piegādāts uz valsti: {0}"
+
 #. placeholder {0}: STATUS_LABELS[listing.status] ?? listing.status
 #: src/features/selling/edit-listing-page.tsx
 msgid "This listing is {0}. Editing is disabled."
@@ -5351,6 +5356,7 @@ msgid "Too many requests"
 msgstr "Pārāk daudz pieprasījumu"
 
 #: ../../../lib/web/src/components/ui/sort-selector.tsx
+msgctxt "sort order"
 msgid "Top"
 msgstr "Labākie"
 
@@ -5640,6 +5646,7 @@ msgid "View seller settings"
 msgstr "Skatīt pārdevēja iestatījumus"
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "View your order"
 msgstr "Skatīt savu pasūtījumu"
 
@@ -5775,6 +5782,10 @@ msgstr "Jūs nevarat pirkt vai pārdot."
 #: src/features/account/account-page.tsx
 msgid "You cannot create or edit listings, and buyers cannot place new orders, bids, or subscriptions on your listings. You can still buy from other sellers."
 msgstr "Jūs nevarat izveidot vai rediģēt sludinājumus, un pircēji nevar veikt jaunus pasūtījumus, piedāvājumus vai abonementus jūsu sludinājumos. Jūs joprojām varat pirkt no citiem pārdevējiem."
+
+#: src/features/listing/listing-page.tsx
+msgid "You did not pay in time, so this sale has lapsed"
+msgstr "Jūs nesamaksājāt laikā, tāpēc šis darījums ir anulēts"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."

@@ -21,6 +21,7 @@ const state = vi.hoisted(() => ({
   auction: null as unknown,
   assets: [] as unknown[],
   subscription: null as unknown,
+  warnings: [] as Array<{ reason: string; created: number }>,
   list: vi.fn(),
   owned: vi.fn(),
   place: vi.fn(),
@@ -52,7 +53,7 @@ vi.mock('@tanstack/react-router', () => ({
       my_reservation: null,
       my_subscription: state.subscription,
       appeal_pending: false,
-      warnings: [],
+      warnings: state.warnings,
     },
     photos: null,
     error: null,
@@ -167,6 +168,7 @@ beforeEach(() => {
   state.auction = null
   state.assets = []
   state.subscription = null
+  state.warnings = []
   state.list.mockReset().mockResolvedValue([{ id: 'p1' }, { id: 'p2' }])
   state.owned.mockReset().mockResolvedValue([{ id: 'p1' }, { id: 'p2' }])
   state.place.mockReset()
@@ -194,15 +196,34 @@ describe("The seller's own listing's photos", () => {
     expect(sources.some((source) => source.includes('/-/photo/owned/p1'))).toBe(
       true
     )
-    expect(
-      sources.filter((source) => /\/-\/photo\/p\d/.test(source))
-    ).toEqual([])
+    expect(sources.filter((source) => /\/-\/photo\/p\d/.test(source))).toEqual(
+      []
+    )
   })
 
   it("are a buyer's through the public routes", async () => {
     await show()
     expect(state.list).toHaveBeenCalledWith('l1')
     expect(state.owned).not.toHaveBeenCalled()
+  })
+})
+
+// A warning from a report staff acted on without notes is stored as the
+// report's reason code: the seller reads it in words, and staff's own notes
+// as written.
+describe("The seller's warnings", () => {
+  it('name a report reason by its label', async () => {
+    state.account = { id: 's1' }
+    state.warnings = [
+      { reason: 'spam', created: 1 },
+      { reason: 'Photos show a different item.', created: 2 },
+    ]
+    await show()
+    expect(screen.getByText('Spam or scam')).toBeInTheDocument()
+    expect(screen.queryByText('spam')).toBeNull()
+    expect(
+      screen.getByText('Photos show a different item.')
+    ).toBeInTheDocument()
   })
 })
 
@@ -249,6 +270,32 @@ describe('An auction that ended unsold', () => {
   })
 })
 
+// The winner's 96 hours ran out: the Comptroller expired the listing and the
+// winning bid and takes no payment for it, so nothing offers one.
+describe('An auction whose winner did not pay', () => {
+  beforeEach(() => {
+    state.listing = { ...listing, pricing: 'auction', status: 'expired' }
+  })
+
+  it('tells the winner the sale lapsed and offers no payment', async () => {
+    state.auction = auction({ status: 'payment_overdue', mine: true })
+    await show()
+    expect(
+      screen.getByText('You did not pay in time, so this sale has lapsed')
+    ).toBeInTheDocument()
+    expect(screen.queryByText(/Complete payment/)).toBeNull()
+    expect(screen.queryByRole('button', { name: /pay/i })).toBeNull()
+  })
+
+  it('tells anyone else the buyer did not pay', async () => {
+    state.auction = auction({ status: 'payment_overdue', mine: false })
+    await show()
+    expect(
+      screen.getByText('Auction ended — buyer did not pay')
+    ).toBeInTheDocument()
+  })
+})
+
 describe('A live auction', () => {
   beforeEach(() => {
     state.listing = { ...listing, pricing: 'auction' }
@@ -259,6 +306,18 @@ describe('A live auction', () => {
     await show()
     expect(screen.getByText('3 bids')).toBeInTheDocument()
     expect(screen.queryByText(/NaN/)).toBeNull()
+  })
+
+  // The page's clock says the close has passed, the server's last answer
+  // still has it open: the page says it is closing, not "Ended" with nothing
+  // under it.
+  it('says it is closing while the server still has it open', async () => {
+    state.auction = auction({ closes: Math.floor(Date.now() / 1000) - 5 })
+    await show()
+    expect(screen.getByText('Auction is closing…')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Refresh' })).toBeInTheDocument()
+    expect(screen.queryByText('Ended')).toBeNull()
+    expect(screen.queryByLabelText(/Your bid/)).toBeNull()
   })
 
   it('says nothing of a count a Comptroller does not send', async () => {

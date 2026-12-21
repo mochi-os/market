@@ -75,9 +75,11 @@ def _check_status(a, s, event):
         return False
     return True
 
-# Open a P2P stream to the Comptroller, read the status message, and return the stream on success
-def comptroller_stream(a, event, params):
-    s = mochi.remote.stream(comptroller(), "market", event, params)
+# Open a P2P stream to the Comptroller, read the status message, and return the
+# stream on success. anonymous sends no identity, for a read that must answer
+# what any visitor sees.
+def comptroller_stream(a, event, params, anonymous=False):
+    s = mochi.remote.stream(comptroller(), "market", event, params, anonymous=anonymous)
     if not s:
         a.error.label(502, "errors.comptroller_is_not_available")
         return None
@@ -214,16 +216,17 @@ def action_user_asset(a):
 def action_accounts_get(a):
     return proxy(a, "accounts/get", forward(a, ["id"]))
 
-# Public profile read. Whitelist fields: the Comptroller answers the full
-# private record when the sender asks for their own id, and this route serves
-# anyone, a signed-in caller looking themselves up included. An anonymous
-# request reaches it with no sender and gets the public fields only.
+# Public profile read: what any visitor sees, the caller's own profile
+# included. Asked with no sender, since the Comptroller answers the private
+# record, with no listings or sales, to a sender asking for their own id. The
+# fields are whitelisted all the same, so nothing private passes should an
+# answer carry it.
 def action_accounts_profile(a):
     id = a.input("id")
     if not id:
         a.error.label(400, "errors.account_id_required")
         return
-    s = comptroller_stream(a, "accounts/get", {"id": id})
+    s = comptroller_stream(a, "accounts/get", {"id": id}, anonymous=True)
     if not s:
         return
     account = comptroller_answer(a, s, "accounts/get")
@@ -655,10 +658,14 @@ def _file_metadata(s):
 
 # The size the Comptroller declares a file to be, which core then holds its
 # relay to: one that ends short or runs on fails the transfer. -1 for an older
-# Comptroller, which declares none.
+# Comptroller, which declares none; None for one declared as anything but a
+# whole number of bytes, which an older Comptroller answers for a file already
+# gone: no file to relay, and nothing to keep.
 def _file_size(metadata):
-    size = metadata.get("size")
-    return size if type(size) == "int" and size >= 0 else -1
+    if "size" not in metadata:
+        return -1
+    size = metadata["size"]
+    return size if type(size) == "int" and size >= 0 else None
 
 # Answer a file the Comptroller did not send as a failed request. A status frame
 # that says 200 can be followed by core's own error segment, or by nothing, when
@@ -723,10 +730,10 @@ def _proxy_photo(a, variant, event="photos/get", cache=None):
         metadata = _file_metadata(s)
     content = metadata.get("content_type")
     size = _file_size(metadata)
-    # An answer naming no content type is no photo to relay and keep. A body
-    # declared past the cap is refused here too, before anything is written,
-    # rather than cut off part way.
-    if type(content) != "string" or size > PHOTO_MAXIMUM:
+    # An answer naming no content type, or a size that is none, is no photo to
+    # relay and keep. A body declared past the cap is refused here too, before
+    # anything is written, rather than cut off part way.
+    if type(content) != "string" or size == None or size > PHOTO_MAXIMUM:
         _photo_release(cached, name, record)
         _file_refuse(a, s, event, metadata)
         return
@@ -841,12 +848,12 @@ def action_assets_download(a):
     if metadata.get("hosting") == "external":
         return {"data": metadata}
     # Mochi-hosted: set headers and pipe file bytes to browser. An answer with
-    # no asset naming its type is no file: relayed, what follows it - nothing,
-    # or core's own error - would be saved as the purchase. An asset uploaded
-    # with no type names an empty one.
+    # no asset naming its type, or a size that is none, is no file: relayed,
+    # what follows it - nothing, or core's own error - would be saved as the
+    # purchase. An asset uploaded with no type names an empty one.
     asset = metadata.get("asset")
     size = _file_size(metadata)
-    if type(asset) != "dict" or type(asset.get("mime")) != "string" or size > ASSET_MAXIMUM:
+    if type(asset) != "dict" or type(asset.get("mime")) != "string" or size == None or size > ASSET_MAXIMUM:
         _file_refuse(a, s, event, metadata)
         return
     if asset["mime"]:
@@ -1170,8 +1177,14 @@ def _saved_listing_id(a):
     return listing_id
 
 # NOTIFY_LABELS are the arguments the Comptroller sends as label keys, and the
-# key each may hold: a listing with no title.
-NOTIFY_LABELS = {"listing": "labels.listing.untitled"}
+# keys each may hold: a listing with no title, a report's reason.
+NOTIFY_LABELS = {
+    "listing": ["labels.listing.untitled"],
+    # A sanction from a report with no notes of staff's names the report's
+    # reason by its label.
+    "reason": ["labels.reason.prohibited", "labels.reason.counterfeit", "labels.reason.misleading",
+               "labels.reason.inappropriate", "labels.reason.spam", "labels.reason.other"],
+}
 
 # Notifications from the Comptroller arrive as `message_notify` events. Topics
 # are class-level: per-object synthetic ids are dropped so the preferences page
@@ -1197,7 +1210,7 @@ def event_message_notify(e):
         # reader's language, as the title and body are. Any other is passed
         # on as written, a listing's own title or a message's words however
         # they begin.
-        args = {k: (mochi.app.label(v) if NOTIFY_LABELS.get(k) == v else v) for k, v in args.items()}
+        args = {k: (mochi.app.label(v) if v in NOTIFY_LABELS.get(k, []) else v) for k, v in args.items()}
         title = mochi.app.label(title_key, **args)
         body = mochi.app.label(body_key, **args)
     else:

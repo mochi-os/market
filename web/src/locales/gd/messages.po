@@ -183,6 +183,14 @@ msgstr "{from} gu {to}"
 msgid "{h}h {m}m {s}s"
 msgstr "{h} u {m} m {s} d"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{before}</0> → <1>{value}</1>"
+msgstr "{label}: <0>{before}</0> → <1>{value}</1>"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "{label}: <0>{value}</0>"
+msgstr "{label}: <0>{value}</0>"
+
 #: src/components/shared/countdown.tsx
 msgid "{m}m {s}s"
 msgstr "{m} m {s} d"
@@ -686,6 +694,10 @@ msgid "Auction ended unsold"
 msgstr "Reic-tairgse air thighinn gu crìch gun reic"
 
 #: src/features/listing/listing-page.tsx
+msgid "Auction is closing…"
+msgstr "A' dùnadh an taisbeanaidh…"
+
+#: src/features/listing/listing-page.tsx
 msgid "Auction is opening…"
 msgstr "A' fosgladh an taisbeanaidh…"
 
@@ -1123,6 +1135,10 @@ msgstr "Tagh ceann-là"
 msgid "Choose a game from the sidebar or start a new one."
 msgstr "Tagh geama bhon bhàr-thaobh no tòisich fear ùr."
 
+#: src/features/buying/checkout-page.tsx
+msgid "Choose a shipping option"
+msgstr "Tagh roghainn lìbhrigidh"
+
 #: ../../../lib/web/src/components/ui/time-picker.tsx
 msgid "Choose a time"
 msgstr "Tagh àm"
@@ -1285,15 +1301,6 @@ msgstr "Dùmhail"
 #: src/features/account/account-page.tsx
 msgid "Company"
 msgstr "Companaidh"
-
-#: src/features/listing/listing-page.tsx
-#: src/features/listing/listing-page.tsx
-msgid "Complete payment now"
-msgstr "Crìochnaich am pàigheadh a-nis"
-
-#: src/features/listing/listing-page.tsx
-msgid "Complete payment now to keep this item before the seller relists."
-msgstr "Crìochnaich am pàigheadh a-nis gus an rud seo a chumail mus dèan an reiceadair ath-liostadh."
 
 #: src/features/buying/my-bids-page.tsx
 #: src/features/buying/my-purchases-page.tsx
@@ -1959,10 +1966,6 @@ msgstr "Cuir a-steach suim eadar {0} agus {1}"
 #: ../../../lib/web/src/components/banner-section.tsx
 msgid "Enter banner text (markdown supported)"
 msgstr "Cuir a-steach teacsa na brataich (markdown a' faighinn taic)"
-
-#: src/features/buying/checkout-page.tsx
-msgid "Enter your country to see shipping options"
-msgstr "Cuir a-steach an dùthaich agad gus roghainnean luingearachd fhaicinn"
 
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 msgid "Error"
@@ -3637,10 +3640,6 @@ msgstr "Cha mhise a rinn am pàigheadh"
 msgid "Payment overdue"
 msgstr "Pàigheadh thar ùine"
 
-#: src/features/listing/listing-page.tsx
-msgid "Payment overdue — your purchase is at risk"
-msgstr "Pàigheadh thar an àm — tha do cheannach ann an cunnart"
-
 #: src/components/shared/audit-labels.ts
 msgid "Payment past due"
 msgstr "Pàigheadh seachad air an ceann-latha"
@@ -3949,6 +3948,7 @@ msgstr "Ag ath-stiùireadh dhan log a-steach."
 msgid "Reduce interest"
 msgstr "Lùghdaich an ùidh"
 
+#: src/features/listing/listing-page.tsx
 #: src/features/listing/listing-page.tsx
 msgid "Refresh"
 msgstr "Ath-nuadhaich"
@@ -4312,7 +4312,7 @@ msgstr "An leig thu seachad an geama?"
 
 #: ../../../lib/web/src/components/ui/sidebar.tsx
 msgid "Resize sidebar"
-msgstr ""
+msgstr "Atharraich meud a' bhàr-taoibh"
 
 #: src/components/shared/status-labels.ts
 msgid "Resolved (buyer)"
@@ -5249,6 +5249,11 @@ msgstr "Chan eil cead aig an aplacaid seo am pasgair agad a chleachdadh. Ceadaic
 msgid "This draft listing will be permanently removed."
 msgstr "Thèid an dreachd-liostachadh seo a sguabadh às gu buan."
 
+#. placeholder {0}: regionName(address.address_country.trim())
+#: src/features/buying/checkout-page.tsx
+msgid "This listing does not ship to {0}"
+msgstr "Chan eil an sanas seo ga chur gu {0}"
+
 #. placeholder {0}: STATUS_LABELS[listing.status] ?? listing.status
 #: src/features/selling/edit-listing-page.tsx
 msgid "This listing is {0}. Editing is disabled."
@@ -5351,6 +5356,7 @@ msgid "Too many requests"
 msgstr "Cus iarrtasan"
 
 #: ../../../lib/web/src/components/ui/sort-selector.tsx
+msgctxt "sort order"
 msgid "Top"
 msgstr "As fheàrr"
 
@@ -5640,6 +5646,7 @@ msgid "View seller settings"
 msgstr "Seall roghainnean reiceadair"
 
 #: src/features/listing/listing-page.tsx
+#: src/features/listing/listing-page.tsx
 msgid "View your order"
 msgstr "Seall an òrdugh agad"
 
@@ -5775,6 +5782,10 @@ msgstr "Chan urrainn dhut ceannach no reic."
 #: src/features/account/account-page.tsx
 msgid "You cannot create or edit listings, and buyers cannot place new orders, bids, or subscriptions on your listings. You can still buy from other sellers."
 msgstr "Chan urrainn dhut liostachaidhean a chruthachadh no a dheasachadh, agus chan urrainn do luchd-ceannach òrdughan, tairgsean, no fo-sgrìobhaidhean ùra a chur air na liostachaidhean agad. 'S urrainn dhut ceannach bho reiceadairean eile fhathast."
+
+#: src/features/listing/listing-page.tsx
+msgid "You did not pay in time, so this sale has lapsed"
+msgstr "Cha do phàigh thu ann an àm, mar sin chaidh an reic seo à bith"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."

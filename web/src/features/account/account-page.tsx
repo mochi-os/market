@@ -4,6 +4,7 @@
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
 import { useEffect, useState } from 'react'
 import { Link, useLoaderData } from '@tanstack/react-router'
+import { useReasonText } from '@/config/constants'
 import { APP_ROUTES } from '@/config/routes'
 import type { Account } from '@/types'
 import { Trans, useLingui } from '@lingui/react/macro'
@@ -257,6 +258,7 @@ function SellerStatusCard({
 
 export function AccountPage() {
   const { t } = useLingui()
+  const reasonText = useReasonText()
   usePageTitle(t`Account`)
   const { account: loaderAccount, error } = useLoaderData({
     from: '/_authenticated/account',
@@ -413,7 +415,7 @@ export function AccountPage() {
                 </p>
                 {account.reason && (
                   <p className='text-muted-foreground text-sm whitespace-pre-wrap'>
-                    {account.reason}
+                    {reasonText(account.reason)}
                   </p>
                 )}
                 <p className='text-muted-foreground text-xs'>
@@ -434,7 +436,7 @@ export function AccountPage() {
                 </p>
                 {account.reason && (
                   <p className='text-muted-foreground text-sm whitespace-pre-wrap'>
-                    {account.reason}
+                    {reasonText(account.reason)}
                   </p>
                 )}
                 <p className='text-muted-foreground text-xs'>

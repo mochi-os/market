@@ -48,6 +48,33 @@ import { useCursorList } from '@/lib/paging'
 import { StatusBadge } from '@/components/shared/status-badge'
 import { useCheckoutReturn } from './use-checkout-return'
 
+// subscriptionActions(sub) -> flags: What the Comptroller takes for a
+// subscription, so the menu offers no action it can only refuse. A past-due
+// subscription can always be ended now (Stripe goes on retrying its unpaid
+// renewal), even once it is scheduled to end; its card can be changed only
+// while it is not, and its listing still for sale. Reactivating needs the
+// listing still for sale too; an older Comptroller that does not say how the
+// listing stands leaves that to its refusal.
+export function subscriptionActions(sub: Subscription) {
+  const forSale = !sub.listing_status || sub.listing_status === 'active'
+  const live = sub.status === 'active' || sub.status === 'paused'
+  const update = sub.status === 'past_due' && sub.cancelled === 0 && forSale
+  const pause = sub.status === 'active' && sub.cancelled === 0
+  const resume = sub.status === 'paused' && sub.cancelled === 0
+  const resubscribe = sub.status === 'cancelled'
+  const cancel = sub.status === 'past_due' || (live && sub.cancelled === 0)
+  const reactivate = live && sub.cancelled > 0 && forSale
+  return {
+    update,
+    pause,
+    resume,
+    resubscribe,
+    cancel,
+    reactivate,
+    any: update || pause || resume || resubscribe || cancel || reactivate,
+  }
+}
+
 export function MySubscriptionsPage() {
   const { t } = useLingui()
   const { formatTimestamp } = useFormat()
@@ -246,10 +273,7 @@ export function MySubscriptionsPage() {
                   </div>
                   <div className='flex items-center gap-2'>
                     <StatusBadge status={sub.status} subject='subscription' />
-                    {(sub.status === 'active' ||
-                      sub.status === 'paused' ||
-                      sub.status === 'past_due' ||
-                      sub.status === 'cancelled') && (
+                    {subscriptionActions(sub).any && (
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <Button
@@ -262,7 +286,7 @@ export function MySubscriptionsPage() {
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align='end'>
-                          {sub.status === 'past_due' && (
+                          {subscriptionActions(sub).update && (
                             <DropdownMenuItem
                               onClick={() => handleUpdatePayment(sub.id)}
                             >
@@ -270,7 +294,7 @@ export function MySubscriptionsPage() {
                               <Trans>Update payment method</Trans>
                             </DropdownMenuItem>
                           )}
-                          {sub.status === 'active' && sub.cancelled === 0 && (
+                          {subscriptionActions(sub).pause && (
                             <DropdownMenuItem
                               onClick={() => handlePause(sub.id)}
                             >
@@ -278,7 +302,7 @@ export function MySubscriptionsPage() {
                               <Trans>Pause</Trans>
                             </DropdownMenuItem>
                           )}
-                          {sub.status === 'paused' && sub.cancelled === 0 && (
+                          {subscriptionActions(sub).resume && (
                             <DropdownMenuItem
                               onClick={() => handleResume(sub.id)}
                             >
@@ -286,7 +310,7 @@ export function MySubscriptionsPage() {
                               <Trans>Resume</Trans>
                             </DropdownMenuItem>
                           )}
-                          {sub.status === 'cancelled' ? (
+                          {subscriptionActions(sub).resubscribe && (
                             <DropdownMenuItem
                               onClick={() =>
                                 navigate({
@@ -297,14 +321,16 @@ export function MySubscriptionsPage() {
                               <Play className='me-2 size-4' />{' '}
                               <Trans>Re-subscribe</Trans>
                             </DropdownMenuItem>
-                          ) : sub.cancelled === 0 ? (
+                          )}
+                          {subscriptionActions(sub).cancel && (
                             <DropdownMenuItem
                               onClick={() => setCancelId(sub.id)}
                             >
                               <X className='me-2 size-4' />{' '}
                               <Trans context='withdraw'>Cancel</Trans>
                             </DropdownMenuItem>
-                          ) : (
+                          )}
+                          {subscriptionActions(sub).reactivate && (
                             <DropdownMenuItem
                               onClick={() => handleReactivate(sub.id)}
                             >
