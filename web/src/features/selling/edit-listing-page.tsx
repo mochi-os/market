@@ -447,8 +447,9 @@ export function EditListingPage() {
     return runSave(saveOnce)
   }
 
-  async function saveOnce() {
-    if (!listing || listing.status !== 'draft') return
+  // Whether the server now holds what the form held when the save began.
+  async function saveOnce(): Promise<boolean> {
+    if (!listing || listing.status !== 'draft') return true
     // Hold the form save while the price is below the currency minimum: the
     // server would reject the whole update, so persisting it would strand the
     // field value out of sync with what's saved (#446). Keep it dirty and let
@@ -457,7 +458,8 @@ export function EditListingPage() {
       dirtyFormRef.current &&
       !isPriceBelowMinimum(formRef.current, feesRef.current)
     const willSaveShipping = dirtyShippingRef.current
-    if (!willSaveForm && !willSaveShipping) return
+    const heldBack = dirtyFormRef.current && !willSaveForm
+    if (!willSaveForm && !willSaveShipping) return !heldBack
     setStatus('saving')
     if (willSaveForm) dirtyFormRef.current = false
     dirtyShippingRef.current = false
@@ -471,6 +473,7 @@ export function EditListingPage() {
       setStatus('saved')
       if (savedTimerRef.current) clearTimeout(savedTimerRef.current)
       savedTimerRef.current = setTimeout(() => setStatus('idle'), 2000)
+      return !heldBack
     } catch (err) {
       toast.error(getErrorMessage(err, t`Failed to save`))
       // The server rejected this attempt, so what it tried to save is still
@@ -479,6 +482,7 @@ export function EditListingPage() {
       if (willSaveForm) dirtyFormRef.current = true
       if (willSaveShipping) dirtyShippingRef.current = true
       setStatus('idle')
+      return false
     }
   }
 
@@ -791,7 +795,12 @@ export function EditListingPage() {
   const isDraft = listing.status === 'draft'
 
   async function openPublish() {
-    await saveNow()
+    // Publishing takes the draft as the server holds it, so a failed save,
+    // which has said so in a toast, must not lead on to it. An edit made while
+    // a save ran is not in that save: it goes in another.
+    do {
+      if (!(await saveNow())) return
+    } while (dirtyFormRef.current || dirtyShippingRef.current)
     setPublishOpen(true)
   }
 

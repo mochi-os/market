@@ -463,7 +463,9 @@ describe('Listing editor asset upload', () => {
     await settle()
     expect(api.uploadAsset).not.toHaveBeenCalled()
     expect(error).toHaveBeenCalledWith(
-      expect.stringMatching(/^film\.mp4 is too large\. A file can be at most 100\b.*MB\.$/)
+      expect.stringMatching(
+        /^film\.mp4 is too large\. A file can be at most 100\b.*MB\.$/
+      )
     )
     error.mockRestore()
   })
@@ -514,7 +516,9 @@ describe('Listing editor photo upload', () => {
     await settle()
     expect(api.uploadPhoto).not.toHaveBeenCalled()
     expect(error).toHaveBeenCalledWith(
-      expect.stringMatching(/^poster\.jpg is too large\. A file can be at most 10\b.*MB\.$/)
+      expect.stringMatching(
+        /^poster\.jpg is too large\. A file can be at most 10\b.*MB\.$/
+      )
     )
     error.mockRestore()
   })
@@ -718,5 +722,53 @@ describe('Listing editor shipping regions', () => {
     expect(api.shipping).toHaveBeenCalledWith('l1', [
       expect.objectContaining({ region: 'DE' }),
     ])
+  })
+})
+
+// Publishing takes the draft as the server holds it, so one whose last edit
+// failed to save went on sale without it.
+describe('Listing editor publish after a save', () => {
+  const publish = () =>
+    fireEvent.click(screen.getAllByRole('button', { name: 'Publish' })[0])
+  const dialog = () => screen.queryByRole('dialog')
+
+  beforeEach(() => {
+    seller.onboarded = true
+  })
+
+  it('does not go on when the edit is not saved, and does once it is', async () => {
+    api.update.mockRejectedValueOnce(new Error('offline'))
+    show()
+    retitle('Teapot, blue')
+    publish()
+    await settle()
+    await settle()
+    expect(saved()).toEqual(['Teapot, blue'])
+    expect(dialog()).toBeNull()
+
+    publish()
+    await settle()
+    await settle()
+    expect(saved()).toEqual(['Teapot, blue', 'Teapot, blue'])
+    expect(dialog()).not.toBeNull()
+  })
+
+  it('saves an edit made while the save ran before going on', async () => {
+    let answer = () => {}
+    api.update.mockImplementationOnce(
+      () => new Promise<void>((resolve) => (answer = resolve))
+    )
+    show()
+    retitle('Teapot, blue')
+    publish()
+    await settle()
+    retitle('Teapot, green')
+    expect(dialog()).toBeNull()
+    answer()
+    await settle()
+    await settle()
+    await settle()
+    expect(saved()).toEqual(['Teapot, blue', 'Teapot, green'])
+    expect(dialog()).not.toBeNull()
   })
 })
