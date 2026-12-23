@@ -71,6 +71,9 @@ export const assetsApi = {
       { id },
       {
         responseType: 'blob',
+        // A file may be 100 MB, which the client's own 30 seconds would cut
+        // off part way on anything but a fast connection.
+        timeout: 0,
       }
     )
     // A bare anchor-click save silently no-ops in the shell's sandboxed
